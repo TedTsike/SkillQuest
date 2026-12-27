@@ -1,0 +1,3394 @@
+[
+  {
+    "id": "py.v2.002.0",
+    "prompt": "You need to sample alternate readings. Which option most directly addresses this requirement?",
+    "options": [
+      "Set intersection",
+      "Tuple keys",
+      "Slice notation",
+      "Dictionary lookup"
+    ]
+  },
+  {
+    "id": "py.v2.004.0",
+    "prompt": "You need to find distinct users active in both periods. Which option most directly addresses this requirement?",
+    "options": [
+      "String partition",
+      "Set intersection",
+      "Tuple keys",
+      "Sequence unpacking"
+    ]
+  },
+  {
+    "id": "py.v2.006.0",
+    "prompt": "You need to square only positive measurements. Which option most directly addresses this requirement?",
+    "options": [
+      "List comprehension",
+      "Formatted strings",
+      "Sequence unpacking",
+      "Set intersection"
+    ]
+  },
+  {
+    "id": "py.v2.008.0",
+    "prompt": "You need to split an assignment at just the first equals sign. Which option most directly addresses this requirement?",
+    "options": [
+      "Dictionary comprehension",
+      "String partition",
+      "Truth testing",
+      "Integer floor division"
+    ]
+  },
+  {
+    "id": "py.v2.010.0",
+    "prompt": "You need to detect empty containers. Which option most directly addresses this requirement?",
+    "options": [
+      "Formatted strings",
+      "Truth testing",
+      "List comprehension",
+      "Dictionary comprehension"
+    ]
+  },
+  {
+    "id": "py.v2.012.0",
+    "prompt": "You need to force callers to name a timeout. Which option most directly addresses this requirement?",
+    "options": [
+      "String partition",
+      "Integer floor division",
+      "Default arguments",
+      "Argument binding"
+    ]
+  },
+  {
+    "id": "py.v2.014.0",
+    "prompt": "You need to increment a private counter across calls. Which option most directly addresses this requirement?",
+    "options": [
+      "Argument binding",
+      "Nonlocal assignment",
+      "Truth testing",
+      "Formatted strings"
+    ]
+  },
+  {
+    "id": "py.v2.016.0",
+    "prompt": "You need to validate assignments while preserving attribute syntax. Which option most directly addresses this requirement?",
+    "options": [
+      "Property descriptors",
+      "Dataclass factories",
+      "Generator expressions",
+      "Iterator protocol"
+    ]
+  },
+  {
+    "id": "py.v2.018.0",
+    "prompt": "You need to give each record its own mutable tags. Which option most directly addresses this requirement?",
+    "options": [
+      "Dataclass factories",
+      "Lexical closures",
+      "Iterator protocol",
+      "Default arguments"
+    ]
+  },
+  {
+    "id": "py.v2.020.0",
+    "prompt": "You need to sum transformed rows under a memory cap. Which option most directly addresses this requirement?",
+    "options": [
+      "Cooperative inheritance",
+      "Generator delegation",
+      "Property descriptors",
+      "Generator expressions"
+    ]
+  },
+  {
+    "id": "py.v2.021.0",
+    "prompt": "You need to forward values from nested streams. Which option most directly addresses this requirement?",
+    "options": [
+      "Dataclass factories",
+      "Property descriptors",
+      "Text decoding",
+      "Generator delegation"
+    ]
+  },
+  {
+    "id": "py.v2.023.0",
+    "prompt": "You need to translate parsing errors while retaining their causes. Which option most directly addresses this requirement?",
+    "options": [
+      "Exception chaining",
+      "Stable sorting",
+      "Text decoding",
+      "Generator delegation"
+    ]
+  },
+  {
+    "id": "py.v2.025.0",
+    "prompt": "You need to read multilingual logs consistently. Which option most directly addresses this requirement?",
+    "options": [
+      "Stable sorting",
+      "Text decoding",
+      "Higher-order mapping",
+      "Regular expressions"
+    ]
+  },
+  {
+    "id": "py.v2.027.0",
+    "prompt": "You need to apply a parser lazily across a sequence. Which option most directly addresses this requirement?",
+    "options": [
+      "Graph BFS",
+      "Higher-order mapping",
+      "Context managers",
+      "Function decorators"
+    ]
+  },
+  {
+    "id": "py.v2.029.0",
+    "prompt": "You need to locate an insertion boundary in sorted prices. Which option most directly addresses this requirement?",
+    "options": [
+      "Min heap",
+      "Memoised recursion",
+      "Binary search",
+      "Graph BFS"
+    ]
+  },
+  {
+    "id": "py.v2.031.0",
+    "prompt": "You need to retain the largest k scores online. Which option most directly addresses this requirement?",
+    "options": [
+      "Deque",
+      "Two pointers",
+      "Bottom-up dynamic programming",
+      "Min heap"
+    ]
+  },
+  {
+    "id": "py.v2.033.0",
+    "prompt": "You need to explore all reachable descendants before siblings. Which option most directly addresses this requirement?",
+    "options": [
+      "Shallow copy",
+      "Memoised recursion",
+      "Graph BFS",
+      "Depth-first traversal"
+    ]
+  },
+  {
+    "id": "py.v2.035.0",
+    "prompt": "You need to count paths across a grid with obstacles. Which option most directly addresses this requirement?",
+    "options": [
+      "Shallow copy",
+      "Bottom-up dynamic programming",
+      "Two pointers",
+      "Graph BFS"
+    ]
+  },
+  {
+    "id": "py.v2.037.0",
+    "prompt": "You need to find the longest substring without repeated characters. Which option most directly addresses this requirement?",
+    "options": [
+      "Sliding window",
+      "Asyncio scheduling",
+      "Graph BFS",
+      "Process pools"
+    ]
+  },
+  {
+    "id": "py.v2.039.0",
+    "prompt": "You need to cache objects without extending their lifetime. Which option most directly addresses this requirement?",
+    "options": [
+      "NumPy broadcasting",
+      "Shallow copy",
+      "Bottom-up dynamic programming",
+      "Weak references"
+    ]
+  },
+  {
+    "id": "py.v2.041.0",
+    "prompt": "You need to parallelise expensive pure Python computations on multiple cores. Which option most directly addresses this requirement?",
+    "options": [
+      "NumPy broadcasting",
+      "Process pools",
+      "Asyncio scheduling",
+      "Shallow copy"
+    ]
+  },
+  {
+    "id": "py.v2.042.0",
+    "prompt": "You need to overlap independent network waits on one event loop. Which option most directly addresses this requirement?",
+    "options": [
+      "Asyncio scheduling",
+      "Pandas alignment",
+      "Shallow copy",
+      "NumPy broadcasting"
+    ]
+  },
+  {
+    "id": "py.v2.044.0",
+    "prompt": "You need to subtract per-feature means from a matrix without tiling. Which option most directly addresses this requirement?",
+    "options": [
+      "NumPy broadcasting",
+      "NumPy views",
+      "Weak references",
+      "Structured concurrency"
+    ]
+  },
+  {
+    "id": "py.v2.046.0",
+    "prompt": "You need to combine labelled series with different row orders. Which option most directly addresses this requirement?",
+    "options": [
+      "Pandas alignment",
+      "Mock boundaries",
+      "NumPy broadcasting",
+      "Asyncio scheduling"
+    ]
+  },
+  {
+    "id": "py.v2.048.0",
+    "prompt": "You need to check one contract across many edge cases. Which option most directly addresses this requirement?",
+    "options": [
+      "Pandas alignment",
+      "NumPy broadcasting",
+      "Pandas grouping",
+      "Parametrised testing"
+    ]
+  },
+  {
+    "id": "py.v2.050.0",
+    "prompt": "You need to preserve an API payload through a round trip. Which option most directly addresses this requirement?",
+    "options": [
+      "Pandas grouping",
+      "Parametrised testing",
+      "JSON serialisation",
+      "Mock boundaries"
+    ]
+  },
+  {
+    "id": "py.v2.052.0",
+    "prompt": "You need to locate the dominant cost of a slow pipeline. Which option most directly addresses this requirement?",
+    "options": [
+      "Pandas grouping",
+      "Parametrised testing",
+      "Profiling",
+      "Paginated APIs"
+    ]
+  },
+  {
+    "id": "py.v2.054.0",
+    "prompt": "You need to explain why membership is fast on typical dictionary keys. Which option most directly addresses this requirement?",
+    "options": [
+      "Topological sorting",
+      "Paginated APIs",
+      "Hash table complexity",
+      "JSON serialisation"
+    ]
+  },
+  {
+    "id": "py.v2.056.0",
+    "prompt": "You need to accept interchangeable storage implementations structurally. Which option most directly addresses this requirement?",
+    "options": [
+      "Dependency injection",
+      "Protocol typing",
+      "String assembly",
+      "Profiling"
+    ]
+  },
+  {
+    "id": "py.v2.058.0",
+    "prompt": "You need to process a large event archive incrementally. Which option most directly addresses this requirement?",
+    "options": [
+      "LRU caching",
+      "String assembly",
+      "Hash table complexity",
+      "Streaming JSON lines"
+    ]
+  },
+  {
+    "id": "py.v2.060.0",
+    "prompt": "You need to answer many interval-total queries on a static array. Which option most directly addresses this requirement?",
+    "options": [
+      "Prefix sums",
+      "Streaming JSON lines",
+      "Topological sorting",
+      "Dependency injection"
+    ]
+  },
+  {
+    "id": "py.v2.001.3",
+    "prompt": "Sequence unpacking · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "head,*tail=[]",
+    "options": [
+      "KeyError",
+      "IndexError",
+      "ValueError",
+      "TypeError"
+    ]
+  },
+  {
+    "id": "py.v2.003.3",
+    "prompt": "Tuple keys · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "d={([1,2],3):4}",
+    "options": [
+      "IndexError",
+      "ValueError",
+      "KeyError",
+      "TypeError"
+    ]
+  },
+  {
+    "id": "py.v2.005.3",
+    "prompt": "Dictionary lookup · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "int({'limit':None}.get('limit',10))",
+    "options": [
+      "TypeError",
+      "ValueError",
+      "KeyError",
+      "AttributeError"
+    ]
+  },
+  {
+    "id": "py.v2.012.3",
+    "prompt": "Argument binding · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "def price(x,*,tax): return x*(1+tax)\nprice(3,0.2)",
+    "options": [
+      "TypeError",
+      "NameError",
+      "ValueError",
+      "KeyError"
+    ]
+  },
+  {
+    "id": "py.v2.014.3",
+    "prompt": "Nonlocal assignment · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "def outer():\n    n=0\n    def step():\n        n+=1\n    step()\nouter()",
+    "options": [
+      "UnboundLocalError",
+      "AttributeError",
+      "SyntaxError",
+      "TypeError"
+    ]
+  },
+  {
+    "id": "py.v2.016.3",
+    "prompt": "Property descriptors · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "class Gauge:\n    @property\n    def x(self): return self._x\n    @x.setter\n    def x(self,v): self.x=v\nGauge().x=2",
+    "options": [
+      "RecursionError",
+      "ValueError",
+      "NameError",
+      "KeyError"
+    ]
+  },
+  {
+    "id": "py.v2.019.3",
+    "prompt": "Iterator protocol · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "it=iter([2])\nnext(it)\nnext(it)",
+    "options": [
+      "TypeError",
+      "StopIteration",
+      "IndexError",
+      "EOFError"
+    ]
+  },
+  {
+    "id": "py.v2.020.3",
+    "prompt": "Generator expressions · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "with io.StringIO('5') as f:\n    rows=(int(x) for x in f)\nsum(rows)",
+    "options": [
+      "StopIteration",
+      "ZeroDivisionError",
+      "ValueError",
+      "TypeError"
+    ]
+  },
+  {
+    "id": "py.v2.023.3",
+    "prompt": "Exception chaining · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "try:\n    int('x')\nexcept ValueError as exc:\n    raise RuntimeError('bad row') from exc",
+    "options": [
+      "RuntimeError",
+      "TypeError",
+      "KeyError",
+      "ValueError"
+    ]
+  },
+  {
+    "id": "py.v2.025.3",
+    "prompt": "Text decoding · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "bytes([255]).decode('utf-8')",
+    "options": [
+      "UnicodeDecodeError",
+      "KeyError",
+      "IndexError",
+      "UnicodeEncodeError"
+    ]
+  },
+  {
+    "id": "py.v2.026.3",
+    "prompt": "Regular expressions · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "re.fullmatch('[A-Z]+','ABC1').group()",
+    "options": [
+      "TypeError",
+      "KeyError",
+      "IndexError",
+      "AttributeError"
+    ]
+  },
+  {
+    "id": "py.v2.027.3",
+    "prompt": "Higher-order mapping · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "values=map(int,['3','bad'])\nnext(values)\nnext(values)",
+    "options": [
+      "KeyError",
+      "StopIteration",
+      "TypeError",
+      "ValueError"
+    ]
+  },
+  {
+    "id": "py.v2.030.3",
+    "prompt": "Deque · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "queue=collections.deque()\nqueue.popleft()",
+    "options": [
+      "StopIteration",
+      "IndexError",
+      "KeyError",
+      "AttributeError"
+    ]
+  },
+  {
+    "id": "py.v2.031.3",
+    "prompt": "Min heap · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "h=[(1,{'a':1})]\nheapq.heappush(h,(1,{'b':2}))",
+    "options": [
+      "IndexError",
+      "ValueError",
+      "TypeError",
+      "KeyError"
+    ]
+  },
+  {
+    "id": "py.v2.034.3",
+    "prompt": "Memoised recursion · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "@functools.lru_cache()\ndef count(xs): return len(xs)\ncount([1,2])",
+    "options": [
+      "TypeError",
+      "ValueError",
+      "RecursionError",
+      "KeyError"
+    ]
+  },
+  {
+    "id": "py.v2.044.3",
+    "prompt": "NumPy broadcasting · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "np.ones((2,3))-np.ones(2)",
+    "options": [
+      "IndexError",
+      "ValueError",
+      "AttributeError",
+      "TypeError"
+    ]
+  },
+  {
+    "id": "py.v2.045.3",
+    "prompt": "NumPy views · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "x=np.arange(4)\nx[[1,4]]=0",
+    "options": [
+      "IndexError",
+      "ValueError",
+      "TypeError",
+      "KeyError"
+    ]
+  },
+  {
+    "id": "py.v2.046.3",
+    "prompt": "Pandas alignment · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "x=pd.Series([1],index=['a'])\nx.loc['b']",
+    "options": [
+      "NameError",
+      "ValueError",
+      "KeyError",
+      "IndexError"
+    ]
+  },
+  {
+    "id": "py.v2.050.3",
+    "prompt": "JSON serialisation · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+    "code": "json.dumps({'users':{1,2}})",
+    "options": [
+      "AttributeError",
+      "KeyError",
+      "ValueError",
+      "TypeError"
+    ]
+  },
+  {
+    "id": "ml.v2.002.0",
+    "prompt": "You need to estimate a binary renewal probability. Which option most directly addresses this requirement?",
+    "options": [
+      "Logistic regression",
+      "Supervised regression",
+      "Ridge regression",
+      "Elastic Net"
+    ]
+  },
+  {
+    "id": "ml.v2.006.0",
+    "prompt": "You need to combine sparsity with grouped shrinkage. Which option most directly addresses this requirement?",
+    "options": [
+      "Logistic regression",
+      "XGBoost",
+      "Elastic Net",
+      "LightGBM"
+    ]
+  },
+  {
+    "id": "ml.v2.009.0",
+    "prompt": "You need to fit corrections to a weak additive predictor. Which option most directly addresses this requirement?",
+    "options": [
+      "Random forests",
+      "Gradient boosting",
+      "Ridge regression",
+      "LightGBM"
+    ]
+  },
+  {
+    "id": "ml.v2.013.0",
+    "prompt": "You need to separate sparse document classes with a margin. Which option most directly addresses this requirement?",
+    "options": [
+      "Linear SVM",
+      "RBF kernel",
+      "XGBoost",
+      "LightGBM"
+    ]
+  },
+  {
+    "id": "ml.v2.016.0",
+    "prompt": "You need to classify count-based documents with limited labels. Which option most directly addresses this requirement?",
+    "options": [
+      "DBSCAN",
+      "Multinomial naive Bayes",
+      "Hierarchical clustering",
+      "PCA"
+    ]
+  },
+  {
+    "id": "ml.v2.020.0",
+    "prompt": "You need to explore nested groups before choosing a cut. Which option most directly addresses this requirement?",
+    "options": [
+      "Hierarchical clustering",
+      "One-hot encoding",
+      "DBSCAN",
+      "K-means"
+    ]
+  },
+  {
+    "id": "ml.v2.023.0",
+    "prompt": "You need to exploit a large unlabelled image pool. Which option most directly addresses this requirement?",
+    "options": [
+      "Semi-supervised pseudo-labelling",
+      "Gaussian mixtures",
+      "One-hot encoding",
+      "Hierarchical clustering"
+    ]
+  },
+  {
+    "id": "ml.v2.027.0",
+    "prompt": "You need to reduce predictors using repeated fitted importance. Which option most directly addresses this requirement?",
+    "options": [
+      "One-hot encoding",
+      "Truncated SVD",
+      "Quantile regression",
+      "Recursive feature elimination"
+    ]
+  },
+  {
+    "id": "ml.v2.030.0",
+    "prompt": "You need to forecast the upper tail of demand. Which option most directly addresses this requirement?",
+    "options": [
+      "Huber loss",
+      "Recursive feature elimination",
+      "Quantile regression",
+      "Bias–variance decomposition"
+    ]
+  },
+  {
+    "id": "ml.v2.034.0",
+    "prompt": "You need to estimate performance after hyperparameter tuning. Which option most directly addresses this requirement?",
+    "options": [
+      "Nested cross-validation",
+      "Precision–recall analysis",
+      "Gradient descent",
+      "Random search"
+    ]
+  },
+  {
+    "id": "ml.v2.037.0",
+    "prompt": "You need to explore many hyperparameters with a fixed budget. Which option most directly addresses this requirement?",
+    "options": [
+      "RMSE",
+      "Macro F1",
+      "Random search",
+      "ROC AUC"
+    ]
+  },
+  {
+    "id": "ml.v2.041.0",
+    "prompt": "You need to penalise occasional large forecast misses strongly. Which option most directly addresses this requirement?",
+    "options": [
+      "Synthetic oversampling",
+      "Seasonal naive forecasting",
+      "Rolling-origin evaluation",
+      "RMSE"
+    ]
+  },
+  {
+    "id": "ml.v2.044.0",
+    "prompt": "You need to build transaction features that were actually knowable. Which option most directly addresses this requirement?",
+    "options": [
+      "Soft voting",
+      "Point-in-time joins",
+      "Seasonal naive forecasting",
+      "ROC AUC"
+    ]
+  },
+  {
+    "id": "ml.v2.048.0",
+    "prompt": "You need to measure performance reliance on one feature. Which option most directly addresses this requirement?",
+    "options": [
+      "Isotonic calibration",
+      "Synthetic oversampling",
+      "Permutation importance",
+      "Platt scaling"
+    ]
+  },
+  {
+    "id": "ml.v2.051.0",
+    "prompt": "You need to turn a raw margin into a probability with limited calibration data. Which option most directly addresses this requirement?",
+    "options": [
+      "Partial dependence",
+      "SHAP attribution",
+      "Platt scaling",
+      "Isotonic calibration"
+    ]
+  },
+  {
+    "id": "ml.v2.055.0",
+    "prompt": "You need to adapt when class priors change but class-conditional inputs stay stable. Which option most directly addresses this requirement?",
+    "options": [
+      "Label shift correction",
+      "Benchmark reproducibility",
+      "Platt scaling",
+      "Cross-dataset validation"
+    ]
+  },
+  {
+    "id": "ml.v2.058.0",
+    "prompt": "You need to isolate the value of an augmentation branch. Which option most directly addresses this requirement?",
+    "options": [
+      "Canary rollout",
+      "Split conformal prediction",
+      "Ablation studies",
+      "Corruption robustness"
+    ]
+  },
+  {
+    "id": "ml.v2.062.0",
+    "prompt": "You need to limit exposure while testing a new model in production. Which option most directly addresses this requirement?",
+    "options": [
+      "Training-serving parity",
+      "Canary rollout",
+      "Paired bootstrap",
+      "Concept drift"
+    ]
+  },
+  {
+    "id": "ml.v2.065.0",
+    "prompt": "You need to prevent inconsistent feature logic across environments. Which option most directly addresses this requirement?",
+    "options": [
+      "Domain generalisation",
+      "Training-serving parity",
+      "Multi-task learning",
+      "Shadow deployment"
+    ]
+  },
+  {
+    "id": "ml.v2.069.0",
+    "prompt": "You need to share representations across related prediction targets. Which option most directly addresses this requirement?",
+    "options": [
+      "Concept drift",
+      "Multi-task learning",
+      "Training-serving parity",
+      "Selective prediction"
+    ]
+  },
+  {
+    "id": "ml.v2.002.7",
+    "prompt": "Log odds are ln(3). What probability is implied?"
+  },
+  {
+    "id": "ml.v2.004.7",
+    "prompt": "Minimise (w−6)²+2w². Find w by setting the derivative to zero."
+  },
+  {
+    "id": "ml.v2.006.7",
+    "prompt": "Minimise 0.5(w−7)²+abs(w)+w². What positive stationary point solves the subgradient condition?"
+  },
+  {
+    "id": "ml.v2.009.7",
+    "prompt": "Prediction 5 receives successive corrections +4 and −1 with shrinkage 0.2. Final prediction?"
+  },
+  {
+    "id": "ml.v2.011.7",
+    "prompt": "A binary leaf-wise tree has 13 leaves. Maximum root-to-leaf edges if fully unbalanced?"
+  },
+  {
+    "id": "ml.v2.013.7",
+    "prompt": "For y=−1 and raw margin score f=0.6, compute hinge loss."
+  },
+  {
+    "id": "ml.v2.016.7",
+    "prompt": "A token appears 4 times among 20 class tokens. Vocabulary size 5. Estimate its probability with add-one smoothing."
+  },
+  {
+    "id": "ml.v2.018.7",
+    "prompt": "For radius 1.1 and min samples 3 including self, how many core points are in [0,1,2,6]?"
+  },
+  {
+    "id": "ml.v2.020.7",
+    "prompt": "Complete linkage between {0,2} and {5,9} on a line?"
+  },
+  {
+    "id": "ml.v2.023.7",
+    "prompt": "Accepted pseudo-labels have verified error 8% in a random audit. Expected wrong labels among 750 accepted under that rate?"
+  },
+  {
+    "id": "ml.v2.025.7",
+    "prompt": "With 4 region levels and 3 device levels, drop one dummy per field. How many dummy columns without interactions?"
+  },
+  {
+    "id": "ml.v2.027.7",
+    "prompt": "Start with 18 predictors. Drop three after each fit until 6 remain. Count fits including the final fit."
+  },
+  {
+    "id": "ml.v2.030.7",
+    "prompt": "Observed demand 13, prediction 18, quantile .9. Pinball loss?"
+  },
+  {
+    "id": "ml.v2.032.7",
+    "prompt": "For f(w)=3w², w=4 and step size .1, give the next iterate."
+  },
+  {
+    "id": "ml.v2.034.7",
+    "prompt": "5 outer folds, 3 inner folds, 6 candidates, one winner refit per outer fold. Total fits excluding final production fit?"
+  },
+  {
+    "id": "ml.v2.037.7",
+    "prompt": "Four independent draws each have .2 probability of reaching a good region. Probability of at least one success?"
+  },
+  {
+    "id": "ml.v2.039.7",
+    "prompt": "Positives score .7,.5 and negatives .5,.3. Pairwise AUC giving half credit to ties?"
+  },
+  {
+    "id": "ml.v2.041.7",
+    "prompt": "Residuals [0,3,4,0]. Root mean squared error?"
+  },
+  {
+    "id": "ml.v2.044.7",
+    "prompt": "Feature event days 1,3,4 have availability days 2,6,5 respectively. How many features are known by end of day 4?"
+  },
+  {
+    "id": "ml.v2.046.7",
+    "prompt": "120 examples with one out-of-fold probability each from four binary models. Number of scalar meta-features across all rows?"
+  },
+  {
+    "id": "ml.v2.048.7",
+    "prompt": "Original accuracy .86, shuffled accuracies .72 and .76. Mean importance as absolute accuracy loss?"
+  },
+  {
+    "id": "ml.v2.051.7",
+    "prompt": "Calibration sigmoid uses logit 2s−1. Which s gives probability .5?"
+  },
+  {
+    "id": "ml.v2.053.7",
+    "prompt": "For 24 calibration residuals and 90% split conformal coverage, find the corrected one-based rank."
+  },
+  {
+    "id": "ml.v2.055.7",
+    "prompt": "Training positive prior .5, deployment prior .2. Training posterior .8. Under pure label shift compute corrected posterior."
+  },
+  {
+    "id": "ml.v2.058.7",
+    "prompt": "Four runs give baseline .6, A .7, B .68, both .85. Additive interaction on accuracy scale?"
+  },
+  {
+    "id": "ml.v2.060.7",
+    "prompt": "Reproducibility grid has 3 seeds, 4 datasets, 2 resolutions and 2 optimisers. Runs if one resolution is forbidden on one dataset?"
+  },
+  {
+    "id": "ml.v2.062.7",
+    "prompt": "Canary exposes 5% of 20000 users. Error increases from 1% to 3% there. Expected excess errors?"
+  },
+  {
+    "id": "ml.v2.065.7",
+    "prompt": "Of 1000 replay pairs, 7 differ in rounding and 4 in category with 2 overlapping. Mismatch fraction?"
+  },
+  {
+    "id": "ml.v2.067.7",
+    "prompt": "False alarms cost 2, misses cost 8. Correct actions cost zero. At what calibrated positive probability are actions tied?"
+  },
+  {
+    "id": "ml.v2.069.7",
+    "prompt": "Two scalar task gradients +6 and −2. What weight on the first, with weights summing to one, cancels the update?"
+  },
+  {
+    "id": "ai.v2.002.0",
+    "prompt": "You need to find a cheapest route with nonnegative edge costs. Which option most directly addresses this requirement?",
+    "options": [
+      "Backpropagation",
+      "Simulated annealing",
+      "Minimax",
+      "Uniform-cost search"
+    ]
+  },
+  {
+    "id": "ai.v2.005.0",
+    "prompt": "You need to skip irrelevant minimax branches without changing the value. Which option most directly addresses this requirement?",
+    "options": [
+      "Alpha-beta pruning",
+      "Minimax",
+      "Backpropagation",
+      "Simulated annealing"
+    ]
+  },
+  {
+    "id": "ai.v2.008.0",
+    "prompt": "You need to introduce nonlinearity with cheap positive activation. Which option most directly addresses this requirement?",
+    "options": [
+      "Backpropagation",
+      "ReLU",
+      "Batch normalisation",
+      "Alpha-beta pruning"
+    ]
+  },
+  {
+    "id": "ai.v2.011.0",
+    "prompt": "You need to stabilise convolutional activations with batch statistics. Which option most directly addresses this requirement?",
+    "options": [
+      "He initialisation",
+      "Batch normalisation",
+      "ReLU",
+      "Layer normalisation"
+    ]
+  },
+  {
+    "id": "ai.v2.014.0",
+    "prompt": "You need to avoid unstable early transformer updates. Which option most directly addresses this requirement?",
+    "options": [
+      "Residual connections",
+      "Learning-rate warmup",
+      "Layer normalisation",
+      "Xavier initialisation"
+    ]
+  },
+  {
+    "id": "ai.v2.017.0",
+    "prompt": "You need to expand receptive field without pooling. Which option most directly addresses this requirement?",
+    "options": [
+      "Dilated convolution",
+      "Layer normalisation",
+      "U-Net",
+      "Residual connections"
+    ]
+  },
+  {
+    "id": "ai.v2.020.0",
+    "prompt": "You need to remove redundant boxes around one object. Which option most directly addresses this requirement?",
+    "options": [
+      "Vanilla RNN",
+      "Image classification",
+      "Nonmaximum suppression",
+      "Dilated convolution"
+    ]
+  },
+  {
+    "id": "ai.v2.023.0",
+    "prompt": "You need to reuse a pretrained encoder with few task labels. Which option most directly addresses this requirement?",
+    "options": [
+      "Transfer learning",
+      "Vanilla RNN",
+      "Nonmaximum suppression",
+      "Semantic segmentation"
+    ]
+  },
+  {
+    "id": "ai.v2.026.0",
+    "prompt": "You need to build a compact gated recurrent baseline. Which option most directly addresses this requirement?",
+    "options": [
+      "GRU",
+      "U-Net",
+      "Semantic segmentation",
+      "Transfer learning"
+    ]
+  },
+  {
+    "id": "ai.v2.029.0",
+    "prompt": "You need to predict a next token without seeing future context. Which option most directly addresses this requirement?",
+    "options": [
+      "Vanilla RNN",
+      "Embedding pooling",
+      "LSTM",
+      "Causal masking"
+    ]
+  },
+  {
+    "id": "ai.v2.032.0",
+    "prompt": "You need to produce a fixed-length vector for a sentence. Which option most directly addresses this requirement?",
+    "options": [
+      "Scaled dot-product attention",
+      "Multi-head attention",
+      "LoRA",
+      "Embedding pooling"
+    ]
+  },
+  {
+    "id": "ai.v2.035.0",
+    "prompt": "You need to adapt a base model to structured requests. Which option most directly addresses this requirement?",
+    "options": [
+      "Encoder–decoder transformers",
+      "Chunking",
+      "Direct preference optimisation",
+      "Instruction tuning"
+    ]
+  },
+  {
+    "id": "ai.v2.038.0",
+    "prompt": "You need to answer questions using a changing policy manual. Which option most directly addresses this requirement?",
+    "options": [
+      "Chunking",
+      "Retrieval-augmented generation",
+      "Encoder–decoder transformers",
+      "Instruction tuning"
+    ]
+  },
+  {
+    "id": "ai.v2.041.0",
+    "prompt": "You need to find both exact part numbers and semantic descriptions. Which option most directly addresses this requirement?",
+    "options": [
+      "Hybrid retrieval",
+      "Direct preference optimisation",
+      "Q-learning",
+      "Policy gradients"
+    ]
+  },
+  {
+    "id": "ai.v2.044.0",
+    "prompt": "You need to increase text adherence in generated images. Which option most directly addresses this requirement?",
+    "options": [
+      "Actor–critic methods",
+      "Cross-encoder reranking",
+      "Policy gradients",
+      "Classifier-free guidance"
+    ]
+  },
+  {
+    "id": "ai.v2.047.0",
+    "prompt": "You need to reduce policy-gradient noise with learned value estimates. Which option most directly addresses this requirement?",
+    "options": [
+      "Agent planning",
+      "Cross-encoder reranking",
+      "Q-learning",
+      "Actor–critic methods"
+    ]
+  },
+  {
+    "id": "ai.v2.050.0",
+    "prompt": "You need to route a structured calculation to a deterministic service. Which option most directly addresses this requirement?",
+    "options": [
+      "Actor–critic methods",
+      "Knowledge distillation",
+      "Q-learning",
+      "Tool calling"
+    ]
+  },
+  {
+    "id": "ai.v2.053.0",
+    "prompt": "You need to reduce dense computation by removing entire channels. Which option most directly addresses this requirement?",
+    "options": [
+      "Post-training quantisation",
+      "Continuous batching",
+      "Agent planning",
+      "Structured pruning"
+    ]
+  },
+  {
+    "id": "ai.v2.056.0",
+    "prompt": "You need to fit longer training sequences on a GPU. Which option most directly addresses this requirement?",
+    "options": [
+      "Agent planning",
+      "KV caching",
+      "Model registry",
+      "Gradient checkpointing"
+    ]
+  },
+  {
+    "id": "ai.v2.059.0",
+    "prompt": "You need to estimate generalisation beyond memorised test examples. Which option most directly addresses this requirement?",
+    "options": [
+      "Hallucination evaluation",
+      "KV caching",
+      "Model registry",
+      "Benchmark decontamination"
+    ]
+  },
+  {
+    "id": "ai.v2.002.7",
+    "prompt": "Edges start→A 4, start→B 1, B→A 1, A→goal 3, B→goal 8. Cheapest cost?"
+  },
+  {
+    "id": "ai.v2.004.7",
+    "prompt": "MAX chooses between MIN nodes with leaves [3,9] and [4,5]. Backed-up value?"
+  },
+  {
+    "id": "ai.v2.006.7",
+    "prompt": "For cost increase 3 and temperature 2, compute Metropolis acceptance probability."
+  },
+  {
+    "id": "ai.v2.008.7",
+    "prompt": "Inputs −2,0,3 receive unit upstream gradients. With zero derivative at the kink, sum input gradients."
+  },
+  {
+    "id": "ai.v2.010.7",
+    "prompt": "He normal standard deviation for 32 inputs and ReLU?"
+  },
+  {
+    "id": "ai.v2.012.7",
+    "prompt": "For one token [1,3,5], compute layer-normalised first coordinate using population variance and no affine transform or epsilon."
+  },
+  {
+    "id": "ai.v2.014.7",
+    "prompt": "Linear warmup from zero to .008 over 400 optimiser steps. LR after 600 microbatches accumulated in fours?"
+  },
+  {
+    "id": "ai.v2.016.7",
+    "prompt": "A convolution has 16 filters of size 3×3 on 4 input channels with one bias per filter. Parameters?"
+  },
+  {
+    "id": "ai.v2.018.7",
+    "prompt": "Softmax logits are 0, ln 2, ln 5. Largest probability?"
+  },
+  {
+    "id": "ai.v2.020.7",
+    "prompt": "Three boxes in descending score. IoU AB=.7, AC=.2, BC=.6. Suppress above .5 greedily. How many survive?"
+  },
+  {
+    "id": "ai.v2.022.7",
+    "prompt": "Skip connection concatenates 64 and 48 channels at 32×32. Number of resulting scalar features?"
+  },
+  {
+    "id": "ai.v2.024.7",
+    "prompt": "Scalar recurrent derivative is .5 at each of eight steps. Magnitude of total derivative?"
+  },
+  {
+    "id": "ai.v2.026.7",
+    "prompt": "Under h=z·old+(1−z)·candidate, z=.8, old=2 and candidate=−3. Updated GRU state?"
+  },
+  {
+    "id": "ai.v2.028.7",
+    "prompt": "Width 768 splits evenly into 12 heads. What is each head's width?"
+  },
+  {
+    "id": "ai.v2.030.7",
+    "prompt": "Learned absolute position table for 512 positions of dimension 96. Trainable values?"
+  },
+  {
+    "id": "ai.v2.032.7",
+    "prompt": "Vectors [1,2],[5,4],[99,99] with mask [1,1,0]. Second coordinate after masked mean?"
+  },
+  {
+    "id": "ai.v2.034.7",
+    "prompt": "Mean negative log likelihood equals ln 12 in natural units. Perplexity?"
+  },
+  {
+    "id": "ai.v2.036.7",
+    "prompt": "Chosen log-prob improvement over reference .6, rejected −.4 and beta .2. DPO pairwise logit?"
+  },
+  {
+    "id": "ai.v2.038.7",
+    "prompt": "Evidence recall .8 and answer success conditional on evidence .75. Success without evidence .1. Total success probability?"
+  },
+  {
+    "id": "ai.v2.040.7",
+    "prompt": "Exact top five [A,B,C,D,E], approximate [C,A,F,B,G]. Recall at five?"
+  },
+  {
+    "id": "ai.v2.042.7",
+    "prompt": "Rerank 45 candidates at 8 pairs per batch with 12 ms per batch. Serial latency in ms?"
+  },
+  {
+    "id": "ai.v2.044.7",
+    "prompt": "Use unconditioned + scale × (conditioned−unconditioned). Values 2 and 5 respectively, scale 3. Guided estimate?"
+  },
+  {
+    "id": "ai.v2.046.7",
+    "prompt": "Log-policy derivative −.4, return 7, baseline 2. Scalar ascent direction?"
+  },
+  {
+    "id": "ai.v2.048.7",
+    "prompt": "A batch contains 32 matched image-caption pairs. Number of off-diagonal image-to-text scores?"
+  },
+  {
+    "id": "ai.v2.050.7",
+    "prompt": "Independent parser and tool success rates .95 and .8. Chance both work?"
+  },
+  {
+    "id": "ai.v2.052.7",
+    "prompt": "Signed symmetric INT8 uses maximum code 127 with scale .04. Largest represented positive value?"
+  },
+  {
+    "id": "ai.v2.054.7",
+    "prompt": "Hard loss .8, soft loss .1 before temperature scaling. Soft weight .75, T=2, multiply soft term by T². Total?"
+  },
+  {
+    "id": "ai.v2.056.7",
+    "prompt": "An ordinary step costs 30 ms forward and 60 backward. Recompute half a forward pass. Relative overhead as a fraction?"
+  },
+  {
+    "id": "ai.v2.058.7",
+    "prompt": "In 50 claims, 4 contradicted and 6 unsupported, disjoint. Fraction supported?"
+  },
+  {
+    "id": "ai.v2.060.7",
+    "prompt": "Three weight releases, four tokenizers, two runtimes. Only two of twelve weight-tokenizer pairs are approved. How many triples must be excluded?"
+  },
+  {
+    "id": "ds.v2.002.0",
+    "prompt": "You need to estimate spread from independent observations with a common finite variance. Which option most directly addresses this requirement?",
+    "options": [
+      "Sample variance",
+      "Poisson model",
+      "Normal approximation",
+      "Conditional probability"
+    ]
+  },
+  {
+    "id": "ds.v2.005.0",
+    "prompt": "You need to count conversions in a fixed number of independent equal-probability trials. Which option most directly addresses this requirement?",
+    "options": [
+      "Exponential waiting times",
+      "Binomial model",
+      "Poisson model",
+      "Bayes rule"
+    ]
+  },
+  {
+    "id": "ds.v2.008.0",
+    "prompt": "You need to model gaps between constant-rate independent arrivals. Which option most directly addresses this requirement?",
+    "options": [
+      "Stratified sampling",
+      "Exponential waiting times",
+      "Conditional probability",
+      "Confidence intervals"
+    ]
+  },
+  {
+    "id": "ds.v2.011.0",
+    "prompt": "You need to estimate satisfaction when many customers ignore a survey. Which option most directly addresses this requirement?",
+    "options": [
+      "Normal approximation",
+      "Nonresponse bias",
+      "Welch t-test",
+      "Bootstrap intervals"
+    ]
+  },
+  {
+    "id": "ds.v2.014.0",
+    "prompt": "You need to compare means of two independent groups with unequal variances. Which option most directly addresses this requirement?",
+    "options": [
+      "Pearson correlation",
+      "Welch t-test",
+      "Confounding",
+      "Permutation test"
+    ]
+  },
+  {
+    "id": "ds.v2.017.0",
+    "prompt": "You need to decide whether a statistically detectable change matters. Which option most directly addresses this requirement?",
+    "options": [
+      "Confounding",
+      "Bootstrap intervals",
+      "Confidence intervals",
+      "Effect size"
+    ]
+  },
+  {
+    "id": "ds.v2.020.0",
+    "prompt": "You need to explain an association appearing only among accepted applicants. Which option most directly addresses this requirement?",
+    "options": [
+      "False discovery rate",
+      "Collider bias",
+      "Interaction terms",
+      "Difference in differences"
+    ]
+  },
+  {
+    "id": "ds.v2.023.0",
+    "prompt": "You need to model a discount effect that differs by region. Which option most directly addresses this requirement?",
+    "options": [
+      "Regression residuals",
+      "Pearson correlation",
+      "Difference in differences",
+      "Interaction terms"
+    ]
+  },
+  {
+    "id": "ds.v2.026.0",
+    "prompt": "You need to differentiate a loss through a transformed parameter. Which option most directly addresses this requirement?",
+    "options": [
+      "Interaction terms",
+      "Statistical power",
+      "Chain rule",
+      "Exploratory profiling"
+    ]
+  },
+  {
+    "id": "ds.v2.029.0",
+    "prompt": "You need to plan traffic for a minimum detectable conversion lift. Which option most directly addresses this requirement?",
+    "options": [
+      "Sample ratio mismatch",
+      "Randomised A/B testing",
+      "Statistical power",
+      "Missingness indicators"
+    ]
+  },
+  {
+    "id": "ds.v2.032.0",
+    "prompt": "You need to preserve information that a measurement was absent. Which option most directly addresses this requirement?",
+    "options": [
+      "Randomised A/B testing",
+      "Missingness indicators",
+      "NumPy aggregation",
+      "Sequential monitoring"
+    ]
+  },
+  {
+    "id": "ds.v2.035.0",
+    "prompt": "You need to model multiplicative changes in positive sales. Which option most directly addresses this requirement?",
+    "options": [
+      "Sequential monitoring",
+      "Inner join",
+      "Pandas merge validation",
+      "Log transformation"
+    ]
+  },
+  {
+    "id": "ds.v2.038.0",
+    "prompt": "You need to retain only orders with a matching account. Which option most directly addresses this requirement?",
+    "options": [
+      "Window ranking",
+      "Log transformation",
+      "Inner join",
+      "Left join"
+    ]
+  },
+  {
+    "id": "ds.v2.041.0",
+    "prompt": "You need to separate transaction aggregation from account-level filtering. Which option most directly addresses this requirement?",
+    "options": [
+      "Left join",
+      "Correlated subquery",
+      "Common table expressions",
+      "Lag features"
+    ]
+  },
+  {
+    "id": "ds.v2.044.0",
+    "prompt": "You need to compare a month with its preceding calendar month. Which option most directly addresses this requirement?",
+    "options": [
+      "Lag features",
+      "Running totals",
+      "Common table expressions",
+      "Correlated subquery"
+    ]
+  },
+  {
+    "id": "ds.v2.047.0",
+    "prompt": "You need to detect persistent structure in forecast errors. Which option most directly addresses this requirement?",
+    "options": [
+      "Running totals",
+      "Lag features",
+      "Autocorrelation",
+      "Accessible charts"
+    ]
+  },
+  {
+    "id": "ds.v2.050.0",
+    "prompt": "You need to compare repeat use across signup months. Which option most directly addresses this requirement?",
+    "options": [
+      "Retention cohorts",
+      "Accessible charts",
+      "Schema contracts",
+      "Exponential smoothing"
+    ]
+  },
+  {
+    "id": "ds.v2.053.0",
+    "prompt": "You need to refresh a warehouse without reloading all history. Which option most directly addresses this requirement?",
+    "options": [
+      "Incremental ETL",
+      "Weighted average price",
+      "Simpson reversal",
+      "Schema contracts"
+    ]
+  },
+  {
+    "id": "ds.v2.056.0",
+    "prompt": "You need to prove that transformed ledger totals match source records. Which option most directly addresses this requirement?",
+    "options": [
+      "Conversion funnels",
+      "Schema contracts",
+      "Sensitivity analysis",
+      "Reconciliation"
+    ]
+  },
+  {
+    "id": "ds.v2.059.0",
+    "prompt": "You need to brief a director on an uncertain pilot outcome. Which option most directly addresses this requirement?",
+    "options": [
+      "Simpson reversal",
+      "Schema contracts",
+      "Decision communication",
+      "Sensitivity analysis"
+    ]
+  },
+  {
+    "id": "ds.v2.006.7",
+    "prompt": "Three arrivals per hour in a homogeneous Poisson process. Probability of zero in 30 minutes?"
+  },
+  {
+    "id": "ds.v2.008.7",
+    "prompt": "Mean gap 4 minutes under an exponential law. Chance of waiting more than 6 minutes?"
+  },
+  {
+    "id": "ds.v2.009.7",
+    "prompt": "Survey strata with population shares .7 and .3 have means 10 and 30. Population mean estimate?"
+  },
+  {
+    "id": "ds.v2.011.7",
+    "prompt": "70% respond with mean 8. If remaining mean is 4, what is the full-population mean?"
+  },
+  {
+    "id": "ds.v2.012.7",
+    "prompt": "Chance one specified record is absent in a size-5 bootstrap sample of five observations?"
+  },
+  {
+    "id": "ds.v2.014.7",
+    "prompt": "Independent group sizes 16 and 25 with SDs 4 and 5 respectively. Welch standard error?"
+  },
+  {
+    "id": "ds.v2.015.7",
+    "prompt": "Assign exactly two of five units to treatment. Distinct random allocations?"
+  },
+  {
+    "id": "ds.v2.017.7",
+    "prompt": "Means 17 and 12 with pooled SD 4. Standardised difference?"
+  },
+  {
+    "id": "ds.v2.018.7",
+    "prompt": "Covariance −6 and marginal SDs 3 and 4. Pearson correlation?"
+  },
+  {
+    "id": "ds.v2.019.7",
+    "prompt": "Exposure-group risks .10 and .35 by stratum. Standardise to shares .4 and .6."
+  },
+  {
+    "id": "ds.v2.021.7",
+    "prompt": "Treatment rose 12 to 19 and control rose 9 to 13. Difference in differences?"
+  },
+  {
+    "id": "ds.v2.022.7",
+    "prompt": "Observed value 6, fitted line 3+2x at x=4. Signed residual?"
+  },
+  {
+    "id": "ds.v2.024.7",
+    "prompt": "Nonzero singular values 12,4,.5 for an invertible square matrix. Spectral condition number?"
+  },
+  {
+    "id": "ds.v2.025.7",
+    "prompt": "User [2,−1,3], item [4,2,1]. Affinity by dot product?"
+  },
+  {
+    "id": "ds.v2.027.7",
+    "prompt": "Variant converts 60/500 and control 45/500. Relative lift as a fraction?"
+  },
+  {
+    "id": "ds.v2.028.7",
+    "prompt": "A 50/50 split yields 540 and 460 users. Pearson chi-square statistic without continuity correction?"
+  },
+  {
+    "id": "ds.v2.030.7",
+    "prompt": "Four independent null tests each at .05. Probability of one or more false positives?"
+  },
+  {
+    "id": "ds.v2.031.7",
+    "prompt": "A shop reports USD 100 and EUR 80 at USD 1.25 per euro. Total in USD?"
+  },
+  {
+    "id": "ds.v2.033.7",
+    "prompt": "Rubin pooling with mean within variance 3, between variance 2 and 4 imputations. Total variance?"
+  },
+  {
+    "id": "ds.v2.034.7",
+    "prompt": "Q1=12 and Q3=24. Upper 1.5-IQR fence?"
+  },
+  {
+    "id": "ds.v2.036.7",
+    "prompt": "Two orders for account A and three for B. Dimension contains two A rows and one B. Inner join rows?"
+  },
+  {
+    "id": "ds.v2.037.7",
+    "prompt": "For rows [2,5,3] and [4,1,8] return maximum column sum."
+  },
+  {
+    "id": "ds.v2.046.7",
+    "prompt": "Bars 50 and 60 are drawn from 40. Ratio of longer displayed height to shorter?"
+  },
+  {
+    "id": "ds.v2.047.7",
+    "prompt": "Series [1,2,1,2] has mean 1.5. Lag-one centred product sum divided by full squared deviation sum?"
+  },
+  {
+    "id": "ds.v2.048.7",
+    "prompt": "Previous level 40, new observation 50 and smoothing coefficient .3. Next simple exponential level?"
+  },
+  {
+    "id": "ds.v2.050.7",
+    "prompt": "A signup cohort of 240 includes 80 users active in week two and 50 in both weeks one and two. Week-two retention?"
+  },
+  {
+    "id": "ds.v2.051.7",
+    "prompt": "1200 sessions, 300 add items, 90 of those purchase. Conditional cart abandonment fraction?"
+  },
+  {
+    "id": "ds.v2.057.7",
+    "prompt": "Rates .2 and .6 shift to .15 and .55. Fix the mix to equal weights. Absolute rate change with sign?"
+  },
+  {
+    "id": "ds.v2.058.7",
+    "prompt": "Kaplan–Meier risk sets 10 and 6 at event times with 2 and 1 events. Survival after both?"
+  },
+  {
+    "id": "ds.v2.060.7",
+    "prompt": "A feature costs 7500 with unit contribution 15. Units needed to break even?"
+  },
+  {
+    "id": "sec.v2.006.0",
+    "prompt": "You need to keep a user request within an assistant's permitted scope. Which option most directly addresses this requirement?",
+    "options": [
+      "Confidentiality",
+      "Direct prompt injection defence",
+      "Training-data integrity",
+      "Availability"
+    ]
+  },
+  {
+    "id": "sec.v2.016.0",
+    "prompt": "You need to track cumulative disclosure from repeated statistics. Which option most directly addresses this requirement?",
+    "options": [
+      "Federated update integrity",
+      "Privacy composition",
+      "Federated learning",
+      "Adversarial robustness"
+    ]
+  },
+  {
+    "id": "sec.v2.026.0",
+    "prompt": "You need to let a scheduling agent inspect availability only. Which option most directly addresses this requirement?",
+    "options": [
+      "Agent least privilege",
+      "Safe model loading",
+      "Output handling",
+      "Dependency management"
+    ]
+  },
+  {
+    "id": "sec.v2.036.0",
+    "prompt": "You need to test whether a simulated courier fulfils delivery intent. Which option most directly addresses this requirement?",
+    "options": [
+      "Specification gaming",
+      "Mechanistic interpretability",
+      "Reward hacking",
+      "Responsible red teaming"
+    ]
+  },
+  {
+    "id": "sec.v2.046.0",
+    "prompt": "You need to bound a sequence of model-proposed revisions. Which option most directly addresses this requirement?",
+    "options": [
+      "Human oversight",
+      "Recursive improvement controls",
+      "Post-incident recovery",
+      "Safety benchmark design"
+    ]
+  },
+  {
+    "id": "sec.v2.004.7",
+    "prompt": "An inference queue can violate availability objectives even if every request eventually completes.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.005.7",
+    "prompt": "A user's natural-language statement of their role is sufficient for authorisation.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.006.7",
+    "prompt": "A model refusal counts as defence in depth when an independent policy check also denies the action.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.007.7",
+    "prompt": "A signed editorial source can still contain instructions that a summariser has no authority to follow.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.008.7",
+    "prompt": "High refusal on prohibited requests alone establishes a useful assistant.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.009.7",
+    "prompt": "Label disagreement always proves malicious modification.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.010.7",
+    "prompt": "A trusted holdout can detect a training regression even without identifying its exact cause.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.011.7",
+    "prompt": "Robustness under one image transformation proves stability under all perceptually similar changes.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.012.7",
+    "prompt": "Removing detailed output scores eliminates all model-copying risk.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.013.7",
+    "prompt": "An inferred population trend necessarily reveals a particular training record.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.014.7",
+    "prompt": "A model with similar training and test error can still require privacy review.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.016.7",
+    "prompt": "Disjoint participant partitions can permit parallel composition when mechanisms operate independently on their own partition.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.017.7",
+    "prompt": "Gradient clipping alone establishes a useful end-to-end differential privacy guarantee for arbitrary training data.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.018.7",
+    "prompt": "Local data retention makes every federated update anonymous.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.019.7",
+    "prompt": "Atypical client behaviour can reflect a legitimate minority distribution.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.020.7",
+    "prompt": "A familiar model name uniquely identifies the exact weights used last quarter.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.021.7",
+    "prompt": "A tensor-only model still needs dimension and allocation limits.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.022.7",
+    "prompt": "A lockfile guarantees that all resolved components are free of known defects.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.023.7",
+    "prompt": "The same rendering policy always suffices for plain text and an interactive command interface.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.024.7",
+    "prompt": "An access revocation must also affect future retrieval from cached results.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.025.7",
+    "prompt": "Newer documents should always overrule a formally approved source.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.026.7",
+    "prompt": "A tool that can delete records grants unnecessary power to a summarisation workflow.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.027.7",
+    "prompt": "Approval for a draft remains valid after a different recipient is silently selected.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.028.7",
+    "prompt": "A disposable worker can still expose confidential host data if it has broad read access.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.029.7",
+    "prompt": "A configuration secret is safe to embed in a model prompt if the UI hides that prompt.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.030.7",
+    "prompt": "A conversation identifier alone is enough to prove ownership of a private session.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.031.7",
+    "prompt": "Written permission for a simulated evaluation does not automatically authorise a production test.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.032.7",
+    "prompt": "A restricted incident report should contain only evidence needed for remediation.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.033.7",
+    "prompt": "A new model release can regress on a safety case that passed on an earlier model.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.034.7",
+    "prompt": "Maximising average user satisfaction guarantees equal benefit to every group.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.035.7",
+    "prompt": "In a toy reward simulation, an improved score can coexist with fewer completed tasks.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.036.7",
+    "prompt": "Perfect compliance with an incomplete specification ensures the designer's goal is met.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.037.7",
+    "prompt": "Independent spot checks can complement a decomposed review workflow.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.038.7",
+    "prompt": "Two automated judges with a shared training history necessarily supply independent evidence.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.040.7",
+    "prompt": "A capability estimate depends on the allowed time and tool budget.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.041.7",
+    "prompt": "A benchmark remains fully independent after its labels guide repeated model selection.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.042.7",
+    "prompt": "A multilingual safety average can improve while one group's error rate worsens.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.043.7",
+    "prompt": "A well-calibrated risk score necessarily ranks cases accurately.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.044.7",
+    "prompt": "More approval prompts always lead to stronger human oversight.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.045.7",
+    "prompt": "A proposer may suggest candidate tests while independent reviewers retain final test selection and release authority.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.046.7",
+    "prompt": "Checking only the previous revision can miss cumulative drift.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.047.7",
+    "prompt": "Residual risk ownership should persist after a release is approved.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.048.7",
+    "prompt": "Doubling traffic can double incident count without changing the incident rate.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.049.7",
+    "prompt": "Deleting every incident log immediately is always the best first response to an exposure.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "sec.v2.050.7",
+    "prompt": "A successful rollback removes the need to investigate why a release gate failed.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word2",
+    "prompt": "Find the characters meaning “seven”.",
+    "options": [
+      "七",
+      "八",
+      "昨天",
+      "几"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word24",
+    "prompt": "Which meaning matches 今天?",
+    "options": [
+      "seven",
+      "nine",
+      "yesterday",
+      "today"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word44",
+    "prompt": "Which meaning matches 十?",
+    "options": [
+      "today",
+      "one",
+      "three",
+      "ten"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word98",
+    "prompt": "Find the characters meaning “week”.",
+    "options": [
+      "一",
+      "分钟",
+      "星期",
+      "几"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word34",
+    "prompt": "Find the characters meaning “goodbye”.",
+    "options": [
+      "再见",
+      "有",
+      "打电话",
+      "电影"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word46",
+    "prompt": "Find the characters meaning “to be called”.",
+    "options": [
+      "喜欢",
+      "冷",
+      "叫",
+      "认识"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word62",
+    "prompt": "Find the characters meaning “four”.",
+    "options": [
+      "四",
+      "这",
+      "开",
+      "那"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word82",
+    "prompt": "Find the characters meaning “small”.",
+    "options": [
+      "有",
+      "小",
+      "看见",
+      "谢谢"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word88",
+    "prompt": "Which meaning matches 开?",
+    "options": [
+      "small",
+      "to catch sight of",
+      "cold",
+      "to open"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word102",
+    "prompt": "Find the characters meaning “to have”.",
+    "options": [
+      "有",
+      "开",
+      "做",
+      "认识"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word114",
+    "prompt": "Find the characters meaning “beautiful”.",
+    "options": [
+      "做",
+      "漂亮",
+      "那",
+      "高兴"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word122",
+    "prompt": "Find the characters meaning “film”.",
+    "options": [
+      "睡觉",
+      "钱",
+      "电影",
+      "谢谢"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word136",
+    "prompt": "Which meaning matches 认识?",
+    "options": [
+      "big",
+      "yuan (informal)",
+      "to open",
+      "to know a person"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word146",
+    "prompt": "Find the characters meaning “money”.",
+    "options": [
+      "少",
+      "再见",
+      "钱",
+      "看见"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word14",
+    "prompt": "Find the characters meaning “China”.",
+    "options": [
+      "下",
+      "中国",
+      "回",
+      "住"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word40",
+    "prompt": "Which meaning matches 前面?",
+    "options": [
+      "to live at",
+      "Beijing",
+      "home",
+      "in front"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word80",
+    "prompt": "Which meaning matches 家?",
+    "options": [
+      "to live at",
+      "shop",
+      "inside",
+      "home"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word8",
+    "prompt": "Which meaning matches 下雨?",
+    "options": [
+      "cup",
+      "fruit",
+      "dish or vegetable",
+      "to rain"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word70",
+    "prompt": "Find the characters meaning “weather”.",
+    "options": [
+      "桌子",
+      "吃",
+      "天气",
+      "电视"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word108",
+    "prompt": "Which meaning matches 椅子?",
+    "options": [
+      "cup",
+      "dish or vegetable",
+      "thing",
+      "chair"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word120",
+    "prompt": "Which meaning matches 猫?",
+    "options": [
+      "apple",
+      "dish or vegetable",
+      "cooked rice",
+      "cat"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word134",
+    "prompt": "Find the characters meaning “dish or vegetable”.",
+    "options": [
+      "菜",
+      "东西",
+      "水",
+      "衣服"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word18",
+    "prompt": "Find the characters meaning “completion particle”.",
+    "options": [
+      "怎么",
+      "会",
+      "了",
+      "呢"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word52",
+    "prompt": "Which meaning matches 吗?",
+    "options": [
+      "many",
+      "how about",
+      "follow-up question particle",
+      "yes-no question particle"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word56",
+    "prompt": "Which meaning matches 哪?",
+    "options": [
+      "how",
+      "general classifier",
+      "classifier for books",
+      "which"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word68",
+    "prompt": "Which meaning matches 多少?",
+    "options": [
+      "all",
+      "classifier for books",
+      "what",
+      "how much"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word100",
+    "prompt": "Which meaning matches 是?",
+    "options": [
+      "at a location",
+      "all",
+      "how",
+      "to be"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word138",
+    "prompt": "Find the characters meaning “please”.",
+    "options": [
+      "不",
+      "请",
+      "什么",
+      "和"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word76",
+    "prompt": "Which meaning matches 字?",
+    "options": [
+      "to look",
+      "school",
+      "to write",
+      "written character"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word86",
+    "prompt": "Find the characters meaning “to work”.",
+    "options": [
+      "工作",
+      "字",
+      "汉语",
+      "书"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word22",
+    "prompt": "Find the characters meaning “person”.",
+    "options": [
+      "我们",
+      "学生",
+      "人",
+      "医生"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word30",
+    "prompt": "Find the characters meaning “son”.",
+    "options": [
+      "妈妈",
+      "儿子",
+      "人",
+      "女儿"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word50",
+    "prompt": "Find the characters meaning “name”.",
+    "options": [
+      "儿子",
+      "医生",
+      "名字",
+      "学生"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word94",
+    "prompt": "Find the characters meaning “we”.",
+    "options": [
+      "儿子",
+      "人",
+      "我们",
+      "同学"
+    ]
+  },
+  {
+    "id": "zh.v2.1.word130",
+    "prompt": "Find the characters meaning “teacher”.",
+    "options": [
+      "儿子",
+      "老师",
+      "名字",
+      "爸爸"
+    ]
+  },
+  {
+    "id": "zh.v2.1.tone5",
+    "prompt": "Which tone starts 下午 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.1.tone13",
+    "prompt": "Which tone starts 北京 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.1.tone21",
+    "prompt": "Which tone starts 看 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.1.tone31",
+    "prompt": "Which tone starts 热 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.1.tone39",
+    "prompt": "Which tone starts 同学 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.1.tone49",
+    "prompt": "Which tone starts 人 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.1.tone57",
+    "prompt": "Which tone starts 汉语 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.1.tone65",
+    "prompt": "Which tone starts 商店 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.1.read0",
+    "prompt": "甲：你女儿多大了？乙：___",
+    "options": [
+      "七岁了。",
+      "七点了。",
+      "七月。"
+    ]
+  },
+  {
+    "id": "zh.v2.1.read2",
+    "prompt": "甲：这是谁的书？乙：___",
+    "options": [
+      "我看书。",
+      "在学校。",
+      "是我的。"
+    ]
+  },
+  {
+    "id": "zh.v2.1.read4",
+    "prompt": "甲：你想喝什么？乙：___",
+    "options": [
+      "我叫小林。",
+      "我想喝茶。",
+      "我在家。"
+    ]
+  },
+  {
+    "id": "zh.v2.1.read6",
+    "prompt": "我家有爸爸、妈妈、姐姐和我。我们家有几口人？",
+    "options": [
+      "三口人",
+      "四口人",
+      "五口人"
+    ]
+  },
+  {
+    "id": "zh.v2.1.read7",
+    "prompt": "他不是老师，是学生。他是做什么的？",
+    "options": [
+      "医生",
+      "学生",
+      "老师"
+    ]
+  },
+  {
+    "id": "zh.v2.1.read9",
+    "prompt": "一杯茶三块钱，两杯茶多少钱？",
+    "options": [
+      "五块",
+      "六块",
+      "三块"
+    ]
+  },
+  {
+    "id": "zh.v2.1.read11",
+    "prompt": "小王的电脑在桌子上，书在桌子下。什么在桌子下？",
+    "options": [
+      "杯子",
+      "电脑",
+      "书"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word4",
+    "prompt": "Which meaning matches 两?",
+    "options": [
+      "every",
+      "time",
+      "a brief action",
+      "two before a classifier"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word22",
+    "prompt": "Find the characters meaning “last year”.",
+    "options": [
+      "两",
+      "早上",
+      "去年",
+      "千"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word74",
+    "prompt": "Find the characters meaning “early morning”.",
+    "options": [
+      "第一",
+      "已经",
+      "早上",
+      "千"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word94",
+    "prompt": "Find the characters meaning “hundred”.",
+    "options": [
+      "早上",
+      "次",
+      "百",
+      "两"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word10",
+    "prompt": "Find the characters meaning “classifier for garments”.",
+    "options": [
+      "件",
+      "因为",
+      "让",
+      "它"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word32",
+    "prompt": "Which meaning matches 所以?",
+    "options": [
+      "to want",
+      "also",
+      "classifier for garments",
+      "therefore"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word82",
+    "prompt": "Find the characters meaning “in the process of”.",
+    "options": [
+      "件",
+      "正在",
+      "它",
+      "虽然……但是……"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word126",
+    "prompt": "Find the characters meaning “experience particle”. (guo)",
+    "options": [
+      "因为",
+      "从",
+      "过",
+      "吧"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word34",
+    "prompt": "Find the characters meaning “everyone”.",
+    "options": [
+      "大家",
+      "哥哥",
+      "姐姐",
+      "丈夫"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word40",
+    "prompt": "Which meaning matches 姓?",
+    "options": [
+      "you (polite)",
+      "older sister",
+      "wife",
+      "family name"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word68",
+    "prompt": "Which meaning matches 报纸?",
+    "options": [
+      "question or problem",
+      "exam",
+      "classroom",
+      "newspaper"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word144",
+    "prompt": "Which meaning matches 题?",
+    "options": [
+      "lesson",
+      "pencil",
+      "go to work",
+      "test item"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word12",
+    "prompt": "Which meaning matches 便宜?",
+    "options": [
+      "expensive",
+      "play basketball",
+      "matter or affair",
+      "inexpensive"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word18",
+    "prompt": "Find the characters meaning “don't”.",
+    "options": [
+      "累",
+      "起床",
+      "别",
+      "开始"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word50",
+    "prompt": "Find the characters meaning “to hope”.",
+    "options": [
+      "累",
+      "穿",
+      "希望",
+      "等"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word54",
+    "prompt": "Find the characters meaning “towards”.",
+    "options": [
+      "旅游",
+      "往",
+      "快",
+      "介绍"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word58",
+    "prompt": "Find the characters meaning “joyful”.",
+    "options": [
+      "身体",
+      "快乐",
+      "游泳",
+      "告诉"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word62",
+    "prompt": "Find the characters meaning “to understand”.",
+    "options": [
+      "懂",
+      "到",
+      "起床",
+      "休息"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word70",
+    "prompt": "Find the characters meaning “new”.",
+    "options": [
+      "找",
+      "卖",
+      "新",
+      "生病"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word78",
+    "prompt": "Find the characters meaning “most”.",
+    "options": [
+      "最",
+      "出",
+      "旅游",
+      "等"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word90",
+    "prompt": "Find the characters meaning “birthday”.",
+    "options": [
+      "起床",
+      "生日",
+      "快",
+      "打篮球"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word102",
+    "prompt": "Find the characters meaning “to smile”.",
+    "options": [
+      "笑",
+      "别",
+      "说话",
+      "开始"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word106",
+    "prompt": "Find the characters meaning “red”.",
+    "options": [
+      "跑步",
+      "红",
+      "觉得",
+      "可能"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word116",
+    "prompt": "Which meaning matches 说话?",
+    "options": [
+      "to deliver",
+      "may (permission)",
+      "to help",
+      "to talk"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word120",
+    "prompt": "Which meaning matches 起床?",
+    "options": [
+      "to sing",
+      "correct",
+      "to wait",
+      "to get up"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word132",
+    "prompt": "Which meaning matches 送?",
+    "options": [
+      "to wear",
+      "to look for",
+      "most",
+      "to deliver"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word142",
+    "prompt": "Find the characters meaning “extremely”.",
+    "options": [
+      "非常",
+      "穿",
+      "再",
+      "错"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word14",
+    "prompt": "Find the characters meaning “company”.",
+    "options": [
+      "走",
+      "公司",
+      "机场",
+      "近"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word80",
+    "prompt": "Which meaning matches 机场?",
+    "options": [
+      "road",
+      "beside",
+      "far",
+      "airport"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word128",
+    "prompt": "Which meaning matches 近?",
+    "options": [
+      "far",
+      "bus",
+      "beside",
+      "near"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word136",
+    "prompt": "Which meaning matches 门?",
+    "options": [
+      "to walk",
+      "near",
+      "hotel",
+      "door"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word36",
+    "prompt": "Which meaning matches 好吃?",
+    "options": [
+      "medicine",
+      "fish",
+      "lamb or mutton",
+      "tasty"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word88",
+    "prompt": "Which meaning matches 牛奶?",
+    "options": [
+      "watermelon",
+      "tasty",
+      "noodles",
+      "milk"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word110",
+    "prompt": "Find the characters meaning “medicine”.",
+    "options": [
+      "药",
+      "咖啡",
+      "好吃",
+      "手表"
+    ]
+  },
+  {
+    "id": "zh.v2.2.word140",
+    "prompt": "Which meaning matches 雪?",
+    "options": [
+      "tasty",
+      "coffee",
+      "egg",
+      "snow"
+    ]
+  },
+  {
+    "id": "zh.v2.2.tone7",
+    "prompt": "Which tone starts 日 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.2.tone21",
+    "prompt": "Which tone starts 进 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.2.tone33",
+    "prompt": "Which tone starts 鸡蛋 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.2.tone47",
+    "prompt": "Which tone starts 开始 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.2.tone61",
+    "prompt": "Which tone starts 离 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.2.tone75",
+    "prompt": "Which tone starts 票 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.2.tone87",
+    "prompt": "Which tone starts 玩 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.2.tone101",
+    "prompt": "Which tone starts 快乐 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.2.read0",
+    "prompt": "甲：你为什么不吃了？乙：___",
+    "options": [
+      "他在教室。",
+      "两张票。",
+      "我不想吃了。"
+    ]
+  },
+  {
+    "id": "zh.v2.2.read2",
+    "prompt": "今天___昨天冷。",
+    "options": [
+      "比",
+      "让",
+      "把"
+    ]
+  },
+  {
+    "id": "zh.v2.2.read4",
+    "prompt": "你看，门开___呢。",
+    "options": [
+      "着",
+      "得",
+      "比"
+    ]
+  },
+  {
+    "id": "zh.v2.2.read6",
+    "prompt": "小李要去学校。学校在医院的右边，商店在医院的左边。小李要去医院的哪边？",
+    "options": [
+      "里面",
+      "左边",
+      "右边"
+    ]
+  },
+  {
+    "id": "zh.v2.2.read7",
+    "prompt": "虽然下雨了，___我们还想去。",
+    "options": [
+      "但是",
+      "所以",
+      "因为"
+    ]
+  },
+  {
+    "id": "zh.v2.2.read9",
+    "prompt": "姐姐去年去过中国，今年想再去。她以前去过中国吗？",
+    "options": [
+      "不知道",
+      "没去过",
+      "去过"
+    ]
+  },
+  {
+    "id": "zh.v2.2.read11",
+    "prompt": "爸爸从公司到家要三十分钟。他下午五点走，几点到家？",
+    "options": [
+      "六点半",
+      "五点半",
+      "五点"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word42",
+    "prompt": "Find the characters meaning “winter”.",
+    "options": [
+      "冬",
+      "终于",
+      "久",
+      "一会儿"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word80",
+    "prompt": "Which meaning matches 周末?",
+    "options": [
+      "finally or last",
+      "half",
+      "quarter of an hour",
+      "weekend"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word220",
+    "prompt": "Which meaning matches 经常?",
+    "options": [
+      "ten thousand",
+      "a long time",
+      "quarter of an hour",
+      "often"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word6",
+    "prompt": "Find the characters meaning “one side”.",
+    "options": [
+      "故事",
+      "一边",
+      "耳朵",
+      "啊"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word28",
+    "prompt": "Which meaning matches 信用卡?",
+    "options": [
+      "be interested in",
+      "to be afraid",
+      "old (used)",
+      "credit card"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word38",
+    "prompt": "Find the characters meaning “to care about”.",
+    "options": [
+      "故事",
+      "关心",
+      "比较",
+      "向"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word64",
+    "prompt": "Which meaning matches 发?",
+    "options": [
+      "to be afraid",
+      "to improve",
+      "festival",
+      "to send"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word84",
+    "prompt": "Which meaning matches 嘴?",
+    "options": [
+      "simple",
+      "comparatively",
+      "especially",
+      "mouth"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word100",
+    "prompt": "Which meaning matches 奇怪?",
+    "options": [
+      "to worry",
+      "to draw",
+      "story",
+      "strange"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word114",
+    "prompt": "Find the characters meaning “hat”.",
+    "options": [
+      "一定",
+      "帽子",
+      "黄河",
+      "绿"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word126",
+    "prompt": "Find the characters meaning “a common cold”.",
+    "options": [
+      "几乎",
+      "经过",
+      "感冒",
+      "决定"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word138",
+    "prompt": "Find the characters meaning “to improve”.",
+    "options": [
+      "一样",
+      "提高",
+      "注意",
+      "发烧"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word150",
+    "prompt": "Find the characters meaning “to understand clearly”.",
+    "options": [
+      "难过",
+      "容易",
+      "明白",
+      "脸"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word168",
+    "prompt": "Which meaning matches 比较?",
+    "options": [
+      "be careful",
+      "to be windy",
+      "old in age",
+      "comparatively"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word178",
+    "prompt": "Find the characters meaning “enthusiastic”.",
+    "options": [
+      "角",
+      "热情",
+      "米",
+      "照顾"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word188",
+    "prompt": "Which meaning matches 环境?",
+    "options": [
+      "game",
+      "according to",
+      "requirement",
+      "environment"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word202",
+    "prompt": "Find the characters meaning “to believe”.",
+    "options": [
+      "影响",
+      "绿",
+      "相信",
+      "奇怪"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word222",
+    "prompt": "Find the characters meaning “to pass by”.",
+    "options": [
+      "容易",
+      "多么",
+      "经过",
+      "渴"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word230",
+    "prompt": "Find the characters meaning “plump”.",
+    "options": [
+      "胖",
+      "有名",
+      "接",
+      "着急"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word252",
+    "prompt": "Which meaning matches 要求?",
+    "options": [
+      "sound",
+      "to rise up",
+      "clean",
+      "requirement"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word262",
+    "prompt": "Find the characters meaning “request leave”.",
+    "options": [
+      "清楚",
+      "请假",
+      "发现",
+      "提高"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word290",
+    "prompt": "Find the characters meaning “full after eating”.",
+    "options": [
+      "饱",
+      "声音",
+      "机会",
+      "角"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word72",
+    "prompt": "Which meaning matches 只有?",
+    "options": [
+      "polite classifier for people",
+      "or (in a question)",
+      "in order to",
+      "only if"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word152",
+    "prompt": "Which meaning matches 更?",
+    "options": [
+      "disposal marker",
+      "to return an item",
+      "or (in a statement)",
+      "even more"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word272",
+    "prompt": "Which meaning matches 还是?",
+    "options": [
+      "even more",
+      "for the sake of",
+      "pair",
+      "or (in a question)"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word90",
+    "prompt": "Find the characters meaning “place”.",
+    "options": [
+      "电梯",
+      "地方",
+      "地铁",
+      "附近"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word264",
+    "prompt": "Which meaning matches 起飞?",
+    "options": [
+      "floor or layer",
+      "world",
+      "subway",
+      "take off (plane)"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word26",
+    "prompt": "Find the characters meaning “physical education”.",
+    "options": [
+      "体育",
+      "句子",
+      "历史",
+      "数学"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word144",
+    "prompt": "Which meaning matches 数学?",
+    "options": [
+      "sentence",
+      "dictionary",
+      "music",
+      "mathematics"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word218",
+    "prompt": "Find the characters meaning “to practise”.",
+    "options": [
+      "电子邮件",
+      "练习",
+      "句子",
+      "数学"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word24",
+    "prompt": "Which meaning matches 伞?",
+    "options": [
+      "refrigerator",
+      "beverage",
+      "foot",
+      "umbrella"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word190",
+    "prompt": "Find the characters meaning “bottle”.",
+    "options": [
+      "瓶子",
+      "树",
+      "蛋糕",
+      "皮鞋"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word242",
+    "prompt": "Find the characters meaning “menu”.",
+    "options": [
+      "菜单",
+      "马",
+      "皮鞋",
+      "鼻子"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word296",
+    "prompt": "Which meaning matches 鸟?",
+    "options": [
+      "panda",
+      "to spend money or time",
+      "leather shoes",
+      "bird"
+    ]
+  },
+  {
+    "id": "zh.v2.3.word186",
+    "prompt": "Find the characters meaning “paternal grandfather”.",
+    "options": [
+      "奶奶",
+      "爷爷",
+      "别人",
+      "叔叔"
+    ]
+  },
+  {
+    "id": "zh.v2.3.tone7",
+    "prompt": "Which tone starts 图书馆 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.3.tone19",
+    "prompt": "Which tone starts 像 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.3.tone31",
+    "prompt": "Which tone starts 洗手间 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.3.tone43",
+    "prompt": "Which tone starts 元 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.3.tone55",
+    "prompt": "Which tone starts 马 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.3.tone67",
+    "prompt": "Which tone starts 复习 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.3.tone79",
+    "prompt": "Which tone starts 张 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.3.tone91",
+    "prompt": "Which tone starts 练习 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+    "options": [
+      "Neutral",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ]
+  },
+  {
+    "id": "zh.v2.3.read0",
+    "prompt": "甲：你把词典还给谁了？乙：___",
+    "options": [
+      "还给同学了。",
+      "明年再去。",
+      "去图书馆。"
+    ]
+  },
+  {
+    "id": "zh.v2.3.read2",
+    "prompt": "只有认真复习，___能考好。",
+    "options": [
+      "又",
+      "才",
+      "比"
+    ]
+  },
+  {
+    "id": "zh.v2.3.read4",
+    "prompt": "他一边听音乐，___打扫房间。",
+    "options": [
+      "以前",
+      "刚才",
+      "一边"
+    ]
+  },
+  {
+    "id": "zh.v2.3.read6",
+    "prompt": "以前我每天骑车去学校要二十分钟。现在坐地铁只要十二分钟。每天去学校少用几分钟？",
+    "options": [
+      "八分钟",
+      "三十二分钟",
+      "十二分钟"
+    ]
+  },
+  {
+    "id": "zh.v2.3.read7",
+    "prompt": "小陈先把作业交给老师，然后去食堂吃饭。他吃饭前做了什么？",
+    "options": [
+      "买菜",
+      "打球",
+      "交作业"
+    ]
+  },
+  {
+    "id": "zh.v2.3.read9",
+    "prompt": "我想买___去北京的火车票。",
+    "options": [
+      "一辆",
+      "一张",
+      "一本"
+    ]
+  },
+  {
+    "id": "zh.v2.3.read11",
+    "prompt": "图书馆以前晚上八点关门，现在早一个小时关门。现在几点关门？",
+    "options": [
+      "晚上七点",
+      "晚上九点",
+      "晚上八点"
+    ]
+  }
+]

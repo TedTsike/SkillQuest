@@ -1,0 +1,2102 @@
+{
+  "id": "ml-32",
+  "topic": "Optimisation & model selection",
+  "notes": [
+    {
+      "title": "Gradient descent",
+      "concept": "Each step subtracts a scaled gradient.",
+      "example": "To optimise a smooth objective from full gradients, watch for this problem — excessive step size oscillates across a narrow valley. One response is to reduce the step or precondition features.",
+      "formula": "For f(w)=3w², w=4 and step size .1, give the next iterate.\nCompute 4-.1*6*4 = 1.6. Round only at the end."
+    },
+    {
+      "title": "Stochastic gradient descent",
+      "concept": "Random mini-batches approximate the population of training gradients.",
+      "example": "To update a model before reading the full dataset, watch for this problem — ordered batches bias early updates toward one class. One response is to shuffle independent records each epoch.",
+      "formula": "Independent per-example gradient variance 25. Variance of a mean batch gradient for 5 samples?\nCompute 25/5 = 5. Keep the units in the question."
+    },
+    {
+      "title": "Nested cross-validation",
+      "concept": "Outer folds evaluate a search confined to inner folds.",
+      "example": "To estimate performance after hyperparameter tuning, watch for this problem — using outer scores to choose the final search leaks evaluation evidence. One response is to freeze the search policy before the outer loop.",
+      "formula": "5 outer folds, 3 inner folds, 6 candidates, one winner refit per outer fold. Total fits excluding final production fit?\nCompute 5*(3*6+1) = 95. Keep the units in the question."
+    },
+    {
+      "title": "Grouped cross-validation",
+      "concept": "Entire entities stay within a single fold.",
+      "example": "To estimate generalisation to unseen patients, watch for this problem — repeated images from one patient cross splits. One response is to split by patient before augmentation.",
+      "formula": "Group sizes 9,6,5,4,2. What fraction is held out when selecting the largest and smallest groups?\nCompute (9+2)/(9+6+5+4+2) = 0.423077. Round only at the end."
+    },
+    {
+      "title": "Rolling-origin evaluation",
+      "concept": "Each origin trains only on the available past.",
+      "example": "To backtest monthly forecasts without future information, watch for this problem — overlapping target windows expose future labels. One response is to purge training windows crossing the origin.",
+      "formula": "24 months, initial history 12, horizon 3, stride 3. Count complete expanding-window validation blocks.\nCompute (24-12)/3 = 4. Keep the units in the question."
+    },
+    {
+      "title": "Random search",
+      "concept": "Independent draws cover more values of influential dimensions than a coarse grid.",
+      "example": "To explore many hyperparameters with a fixed budget, watch for this problem — linear sampling misses tiny useful learning rates. One response is to sample positive scales log-uniformly over justified bounds.",
+      "formula": "Four independent draws each have .2 probability of reaching a good region. Probability of at least one success?\nCompute 1-.8**4 = 0.5904. Round only at the end."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.032.0",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "choice"
+      ],
+      "objective": "Select a method · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to optimise a smooth objective from full gradients. Which option most directly addresses this requirement?",
+      "answer": [
+        "Gradient descent"
+      ],
+      "hint": "Each step subtracts a scaled gradient.",
+      "why": "Each step subtracts a scaled gradient. Excessive step size oscillates across a narrow valley. To check, plot loss and gradient norm per update.",
+      "options": [
+        "Bias–variance decomposition",
+        "Gradient descent",
+        "Grouped cross-validation",
+        "Recursive feature elimination"
+      ]
+    },
+    {
+      "id": "ml.v2.032.1",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Gradient descent · Explain the central mechanism from memory.",
+      "answer": [
+        "Each step subtracts a scaled gradient."
+      ],
+      "hint": "Start from the goal — optimise a smooth objective from full gradients.",
+      "why": "This helps you optimise a smooth objective from full gradients. A remaining limitation is that full passes are expensive."
+    },
+    {
+      "id": "ml.v2.032.2",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Gradient descent to optimise a smooth objective from full gradients. Which failure is most directly associated with that decision?",
+      "answer": [
+        "excessive step size oscillates across a narrow valley"
+      ],
+      "hint": "Each step subtracts a scaled gradient.",
+      "why": "Excessive step size oscillates across a narrow valley. To investigate, plot loss and gradient norm per update. Then reduce the step or precondition features.",
+      "options": [
+        "a single split hides fit instability",
+        "repeated images from one patient cross splits",
+        "excessive step size oscillates across a narrow valley",
+        "selection outside validation biases the estimate"
+      ]
+    },
+    {
+      "id": "ml.v2.032.3",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — excessive step size oscillates across a narrow valley. Which check would give the most direct evidence?",
+      "answer": [
+        "plot loss and gradient norm per update"
+      ],
+      "hint": "Focus on the assumption behind Gradient descent.",
+      "why": "Plot loss and gradient norm per update. This targets the risk that excessive step size oscillates across a narrow valley. Each step subtracts a scaled gradient.",
+      "options": [
+        "contrast nested and preselected evaluations",
+        "plot loss and gradient norm per update",
+        "intersect patient identifiers across partitions",
+        "compare predictions on fixed inputs across resamples"
+      ]
+    },
+    {
+      "id": "ml.v2.032.4",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "written"
+      ],
+      "objective": "Repair and verify · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Gradient descent issue and explain how to verify it.\nExcessive step size oscillates across a narrow valley.",
+      "answer": [
+        "Reduce the step or precondition features. Verify the result — plot loss and gradient norm per update. Each step subtracts a scaled gradient."
+      ],
+      "hint": "Each step subtracts a scaled gradient.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "reduce the step or precondition features",
+        "plot loss and gradient norm per update"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that full passes are expensive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.032.5",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Excessive step size oscillates across a narrow valley.\nB · Using outer scores to choose the final search leaks evaluation evidence.",
+      "answer": [
+        "reduce the step or precondition features",
+        "freeze the search policy before the outer loop"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Gradient descent — reduce the step or precondition features, since each step subtracts a scaled gradient.\nB · Nested cross-validation — freeze the search policy before the outer loop, since outer folds evaluate a search confined to inner folds.",
+      "options": [
+        "reduce the step or precondition features",
+        "split by patient before augmentation",
+        "sample positive scales log-uniformly over justified bounds",
+        "freeze the search policy before the outer loop"
+      ]
+    },
+    {
+      "id": "ml.v2.032.6",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate generalisation to unseen patients and to optimise a smooth objective from full gradients. Match Gradient descent and Grouped cross-validation to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Gradient descent can help optimise a smooth objective from full gradients because each step subtracts a scaled gradient. Constraint — full passes are expensive. Grouped cross-validation can help estimate generalisation to unseen patients because entire entities stay within a single fold. Constraint — rare classes may be uneven across groups."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each step subtracts a scaled gradient",
+        "entire entities stay within a single fold",
+        "optimise a smooth objective from full gradients",
+        "estimate generalisation to unseen patients",
+        "full passes are expensive",
+        "rare classes may be uneven across groups"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.032.7",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "calc"
+      ],
+      "objective": "Apply the concept · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For f(w)=3w², w=4 and step size .1, give the next iterate.",
+      "answer": [
+        "1.6"
+      ],
+      "why": "Compute 4-.1*6*4 = 1.6. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "4-.1*6*4"
+    },
+    {
+      "id": "ml.v2.032.8",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Gradient descent. The goal is to optimise a smooth objective from full gradients. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each step subtracts a scaled gradient. Budget for the possibility that full passes are expensive. Before wider use, plot loss and gradient norm per update. If the concern persists, reduce the step or precondition features and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether excessive step size oscillates across a narrow valley?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "full passes are expensive",
+        "plot loss and gradient norm per update",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if full passes are expensive. Explain which evidence would change the decision.",
+      "mistake": "Promising that Gradient descent alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.032.9",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Gradient descent",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Gradient descent",
+        "Optimisation & model selection",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A lab has 48 GPU hours for a comparison. A researcher has already seen performance on the proposed test split.\n\nYou own the Gradient descent review. A colleague proposes the following change — reduce the step or precondition features. Design a falsifiable check of its value, address the constraint that full passes are expensive, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether excessive step size oscillates across a narrow valley. In a controlled comparison, plot loss and gradient norm per update. Hold the other changes fixed, then reduce the step or precondition features and repeat on independent examples. Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds. Compare the benefit against the cost — full passes are expensive. A split used for selection is development data. Freeze a paired test set for both versions. Include a targeted check (plot loss and gradient norm per update) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Gradient descent. What evidence could rule it out?",
+      "why": "Each step subtracts a scaled gradient. The proposed intervention needs both a direct check and a decision rule. A split used for selection is development data.",
+      "points": [
+        "plot loss and gradient norm per update",
+        "Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "A split used for selection is development data.",
+        "Freeze a paired test set for both versions. Include a targeted check (plot loss and gradient norm per update) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether excessive step size oscillates across a narrow valley.",
+      "mistake": "Ignoring the operational constraint — full passes are expensive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.033.0",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "choice"
+      ],
+      "objective": "Select a method · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to update a model before reading the full dataset. Which option most directly addresses this requirement?",
+      "answer": [
+        "Stochastic gradient descent"
+      ],
+      "hint": "Random mini-batches approximate the population of training gradients.",
+      "why": "Random mini-batches approximate the population of training gradients. Ordered batches bias early updates toward one class. To check, inspect per-batch class frequencies.",
+      "options": [
+        "Rolling-origin evaluation",
+        "Huber loss",
+        "Quantile regression",
+        "Stochastic gradient descent"
+      ]
+    },
+    {
+      "id": "ml.v2.033.1",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Stochastic gradient descent · Explain the central mechanism from memory.",
+      "answer": [
+        "Random mini-batches approximate the population of training gradients."
+      ],
+      "hint": "Start from the goal — update a model before reading the full dataset.",
+      "why": "This helps you update a model before reading the full dataset. A remaining limitation is that gradient noise complicates convergence checks."
+    },
+    {
+      "id": "ml.v2.033.2",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Stochastic gradient descent to update a model before reading the full dataset. Which failure is most directly associated with that decision?",
+      "answer": [
+        "ordered batches bias early updates toward one class"
+      ],
+      "hint": "Random mini-batches approximate the population of training gradients.",
+      "why": "Ordered batches bias early updates toward one class. To investigate, inspect per-batch class frequencies. Then shuffle independent records each epoch.",
+      "options": [
+        "overlapping target windows expose future labels",
+        "ordered batches bias early updates toward one class",
+        "separately fitted quantiles cross",
+        "a threshold in the wrong units clips ordinary observations"
+      ]
+    },
+    {
+      "id": "ml.v2.033.3",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — ordered batches bias early updates toward one class. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect per-batch class frequencies"
+      ],
+      "hint": "Focus on the assumption behind Stochastic gradient descent.",
+      "why": "Inspect per-batch class frequencies. This targets the risk that ordered batches bias early updates toward one class. Random mini-batches approximate the population of training gradients.",
+      "options": [
+        "count violations of predicted quantile order",
+        "compare label end times with the prediction cutoff",
+        "inspect per-batch class frequencies",
+        "inspect residual quantiles against the cutoff"
+      ]
+    },
+    {
+      "id": "ml.v2.033.4",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "written"
+      ],
+      "objective": "Repair and verify · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Stochastic gradient descent issue and explain how to verify it.\nOrdered batches bias early updates toward one class.",
+      "answer": [
+        "Shuffle independent records each epoch. Verify the result — inspect per-batch class frequencies. Random mini-batches approximate the population of training gradients."
+      ],
+      "hint": "Random mini-batches approximate the population of training gradients.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "shuffle independent records each epoch",
+        "inspect per-batch class frequencies"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that gradient noise complicates convergence checks.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.033.5",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Ordered batches bias early updates toward one class.\nB · Using outer scores to choose the final search leaks evaluation evidence.",
+      "answer": [
+        "shuffle independent records each epoch",
+        "freeze the search policy before the outer loop"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Stochastic gradient descent — shuffle independent records each epoch, since random mini-batches approximate the population of training gradients.\nB · Nested cross-validation — freeze the search policy before the outer loop, since outer folds evaluate a search confined to inner folds.",
+      "options": [
+        "freeze the search policy before the outer loop",
+        "shuffle independent records each epoch",
+        "split by patient before augmentation",
+        "sample positive scales log-uniformly over justified bounds"
+      ]
+    },
+    {
+      "id": "ml.v2.033.6",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to explore many hyperparameters with a fixed budget and to update a model before reading the full dataset. Match Stochastic gradient descent and Random search to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Stochastic gradient descent can help update a model before reading the full dataset because random mini-batches approximate the population of training gradients. Failure to watch for — ordered batches bias early updates toward one class. Random search can help explore many hyperparameters with a fixed budget because independent draws cover more values of influential dimensions than a coarse grid. Failure to watch for — linear sampling misses tiny useful learning rates."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "random mini-batches approximate the population of training gradients",
+        "independent draws cover more values of influential dimensions than a coarse grid",
+        "update a model before reading the full dataset",
+        "explore many hyperparameters with a fixed budget",
+        "ordered batches bias early updates toward one class",
+        "linear sampling misses tiny useful learning rates"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.033.7",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "calc"
+      ],
+      "objective": "Apply the concept · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Independent per-example gradient variance 25. Variance of a mean batch gradient for 5 samples?",
+      "answer": [
+        "5"
+      ],
+      "why": "Compute 25/5 = 5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "25/5"
+    },
+    {
+      "id": "ml.v2.033.8",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Stochastic gradient descent. The goal is to update a model before reading the full dataset. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because random mini-batches approximate the population of training gradients. Budget for the possibility that gradient noise complicates convergence checks. Before wider use, inspect per-batch class frequencies. If the concern persists, shuffle independent records each epoch and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether ordered batches bias early updates toward one class?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "gradient noise complicates convergence checks",
+        "inspect per-batch class frequencies",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if gradient noise complicates convergence checks. Explain which evidence would change the decision.",
+      "mistake": "Promising that Stochastic gradient descent alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.033.9",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Stochastic gradient descent",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Stochastic gradient descent",
+        "Optimisation & model selection",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Stochastic gradient descent",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A lab has 48 GPU hours for a comparison. A researcher has already seen performance on the proposed test split.\n\nYou own the Stochastic gradient descent review. A colleague proposes the following change — shuffle independent records each epoch. Design a falsifiable check of its value, address the constraint that gradient noise complicates convergence checks, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether ordered batches bias early updates toward one class. In a controlled comparison, inspect per-batch class frequencies. Hold the other changes fixed, then shuffle independent records each epoch and repeat on independent examples. Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds. Compare the benefit against the cost — gradient noise complicates convergence checks. A split used for selection is development data. Reserve an independent set outside development. Vary the conditions surrounding this risk — ordered batches bias early updates toward one class. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Stochastic gradient descent. What evidence could rule it out?",
+      "why": "Random mini-batches approximate the population of training gradients. The proposed intervention needs both a direct check and a decision rule. A split used for selection is development data.",
+      "points": [
+        "inspect per-batch class frequencies",
+        "Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "A split used for selection is development data.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — ordered batches bias early updates toward one class. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether ordered batches bias early updates toward one class.",
+      "mistake": "Ignoring the operational constraint — gradient noise complicates convergence checks.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.034.0",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "choice"
+      ],
+      "objective": "Select a method · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate performance after hyperparameter tuning. Which option most directly addresses this requirement?",
+      "answer": [
+        "Nested cross-validation"
+      ],
+      "hint": "Outer folds evaluate a search confined to inner folds.",
+      "why": "Outer folds evaluate a search confined to inner folds. Using outer scores to choose the final search leaks evaluation evidence. To check, trace which labels informed each choice.",
+      "options": [
+        "Nested cross-validation",
+        "Precision–recall analysis",
+        "Gradient descent",
+        "Random search"
+      ]
+    },
+    {
+      "id": "ml.v2.034.1",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Nested cross-validation · Explain the central mechanism from memory.",
+      "answer": [
+        "Outer folds evaluate a search confined to inner folds."
+      ],
+      "hint": "Start from the goal — estimate performance after hyperparameter tuning.",
+      "why": "This helps you estimate performance after hyperparameter tuning. A remaining limitation is that nested training multiplies compute."
+    },
+    {
+      "id": "ml.v2.034.2",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Nested cross-validation to estimate performance after hyperparameter tuning. Which failure is most directly associated with that decision?",
+      "answer": [
+        "using outer scores to choose the final search leaks evaluation evidence"
+      ],
+      "hint": "Outer folds evaluate a search confined to inner folds.",
+      "why": "Using outer scores to choose the final search leaks evaluation evidence. To investigate, trace which labels informed each choice. Then freeze the search policy before the outer loop.",
+      "options": [
+        "linear sampling misses tiny useful learning rates",
+        "using outer scores to choose the final search leaks evaluation evidence",
+        "excessive step size oscillates across a narrow valley",
+        "a prevalence change invalidates observed precision"
+      ]
+    },
+    {
+      "id": "ml.v2.034.3",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — using outer scores to choose the final search leaks evaluation evidence. Which check would give the most direct evidence?",
+      "answer": [
+        "trace which labels informed each choice"
+      ],
+      "hint": "Focus on the assumption behind Nested cross-validation.",
+      "why": "Trace which labels informed each choice. This targets the risk that using outer scores to choose the final search leaks evaluation evidence. Outer folds evaluate a search confined to inner folds.",
+      "options": [
+        "recompute precision at expected deployment prevalence",
+        "plot loss and gradient norm per update",
+        "trace which labels informed each choice",
+        "plot sampled values on a logarithmic axis"
+      ]
+    },
+    {
+      "id": "ml.v2.034.4",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "written"
+      ],
+      "objective": "Repair and verify · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Nested cross-validation issue and explain how to verify it.\nUsing outer scores to choose the final search leaks evaluation evidence.",
+      "answer": [
+        "Freeze the search policy before the outer loop. Verify the result — trace which labels informed each choice. Outer folds evaluate a search confined to inner folds."
+      ],
+      "hint": "Outer folds evaluate a search confined to inner folds.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "freeze the search policy before the outer loop",
+        "trace which labels informed each choice"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that nested training multiplies compute.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.034.5",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Using outer scores to choose the final search leaks evaluation evidence.\nB · Overlapping target windows expose future labels.",
+      "answer": [
+        "freeze the search policy before the outer loop",
+        "purge training windows crossing the origin"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Nested cross-validation — freeze the search policy before the outer loop, since outer folds evaluate a search confined to inner folds.\nB · Rolling-origin evaluation — purge training windows crossing the origin, since each origin trains only on the available past.",
+      "options": [
+        "sample positive scales log-uniformly over justified bounds",
+        "freeze the search policy before the outer loop",
+        "report recall at the operational false alarm budget",
+        "purge training windows crossing the origin"
+      ]
+    },
+    {
+      "id": "ml.v2.034.6",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate performance after hyperparameter tuning and to compare positive-negative ranking across thresholds. Match Nested cross-validation and ROC AUC to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Nested cross-validation can help estimate performance after hyperparameter tuning because outer folds evaluate a search confined to inner folds. Diagnostic — trace which labels informed each choice. ROC AUC can help compare positive-negative ranking across thresholds because area corresponds to pairwise ranking with half credit for ties. Diagnostic — inspect the partial curve in the allowed region."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "outer folds evaluate a search confined to inner folds",
+        "area corresponds to pairwise ranking with half credit for ties",
+        "estimate performance after hyperparameter tuning",
+        "compare positive-negative ranking across thresholds",
+        "trace which labels informed each choice",
+        "inspect the partial curve in the allowed region"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.034.7",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "calc"
+      ],
+      "objective": "Apply the concept · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "5 outer folds, 3 inner folds, 6 candidates, one winner refit per outer fold. Total fits excluding final production fit?",
+      "answer": [
+        "95"
+      ],
+      "why": "Compute 5*(3*6+1) = 95. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "5*(3*6+1)"
+    },
+    {
+      "id": "ml.v2.034.8",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Nested cross-validation. The goal is to estimate performance after hyperparameter tuning. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because outer folds evaluate a search confined to inner folds. Budget for the possibility that nested training multiplies compute. Before wider use, trace which labels informed each choice. If the concern persists, freeze the search policy before the outer loop and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether using outer scores to choose the final search leaks evaluation evidence?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "nested training multiplies compute",
+        "trace which labels informed each choice",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if nested training multiplies compute. Explain which evidence would change the decision.",
+      "mistake": "Promising that Nested cross-validation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.034.9",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Nested cross-validation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Nested cross-validation",
+        "Optimisation & model selection",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Nested cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A lab has 48 GPU hours for a comparison. A researcher has already seen performance on the proposed test split.\n\nYou own the Nested cross-validation review. A colleague proposes the following change — freeze the search policy before the outer loop. Design a falsifiable check of its value, address the constraint that nested training multiplies compute, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether using outer scores to choose the final search leaks evaluation evidence. In a controlled comparison, trace which labels informed each choice. Hold the other changes fixed, then freeze the search policy before the outer loop and repeat on independent examples. Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds. Compare the benefit against the cost — nested training multiplies compute. A split used for selection is development data. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace which labels informed each choice. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Nested cross-validation. What evidence could rule it out?",
+      "why": "Outer folds evaluate a search confined to inner folds. The proposed intervention needs both a direct check and a decision rule. A split used for selection is development data.",
+      "points": [
+        "trace which labels informed each choice",
+        "Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "A split used for selection is development data.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace which labels informed each choice. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether using outer scores to choose the final search leaks evaluation evidence.",
+      "mistake": "Ignoring the operational constraint — nested training multiplies compute.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.035.0",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "choice"
+      ],
+      "objective": "Select a method · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate generalisation to unseen patients. Which option most directly addresses this requirement?",
+      "answer": [
+        "Grouped cross-validation"
+      ],
+      "hint": "Entire entities stay within a single fold.",
+      "why": "Entire entities stay within a single fold. Repeated images from one patient cross splits. To check, intersect patient identifiers across partitions.",
+      "options": [
+        "Gradient descent",
+        "Random search",
+        "Binary cross-entropy",
+        "Grouped cross-validation"
+      ]
+    },
+    {
+      "id": "ml.v2.035.1",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Grouped cross-validation · Explain the central mechanism from memory.",
+      "answer": [
+        "Entire entities stay within a single fold."
+      ],
+      "hint": "Start from the goal — estimate generalisation to unseen patients.",
+      "why": "This helps you estimate generalisation to unseen patients. A remaining limitation is that rare classes may be uneven across groups."
+    },
+    {
+      "id": "ml.v2.035.2",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Grouped cross-validation to estimate generalisation to unseen patients. Which failure is most directly associated with that decision?",
+      "answer": [
+        "repeated images from one patient cross splits"
+      ],
+      "hint": "Entire entities stay within a single fold.",
+      "why": "Repeated images from one patient cross splits. To investigate, intersect patient identifiers across partitions. Then split by patient before augmentation.",
+      "options": [
+        "repeated images from one patient cross splits",
+        "taking logs of saturated probabilities creates infinities",
+        "excessive step size oscillates across a narrow valley",
+        "linear sampling misses tiny useful learning rates"
+      ]
+    },
+    {
+      "id": "ml.v2.035.3",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — repeated images from one patient cross splits. Which check would give the most direct evidence?",
+      "answer": [
+        "intersect patient identifiers across partitions"
+      ],
+      "hint": "Focus on the assumption behind Grouped cross-validation.",
+      "why": "Intersect patient identifiers across partitions. This targets the risk that repeated images from one patient cross splits. Entire entities stay within a single fold.",
+      "options": [
+        "plot sampled values on a logarithmic axis",
+        "evaluate extreme positive and negative logits",
+        "plot loss and gradient norm per update",
+        "intersect patient identifiers across partitions"
+      ]
+    },
+    {
+      "id": "ml.v2.035.4",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "written"
+      ],
+      "objective": "Repair and verify · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Grouped cross-validation issue and explain how to verify it.\nRepeated images from one patient cross splits.",
+      "answer": [
+        "Split by patient before augmentation. Verify the result — intersect patient identifiers across partitions. Entire entities stay within a single fold."
+      ],
+      "hint": "Entire entities stay within a single fold.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "split by patient before augmentation",
+        "intersect patient identifiers across partitions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that rare classes may be uneven across groups.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.035.5",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Repeated images from one patient cross splits.\nB · A tiny class makes the average unstable.",
+      "answer": [
+        "split by patient before augmentation",
+        "show per-class scores alongside the aggregate"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Grouped cross-validation — split by patient before augmentation, since entire entities stay within a single fold.\nB · Macro F1 — show per-class scores alongside the aggregate, since per-class harmonic means are averaged without support weighting.",
+      "options": [
+        "purge training windows crossing the origin",
+        "split by patient before augmentation",
+        "show per-class scores alongside the aggregate",
+        "sample positive scales log-uniformly over justified bounds"
+      ]
+    },
+    {
+      "id": "ml.v2.035.6",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate generalisation to unseen patients and to backtest monthly forecasts without future information. Match Grouped cross-validation and Rolling-origin evaluation to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Grouped cross-validation can help estimate generalisation to unseen patients because entire entities stay within a single fold. Constraint — rare classes may be uneven across groups. Rolling-origin evaluation can help backtest monthly forecasts without future information because each origin trains only on the available past. Constraint — fewer historical folds remain."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "entire entities stay within a single fold",
+        "each origin trains only on the available past",
+        "estimate generalisation to unseen patients",
+        "backtest monthly forecasts without future information",
+        "rare classes may be uneven across groups",
+        "fewer historical folds remain"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.035.7",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "calc"
+      ],
+      "objective": "Apply the concept · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Group sizes 9,6,5,4,2. What fraction is held out when selecting the largest and smallest groups?",
+      "answer": [
+        "0.4231"
+      ],
+      "why": "Compute (9+2)/(9+6+5+4+2) = 0.423077. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(9+2)/(9+6+5+4+2)"
+    },
+    {
+      "id": "ml.v2.035.8",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Grouped cross-validation. The goal is to estimate generalisation to unseen patients. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because entire entities stay within a single fold. Budget for the possibility that rare classes may be uneven across groups. Before wider use, intersect patient identifiers across partitions. If the concern persists, split by patient before augmentation and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether repeated images from one patient cross splits?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "rare classes may be uneven across groups",
+        "intersect patient identifiers across partitions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if rare classes may be uneven across groups. Explain which evidence would change the decision.",
+      "mistake": "Promising that Grouped cross-validation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.035.9",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Grouped cross-validation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Grouped cross-validation",
+        "Optimisation & model selection",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Grouped cross-validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A lab has 48 GPU hours for a comparison. A researcher has already seen performance on the proposed test split.\n\nYou own the Grouped cross-validation review. A colleague proposes the following change — split by patient before augmentation. Design a falsifiable check of its value, address the constraint that rare classes may be uneven across groups, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether repeated images from one patient cross splits. In a controlled comparison, intersect patient identifiers across partitions. Hold the other changes fixed, then split by patient before augmentation and repeat on independent examples. Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds. Compare the benefit against the cost — rare classes may be uneven across groups. A split used for selection is development data. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — repeated images from one patient cross splits. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Grouped cross-validation. What evidence could rule it out?",
+      "why": "Entire entities stay within a single fold. The proposed intervention needs both a direct check and a decision rule. A split used for selection is development data.",
+      "points": [
+        "intersect patient identifiers across partitions",
+        "Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "A split used for selection is development data.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — repeated images from one patient cross splits. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether repeated images from one patient cross splits.",
+      "mistake": "Ignoring the operational constraint — rare classes may be uneven across groups.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.036.0",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "choice"
+      ],
+      "objective": "Select a method · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to backtest monthly forecasts without future information. Which option most directly addresses this requirement?",
+      "answer": [
+        "Rolling-origin evaluation"
+      ],
+      "hint": "Each origin trains only on the available past.",
+      "why": "Each origin trains only on the available past. Overlapping target windows expose future labels. To check, compare label end times with the prediction cutoff.",
+      "options": [
+        "Rolling-origin evaluation",
+        "RMSE",
+        "ROC AUC",
+        "Gradient descent"
+      ]
+    },
+    {
+      "id": "ml.v2.036.1",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Rolling-origin evaluation · Explain the central mechanism from memory.",
+      "answer": [
+        "Each origin trains only on the available past."
+      ],
+      "hint": "Start from the goal — backtest monthly forecasts without future information.",
+      "why": "This helps you backtest monthly forecasts without future information. A remaining limitation is that fewer historical folds remain."
+    },
+    {
+      "id": "ml.v2.036.2",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Rolling-origin evaluation to backtest monthly forecasts without future information. Which failure is most directly associated with that decision?",
+      "answer": [
+        "overlapping target windows expose future labels"
+      ],
+      "hint": "Each origin trains only on the available past.",
+      "why": "Overlapping target windows expose future labels. To investigate, compare label end times with the prediction cutoff. Then purge training windows crossing the origin.",
+      "options": [
+        "one corrupted record dominates model selection",
+        "strong global ranking hides poor low-FPR performance",
+        "overlapping target windows expose future labels",
+        "excessive step size oscillates across a narrow valley"
+      ]
+    },
+    {
+      "id": "ml.v2.036.3",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — overlapping target windows expose future labels. Which check would give the most direct evidence?",
+      "answer": [
+        "compare label end times with the prediction cutoff"
+      ],
+      "hint": "Focus on the assumption behind Rolling-origin evaluation.",
+      "why": "Compare label end times with the prediction cutoff. This targets the risk that overlapping target windows expose future labels. Each origin trains only on the available past.",
+      "options": [
+        "compare label end times with the prediction cutoff",
+        "measure the share of squared error from the largest residuals",
+        "inspect the partial curve in the allowed region",
+        "plot loss and gradient norm per update"
+      ]
+    },
+    {
+      "id": "ml.v2.036.4",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "written"
+      ],
+      "objective": "Repair and verify · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Rolling-origin evaluation issue and explain how to verify it.\nOverlapping target windows expose future labels.",
+      "answer": [
+        "Purge training windows crossing the origin. Verify the result — compare label end times with the prediction cutoff. Each origin trains only on the available past."
+      ],
+      "hint": "Each origin trains only on the available past.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "purge training windows crossing the origin",
+        "compare label end times with the prediction cutoff"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that fewer historical folds remain.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.036.5",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Overlapping target windows expose future labels.\nB · Strong global ranking hides poor low-FPR performance.",
+      "answer": [
+        "purge training windows crossing the origin",
+        "report recall at the operational false alarm budget"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Rolling-origin evaluation — purge training windows crossing the origin, since each origin trains only on the available past.\nB · ROC AUC — report recall at the operational false alarm budget, since area corresponds to pairwise ranking with half credit for ties.",
+      "options": [
+        "show per-class scores alongside the aggregate",
+        "audit high-error records and report MAE alongside",
+        "report recall at the operational false alarm budget",
+        "purge training windows crossing the origin"
+      ]
+    },
+    {
+      "id": "ml.v2.036.6",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to give each class equal influence despite unequal support and to backtest monthly forecasts without future information. Match Rolling-origin evaluation and Macro F1 to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Rolling-origin evaluation can help backtest monthly forecasts without future information because each origin trains only on the available past. Failure to watch for — overlapping target windows expose future labels. Macro F1 can help give each class equal influence despite unequal support because per-class harmonic means are averaged without support weighting. Failure to watch for — a tiny class makes the average unstable."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each origin trains only on the available past",
+        "per-class harmonic means are averaged without support weighting",
+        "backtest monthly forecasts without future information",
+        "give each class equal influence despite unequal support",
+        "overlapping target windows expose future labels",
+        "a tiny class makes the average unstable"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.036.7",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "calc"
+      ],
+      "objective": "Apply the concept · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "24 months, initial history 12, horizon 3, stride 3. Count complete expanding-window validation blocks.",
+      "answer": [
+        "4"
+      ],
+      "why": "Compute (24-12)/3 = 4. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(24-12)/3"
+    },
+    {
+      "id": "ml.v2.036.8",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Rolling-origin evaluation. The goal is to backtest monthly forecasts without future information. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each origin trains only on the available past. Budget for the possibility that fewer historical folds remain. Before wider use, compare label end times with the prediction cutoff. If the concern persists, purge training windows crossing the origin and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether overlapping target windows expose future labels?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "fewer historical folds remain",
+        "compare label end times with the prediction cutoff",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if fewer historical folds remain. Explain which evidence would change the decision.",
+      "mistake": "Promising that Rolling-origin evaluation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.036.9",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Rolling-origin evaluation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Rolling-origin evaluation",
+        "Optimisation & model selection",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Rolling-origin evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A lab has 48 GPU hours for a comparison. A researcher has already seen performance on the proposed test split.\n\nYou own the Rolling-origin evaluation review. A colleague proposes the following change — purge training windows crossing the origin. Design a falsifiable check of its value, address the constraint that fewer historical folds remain, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether overlapping target windows expose future labels. In a controlled comparison, compare label end times with the prediction cutoff. Hold the other changes fixed, then purge training windows crossing the origin and repeat on independent examples. Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds. Compare the benefit against the cost — fewer historical folds remain. A split used for selection is development data. Freeze a paired test set for both versions. Include a targeted check (compare label end times with the prediction cutoff) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Rolling-origin evaluation. What evidence could rule it out?",
+      "why": "Each origin trains only on the available past. The proposed intervention needs both a direct check and a decision rule. A split used for selection is development data.",
+      "points": [
+        "compare label end times with the prediction cutoff",
+        "Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "A split used for selection is development data.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare label end times with the prediction cutoff) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether overlapping target windows expose future labels.",
+      "mistake": "Ignoring the operational constraint — fewer historical folds remain.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.037.0",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "choice"
+      ],
+      "objective": "Select a method · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to explore many hyperparameters with a fixed budget. Which option most directly addresses this requirement?",
+      "answer": [
+        "Random search"
+      ],
+      "hint": "Independent draws cover more values of influential dimensions than a coarse grid.",
+      "why": "Independent draws cover more values of influential dimensions than a coarse grid. Linear sampling misses tiny useful learning rates. To check, plot sampled values on a logarithmic axis.",
+      "options": [
+        "RMSE",
+        "Macro F1",
+        "Random search",
+        "ROC AUC"
+      ]
+    },
+    {
+      "id": "ml.v2.037.1",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Random search · Explain the central mechanism from memory.",
+      "answer": [
+        "Independent draws cover more values of influential dimensions than a coarse grid."
+      ],
+      "hint": "Start from the goal — explore many hyperparameters with a fixed budget.",
+      "why": "This helps you explore many hyperparameters with a fixed budget. A remaining limitation is that rare interacting settings can be missed."
+    },
+    {
+      "id": "ml.v2.037.2",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Random search to explore many hyperparameters with a fixed budget. Which failure is most directly associated with that decision?",
+      "answer": [
+        "linear sampling misses tiny useful learning rates"
+      ],
+      "hint": "Independent draws cover more values of influential dimensions than a coarse grid.",
+      "why": "Linear sampling misses tiny useful learning rates. To investigate, plot sampled values on a logarithmic axis. Then sample positive scales log-uniformly over justified bounds.",
+      "options": [
+        "a tiny class makes the average unstable",
+        "linear sampling misses tiny useful learning rates",
+        "one corrupted record dominates model selection",
+        "strong global ranking hides poor low-FPR performance"
+      ]
+    },
+    {
+      "id": "ml.v2.037.3",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — linear sampling misses tiny useful learning rates. Which check would give the most direct evidence?",
+      "answer": [
+        "plot sampled values on a logarithmic axis"
+      ],
+      "hint": "Focus on the assumption behind Random search.",
+      "why": "Plot sampled values on a logarithmic axis. This targets the risk that linear sampling misses tiny useful learning rates. Independent draws cover more values of influential dimensions than a coarse grid.",
+      "options": [
+        "plot sampled values on a logarithmic axis",
+        "report class supports and bootstrap intervals",
+        "inspect the partial curve in the allowed region",
+        "measure the share of squared error from the largest residuals"
+      ]
+    },
+    {
+      "id": "ml.v2.037.4",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "written"
+      ],
+      "objective": "Repair and verify · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Random search issue and explain how to verify it.\nLinear sampling misses tiny useful learning rates.",
+      "answer": [
+        "Sample positive scales log-uniformly over justified bounds. Verify the result — plot sampled values on a logarithmic axis. Independent draws cover more values of influential dimensions than a coarse grid."
+      ],
+      "hint": "Independent draws cover more values of influential dimensions than a coarse grid.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "sample positive scales log-uniformly over justified bounds",
+        "plot sampled values on a logarithmic axis"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that rare interacting settings can be missed.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.037.5",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Linear sampling misses tiny useful learning rates.\nB · Strong global ranking hides poor low-FPR performance.",
+      "answer": [
+        "sample positive scales log-uniformly over justified bounds",
+        "report recall at the operational false alarm budget"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Random search — sample positive scales log-uniformly over justified bounds, since independent draws cover more values of influential dimensions than a coarse grid.\nB · ROC AUC — report recall at the operational false alarm budget, since area corresponds to pairwise ranking with half credit for ties.",
+      "options": [
+        "recalibrate and choose thresholds on natural prevalence",
+        "sample positive scales log-uniformly over justified bounds",
+        "audit high-error records and report MAE alongside",
+        "report recall at the operational false alarm budget"
+      ]
+    },
+    {
+      "id": "ml.v2.037.6",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to train on rare fraud without duplicating examples and to explore many hyperparameters with a fixed budget. Match Random search and Class weighting to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Random search can help explore many hyperparameters with a fixed budget because independent draws cover more values of influential dimensions than a coarse grid. Diagnostic — plot sampled values on a logarithmic axis. Class weighting can help train on rare fraud without duplicating examples because weighted losses amplify minority gradients. Diagnostic — check calibration on untouched representative data."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "independent draws cover more values of influential dimensions than a coarse grid",
+        "weighted losses amplify minority gradients",
+        "explore many hyperparameters with a fixed budget",
+        "train on rare fraud without duplicating examples",
+        "plot sampled values on a logarithmic axis",
+        "check calibration on untouched representative data"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.037.7",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "calc"
+      ],
+      "objective": "Apply the concept · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Four independent draws each have .2 probability of reaching a good region. Probability of at least one success?",
+      "answer": [
+        "0.5904"
+      ],
+      "why": "Compute 1-.8**4 = 0.5904. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1-.8**4"
+    },
+    {
+      "id": "ml.v2.037.8",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Random search. The goal is to explore many hyperparameters with a fixed budget. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because independent draws cover more values of influential dimensions than a coarse grid. Budget for the possibility that rare interacting settings can be missed. Before wider use, plot sampled values on a logarithmic axis. If the concern persists, sample positive scales log-uniformly over justified bounds and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether linear sampling misses tiny useful learning rates?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "rare interacting settings can be missed",
+        "plot sampled values on a logarithmic axis",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if rare interacting settings can be missed. Explain which evidence would change the decision.",
+      "mistake": "Promising that Random search alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.037.9",
+      "subject": "ml",
+      "topic": "Optimisation & model selection",
+      "subtopic": "Random search",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Random search",
+        "Optimisation & model selection",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Random search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A lab has 48 GPU hours for a comparison. A researcher has already seen performance on the proposed test split.\n\nYou own the Random search review. A colleague proposes the following change — sample positive scales log-uniformly over justified bounds. Design a falsifiable check of its value, address the constraint that rare interacting settings can be missed, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether linear sampling misses tiny useful learning rates. In a controlled comparison, plot sampled values on a logarithmic axis. Hold the other changes fixed, then sample positive scales log-uniformly over justified bounds and repeat on independent examples. Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds. Compare the benefit against the cost — rare interacting settings can be missed. A split used for selection is development data. Reserve an independent set outside development. Vary the conditions surrounding this risk — linear sampling misses tiny useful learning rates. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Random search. What evidence could rule it out?",
+      "why": "Independent draws cover more values of influential dimensions than a coarse grid. The proposed intervention needs both a direct check and a decision rule. A split used for selection is development data.",
+      "points": [
+        "plot sampled values on a logarithmic axis",
+        "Reserve fresh independent data. Freeze search spaces and training budgets, then report paired performance with uncertainty across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "A split used for selection is development data.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — linear sampling misses tiny useful learning rates. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether linear sampling misses tiny useful learning rates.",
+      "mistake": "Ignoring the operational constraint — rare interacting settings can be missed.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1736 @@
+{
+  "id": "py-56",
+  "topic": "Clean interfaces & algorithms",
+  "notes": [
+    {
+      "title": "Protocol typing",
+      "concept": "A Protocol declares the required operations.",
+      "example": "To accept interchangeable storage implementations structurally, watch for this problem — an untyped implementation violates the expected signature. One response is to annotate the boundary and conforming implementations.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nTest each object for a callable append attribute.\nsolve([[],{},'x']) → [True, False, False]"
+    },
+    {
+      "title": "Dependency injection",
+      "concept": "Callers supply the clock instead of reading global time.",
+      "example": "To test time-dependent logic reproducibly, watch for this problem — a hidden wall-clock read makes tests flaky. One response is to route every time read through the dependency.",
+      "formula": "Compute nonnegative remaining time from injected now and deadline. Implement solve(r) and justify its cost.\nsolve([3,10]) → 7"
+    },
+    {
+      "title": "Streaming JSON lines",
+      "concept": "Each line contains one independent JSON value.",
+      "example": "To process a large event archive incrementally, watch for this problem — one invalid line aborts the remaining import. One response is to quarantine bad records with line numbers.",
+      "formula": "Extract IDs from nonblank JSON lines. Implement solve(r) and justify its cost.\nsolve('{\"id\":2}\\n\\n{\"id\":1}') → [2, 1]"
+    },
+    {
+      "title": "Topological sorting",
+      "concept": "Zero-indegree nodes can be removed successively.",
+      "example": "To schedule tasks whose prerequisites must finish first, watch for this problem — a dependency cycle leaves nodes unscheduled. One response is to reject the schedule and report residual dependencies.",
+      "formula": "Find sorted initially ready tasks from prerequisites. Implement solve(r) and justify its cost.\nsolve({'a':[],'b':['a']}) → ['a']"
+    },
+    {
+      "title": "Prefix sums",
+      "concept": "Subtracting two prefixes cancels earlier elements.",
+      "example": "To answer many interval-total queries on a static array, watch for this problem — inclusive and exclusive bounds get mixed. One response is to start with a zero prefix and document half-open ranges.",
+      "formula": "Return cumulative totals including an initial zero. Implement solve(r) and justify its cost.\nsolve([2,-3,5]) → [0, 2, -1, 4]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.056.0",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "choice"
+      ],
+      "objective": "Select a method · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to accept interchangeable storage implementations structurally. Which option most directly addresses this requirement?",
+      "answer": [
+        "Protocol typing"
+      ],
+      "hint": "A Protocol declares the required operations.",
+      "why": "A Protocol declares the required operations. An untyped implementation violates the expected signature. To check, run a static checker on a mismatched fake.",
+      "options": [
+        "Dependency injection",
+        "Protocol typing",
+        "String assembly",
+        "Profiling"
+      ]
+    },
+    {
+      "id": "py.v2.056.1",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Protocol typing · Explain the central mechanism from memory.",
+      "answer": [
+        "A Protocol declares the required operations."
+      ],
+      "hint": "Start from the goal — accept interchangeable storage implementations structurally.",
+      "why": "This helps you accept interchangeable storage implementations structurally. A remaining limitation is that static checks cannot prove runtime behaviour."
+    },
+    {
+      "id": "py.v2.056.2",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Protocol typing to accept interchangeable storage implementations structurally. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an untyped implementation violates the expected signature"
+      ],
+      "hint": "A Protocol declares the required operations.",
+      "why": "An untyped implementation violates the expected signature. To investigate, run a static checker on a mismatched fake. Then annotate the boundary and conforming implementations.",
+      "options": [
+        "repeated concatenation can copy growing prefixes",
+        "an untyped implementation violates the expected signature",
+        "a hidden wall-clock read makes tests flaky",
+        "a slow parent is blamed for child work"
+      ]
+    },
+    {
+      "id": "py.v2.056.3",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — an untyped implementation violates the expected signature. Which check would give the most direct evidence?",
+      "answer": [
+        "run a static checker on a mismatched fake"
+      ],
+      "hint": "Focus on the assumption behind Protocol typing.",
+      "why": "Run a static checker on a mismatched fake. This targets the risk that an untyped implementation violates the expected signature. A Protocol declares the required operations.",
+      "options": [
+        "freeze the injected clock at a date boundary",
+        "run a static checker on a mismatched fake",
+        "benchmark runtime against doubled input sizes",
+        "compare internal with cumulative time"
+      ]
+    },
+    {
+      "id": "py.v2.056.4",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "written"
+      ],
+      "objective": "Repair and verify · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Protocol typing issue and explain how to verify it.\nAn untyped implementation violates the expected signature.",
+      "answer": [
+        "Annotate the boundary and conforming implementations. Verify the result — run a static checker on a mismatched fake. A Protocol declares the required operations."
+      ],
+      "hint": "A Protocol declares the required operations.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "annotate the boundary and conforming implementations",
+        "run a static checker on a mismatched fake"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that static checks cannot prove runtime behaviour.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.056.5",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An untyped implementation violates the expected signature.\nB · A dependency cycle leaves nodes unscheduled.",
+      "answer": [
+        "annotate the boundary and conforming implementations",
+        "reject the schedule and report residual dependencies"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Protocol typing — annotate the boundary and conforming implementations, since a Protocol declares the required operations.\nB · Topological sorting — reject the schedule and report residual dependencies, since zero-indegree nodes can be removed successively.",
+      "options": [
+        "reject the schedule and report residual dependencies",
+        "annotate the boundary and conforming implementations",
+        "route every time read through the dependency",
+        "start with a zero prefix and document half-open ranges"
+      ]
+    },
+    {
+      "id": "py.v2.056.6",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to accept interchangeable storage implementations structurally and to answer many interval-total queries on a static array. Match Protocol typing and Prefix sums to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Protocol typing can help accept interchangeable storage implementations structurally because a Protocol declares the required operations. Constraint — static checks cannot prove runtime behaviour. Prefix sums can help answer many interval-total queries on a static array because subtracting two prefixes cancels earlier elements. Constraint — point updates invalidate later prefixes."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a Protocol declares the required operations",
+        "subtracting two prefixes cancels earlier elements",
+        "accept interchangeable storage implementations structurally",
+        "answer many interval-total queries on a static array",
+        "static checks cannot prove runtime behaviour",
+        "point updates invalidate later prefixes"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.056.7",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "output"
+      ],
+      "objective": "Apply the concept · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Attribute existence does not establish callability.",
+      "hint": "Attribute existence does not establish callability",
+      "tests": "solve([[],{},'x']) → [True, False, False]\nsolve([()]) → [False]",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nTest each object for a callable append attribute.",
+      "code": "def solve(r):\n    return [callable(getattr(x,'append',None)) for x in r]\nprint(repr(solve([[],{},'x'])))",
+      "answer": [
+        "[True, False, False]"
+      ]
+    },
+    {
+      "id": "py.v2.056.8",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Protocol typing. The goal is to accept interchangeable storage implementations structurally. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a Protocol declares the required operations. Budget for the possibility that static checks cannot prove runtime behaviour. Before wider use, run a static checker on a mismatched fake. If the concern persists, annotate the boundary and conforming implementations and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an untyped implementation violates the expected signature?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "static checks cannot prove runtime behaviour",
+        "run a static checker on a mismatched fake",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if static checks cannot prove runtime behaviour. Explain which evidence would change the decision.",
+      "mistake": "Promising that Protocol typing alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.056.9",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Protocol typing",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Protocol typing",
+        "Clean interfaces & algorithms",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Protocol typing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal scheduler needs deterministic replays as its input format evolves.\n\nYou own the Protocol typing review. A colleague proposes the following change — annotate the boundary and conforming implementations. Design a falsifiable check of its value, address the constraint that static checks cannot prove runtime behaviour, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether an untyped implementation violates the expected signature. In a controlled comparison, run a static checker on a mismatched fake. Hold the other changes fixed, then annotate the boundary and conforming implementations and repeat on independent examples. Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts. Compare the benefit against the cost — static checks cannot prove runtime behaviour. No partial result may be advertised as a complete schedule. Freeze a paired test set for both versions. Include a targeted check (run a static checker on a mismatched fake) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Protocol typing. What evidence could rule it out?",
+      "why": "A Protocol declares the required operations. The proposed intervention needs both a direct check and a decision rule. No partial result may be advertised as a complete schedule.",
+      "points": [
+        "run a static checker on a mismatched fake",
+        "Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts.",
+        "Compare the intervention against the unchanged baseline",
+        "No partial result may be advertised as a complete schedule.",
+        "Freeze a paired test set for both versions. Include a targeted check (run a static checker on a mismatched fake) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an untyped implementation violates the expected signature.",
+      "mistake": "Ignoring the operational constraint — static checks cannot prove runtime behaviour.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.057.0",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "choice"
+      ],
+      "objective": "Select a method · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to test time-dependent logic reproducibly. Which option most directly addresses this requirement?",
+      "answer": [
+        "Dependency injection"
+      ],
+      "hint": "Callers supply the clock instead of reading global time.",
+      "why": "Callers supply the clock instead of reading global time. A hidden wall-clock read makes tests flaky. To check, freeze the injected clock at a date boundary.",
+      "options": [
+        "Protocol typing",
+        "Dependency injection",
+        "Profiling",
+        "Prefix sums"
+      ]
+    },
+    {
+      "id": "py.v2.057.1",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Dependency injection · Explain the central mechanism from memory.",
+      "answer": [
+        "Callers supply the clock instead of reading global time."
+      ],
+      "hint": "Start from the goal — test time-dependent logic reproducibly.",
+      "why": "This helps you test time-dependent logic reproducibly. A remaining limitation is that more dependencies must be threaded through constructors."
+    },
+    {
+      "id": "py.v2.057.2",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Dependency injection to test time-dependent logic reproducibly. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a hidden wall-clock read makes tests flaky"
+      ],
+      "hint": "Callers supply the clock instead of reading global time.",
+      "why": "A hidden wall-clock read makes tests flaky. To investigate, freeze the injected clock at a date boundary. Then route every time read through the dependency.",
+      "options": [
+        "an untyped implementation violates the expected signature",
+        "inclusive and exclusive bounds get mixed",
+        "a slow parent is blamed for child work",
+        "a hidden wall-clock read makes tests flaky"
+      ]
+    },
+    {
+      "id": "py.v2.057.3",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a hidden wall-clock read makes tests flaky. Which check would give the most direct evidence?",
+      "answer": [
+        "freeze the injected clock at a date boundary"
+      ],
+      "hint": "Focus on the assumption behind Dependency injection.",
+      "why": "Freeze the injected clock at a date boundary. This targets the risk that a hidden wall-clock read makes tests flaky. Callers supply the clock instead of reading global time.",
+      "options": [
+        "run a static checker on a mismatched fake",
+        "freeze the injected clock at a date boundary",
+        "compare a one-element interval with its raw value",
+        "compare internal with cumulative time"
+      ]
+    },
+    {
+      "id": "py.v2.057.4",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "written"
+      ],
+      "objective": "Repair and verify · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Dependency injection issue and explain how to verify it.\nA hidden wall-clock read makes tests flaky.",
+      "answer": [
+        "Route every time read through the dependency. Verify the result — freeze the injected clock at a date boundary. Callers supply the clock instead of reading global time."
+      ],
+      "hint": "Callers supply the clock instead of reading global time.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "route every time read through the dependency",
+        "freeze the injected clock at a date boundary"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that more dependencies must be threaded through constructors.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.057.5",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A hidden wall-clock read makes tests flaky.\nB · An empty row has no head.",
+      "answer": [
+        "route every time read through the dependency",
+        "validate minimum arity"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Dependency injection — route every time read through the dependency, since callers supply the clock instead of reading global time.\nB · Sequence unpacking — validate minimum arity, since a starred target gathers leftover values into a list.",
+      "options": [
+        "omit both bounds when reversing",
+        "validate minimum arity",
+        "quarantine bad records with line numbers",
+        "route every time read through the dependency"
+      ]
+    },
+    {
+      "id": "py.v2.057.6",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to sample alternate readings and to test time-dependent logic reproducibly. Match Dependency injection and Slice notation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Dependency injection can help test time-dependent logic reproducibly because callers supply the clock instead of reading global time. Failure to watch for — a hidden wall-clock read makes tests flaky. Slice notation can help sample alternate readings because a stride advances from an inclusive start to an excluded stop. Failure to watch for — a negative stop can omit the first element in reverse traversal."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "callers supply the clock instead of reading global time",
+        "a stride advances from an inclusive start to an excluded stop",
+        "test time-dependent logic reproducibly",
+        "sample alternate readings",
+        "a hidden wall-clock read makes tests flaky",
+        "a negative stop can omit the first element in reverse traversal"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.057.7",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "coding"
+      ],
+      "objective": "Apply the concept · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Subtract before clamping.",
+      "hint": "Subtract before clamping",
+      "tests": "solve([3,10]) → 7\nsolve([9,5]) → 0",
+      "type": "coding",
+      "prompt": "Compute nonnegative remaining time from injected now and deadline. Implement solve(r) and justify its cost.",
+      "code": "solve([3,10]) → 7\nsolve([9,5]) → 0",
+      "answer": [
+        "def solve(r):\n    return max(0,r[1]-r[0])"
+      ],
+      "points": [
+        "Subtract before clamping",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.057.8",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Dependency injection. The goal is to test time-dependent logic reproducibly. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because callers supply the clock instead of reading global time. Budget for the possibility that more dependencies must be threaded through constructors. Before wider use, freeze the injected clock at a date boundary. If the concern persists, route every time read through the dependency and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a hidden wall-clock read makes tests flaky?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "more dependencies must be threaded through constructors",
+        "freeze the injected clock at a date boundary",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if more dependencies must be threaded through constructors. Explain which evidence would change the decision.",
+      "mistake": "Promising that Dependency injection alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.057.9",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Dependency injection",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Dependency injection",
+        "Clean interfaces & algorithms",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Dependency injection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal scheduler needs deterministic replays as its input format evolves.\n\nYou own the Dependency injection review. A colleague proposes the following change — route every time read through the dependency. Design a falsifiable check of its value, address the constraint that more dependencies must be threaded through constructors, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a hidden wall-clock read makes tests flaky. In a controlled comparison, freeze the injected clock at a date boundary. Hold the other changes fixed, then route every time read through the dependency and repeat on independent examples. Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts. Compare the benefit against the cost — more dependencies must be threaded through constructors. No partial result may be advertised as a complete schedule. Reserve an independent set outside development. Vary the conditions surrounding this risk — a hidden wall-clock read makes tests flaky. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Dependency injection. What evidence could rule it out?",
+      "why": "Callers supply the clock instead of reading global time. The proposed intervention needs both a direct check and a decision rule. No partial result may be advertised as a complete schedule.",
+      "points": [
+        "freeze the injected clock at a date boundary",
+        "Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts.",
+        "Compare the intervention against the unchanged baseline",
+        "No partial result may be advertised as a complete schedule.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a hidden wall-clock read makes tests flaky. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a hidden wall-clock read makes tests flaky.",
+      "mistake": "Ignoring the operational constraint — more dependencies must be threaded through constructors.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.058.0",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "choice"
+      ],
+      "objective": "Select a method · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to process a large event archive incrementally. Which option most directly addresses this requirement?",
+      "answer": [
+        "Streaming JSON lines"
+      ],
+      "hint": "Each line contains one independent JSON value.",
+      "why": "Each line contains one independent JSON value. One invalid line aborts the remaining import. To check, place a malformed line between valid events.",
+      "options": [
+        "LRU caching",
+        "String assembly",
+        "Hash table complexity",
+        "Streaming JSON lines"
+      ]
+    },
+    {
+      "id": "py.v2.058.1",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Streaming JSON lines · Explain the central mechanism from memory.",
+      "answer": [
+        "Each line contains one independent JSON value."
+      ],
+      "hint": "Start from the goal — process a large event archive incrementally.",
+      "why": "This helps you process a large event archive incrementally. A remaining limitation is that multiline pretty JSON cannot use this framing."
+    },
+    {
+      "id": "py.v2.058.2",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Streaming JSON lines to process a large event archive incrementally. Which failure is most directly associated with that decision?",
+      "answer": [
+        "one invalid line aborts the remaining import"
+      ],
+      "hint": "Each line contains one independent JSON value.",
+      "why": "One invalid line aborts the remaining import. To investigate, place a malformed line between valid events. Then quarantine bad records with line numbers.",
+      "options": [
+        "many collisions make lookups approach linear time",
+        "a working set larger than the cache causes churn",
+        "one invalid line aborts the remaining import",
+        "repeated concatenation can copy growing prefixes"
+      ]
+    },
+    {
+      "id": "py.v2.058.3",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — one invalid line aborts the remaining import. Which check would give the most direct evidence?",
+      "answer": [
+        "place a malformed line between valid events"
+      ],
+      "hint": "Focus on the assumption behind Streaming JSON lines.",
+      "why": "Place a malformed line between valid events. This targets the risk that one invalid line aborts the remaining import. Each line contains one independent JSON value.",
+      "options": [
+        "benchmark runtime against doubled input sizes",
+        "place a malformed line between valid events",
+        "inspect hits and misses after a representative trace",
+        "count equality calls with toy colliding keys"
+      ]
+    },
+    {
+      "id": "py.v2.058.4",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "written"
+      ],
+      "objective": "Repair and verify · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Streaming JSON lines issue and explain how to verify it.\nOne invalid line aborts the remaining import.",
+      "answer": [
+        "Quarantine bad records with line numbers. Verify the result — place a malformed line between valid events. Each line contains one independent JSON value."
+      ],
+      "hint": "Each line contains one independent JSON value.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "quarantine bad records with line numbers",
+        "place a malformed line between valid events"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that multiline pretty JSON cannot use this framing.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.058.5",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · One invalid line aborts the remaining import.\nB · A dependency cycle leaves nodes unscheduled.",
+      "answer": [
+        "quarantine bad records with line numbers",
+        "reject the schedule and report residual dependencies"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Streaming JSON lines — quarantine bad records with line numbers, since each line contains one independent JSON value.\nB · Topological sorting — reject the schedule and report residual dependencies, since zero-indegree nodes can be removed successively.",
+      "options": [
+        "quarantine bad records with line numbers",
+        "reject the schedule and report residual dependencies",
+        "omit both bounds when reversing",
+        "validate minimum arity"
+      ]
+    },
+    {
+      "id": "py.v2.058.6",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to split a header from remaining fields and to process a large event archive incrementally. Match Streaming JSON lines and Sequence unpacking to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Streaming JSON lines can help process a large event archive incrementally because each line contains one independent JSON value. Diagnostic — place a malformed line between valid events. Sequence unpacking can help split a header from remaining fields because a starred target gathers leftover values into a list. Diagnostic — try a row with no fields."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each line contains one independent JSON value",
+        "a starred target gathers leftover values into a list",
+        "process a large event archive incrementally",
+        "split a header from remaining fields",
+        "place a malformed line between valid events",
+        "try a row with no fields"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.058.7",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "coding"
+      ],
+      "objective": "Apply the concept · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Each line represents one value.",
+      "hint": "Each line represents one value",
+      "tests": "solve('{\"id\":2}\\n\\n{\"id\":1}') → [2, 1]\nsolve('') → []",
+      "type": "coding",
+      "prompt": "Extract IDs from nonblank JSON lines. Implement solve(r) and justify its cost.",
+      "code": "solve('{\"id\":2}\\n\\n{\"id\":1}') → [2, 1]\nsolve('') → []\nAvailable modules or aliases · json",
+      "answer": [
+        "def solve(r):\n    return [json.loads(x)['id'] for x in r.splitlines() if x.strip()]"
+      ],
+      "points": [
+        "Each line represents one value",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.058.8",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Streaming JSON lines. The goal is to process a large event archive incrementally. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each line contains one independent JSON value. Budget for the possibility that multiline pretty JSON cannot use this framing. Before wider use, place a malformed line between valid events. If the concern persists, quarantine bad records with line numbers and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether one invalid line aborts the remaining import?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "multiline pretty JSON cannot use this framing",
+        "place a malformed line between valid events",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if multiline pretty JSON cannot use this framing. Explain which evidence would change the decision.",
+      "mistake": "Promising that Streaming JSON lines alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.058.9",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Streaming JSON lines",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Streaming JSON lines",
+        "Clean interfaces & algorithms",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Streaming JSON lines",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal scheduler needs deterministic replays as its input format evolves.\n\nYou own the Streaming JSON lines review. A colleague proposes the following change — quarantine bad records with line numbers. Design a falsifiable check of its value, address the constraint that multiline pretty JSON cannot use this framing, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether one invalid line aborts the remaining import. In a controlled comparison, place a malformed line between valid events. Hold the other changes fixed, then quarantine bad records with line numbers and repeat on independent examples. Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts. Compare the benefit against the cost — multiline pretty JSON cannot use this framing. No partial result may be advertised as a complete schedule. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, place a malformed line between valid events. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Streaming JSON lines. What evidence could rule it out?",
+      "why": "Each line contains one independent JSON value. The proposed intervention needs both a direct check and a decision rule. No partial result may be advertised as a complete schedule.",
+      "points": [
+        "place a malformed line between valid events",
+        "Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts.",
+        "Compare the intervention against the unchanged baseline",
+        "No partial result may be advertised as a complete schedule.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, place a malformed line between valid events. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether one invalid line aborts the remaining import.",
+      "mistake": "Ignoring the operational constraint — multiline pretty JSON cannot use this framing.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.059.0",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "choice"
+      ],
+      "objective": "Select a method · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to schedule tasks whose prerequisites must finish first. Which option most directly addresses this requirement?",
+      "answer": [
+        "Topological sorting"
+      ],
+      "hint": "Zero-indegree nodes can be removed successively.",
+      "why": "Zero-indegree nodes can be removed successively. A dependency cycle leaves nodes unscheduled. To check, compare processed count with the graph size.",
+      "options": [
+        "Dependency injection",
+        "LRU caching",
+        "Topological sorting",
+        "Hash table complexity"
+      ]
+    },
+    {
+      "id": "py.v2.059.1",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Topological sorting · Explain the central mechanism from memory.",
+      "answer": [
+        "Zero-indegree nodes can be removed successively."
+      ],
+      "hint": "Start from the goal — schedule tasks whose prerequisites must finish first.",
+      "why": "This helps you schedule tasks whose prerequisites must finish first. A remaining limitation is that incoming counts require extra storage."
+    },
+    {
+      "id": "py.v2.059.2",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Topological sorting to schedule tasks whose prerequisites must finish first. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a dependency cycle leaves nodes unscheduled"
+      ],
+      "hint": "Zero-indegree nodes can be removed successively.",
+      "why": "A dependency cycle leaves nodes unscheduled. To investigate, compare processed count with the graph size. Then reject the schedule and report residual dependencies.",
+      "options": [
+        "many collisions make lookups approach linear time",
+        "a hidden wall-clock read makes tests flaky",
+        "a dependency cycle leaves nodes unscheduled",
+        "a working set larger than the cache causes churn"
+      ]
+    },
+    {
+      "id": "py.v2.059.3",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a dependency cycle leaves nodes unscheduled. Which check would give the most direct evidence?",
+      "answer": [
+        "compare processed count with the graph size"
+      ],
+      "hint": "Focus on the assumption behind Topological sorting.",
+      "why": "Compare processed count with the graph size. This targets the risk that a dependency cycle leaves nodes unscheduled. Zero-indegree nodes can be removed successively.",
+      "options": [
+        "count equality calls with toy colliding keys",
+        "freeze the injected clock at a date boundary",
+        "inspect hits and misses after a representative trace",
+        "compare processed count with the graph size"
+      ]
+    },
+    {
+      "id": "py.v2.059.4",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "written"
+      ],
+      "objective": "Repair and verify · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Topological sorting issue and explain how to verify it.\nA dependency cycle leaves nodes unscheduled.",
+      "answer": [
+        "Reject the schedule and report residual dependencies. Verify the result — compare processed count with the graph size. Zero-indegree nodes can be removed successively."
+      ],
+      "hint": "Zero-indegree nodes can be removed successively.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "reject the schedule and report residual dependencies",
+        "compare processed count with the graph size"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that incoming counts require extra storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.059.5",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A dependency cycle leaves nodes unscheduled.\nB · Duplicates disappear from frequency reports.",
+      "answer": [
+        "reject the schedule and report residual dependencies",
+        "retain counts in a Counter for multiplicity"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Topological sorting — reject the schedule and report residual dependencies, since zero-indegree nodes can be removed successively.\nB · Set intersection — retain counts in a Counter for multiplicity, since hash membership filters shared values.",
+      "options": [
+        "validate minimum arity",
+        "retain counts in a Counter for multiplicity",
+        "start with a zero prefix and document half-open ranges",
+        "reject the schedule and report residual dependencies"
+      ]
+    },
+    {
+      "id": "py.v2.059.6",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to answer many interval-total queries on a static array and to schedule tasks whose prerequisites must finish first. Match Topological sorting and Prefix sums to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Topological sorting can help schedule tasks whose prerequisites must finish first because zero-indegree nodes can be removed successively. Constraint — incoming counts require extra storage. Prefix sums can help answer many interval-total queries on a static array because subtracting two prefixes cancels earlier elements. Constraint — point updates invalidate later prefixes."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "zero-indegree nodes can be removed successively",
+        "subtracting two prefixes cancels earlier elements",
+        "schedule tasks whose prerequisites must finish first",
+        "answer many interval-total queries on a static array",
+        "incoming counts require extra storage",
+        "point updates invalidate later prefixes"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.059.7",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "coding"
+      ],
+      "objective": "Apply the concept · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Empty prerequisites imply immediate readiness.",
+      "hint": "Empty prerequisites imply immediate readiness",
+      "tests": "solve({'a':[],'b':['a']}) → ['a']\nsolve({'a':['b'],'b':['a']}) → []",
+      "type": "coding",
+      "prompt": "Find sorted initially ready tasks from prerequisites. Implement solve(r) and justify its cost.",
+      "code": "solve({'a':[],'b':['a']}) → ['a']\nsolve({'a':['b'],'b':['a']}) → []",
+      "answer": [
+        "def solve(r):\n    return sorted(k for k,v in r.items() if not v)"
+      ],
+      "points": [
+        "Empty prerequisites imply immediate readiness",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.059.8",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Topological sorting. The goal is to schedule tasks whose prerequisites must finish first. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because zero-indegree nodes can be removed successively. Budget for the possibility that incoming counts require extra storage. Before wider use, compare processed count with the graph size. If the concern persists, reject the schedule and report residual dependencies and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a dependency cycle leaves nodes unscheduled?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "incoming counts require extra storage",
+        "compare processed count with the graph size",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if incoming counts require extra storage. Explain which evidence would change the decision.",
+      "mistake": "Promising that Topological sorting alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.059.9",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Topological sorting",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Topological sorting",
+        "Clean interfaces & algorithms",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Topological sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal scheduler needs deterministic replays as its input format evolves.\n\nYou own the Topological sorting review. A colleague proposes the following change — reject the schedule and report residual dependencies. Design a falsifiable check of its value, address the constraint that incoming counts require extra storage, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a dependency cycle leaves nodes unscheduled. In a controlled comparison, compare processed count with the graph size. Hold the other changes fixed, then reject the schedule and report residual dependencies and repeat on independent examples. Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts. Compare the benefit against the cost — incoming counts require extra storage. No partial result may be advertised as a complete schedule. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a dependency cycle leaves nodes unscheduled. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Topological sorting. What evidence could rule it out?",
+      "why": "Zero-indegree nodes can be removed successively. The proposed intervention needs both a direct check and a decision rule. No partial result may be advertised as a complete schedule.",
+      "points": [
+        "compare processed count with the graph size",
+        "Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts.",
+        "Compare the intervention against the unchanged baseline",
+        "No partial result may be advertised as a complete schedule.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a dependency cycle leaves nodes unscheduled. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a dependency cycle leaves nodes unscheduled.",
+      "mistake": "Ignoring the operational constraint — incoming counts require extra storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.060.0",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "choice"
+      ],
+      "objective": "Select a method · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to answer many interval-total queries on a static array. Which option most directly addresses this requirement?",
+      "answer": [
+        "Prefix sums"
+      ],
+      "hint": "Subtracting two prefixes cancels earlier elements.",
+      "why": "Subtracting two prefixes cancels earlier elements. Inclusive and exclusive bounds get mixed. To check, compare a one-element interval with its raw value.",
+      "options": [
+        "Prefix sums",
+        "Streaming JSON lines",
+        "Topological sorting",
+        "Dependency injection"
+      ]
+    },
+    {
+      "id": "py.v2.060.1",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Prefix sums · Explain the central mechanism from memory.",
+      "answer": [
+        "Subtracting two prefixes cancels earlier elements."
+      ],
+      "hint": "Start from the goal — answer many interval-total queries on a static array.",
+      "why": "This helps you answer many interval-total queries on a static array. A remaining limitation is that point updates invalidate later prefixes."
+    },
+    {
+      "id": "py.v2.060.2",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Prefix sums to answer many interval-total queries on a static array. Which failure is most directly associated with that decision?",
+      "answer": [
+        "inclusive and exclusive bounds get mixed"
+      ],
+      "hint": "Subtracting two prefixes cancels earlier elements.",
+      "why": "Inclusive and exclusive bounds get mixed. To investigate, compare a one-element interval with its raw value. Then start with a zero prefix and document half-open ranges.",
+      "options": [
+        "a hidden wall-clock read makes tests flaky",
+        "inclusive and exclusive bounds get mixed",
+        "a dependency cycle leaves nodes unscheduled",
+        "one invalid line aborts the remaining import"
+      ]
+    },
+    {
+      "id": "py.v2.060.3",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — inclusive and exclusive bounds get mixed. Which check would give the most direct evidence?",
+      "answer": [
+        "compare a one-element interval with its raw value"
+      ],
+      "hint": "Focus on the assumption behind Prefix sums.",
+      "why": "Compare a one-element interval with its raw value. This targets the risk that inclusive and exclusive bounds get mixed. Subtracting two prefixes cancels earlier elements.",
+      "options": [
+        "compare a one-element interval with its raw value",
+        "compare processed count with the graph size",
+        "place a malformed line between valid events",
+        "freeze the injected clock at a date boundary"
+      ]
+    },
+    {
+      "id": "py.v2.060.4",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "written"
+      ],
+      "objective": "Repair and verify · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Prefix sums issue and explain how to verify it.\nInclusive and exclusive bounds get mixed.",
+      "answer": [
+        "Start with a zero prefix and document half-open ranges. Verify the result — compare a one-element interval with its raw value. Subtracting two prefixes cancels earlier elements."
+      ],
+      "hint": "Subtracting two prefixes cancels earlier elements.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "start with a zero prefix and document half-open ranges",
+        "compare a one-element interval with its raw value"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that point updates invalidate later prefixes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.060.5",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Inclusive and exclusive bounds get mixed.\nB · An empty row has no head.",
+      "answer": [
+        "start with a zero prefix and document half-open ranges",
+        "validate minimum arity"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Prefix sums — start with a zero prefix and document half-open ranges, since subtracting two prefixes cancels earlier elements.\nB · Sequence unpacking — validate minimum arity, since a starred target gathers leftover values into a list.",
+      "options": [
+        "freeze nested sequences as tuples",
+        "start with a zero prefix and document half-open ranges",
+        "retain counts in a Counter for multiplicity",
+        "validate minimum arity"
+      ]
+    },
+    {
+      "id": "py.v2.060.6",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to answer many interval-total queries on a static array and to find distinct users active in both periods. Match Prefix sums and Set intersection to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Prefix sums can help answer many interval-total queries on a static array because subtracting two prefixes cancels earlier elements. Failure to watch for — inclusive and exclusive bounds get mixed. Set intersection can help find distinct users active in both periods because hash membership filters shared values. Failure to watch for — duplicates disappear from frequency reports."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "subtracting two prefixes cancels earlier elements",
+        "hash membership filters shared values",
+        "answer many interval-total queries on a static array",
+        "find distinct users active in both periods",
+        "inclusive and exclusive bounds get mixed",
+        "duplicates disappear from frequency reports"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.060.7",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "coding"
+      ],
+      "objective": "Apply the concept · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Prefix differences yield interval totals.",
+      "hint": "Prefix differences yield interval totals",
+      "tests": "solve([2,-3,5]) → [0, 2, -1, 4]\nsolve([]) → [0]",
+      "type": "coding",
+      "prompt": "Return cumulative totals including an initial zero. Implement solve(r) and justify its cost.",
+      "code": "solve([2,-3,5]) → [0, 2, -1, 4]\nsolve([]) → [0]\nAvailable modules or aliases · itertools",
+      "answer": [
+        "def solve(r):\n    return list(itertools.accumulate(r,initial=0))"
+      ],
+      "points": [
+        "Prefix differences yield interval totals",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.060.8",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Prefix sums. The goal is to answer many interval-total queries on a static array. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because subtracting two prefixes cancels earlier elements. Budget for the possibility that point updates invalidate later prefixes. Before wider use, compare a one-element interval with its raw value. If the concern persists, start with a zero prefix and document half-open ranges and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether inclusive and exclusive bounds get mixed?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "point updates invalidate later prefixes",
+        "compare a one-element interval with its raw value",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if point updates invalidate later prefixes. Explain which evidence would change the decision.",
+      "mistake": "Promising that Prefix sums alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.060.9",
+      "subject": "py",
+      "topic": "Clean interfaces & algorithms",
+      "subtopic": "Prefix sums",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Prefix sums",
+        "Clean interfaces & algorithms",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Prefix sums",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal scheduler needs deterministic replays as its input format evolves.\n\nYou own the Prefix sums review. A colleague proposes the following change — start with a zero prefix and document half-open ranges. Design a falsifiable check of its value, address the constraint that point updates invalidate later prefixes, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether inclusive and exclusive bounds get mixed. In a controlled comparison, compare a one-element interval with its raw value. Hold the other changes fixed, then start with a zero prefix and document half-open ranges and repeat on independent examples. Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts. Compare the benefit against the cost — point updates invalidate later prefixes. No partial result may be advertised as a complete schedule. Freeze a paired test set for both versions. Include a targeted check (compare a one-element interval with its raw value) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Prefix sums. What evidence could rule it out?",
+      "why": "Subtracting two prefixes cancels earlier elements. The proposed intervention needs both a direct check and a decision rule. No partial result may be advertised as a complete schedule.",
+      "points": [
+        "compare a one-element interval with its raw value",
+        "Replay the same dated fixture twice with an injected clock, then introduce a malformed record and a cyclic dependency. Compare output and failure contracts.",
+        "Compare the intervention against the unchanged baseline",
+        "No partial result may be advertised as a complete schedule.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare a one-element interval with its raw value) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether inclusive and exclusive bounds get mixed.",
+      "mistake": "Ignoring the operational constraint — point updates invalidate later prefixes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "ai",
+  "name": "Artificial Intelligence",
+  "title": "Artificial Intelligence",
+  "lessons": [
+    {
+      "topic": "Intelligent Agents",
+      "questions": [
+        {
+          "id": "ai-1-1",
+          "type": "choice",
+          "prompt": "What does an agent use to observe its environment?",
+          "options": [
+            "Sensors",
+            "Actuators",
+            "Rewards only",
+            "Search depth"
+          ],
+          "answer": [
+            "Sensors"
+          ],
+          "why": "Sensors provide observations. Actuators let an agent affect the environment."
+        },
+        {
+          "id": "ai-1-2",
+          "type": "multi",
+          "prompt": "Which are actions for a robot vacuum?",
+          "options": [
+            "Battery reading",
+            "Turn left",
+            "Dust sensor value",
+            "Move forward"
+          ],
+          "answer": [
+            "Turn left",
+            "Move forward"
+          ],
+          "why": "An action is something the agent does. Battery and dust readings are observations."
+        },
+        {
+          "id": "ai-1-3",
+          "type": "flash",
+          "prompt": "What is an agent’s policy?",
+          "answer": [
+            "A rule for choosing actions."
+          ],
+          "why": "A policy maps observations or states to actions or to probabilities over actions."
+        },
+        {
+          "id": "ai-1-4",
+          "type": "choice",
+          "prompt": "Which example best illustrates reinforcement learning?",
+          "options": [
+            "Sorting files by date",
+            "Copying a table",
+            "Learning to play through trial and reward",
+            "Labeling photos manually"
+          ],
+          "answer": [
+            "Learning to play through trial and reward"
+          ],
+          "why": "Reinforcement learning uses feedback from interactions to learn actions that increase future reward."
+        }
+      ]
+    },
+    {
+      "topic": "Search & Planning",
+      "questions": [
+        {
+          "id": "ai-2-1",
+          "type": "choice",
+          "prompt": "Which search explores a graph one layer at a time?",
+          "options": [
+            "Depth-first",
+            "Breadth-first",
+            "Hill climbing",
+            "Random walk"
+          ],
+          "answer": [
+            "Breadth-first"
+          ],
+          "why": "Breadth-first search visits nodes in order of their distance in edges from the start."
+        },
+        {
+          "id": "ai-2-2",
+          "type": "blank",
+          "prompt": "Which three-letter queue order does breadth-first search use?",
+          "answer": [
+            "FIFO"
+          ],
+          "why": "First in, first out ensures earlier discoveries are expanded first."
+        },
+        {
+          "id": "ai-2-3",
+          "type": "flash",
+          "prompt": "What is a heuristic in pathfinding?",
+          "answer": [
+            "An estimate of the remaining cost to the goal."
+          ],
+          "why": "Straight-line distance is a common estimate for routes measured by travel distance."
+        },
+        {
+          "id": "ai-2-4",
+          "type": "choice",
+          "prompt": "In A*, a node has path cost 5 and heuristic 3. What is its priority value f?",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "8"
+          ],
+          "answer": [
+            "8"
+          ],
+          "why": "A* adds the cost so far to the estimated remaining cost, so f = 5 + 3."
+        }
+      ]
+    },
+    {
+      "topic": "Neural Networks",
+      "questions": [
+        {
+          "id": "ai-3-1",
+          "type": "choice",
+          "prompt": "Why stack nonlinear activations between linear layers?",
+          "options": [
+            "To guarantee zero loss",
+            "To represent nonlinear functions",
+            "To remove every bias",
+            "To store labels"
+          ],
+          "answer": [
+            "To represent nonlinear functions"
+          ],
+          "why": "A sequence of affine transformations alone collapses to one affine transformation."
+        },
+        {
+          "id": "ai-3-2",
+          "type": "multi",
+          "prompt": "Which operations are nonlinear?",
+          "options": [
+            "ReLU",
+            "Adding a fixed vector only",
+            "Multiplication by a fixed matrix",
+            "Sigmoid"
+          ],
+          "answer": [
+            "ReLU",
+            "Sigmoid"
+          ],
+          "why": "ReLU bends at zero and sigmoid has an S-shaped curve. The other operations are affine."
+        },
+        {
+          "id": "ai-3-3",
+          "type": "flash",
+          "prompt": "What does backpropagation compute?",
+          "answer": [
+            "Gradients of the loss with respect to model parameters."
+          ],
+          "why": "It applies the chain rule backward through the network. An optimizer uses those gradients to adjust weights."
+        },
+        {
+          "id": "ai-3-4",
+          "type": "choice",
+          "prompt": "What does a causal attention mask block in an autoregressive decoder?",
+          "options": [
+            "Future tokens",
+            "Earlier tokens",
+            "Every repeated word",
+            "All punctuation"
+          ],
+          "answer": [
+            "Future tokens"
+          ],
+          "why": "Training must not reveal later positions to a token that is used to predict what comes next."
+        }
+      ]
+    }
+  ]
+}

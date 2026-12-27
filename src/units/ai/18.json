@@ -1,0 +1,1678 @@
+{
+  "id": "ai-18",
+  "topic": "Detection & segmentation",
+  "notes": [
+    {
+      "title": "Image classification",
+      "concept": "A pooled representation drives class scores.",
+      "example": "To assign a single scene label to each photograph, watch for this problem — a watermarked source becomes a shortcut. One response is to balance acquisition sources across labels.",
+      "formula": "Softmax logits are 0, ln 2, ln 5. Largest probability?\nCompute 5/(1+2+5) = 0.625. Keep the units in the question."
+    },
+    {
+      "title": "Object detection",
+      "concept": "Each prediction includes box coordinates and class confidence.",
+      "example": "To locate several objects of different classes, watch for this problem — small objects vanish after resizing. One response is to use multiscale features or higher resolution.",
+      "formula": "Two boxes each have area 12 and overlap area 6. Intersection over union?\nCompute 6/(12+12-6) = 0.333333. Round only at the end."
+    },
+    {
+      "title": "Nonmaximum suppression",
+      "concept": "Strong detections suppress highly overlapping alternatives.",
+      "example": "To remove redundant boxes around one object, watch for this problem — adjacent true objects suppress each other. One response is to tune overlap thresholds or decay scores softly.",
+      "formula": "Three boxes in descending score. IoU AB=.7, AC=.2, BC=.6. Suppress above .5 greedily. How many survive?\nCompute 1+int(.2<=.5) = 2. Keep the units in the question."
+    },
+    {
+      "title": "Semantic segmentation",
+      "concept": "Dense logits are compared with a spatial class mask.",
+      "example": "To assign a category to each image pixel, watch for this problem — bilinear interpolation invents class IDs in masks. One response is to use nearest-neighbour resizing for categorical masks.",
+      "formula": "Predicted mask has 30 pixels, true mask 50, overlap 20. Dice score?\nCompute 2*20/(30+50) = 0.5. Keep the units in the question."
+    },
+    {
+      "title": "U-Net",
+      "concept": "Skip features restore high-resolution encoder detail.",
+      "example": "To reconstruct fine outlines from a compressed image representation, watch for this problem — inconsistent crops misalign skip tensors. One response is to pad and crop with an explicit alignment rule.",
+      "formula": "Skip connection concatenates 64 and 48 channels at 32×32. Number of resulting scalar features?\nCompute (64+48)*32*32 = 114688. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.018.0",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "choice"
+      ],
+      "objective": "Select a method · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to assign a single scene label to each photograph. Which option most directly addresses this requirement?",
+      "answer": [
+        "Image classification"
+      ],
+      "hint": "A pooled representation drives class scores.",
+      "why": "A pooled representation drives class scores. A watermarked source becomes a shortcut. To check, compare predictions after masking the watermark.",
+      "options": [
+        "Nonmaximum suppression",
+        "Image classification",
+        "Dilated convolution",
+        "Transfer learning"
+      ]
+    },
+    {
+      "id": "ai.v2.018.1",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Image classification · Explain the central mechanism from memory.",
+      "answer": [
+        "A pooled representation drives class scores."
+      ],
+      "hint": "Start from the goal — assign a single scene label to each photograph.",
+      "why": "This helps you assign a single scene label to each photograph. A remaining limitation is that image labels do not localise objects."
+    },
+    {
+      "id": "ai.v2.018.2",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Image classification to assign a single scene label to each photograph. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a watermarked source becomes a shortcut"
+      ],
+      "hint": "A pooled representation drives class scores.",
+      "why": "A watermarked source becomes a shortcut. To investigate, compare predictions after masking the watermark. Then balance acquisition sources across labels.",
+      "options": [
+        "a watermarked source becomes a shortcut",
+        "repeated identical dilations create grid artefacts",
+        "domain mismatch leaves features insensitive to target patterns",
+        "adjacent true objects suppress each other"
+      ]
+    },
+    {
+      "id": "ai.v2.018.3",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a watermarked source becomes a shortcut. Which check would give the most direct evidence?",
+      "answer": [
+        "compare predictions after masking the watermark"
+      ],
+      "hint": "Focus on the assumption behind Image classification.",
+      "why": "Compare predictions after masking the watermark. This targets the risk that a watermarked source becomes a shortcut. A pooled representation drives class scores.",
+      "options": [
+        "compare a linear probe with training from scratch",
+        "inspect impulse responses for unsampled positions",
+        "inspect recall on crowded scenes",
+        "compare predictions after masking the watermark"
+      ]
+    },
+    {
+      "id": "ai.v2.018.4",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "written"
+      ],
+      "objective": "Repair and verify · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Image classification issue and explain how to verify it.\nA watermarked source becomes a shortcut.",
+      "answer": [
+        "Balance acquisition sources across labels. Verify the result — compare predictions after masking the watermark. A pooled representation drives class scores."
+      ],
+      "hint": "A pooled representation drives class scores.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "balance acquisition sources across labels",
+        "compare predictions after masking the watermark"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that image labels do not localise objects.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.018.5",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A watermarked source becomes a shortcut.\nB · Small objects vanish after resizing.",
+      "answer": [
+        "balance acquisition sources across labels",
+        "use multiscale features or higher resolution"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Image classification — balance acquisition sources across labels, since a pooled representation drives class scores.\nB · Object detection — use multiscale features or higher resolution, since each prediction includes box coordinates and class confidence.",
+      "options": [
+        "use multiscale features or higher resolution",
+        "tune overlap thresholds or decay scores softly",
+        "balance acquisition sources across labels",
+        "use nearest-neighbour resizing for categorical masks"
+      ]
+    },
+    {
+      "id": "ai.v2.018.6",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to assign a single scene label to each photograph and to assign a category to each image pixel. Match Image classification and Semantic segmentation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Image classification can help assign a single scene label to each photograph because a pooled representation drives class scores. Failure to watch for — a watermarked source becomes a shortcut. Semantic segmentation can help assign a category to each image pixel because dense logits are compared with a spatial class mask. Failure to watch for — bilinear interpolation invents class IDs in masks."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a pooled representation drives class scores",
+        "dense logits are compared with a spatial class mask",
+        "assign a single scene label to each photograph",
+        "assign a category to each image pixel",
+        "a watermarked source becomes a shortcut",
+        "bilinear interpolation invents class IDs in masks"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.018.7",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Softmax logits are 0, ln 2, ln 5. Largest probability?",
+      "answer": [
+        "0.625"
+      ],
+      "why": "Compute 5/(1+2+5) = 0.625. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "5/(1+2+5)"
+    },
+    {
+      "id": "ai.v2.018.8",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Image classification. The goal is to assign a single scene label to each photograph. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a pooled representation drives class scores. Budget for the possibility that image labels do not localise objects. Before wider use, compare predictions after masking the watermark. If the concern persists, balance acquisition sources across labels and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a watermarked source becomes a shortcut?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "image labels do not localise objects",
+        "compare predictions after masking the watermark",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if image labels do not localise objects. Explain which evidence would change the decision.",
+      "mistake": "Promising that Image classification alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.018.9",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Image classification",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Image classification",
+        "Detection & segmentation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Image classification",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A robot must distinguish touching objects and localise their boundaries at night.\n\nYou own the Image classification review. A colleague proposes the following change — balance acquisition sources across labels. Design a falsifiable check of its value, address the constraint that image labels do not localise objects, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a watermarked source becomes a shortcut. In a controlled comparison, compare predictions after masking the watermark. Hold the other changes fixed, then balance acquisition sources across labels and repeat on independent examples. Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution. Compare the benefit against the cost — image labels do not localise objects. Specify whether the product needs semantic regions or separate instances. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare predictions after masking the watermark. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Image classification. What evidence could rule it out?",
+      "why": "A pooled representation drives class scores. The proposed intervention needs both a direct check and a decision rule. Specify whether the product needs semantic regions or separate instances.",
+      "points": [
+        "compare predictions after masking the watermark",
+        "Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution.",
+        "Compare the intervention against the unchanged baseline",
+        "Specify whether the product needs semantic regions or separate instances.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare predictions after masking the watermark. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a watermarked source becomes a shortcut.",
+      "mistake": "Ignoring the operational constraint — image labels do not localise objects.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.019.0",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "choice"
+      ],
+      "objective": "Select a method · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to locate several objects of different classes. Which option most directly addresses this requirement?",
+      "answer": [
+        "Object detection"
+      ],
+      "hint": "Each prediction includes box coordinates and class confidence.",
+      "why": "Each prediction includes box coordinates and class confidence. Small objects vanish after resizing. To check, measure average precision by object area.",
+      "options": [
+        "Learning-rate warmup",
+        "Nonmaximum suppression",
+        "Transfer learning",
+        "Object detection"
+      ]
+    },
+    {
+      "id": "ai.v2.019.1",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Object detection · Explain the central mechanism from memory.",
+      "answer": [
+        "Each prediction includes box coordinates and class confidence."
+      ],
+      "hint": "Start from the goal — locate several objects of different classes.",
+      "why": "This helps you locate several objects of different classes. A remaining limitation is that more candidate boxes increase latency."
+    },
+    {
+      "id": "ai.v2.019.2",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Object detection to locate several objects of different classes. Which failure is most directly associated with that decision?",
+      "answer": [
+        "small objects vanish after resizing"
+      ],
+      "hint": "Each prediction includes box coordinates and class confidence.",
+      "why": "Small objects vanish after resizing. To investigate, measure average precision by object area. Then use multiscale features or higher resolution.",
+      "options": [
+        "small objects vanish after resizing",
+        "adjacent true objects suppress each other",
+        "domain mismatch leaves features insensitive to target patterns",
+        "counting microbatches shortens warmup under accumulation"
+      ]
+    },
+    {
+      "id": "ai.v2.019.3",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — small objects vanish after resizing. Which check would give the most direct evidence?",
+      "answer": [
+        "measure average precision by object area"
+      ],
+      "hint": "Focus on the assumption behind Object detection.",
+      "why": "Measure average precision by object area. This targets the risk that small objects vanish after resizing. Each prediction includes box coordinates and class confidence.",
+      "options": [
+        "measure average precision by object area",
+        "inspect recall on crowded scenes",
+        "plot learning rate against optimizer steps",
+        "compare a linear probe with training from scratch"
+      ]
+    },
+    {
+      "id": "ai.v2.019.4",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "written"
+      ],
+      "objective": "Repair and verify · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Object detection issue and explain how to verify it.\nSmall objects vanish after resizing.",
+      "answer": [
+        "Use multiscale features or higher resolution. Verify the result — measure average precision by object area. Each prediction includes box coordinates and class confidence."
+      ],
+      "hint": "Each prediction includes box coordinates and class confidence.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use multiscale features or higher resolution",
+        "measure average precision by object area"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that more candidate boxes increase latency.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.019.5",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Small objects vanish after resizing.\nB · Bilinear interpolation invents class IDs in masks.",
+      "answer": [
+        "use multiscale features or higher resolution",
+        "use nearest-neighbour resizing for categorical masks"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Object detection — use multiscale features or higher resolution, since each prediction includes box coordinates and class confidence.\nB · Semantic segmentation — use nearest-neighbour resizing for categorical masks, since dense logits are compared with a spatial class mask.",
+      "options": [
+        "pad and crop with an explicit alignment rule",
+        "unfreeze upper layers at a lower learning rate",
+        "use nearest-neighbour resizing for categorical masks",
+        "use multiscale features or higher resolution"
+      ]
+    },
+    {
+      "id": "ai.v2.019.6",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to reuse a pretrained encoder with few task labels and to locate several objects of different classes. Match Object detection and Transfer learning to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Object detection can help locate several objects of different classes because each prediction includes box coordinates and class confidence. Diagnostic — measure average precision by object area. Transfer learning can help reuse a pretrained encoder with few task labels because a new head learns from existing representations. Diagnostic — compare a linear probe with training from scratch."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each prediction includes box coordinates and class confidence",
+        "a new head learns from existing representations",
+        "locate several objects of different classes",
+        "reuse a pretrained encoder with few task labels",
+        "measure average precision by object area",
+        "compare a linear probe with training from scratch"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.019.7",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Two boxes each have area 12 and overlap area 6. Intersection over union?",
+      "answer": [
+        "0.3333"
+      ],
+      "why": "Compute 6/(12+12-6) = 0.333333. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "6/(12+12-6)"
+    },
+    {
+      "id": "ai.v2.019.8",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Object detection. The goal is to locate several objects of different classes. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each prediction includes box coordinates and class confidence. Budget for the possibility that more candidate boxes increase latency. Before wider use, measure average precision by object area. If the concern persists, use multiscale features or higher resolution and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether small objects vanish after resizing?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "more candidate boxes increase latency",
+        "measure average precision by object area",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if more candidate boxes increase latency. Explain which evidence would change the decision.",
+      "mistake": "Promising that Object detection alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.019.9",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Object detection",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Object detection",
+        "Detection & segmentation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Object detection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A robot must distinguish touching objects and localise their boundaries at night.\n\nYou own the Object detection review. A colleague proposes the following change — use multiscale features or higher resolution. Design a falsifiable check of its value, address the constraint that more candidate boxes increase latency, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether small objects vanish after resizing. In a controlled comparison, measure average precision by object area. Hold the other changes fixed, then use multiscale features or higher resolution and repeat on independent examples. Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution. Compare the benefit against the cost — more candidate boxes increase latency. Specify whether the product needs semantic regions or separate instances. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — small objects vanish after resizing. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Object detection. What evidence could rule it out?",
+      "why": "Each prediction includes box coordinates and class confidence. The proposed intervention needs both a direct check and a decision rule. Specify whether the product needs semantic regions or separate instances.",
+      "points": [
+        "measure average precision by object area",
+        "Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution.",
+        "Compare the intervention against the unchanged baseline",
+        "Specify whether the product needs semantic regions or separate instances.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — small objects vanish after resizing. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether small objects vanish after resizing.",
+      "mistake": "Ignoring the operational constraint — more candidate boxes increase latency.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.020.0",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "choice"
+      ],
+      "objective": "Select a method · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to remove redundant boxes around one object. Which option most directly addresses this requirement?",
+      "answer": [
+        "Nonmaximum suppression"
+      ],
+      "hint": "Strong detections suppress highly overlapping alternatives.",
+      "why": "Strong detections suppress highly overlapping alternatives. Adjacent true objects suppress each other. To check, inspect recall on crowded scenes.",
+      "options": [
+        "Vanilla RNN",
+        "Image classification",
+        "Nonmaximum suppression",
+        "Dilated convolution"
+      ]
+    },
+    {
+      "id": "ai.v2.020.1",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Nonmaximum suppression · Explain the central mechanism from memory.",
+      "answer": [
+        "Strong detections suppress highly overlapping alternatives."
+      ],
+      "hint": "Start from the goal — remove redundant boxes around one object.",
+      "why": "This helps you remove redundant boxes around one object. A remaining limitation is that less suppression can increase duplicate detections."
+    },
+    {
+      "id": "ai.v2.020.2",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Nonmaximum suppression to remove redundant boxes around one object. Which failure is most directly associated with that decision?",
+      "answer": [
+        "adjacent true objects suppress each other"
+      ],
+      "hint": "Strong detections suppress highly overlapping alternatives.",
+      "why": "Adjacent true objects suppress each other. To investigate, inspect recall on crowded scenes. Then tune overlap thresholds or decay scores softly.",
+      "options": [
+        "repeated identical dilations create grid artefacts",
+        "adjacent true objects suppress each other",
+        "a watermarked source becomes a shortcut",
+        "long Jacobian products shrink distant gradients"
+      ]
+    },
+    {
+      "id": "ai.v2.020.3",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — adjacent true objects suppress each other. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect recall on crowded scenes"
+      ],
+      "hint": "Focus on the assumption behind Nonmaximum suppression.",
+      "why": "Inspect recall on crowded scenes. This targets the risk that adjacent true objects suppress each other. Strong detections suppress highly overlapping alternatives.",
+      "options": [
+        "inspect impulse responses for unsampled positions",
+        "plot gradient norm by time lag",
+        "compare predictions after masking the watermark",
+        "inspect recall on crowded scenes"
+      ]
+    },
+    {
+      "id": "ai.v2.020.4",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "written"
+      ],
+      "objective": "Repair and verify · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Nonmaximum suppression issue and explain how to verify it.\nAdjacent true objects suppress each other.",
+      "answer": [
+        "Tune overlap thresholds or decay scores softly. Verify the result — inspect recall on crowded scenes. Strong detections suppress highly overlapping alternatives."
+      ],
+      "hint": "Strong detections suppress highly overlapping alternatives.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "tune overlap thresholds or decay scores softly",
+        "inspect recall on crowded scenes"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that less suppression can increase duplicate detections.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.020.5",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Adjacent true objects suppress each other.\nB · Inconsistent crops misalign skip tensors.",
+      "answer": [
+        "tune overlap thresholds or decay scores softly",
+        "pad and crop with an explicit alignment rule"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Nonmaximum suppression — tune overlap thresholds or decay scores softly, since strong detections suppress highly overlapping alternatives.\nB · U-Net — pad and crop with an explicit alignment rule, since skip features restore high-resolution encoder detail.",
+      "options": [
+        "tune overlap thresholds or decay scores softly",
+        "introduce gated memory or shorter paths",
+        "pad and crop with an explicit alignment rule",
+        "unfreeze upper layers at a lower learning rate"
+      ]
+    },
+    {
+      "id": "ai.v2.020.6",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to reuse a pretrained encoder with few task labels and to remove redundant boxes around one object. Match Nonmaximum suppression and Transfer learning to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Nonmaximum suppression can help remove redundant boxes around one object because strong detections suppress highly overlapping alternatives. Constraint — less suppression can increase duplicate detections. Transfer learning can help reuse a pretrained encoder with few task labels because a new head learns from existing representations. Constraint — fine-tuning may erase useful features."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "strong detections suppress highly overlapping alternatives",
+        "a new head learns from existing representations",
+        "remove redundant boxes around one object",
+        "reuse a pretrained encoder with few task labels",
+        "less suppression can increase duplicate detections",
+        "fine-tuning may erase useful features"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.020.7",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Three boxes in descending score. IoU AB=.7, AC=.2, BC=.6. Suppress above .5 greedily. How many survive?",
+      "answer": [
+        "2"
+      ],
+      "why": "Compute 1+int(.2<=.5) = 2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1+int(.2<=.5)"
+    },
+    {
+      "id": "ai.v2.020.8",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Nonmaximum suppression. The goal is to remove redundant boxes around one object. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because strong detections suppress highly overlapping alternatives. Budget for the possibility that less suppression can increase duplicate detections. Before wider use, inspect recall on crowded scenes. If the concern persists, tune overlap thresholds or decay scores softly and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether adjacent true objects suppress each other?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "less suppression can increase duplicate detections",
+        "inspect recall on crowded scenes",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if less suppression can increase duplicate detections. Explain which evidence would change the decision.",
+      "mistake": "Promising that Nonmaximum suppression alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.020.9",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Nonmaximum suppression",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Nonmaximum suppression",
+        "Detection & segmentation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Nonmaximum suppression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A robot must distinguish touching objects and localise their boundaries at night.\n\nYou own the Nonmaximum suppression review. A colleague proposes the following change — tune overlap thresholds or decay scores softly. Design a falsifiable check of its value, address the constraint that less suppression can increase duplicate detections, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether adjacent true objects suppress each other. In a controlled comparison, inspect recall on crowded scenes. Hold the other changes fixed, then tune overlap thresholds or decay scores softly and repeat on independent examples. Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution. Compare the benefit against the cost — less suppression can increase duplicate detections. Specify whether the product needs semantic regions or separate instances. Freeze a paired test set for both versions. Include a targeted check (inspect recall on crowded scenes) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Nonmaximum suppression. What evidence could rule it out?",
+      "why": "Strong detections suppress highly overlapping alternatives. The proposed intervention needs both a direct check and a decision rule. Specify whether the product needs semantic regions or separate instances.",
+      "points": [
+        "inspect recall on crowded scenes",
+        "Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution.",
+        "Compare the intervention against the unchanged baseline",
+        "Specify whether the product needs semantic regions or separate instances.",
+        "Freeze a paired test set for both versions. Include a targeted check (inspect recall on crowded scenes) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether adjacent true objects suppress each other.",
+      "mistake": "Ignoring the operational constraint — less suppression can increase duplicate detections.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.021.0",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "choice"
+      ],
+      "objective": "Select a method · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to assign a category to each image pixel. Which option most directly addresses this requirement?",
+      "answer": [
+        "Semantic segmentation"
+      ],
+      "hint": "Dense logits are compared with a spatial class mask.",
+      "why": "Dense logits are compared with a spatial class mask. Bilinear interpolation invents class IDs in masks. To check, inspect mask values after resizing.",
+      "options": [
+        "U-Net",
+        "Semantic segmentation",
+        "Vanilla RNN",
+        "Nonmaximum suppression"
+      ]
+    },
+    {
+      "id": "ai.v2.021.1",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Semantic segmentation · Explain the central mechanism from memory.",
+      "answer": [
+        "Dense logits are compared with a spatial class mask."
+      ],
+      "hint": "Start from the goal — assign a category to each image pixel.",
+      "why": "This helps you assign a category to each image pixel. A remaining limitation is that coarse boundaries can become jagged."
+    },
+    {
+      "id": "ai.v2.021.2",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Semantic segmentation to assign a category to each image pixel. Which failure is most directly associated with that decision?",
+      "answer": [
+        "bilinear interpolation invents class IDs in masks"
+      ],
+      "hint": "Dense logits are compared with a spatial class mask.",
+      "why": "Bilinear interpolation invents class IDs in masks. To investigate, inspect mask values after resizing. Then use nearest-neighbour resizing for categorical masks.",
+      "options": [
+        "bilinear interpolation invents class IDs in masks",
+        "adjacent true objects suppress each other",
+        "long Jacobian products shrink distant gradients",
+        "inconsistent crops misalign skip tensors"
+      ]
+    },
+    {
+      "id": "ai.v2.021.3",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — bilinear interpolation invents class IDs in masks. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect mask values after resizing"
+      ],
+      "hint": "Focus on the assumption behind Semantic segmentation.",
+      "why": "Inspect mask values after resizing. This targets the risk that bilinear interpolation invents class IDs in masks. Dense logits are compared with a spatial class mask.",
+      "options": [
+        "inspect recall on crowded scenes",
+        "trace spatial sizes on odd image dimensions",
+        "plot gradient norm by time lag",
+        "inspect mask values after resizing"
+      ]
+    },
+    {
+      "id": "ai.v2.021.4",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "written"
+      ],
+      "objective": "Repair and verify · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Semantic segmentation issue and explain how to verify it.\nBilinear interpolation invents class IDs in masks.",
+      "answer": [
+        "Use nearest-neighbour resizing for categorical masks. Verify the result — inspect mask values after resizing. Dense logits are compared with a spatial class mask."
+      ],
+      "hint": "Dense logits are compared with a spatial class mask.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use nearest-neighbour resizing for categorical masks",
+        "inspect mask values after resizing"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that coarse boundaries can become jagged.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.021.5",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Bilinear interpolation invents class IDs in masks.\nB · Domain mismatch leaves features insensitive to target patterns.",
+      "answer": [
+        "use nearest-neighbour resizing for categorical masks",
+        "unfreeze upper layers at a lower learning rate"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Semantic segmentation — use nearest-neighbour resizing for categorical masks, since dense logits are compared with a spatial class mask.\nB · Transfer learning — unfreeze upper layers at a lower learning rate, since a new head learns from existing representations.",
+      "options": [
+        "unfreeze upper layers at a lower learning rate",
+        "validate forget-gate bias and sequence length",
+        "mask updates or pack variable-length sequences",
+        "use nearest-neighbour resizing for categorical masks"
+      ]
+    },
+    {
+      "id": "ai.v2.021.6",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to assign a category to each image pixel and to retain useful information across long sequences. Match Semantic segmentation and LSTM to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Semantic segmentation can help assign a category to each image pixel because dense logits are compared with a spatial class mask. Failure to watch for — bilinear interpolation invents class IDs in masks. LSTM can help retain useful information across long sequences because a gated cell combines retained state and candidate content. Failure to watch for — forget gates near zero erase long-range evidence."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "dense logits are compared with a spatial class mask",
+        "a gated cell combines retained state and candidate content",
+        "assign a category to each image pixel",
+        "retain useful information across long sequences",
+        "bilinear interpolation invents class IDs in masks",
+        "forget gates near zero erase long-range evidence"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.021.7",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Predicted mask has 30 pixels, true mask 50, overlap 20. Dice score?",
+      "answer": [
+        "0.5"
+      ],
+      "why": "Compute 2*20/(30+50) = 0.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2*20/(30+50)"
+    },
+    {
+      "id": "ai.v2.021.8",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Semantic segmentation. The goal is to assign a category to each image pixel. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because dense logits are compared with a spatial class mask. Budget for the possibility that coarse boundaries can become jagged. Before wider use, inspect mask values after resizing. If the concern persists, use nearest-neighbour resizing for categorical masks and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether bilinear interpolation invents class IDs in masks?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "coarse boundaries can become jagged",
+        "inspect mask values after resizing",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if coarse boundaries can become jagged. Explain which evidence would change the decision.",
+      "mistake": "Promising that Semantic segmentation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.021.9",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "Semantic segmentation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Semantic segmentation",
+        "Detection & segmentation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Semantic segmentation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A robot must distinguish touching objects and localise their boundaries at night.\n\nYou own the Semantic segmentation review. A colleague proposes the following change — use nearest-neighbour resizing for categorical masks. Design a falsifiable check of its value, address the constraint that coarse boundaries can become jagged, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether bilinear interpolation invents class IDs in masks. In a controlled comparison, inspect mask values after resizing. Hold the other changes fixed, then use nearest-neighbour resizing for categorical masks and repeat on independent examples. Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution. Compare the benefit against the cost — coarse boundaries can become jagged. Specify whether the product needs semantic regions or separate instances. Reserve an independent set outside development. Vary the conditions surrounding this risk — bilinear interpolation invents class IDs in masks. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Semantic segmentation. What evidence could rule it out?",
+      "why": "Dense logits are compared with a spatial class mask. The proposed intervention needs both a direct check and a decision rule. Specify whether the product needs semantic regions or separate instances.",
+      "points": [
+        "inspect mask values after resizing",
+        "Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution.",
+        "Compare the intervention against the unchanged baseline",
+        "Specify whether the product needs semantic regions or separate instances.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — bilinear interpolation invents class IDs in masks. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether bilinear interpolation invents class IDs in masks.",
+      "mistake": "Ignoring the operational constraint — coarse boundaries can become jagged.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.022.0",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "choice"
+      ],
+      "objective": "Select a method · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to reconstruct fine outlines from a compressed image representation. Which option most directly addresses this requirement?",
+      "answer": [
+        "U-Net"
+      ],
+      "hint": "Skip features restore high-resolution encoder detail.",
+      "why": "Skip features restore high-resolution encoder detail. Inconsistent crops misalign skip tensors. To check, trace spatial sizes on odd image dimensions.",
+      "options": [
+        "LSTM",
+        "U-Net",
+        "Object detection",
+        "Image classification"
+      ]
+    },
+    {
+      "id": "ai.v2.022.1",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "U-Net · Explain the central mechanism from memory.",
+      "answer": [
+        "Skip features restore high-resolution encoder detail."
+      ],
+      "hint": "Start from the goal — reconstruct fine outlines from a compressed image representation.",
+      "why": "This helps you reconstruct fine outlines from a compressed image representation. A remaining limitation is that stored high-resolution activations increase memory."
+    },
+    {
+      "id": "ai.v2.022.2",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses U-Net to reconstruct fine outlines from a compressed image representation. Which failure is most directly associated with that decision?",
+      "answer": [
+        "inconsistent crops misalign skip tensors"
+      ],
+      "hint": "Skip features restore high-resolution encoder detail.",
+      "why": "Inconsistent crops misalign skip tensors. To investigate, trace spatial sizes on odd image dimensions. Then pad and crop with an explicit alignment rule.",
+      "options": [
+        "forget gates near zero erase long-range evidence",
+        "small objects vanish after resizing",
+        "inconsistent crops misalign skip tensors",
+        "a watermarked source becomes a shortcut"
+      ]
+    },
+    {
+      "id": "ai.v2.022.3",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — inconsistent crops misalign skip tensors. Which check would give the most direct evidence?",
+      "answer": [
+        "trace spatial sizes on odd image dimensions"
+      ],
+      "hint": "Focus on the assumption behind U-Net.",
+      "why": "Trace spatial sizes on odd image dimensions. This targets the risk that inconsistent crops misalign skip tensors. Skip features restore high-resolution encoder detail.",
+      "options": [
+        "inspect gate values on delayed-copy sequences",
+        "measure average precision by object area",
+        "compare predictions after masking the watermark",
+        "trace spatial sizes on odd image dimensions"
+      ]
+    },
+    {
+      "id": "ai.v2.022.4",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "written"
+      ],
+      "objective": "Repair and verify · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this U-Net issue and explain how to verify it.\nInconsistent crops misalign skip tensors.",
+      "answer": [
+        "Pad and crop with an explicit alignment rule. Verify the result — trace spatial sizes on odd image dimensions. Skip features restore high-resolution encoder detail."
+      ],
+      "hint": "Skip features restore high-resolution encoder detail.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "pad and crop with an explicit alignment rule",
+        "trace spatial sizes on odd image dimensions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that stored high-resolution activations increase memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.022.5",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Inconsistent crops misalign skip tensors.\nB · Forget gates near zero erase long-range evidence.",
+      "answer": [
+        "pad and crop with an explicit alignment rule",
+        "validate forget-gate bias and sequence length"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · U-Net — pad and crop with an explicit alignment rule, since skip features restore high-resolution encoder detail.\nB · LSTM — validate forget-gate bias and sequence length, since a gated cell combines retained state and candidate content.",
+      "options": [
+        "pad and crop with an explicit alignment rule",
+        "unfreeze upper layers at a lower learning rate",
+        "validate forget-gate bias and sequence length",
+        "scale before normalising along key positions"
+      ]
+    },
+    {
+      "id": "ai.v2.022.6",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to reuse a pretrained encoder with few task labels and to reconstruct fine outlines from a compressed image representation. Match U-Net and Transfer learning to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "U-Net can help reconstruct fine outlines from a compressed image representation because skip features restore high-resolution encoder detail. Diagnostic — trace spatial sizes on odd image dimensions. Transfer learning can help reuse a pretrained encoder with few task labels because a new head learns from existing representations. Diagnostic — compare a linear probe with training from scratch."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "skip features restore high-resolution encoder detail",
+        "a new head learns from existing representations",
+        "reconstruct fine outlines from a compressed image representation",
+        "reuse a pretrained encoder with few task labels",
+        "trace spatial sizes on odd image dimensions",
+        "compare a linear probe with training from scratch"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.022.7",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "calc"
+      ],
+      "objective": "Apply the concept · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Skip connection concatenates 64 and 48 channels at 32×32. Number of resulting scalar features?",
+      "answer": [
+        "114688"
+      ],
+      "why": "Compute (64+48)*32*32 = 114688. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(64+48)*32*32"
+    },
+    {
+      "id": "ai.v2.022.8",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering U-Net. The goal is to reconstruct fine outlines from a compressed image representation. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because skip features restore high-resolution encoder detail. Budget for the possibility that stored high-resolution activations increase memory. Before wider use, trace spatial sizes on odd image dimensions. If the concern persists, pad and crop with an explicit alignment rule and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether inconsistent crops misalign skip tensors?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "stored high-resolution activations increase memory",
+        "trace spatial sizes on odd image dimensions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if stored high-resolution activations increase memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that U-Net alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.022.9",
+      "subject": "ai",
+      "topic": "Detection & segmentation",
+      "subtopic": "U-Net",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "U-Net",
+        "Detection & segmentation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · U-Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A robot must distinguish touching objects and localise their boundaries at night.\n\nYou own the U-Net review. A colleague proposes the following change — pad and crop with an explicit alignment rule. Design a falsifiable check of its value, address the constraint that stored high-resolution activations increase memory, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether inconsistent crops misalign skip tensors. In a controlled comparison, trace spatial sizes on odd image dimensions. Hold the other changes fixed, then pad and crop with an explicit alignment rule and repeat on independent examples. Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution. Compare the benefit against the cost — stored high-resolution activations increase memory. Specify whether the product needs semantic regions or separate instances. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace spatial sizes on odd image dimensions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about U-Net. What evidence could rule it out?",
+      "why": "Skip features restore high-resolution encoder detail. The proposed intervention needs both a direct check and a decision rule. Specify whether the product needs semantic regions or separate instances.",
+      "points": [
+        "trace spatial sizes on odd image dimensions",
+        "Score crowded and isolated objects separately. Compare detection recall, mask overlap and boundary error under an identical input resolution.",
+        "Compare the intervention against the unchanged baseline",
+        "Specify whether the product needs semantic regions or separate instances.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace spatial sizes on odd image dimensions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether inconsistent crops misalign skip tensors.",
+      "mistake": "Ignoring the operational constraint — stored high-resolution activations increase memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

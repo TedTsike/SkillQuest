@@ -1,0 +1,483 @@
+{
+  "topic": "HSK 3 · Reading & dialogue",
+  "id": "zh.v2.3.10",
+  "questions": [
+    {
+      "id": "zh.v2.3.read0",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "你把词典还给谁了？还给同学了。",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你把词典还给谁了？还给同学了。",
+      "english": "Who did you return the dictionary to? A classmate.",
+      "pinyin": "nǐ bǎ cí diǎn huán gěi shuí le ？ huán gěi tóng xué le 。",
+      "pronunciation": "你把词典还给谁了？还给同学了。",
+      "audio": "m0835",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": {
+        "title": "汉典 · 还",
+        "url": "https://zdic.net/hans/还"
+      },
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 你把词典还给谁了？还给同学了。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "还给 is read huán gěi when returning an object. 谁 asks for the recipient.\n你把词典还给谁了？还给同学了。 · nǐ bǎ cí diǎn huán gěi shuí le ？ huán gěi tóng xué le 。 · Who did you return the dictionary to? A classmate.",
+      "type": "reading",
+      "prompt": "甲：你把词典还给谁了？乙：___",
+      "options": [
+        "去图书馆。",
+        "明年再去。",
+        "还给同学了。"
+      ],
+      "answer": [
+        "还给同学了。"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read1",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "我想请两天假，因为我感冒了。",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我想请两天假，因为我感冒了。",
+      "english": "I want two days off because I have a cold.",
+      "pinyin": "wǒ xiǎng qǐng liǎng tiān jià ， yīn wèi wǒ gǎn mào le 。",
+      "pronunciation": "我想请两天假，因为我感冒了。",
+      "audio": "m0836",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": {
+        "title": "汉典 · 假",
+        "url": "https://zdic.net/hans/假"
+      },
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 我想请两天假，因为我感冒了。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "The second clause gives the reason for the first.\n我想请两天假，因为我感冒了。 · wǒ xiǎng qǐng liǎng tiān jià ， yīn wèi wǒ gǎn mào le 。 · I want two days off because I have a cold.",
+      "type": "reading",
+      "prompt": "我想请两天假，___我感冒了。",
+      "options": [
+        "虽然",
+        "因为",
+        "但是"
+      ],
+      "answer": [
+        "因为"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read2",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "只有认真复习，才能考好。",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "只有认真复习，才能考好。",
+      "english": "Only by revising carefully can you do well on the exam.",
+      "pinyin": "zhǐ yǒu rèn zhēn fù xí ， cái néng kǎo hǎo 。",
+      "pronunciation": "只有认真复习，才能考好。",
+      "audio": "m0837",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 只有认真复习，才能考好。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "只有 introduces a necessary condition. 才 links it to the result.\n只有认真复习，才能考好。 · zhǐ yǒu rèn zhēn fù xí ， cái néng kǎo hǎo 。 · Only by revising carefully can you do well on the exam.",
+      "type": "reading",
+      "prompt": "只有认真复习，___能考好。",
+      "options": [
+        "才",
+        "比",
+        "又"
+      ],
+      "answer": [
+        "才"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read3",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "你会用筷子吗？会，请给我一双。",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你会用筷子吗？会，请给我一双。",
+      "english": "Can you use chopsticks? Yes, please give me a pair.",
+      "pinyin": "nǐ huì yòng kuài zi ma ？ huì ， qǐng gěi wǒ yì shuāng 。",
+      "pronunciation": "你会用筷子吗？会，请给我一双。",
+      "audio": "m0838",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 你会用筷子吗？会，请给我一双。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "双 counts a matched pair. The noun can be dropped in the reply.\n你会用筷子吗？会，请给我一双。 · nǐ huì yòng kuài zi ma ？ huì ， qǐng gěi wǒ yì shuāng 。 · Can you use chopsticks? Yes, please give me a pair.",
+      "type": "reading",
+      "prompt": "甲：你会用筷子吗？乙：会，请给我一___。",
+      "options": [
+        "张",
+        "辆",
+        "双"
+      ],
+      "answer": [
+        "双"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read4",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "他一边听音乐，一边打扫房间。",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "他一边听音乐，一边打扫房间。",
+      "english": "He listens to music while cleaning the room.",
+      "pinyin": "tā yì biān tīng yīn yuè ， yì biān dǎ sǎo fáng jiān 。",
+      "pronunciation": "他一边听音乐，一边打扫房间。",
+      "audio": "m0839",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 他一边听音乐，一边打扫房间。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "Two 一边 phrases present actions happening together.\n他一边听音乐，一边打扫房间。 · tā yì biān tīng yīn yuè ， yì biān dǎ sǎo fáng jiān 。 · He listens to music while cleaning the room.",
+      "type": "reading",
+      "prompt": "他一边听音乐，___打扫房间。",
+      "options": [
+        "刚才",
+        "以前",
+        "一边"
+      ],
+      "answer": [
+        "一边"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read5",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "除了数学，他还喜欢历史。他喜欢什么？",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "除了数学，他还喜欢历史。他喜欢什么？",
+      "english": "Besides maths, he likes history. What does he like?",
+      "pinyin": "chú le shù xué ， tā hái xǐ huan lì shǐ 。 tā xǐ huan shén me ？",
+      "pronunciation": "除了数学，他还喜欢历史。他喜欢什么？",
+      "audio": "m0840",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 除了数学，他还喜欢历史。他喜欢什么？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "除了 with 还 includes the first item and adds another.\n除了数学，他还喜欢历史。他喜欢什么？ · chú le shù xué ， tā hái xǐ huan lì shǐ 。 tā xǐ huan shén me ？ · Besides maths, he likes history. What does he like?",
+      "type": "reading",
+      "prompt": "除了数学，他还喜欢历史。他喜欢什么？",
+      "options": [
+        "数学和历史",
+        "只喜欢数学",
+        "只喜欢历史"
+      ],
+      "answer": [
+        "数学和历史"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read6",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "以前我每天骑车去学校要二十分钟。现在坐地铁只要十二分钟。每天去学校少用几分钟？",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "以前我每天骑车去学校要二十分钟。现在坐地铁只要十二分钟。每天去学校少用几分钟？",
+      "english": "Cycling to school used to take twenty minutes. Now the subway takes twelve. How many minutes do I save each way?",
+      "pinyin": "yǐ qián wǒ měi tiān qí chē qù xué xiào yào èr shí fēn zhōng 。 xiàn zài zuò dì tiě zhǐ yào shí èr fēn zhōng 。 měi tiān qù xué xiào shǎo yòng jǐ fēn zhōng ？",
+      "pronunciation": "以前我每天骑车去学校要二十分钟。现在坐地铁只要十二分钟。每天去学校少用几分钟？",
+      "audio": "m0841",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 以前我每天骑车去学校要二十分钟。现在坐地铁只要十二分钟。每天去学校少用几分钟？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "少用 asks for the difference, so subtract twelve from twenty.\n以前我每天骑车去学校要二十分钟。现在坐地铁只要十二分钟。每天去学校少用几分钟？ · yǐ qián wǒ měi tiān qí chē qù xué xiào yào èr shí fēn zhōng 。 xiàn zài zuò dì tiě zhǐ yào shí èr fēn zhōng 。 měi tiān qù xué xiào shǎo yòng jǐ fēn zhōng ？ · Cycling to school used to take twenty minutes. Now the subway takes twelve. How many minutes do I save each way?",
+      "type": "reading",
+      "prompt": "以前我每天骑车去学校要二十分钟。现在坐地铁只要十二分钟。每天去学校少用几分钟？",
+      "options": [
+        "三十二分钟",
+        "八分钟",
+        "十二分钟"
+      ],
+      "answer": [
+        "八分钟"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read7",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "小陈先把作业交给老师，然后去食堂吃饭。他吃饭前做了什么？",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "小陈先把作业交给老师，然后去食堂吃饭。他吃饭前做了什么？",
+      "english": "Chen submitted his homework and then went to the canteen. What did he do before eating?",
+      "pinyin": "xiǎo chén xiān bǎ zuò yè jiāo gěi lǎo shī ， rán hòu qù shí táng chī fàn 。 tā chī fàn qián zuò le shén me ？",
+      "pronunciation": "小陈先把作业交给老师，然后去食堂吃饭。他吃饭前做了什么？",
+      "audio": "m0842",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 小陈先把作业交给老师，然后去食堂吃饭。他吃饭前做了什么？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "先 and 然后 establish order. 前 points back to the first event.\n小陈先把作业交给老师，然后去食堂吃饭。他吃饭前做了什么？ · xiǎo chén xiān bǎ zuò yè jiāo gěi lǎo shī ， rán hòu qù shí táng chī fàn 。 tā chī fàn qián zuò le shén me ？ · Chen submitted his homework and then went to the canteen. What did he do before eating?",
+      "type": "reading",
+      "prompt": "小陈先把作业交给老师，然后去食堂吃饭。他吃饭前做了什么？",
+      "options": [
+        "交作业",
+        "买菜",
+        "打球"
+      ],
+      "answer": [
+        "交作业"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read8",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "你怎么没带照相机？我忘了。",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你怎么没带照相机？我忘了。",
+      "english": "Why didn't you bring a camera? I forgot.",
+      "pinyin": "nǐ zěn me méi dài zhào xiàng jī ？ wǒ wàng le 。",
+      "pronunciation": "你怎么没带照相机？我忘了。",
+      "audio": "m0843",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 你怎么没带照相机？我忘了。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "怎么 with a negative statement can ask for an explanation.\n你怎么没带照相机？我忘了。 · nǐ zěn me méi dài zhào xiàng jī ？ wǒ wàng le 。 · Why didn't you bring a camera? I forgot.",
+      "type": "reading",
+      "prompt": "甲：你怎么没带照相机？乙：___",
+      "options": [
+        "车很快。",
+        "他比我高。",
+        "我忘了。"
+      ],
+      "answer": [
+        "我忘了。"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read9",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "我想买一张去北京的火车票。",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我想买一张去北京的火车票。",
+      "english": "I want to buy a train ticket to Beijing.",
+      "pinyin": "wǒ xiǎng mǎi yì zhāng qù běi jīng de huǒ chē piào 。",
+      "pronunciation": "我想买一张去北京的火车票。",
+      "audio": "m0844",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 我想买一张去北京的火车票。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "张 counts the ticket. 辆 would count a vehicle.\n我想买一张去北京的火车票。 · wǒ xiǎng mǎi yì zhāng qù běi jīng de huǒ chē piào 。 · I want to buy a train ticket to Beijing.",
+      "type": "reading",
+      "prompt": "我想买___去北京的火车票。",
+      "options": [
+        "一辆",
+        "一张",
+        "一本"
+      ],
+      "answer": [
+        "一张"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read10",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "如果明天不下雨，我们就去爬山。",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "如果明天不下雨，我们就去爬山。",
+      "english": "If it doesn't rain tomorrow, we will go hiking.",
+      "pinyin": "rú guǒ míng tiān bú xià yǔ ， wǒ men jiù qù pá shān 。",
+      "pronunciation": "如果明天不下雨，我们就去爬山。",
+      "audio": "m0845",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 如果明天不下雨，我们就去爬山。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "如果 introduces a condition, and 就 introduces its consequence.\n如果明天不下雨，我们就去爬山。 · rú guǒ míng tiān bú xià yǔ ， wǒ men jiù qù pá shān 。 · If it doesn't rain tomorrow, we will go hiking.",
+      "type": "reading",
+      "prompt": "如果明天不下雨，我们___去爬山。",
+      "options": [
+        "被",
+        "就",
+        "比"
+      ],
+      "answer": [
+        "就"
+      ]
+    },
+    {
+      "id": "zh.v2.3.read11",
+      "subject": "zh",
+      "topic": "HSK 3 · Reading & dialogue",
+      "subtopic": "图书馆以前晚上八点关门，现在早一个小时关门。现在几点关门？",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "图书馆以前晚上八点关门，现在早一个小时关门。现在几点关门？",
+      "english": "The library used to close at 8 pm and now closes an hour earlier. What time does it close now?",
+      "pinyin": "tú shū guǎn yǐ qián wǎn shàng bā diǎn guān mén ， xiàn zài zǎo yí gè xiǎo shí guān mén 。 xiàn zài jǐ diǎn guān mén ？",
+      "pronunciation": "图书馆以前晚上八点关门，现在早一个小时关门。现在几点关门？",
+      "audio": "m0846",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 3",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Reading & dialogue · 图书馆以前晚上八点关门，现在早一个小时关门。现在几点关门？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "早一个小时 means to subtract an hour, not add one.\n图书馆以前晚上八点关门，现在早一个小时关门。现在几点关门？ · tú shū guǎn yǐ qián wǎn shàng bā diǎn guān mén ， xiàn zài zǎo yí gè xiǎo shí guān mén 。 xiàn zài jǐ diǎn guān mén ？ · The library used to close at 8 pm and now closes an hour earlier. What time does it close now?",
+      "type": "reading",
+      "prompt": "图书馆以前晚上八点关门，现在早一个小时关门。现在几点关门？",
+      "options": [
+        "晚上八点",
+        "晚上九点",
+        "晚上七点"
+      ],
+      "answer": [
+        "晚上七点"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Reading & dialogue",
+      "concept": "Find the question word first. 谁 calls for a person, 哪儿 for a place and 什么时候 for a time.",
+      "example": "他的中文水平很高 · tā de zhōng wén shuǐ píng hěn gāo · His Chinese proficiency is very high."
+    },
+    {
+      "title": "你把词典还给谁了？还给同学了。",
+      "concept": "nǐ bǎ cí diǎn huán gěi shuí le ？ huán gěi tóng xué le 。",
+      "example": "Who did you return the dictionary to? A classmate."
+    },
+    {
+      "title": "我想请两天假，因为我感冒了。",
+      "concept": "wǒ xiǎng qǐng liǎng tiān jià ， yīn wèi wǒ gǎn mào le 。",
+      "example": "I want two days off because I have a cold."
+    },
+    {
+      "title": "只有认真复习，才能考好。",
+      "concept": "zhǐ yǒu rèn zhēn fù xí ， cái néng kǎo hǎo 。",
+      "example": "Only by revising carefully can you do well on the exam."
+    },
+    {
+      "title": "你会用筷子吗？会，请给我一双。",
+      "concept": "nǐ huì yòng kuài zi ma ？ huì ， qǐng gěi wǒ yì shuāng 。",
+      "example": "Can you use chopsticks? Yes, please give me a pair."
+    }
+  ]
+}

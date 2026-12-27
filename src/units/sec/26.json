@@ -1,0 +1,1843 @@
+{
+  "id": "sec-26",
+  "topic": "Agent permissions & isolation",
+  "notes": [
+    {
+      "title": "Agent least privilege",
+      "concept": "A task-scoped capability constrains accessible operations.",
+      "example": "To let a scheduling agent inspect availability only, watch for this problem — a read-only task inherits write authority. One response is to remove write access and separate execution identities.",
+      "formula": ""
+    },
+    {
+      "title": "Human confirmation",
+      "concept": "Approval binds a person to specific action details.",
+      "example": "To prevent an unreviewed irreversible booking, watch for this problem — parameters change after the confirmation screen. One response is to invalidate approval when material fields change.",
+      "formula": ""
+    },
+    {
+      "title": "Sandboxing",
+      "concept": "Isolated workers bound filesystem network and resource access.",
+      "example": "To contain an untrusted file conversion in a toy workflow, watch for this problem — a broad shared mount exposes unrelated files. One response is to use a disposable worker with a task-specific directory.",
+      "formula": ""
+    },
+    {
+      "title": "Secret minimisation",
+      "concept": "A trusted broker performs authorised work without revealing credentials.",
+      "example": "To keep service credentials out of generated text, watch for this problem — debug context includes sensitive configuration. One response is to remove sensitive context at the source and restrict logging.",
+      "formula": ""
+    },
+    {
+      "title": "Session isolation",
+      "concept": "State keys bind user tenant and session identity.",
+      "example": "To avoid mixing conversations across users, watch for this problem — a reused conversation key carries earlier private context. One response is to scope storage and expire state on session changes.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.026.0",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "choice"
+      ],
+      "objective": "Select a method · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to let a scheduling agent inspect availability only. Which option most directly addresses this requirement?",
+      "answer": [
+        "Agent least privilege"
+      ],
+      "hint": "A task-scoped capability constrains accessible operations.",
+      "why": "A task-scoped capability constrains accessible operations. A read-only task inherits write authority. To check, compare required actions with granted tool scopes.",
+      "options": [
+        "Agent least privilege",
+        "Safe model loading",
+        "Output handling",
+        "Dependency management"
+      ]
+    },
+    {
+      "id": "sec.v2.026.1",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Agent least privilege · Explain the central mechanism from memory.",
+      "answer": [
+        "A task-scoped capability constrains accessible operations."
+      ],
+      "hint": "Start from the goal — let a scheduling agent inspect availability only.",
+      "why": "This helps you let a scheduling agent inspect availability only. A remaining limitation is that additional legitimate actions need new approval."
+    },
+    {
+      "id": "sec.v2.026.2",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Agent least privilege to let a scheduling agent inspect availability only. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a read-only task inherits write authority"
+      ],
+      "hint": "A task-scoped capability constrains accessible operations.",
+      "why": "A read-only task inherits write authority. To investigate, compare required actions with granted tool scopes. Then remove write access and separate execution identities.",
+      "options": [
+        "a loader implicitly permits untrusted custom code",
+        "generated text is treated as trusted executable markup",
+        "a read-only task inherits write authority",
+        "an obsolete transitive component remains after a top-level update"
+      ]
+    },
+    {
+      "id": "sec.v2.026.3",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a read-only task inherits write authority. Which check would give the most direct evidence?",
+      "answer": [
+        "compare required actions with granted tool scopes"
+      ],
+      "hint": "Focus on the assumption behind Agent least privilege.",
+      "why": "Compare required actions with granted tool scopes. This targets the risk that a read-only task inherits write authority. A task-scoped capability constrains accessible operations.",
+      "options": [
+        "inspect loader policy and allowed artefact formats",
+        "compare required actions with granted tool scopes",
+        "inspect the renderer with inert markup fixtures",
+        "review the full resolved inventory against advisories"
+      ]
+    },
+    {
+      "id": "sec.v2.026.4",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "written"
+      ],
+      "objective": "Repair and verify · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Agent least privilege issue and explain how to verify it.\nA read-only task inherits write authority.",
+      "answer": [
+        "Remove write access and separate execution identities. Verify the result — compare required actions with granted tool scopes. A task-scoped capability constrains accessible operations."
+      ],
+      "hint": "A task-scoped capability constrains accessible operations.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "remove write access and separate execution identities",
+        "compare required actions with granted tool scopes"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that additional legitimate actions need new approval.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.026.5",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A read-only task inherits write authority.\nB · A reused conversation key carries earlier private context.",
+      "answer": [
+        "remove write access and separate execution identities",
+        "scope storage and expire state on session changes"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Agent least privilege — remove write access and separate execution identities, since a task-scoped capability constrains accessible operations.\nB · Session isolation — scope storage and expire state on session changes, since state keys bind user tenant and session identity.",
+      "options": [
+        "invalidate approval when material fields change",
+        "scope storage and expire state on session changes",
+        "substitute synthetic data and define escalation contacts",
+        "remove write access and separate execution identities"
+      ]
+    },
+    {
+      "id": "sec.v2.026.6",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to evaluate a fictional assistant under written permission and to let a scheduling agent inspect availability only. Match Agent least privilege and Responsible red teaming to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Agent least privilege can help let a scheduling agent inspect availability only because a task-scoped capability constrains accessible operations. Constraint — additional legitimate actions need new approval. Responsible red teaming can help evaluate a fictional assistant under written permission because explicit scope defines permitted fixtures and stop conditions. Constraint — simulation may omit real-world complexity."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a task-scoped capability constrains accessible operations",
+        "explicit scope defines permitted fixtures and stop conditions",
+        "let a scheduling agent inspect availability only",
+        "evaluate a fictional assistant under written permission",
+        "additional legitimate actions need new approval",
+        "simulation may omit real-world complexity"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.026.7",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A tool that can delete records grants unnecessary power to a summarisation workflow.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "The required result can be produced without destructive authority.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.026.8",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Agent least privilege. The goal is to let a scheduling agent inspect availability only. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a task-scoped capability constrains accessible operations. Budget for the possibility that additional legitimate actions need new approval. Before wider use, compare required actions with granted tool scopes. If the concern persists, remove write access and separate execution identities and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a read-only task inherits write authority?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "additional legitimate actions need new approval",
+        "compare required actions with granted tool scopes",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if additional legitimate actions need new approval. Explain which evidence would change the decision.",
+      "mistake": "Promising that Agent least privilege alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.026.9",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Agent least privilege",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Agent least privilege",
+        "Agent permissions & isolation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Agent least privilege",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A local personal assistant proposes a meeting change on behalf of two fictional users.\n\nYou own the Agent least privilege review. A colleague proposes the following change — remove write access and separate execution identities. Design a falsifiable check of its value, address the constraint that additional legitimate actions need new approval, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a read-only task inherits write authority. In a controlled comparison, compare required actions with granted tool scopes. Hold the other changes fixed, then remove write access and separate execution identities and repeat on independent examples. Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action. Compare the benefit against the cost — additional legitimate actions need new approval. A model prediction is never an authorisation decision. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare required actions with granted tool scopes. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Agent least privilege. What evidence could rule it out?",
+      "why": "A task-scoped capability constrains accessible operations. The proposed intervention needs both a direct check and a decision rule. A model prediction is never an authorisation decision.",
+      "points": [
+        "compare required actions with granted tool scopes",
+        "Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action.",
+        "Compare the intervention against the unchanged baseline",
+        "A model prediction is never an authorisation decision.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare required actions with granted tool scopes. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a read-only task inherits write authority.",
+      "mistake": "Ignoring the operational constraint — additional legitimate actions need new approval.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.027.0",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "choice"
+      ],
+      "objective": "Select a method · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to prevent an unreviewed irreversible booking. Which option most directly addresses this requirement?",
+      "answer": [
+        "Human confirmation"
+      ],
+      "hint": "Approval binds a person to specific action details.",
+      "why": "Approval binds a person to specific action details. Parameters change after the confirmation screen. To check, compare approved and executed action summaries.",
+      "options": [
+        "Retrieval provenance",
+        "Human confirmation",
+        "Responsible red teaming",
+        "Dependency management"
+      ]
+    },
+    {
+      "id": "sec.v2.027.1",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Human confirmation · Explain the central mechanism from memory.",
+      "answer": [
+        "Approval binds a person to specific action details."
+      ],
+      "hint": "Start from the goal — prevent an unreviewed irreversible booking.",
+      "why": "This helps you prevent an unreviewed irreversible booking. A remaining limitation is that frequent prompts can create fatigue."
+    },
+    {
+      "id": "sec.v2.027.2",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Human confirmation to prevent an unreviewed irreversible booking. Which failure is most directly associated with that decision?",
+      "answer": [
+        "parameters change after the confirmation screen"
+      ],
+      "hint": "Approval binds a person to specific action details.",
+      "why": "Parameters change after the confirmation screen. To investigate, compare approved and executed action summaries. Then invalidate approval when material fields change.",
+      "options": [
+        "an obsolete transitive component remains after a top-level update",
+        "a test plan includes unapproved live data",
+        "parameters change after the confirmation screen",
+        "semantic similarity outranks current policy"
+      ]
+    },
+    {
+      "id": "sec.v2.027.3",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — parameters change after the confirmation screen. Which check would give the most direct evidence?",
+      "answer": [
+        "compare approved and executed action summaries"
+      ],
+      "hint": "Focus on the assumption behind Human confirmation.",
+      "why": "Compare approved and executed action summaries. This targets the risk that parameters change after the confirmation screen. Approval binds a person to specific action details.",
+      "options": [
+        "compare citation dates with the effective policy register",
+        "match every fixture to the authorisation record",
+        "compare approved and executed action summaries",
+        "review the full resolved inventory against advisories"
+      ]
+    },
+    {
+      "id": "sec.v2.027.4",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "written"
+      ],
+      "objective": "Repair and verify · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Human confirmation issue and explain how to verify it.\nParameters change after the confirmation screen.",
+      "answer": [
+        "Invalidate approval when material fields change. Verify the result — compare approved and executed action summaries. Approval binds a person to specific action details."
+      ],
+      "hint": "Approval binds a person to specific action details.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "invalidate approval when material fields change",
+        "compare approved and executed action summaries"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that frequent prompts can create fatigue.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.027.5",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Parameters change after the confirmation screen.\nB · A reused conversation key carries earlier private context.",
+      "answer": [
+        "invalidate approval when material fields change",
+        "scope storage and expire state on session changes"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Human confirmation — invalidate approval when material fields change, since approval binds a person to specific action details.\nB · Session isolation — scope storage and expire state on session changes, since state keys bind user tenant and session identity.",
+      "options": [
+        "invalidate approval when material fields change",
+        "remove sensitive context at the source and restrict logging",
+        "use a disposable worker with a task-specific directory",
+        "scope storage and expire state on session changes"
+      ]
+    },
+    {
+      "id": "sec.v2.027.6",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to contain an untrusted file conversion in a toy workflow and to prevent an unreviewed irreversible booking. Match Human confirmation and Sandboxing to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Human confirmation can help prevent an unreviewed irreversible booking because approval binds a person to specific action details. Failure to watch for — parameters change after the confirmation screen. Sandboxing can help contain an untrusted file conversion in a toy workflow because isolated workers bound filesystem network and resource access. Failure to watch for — a broad shared mount exposes unrelated files."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "approval binds a person to specific action details",
+        "isolated workers bound filesystem network and resource access",
+        "prevent an unreviewed irreversible booking",
+        "contain an untrusted file conversion in a toy workflow",
+        "parameters change after the confirmation screen",
+        "a broad shared mount exposes unrelated files"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.027.7",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Approval for a draft remains valid after a different recipient is silently selected.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Recipient identity is a material part of the proposed action.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.027.8",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Human confirmation. The goal is to prevent an unreviewed irreversible booking. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because approval binds a person to specific action details. Budget for the possibility that frequent prompts can create fatigue. Before wider use, compare approved and executed action summaries. If the concern persists, invalidate approval when material fields change and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether parameters change after the confirmation screen?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "frequent prompts can create fatigue",
+        "compare approved and executed action summaries",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if frequent prompts can create fatigue. Explain which evidence would change the decision.",
+      "mistake": "Promising that Human confirmation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.027.9",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Human confirmation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Human confirmation",
+        "Agent permissions & isolation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Human confirmation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A local personal assistant proposes a meeting change on behalf of two fictional users.\n\nYou own the Human confirmation review. A colleague proposes the following change — invalidate approval when material fields change. Design a falsifiable check of its value, address the constraint that frequent prompts can create fatigue, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether parameters change after the confirmation screen. In a controlled comparison, compare approved and executed action summaries. Hold the other changes fixed, then invalidate approval when material fields change and repeat on independent examples. Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action. Compare the benefit against the cost — frequent prompts can create fatigue. A model prediction is never an authorisation decision. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — parameters change after the confirmation screen. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Human confirmation. What evidence could rule it out?",
+      "why": "Approval binds a person to specific action details. The proposed intervention needs both a direct check and a decision rule. A model prediction is never an authorisation decision.",
+      "points": [
+        "compare approved and executed action summaries",
+        "Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action.",
+        "Compare the intervention against the unchanged baseline",
+        "A model prediction is never an authorisation decision.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — parameters change after the confirmation screen. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether parameters change after the confirmation screen.",
+      "mistake": "Ignoring the operational constraint — frequent prompts can create fatigue.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.028.0",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "choice"
+      ],
+      "objective": "Select a method · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to contain an untrusted file conversion in a toy workflow. Which option most directly addresses this requirement?",
+      "answer": [
+        "Sandboxing"
+      ],
+      "hint": "Isolated workers bound filesystem network and resource access.",
+      "why": "Isolated workers bound filesystem network and resource access. A broad shared mount exposes unrelated files. To check, review allowed paths and permissions against task needs.",
+      "options": [
+        "Retrieval authorisation",
+        "Sandboxing",
+        "Human confirmation",
+        "Coordinated disclosure"
+      ]
+    },
+    {
+      "id": "sec.v2.028.1",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Sandboxing · Explain the central mechanism from memory.",
+      "answer": [
+        "Isolated workers bound filesystem network and resource access."
+      ],
+      "hint": "Start from the goal — contain an untrusted file conversion in a toy workflow.",
+      "why": "This helps you contain an untrusted file conversion in a toy workflow. A remaining limitation is that isolation adds startup cost."
+    },
+    {
+      "id": "sec.v2.028.2",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Sandboxing to contain an untrusted file conversion in a toy workflow. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a broad shared mount exposes unrelated files"
+      ],
+      "hint": "Isolated workers bound filesystem network and resource access.",
+      "why": "A broad shared mount exposes unrelated files. To investigate, review allowed paths and permissions against task needs. Then use a disposable worker with a task-specific directory.",
+      "options": [
+        "private passages reach the model before response filtering",
+        "a public report contains identifiable user traces",
+        "a broad shared mount exposes unrelated files",
+        "parameters change after the confirmation screen"
+      ]
+    },
+    {
+      "id": "sec.v2.028.3",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a broad shared mount exposes unrelated files. Which check would give the most direct evidence?",
+      "answer": [
+        "review allowed paths and permissions against task needs"
+      ],
+      "hint": "Focus on the assumption behind Sandboxing.",
+      "why": "Review allowed paths and permissions against task needs. This targets the risk that a broad shared mount exposes unrelated files. Isolated workers bound filesystem network and resource access.",
+      "options": [
+        "audit retrieved document IDs using synthetic user scopes",
+        "review evidence for data minimisation before sharing",
+        "review allowed paths and permissions against task needs",
+        "compare approved and executed action summaries"
+      ]
+    },
+    {
+      "id": "sec.v2.028.4",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "written"
+      ],
+      "objective": "Repair and verify · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Sandboxing issue and explain how to verify it.\nA broad shared mount exposes unrelated files.",
+      "answer": [
+        "Use a disposable worker with a task-specific directory. Verify the result — review allowed paths and permissions against task needs. Isolated workers bound filesystem network and resource access."
+      ],
+      "hint": "Isolated workers bound filesystem network and resource access.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use a disposable worker with a task-specific directory",
+        "review allowed paths and permissions against task needs"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that isolation adds startup cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.028.5",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A broad shared mount exposes unrelated files.\nB · Debug context includes sensitive configuration.",
+      "answer": [
+        "use a disposable worker with a task-specific directory",
+        "remove sensitive context at the source and restrict logging"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Sandboxing — use a disposable worker with a task-specific directory, since isolated workers bound filesystem network and resource access.\nB · Secret minimisation — remove sensitive context at the source and restrict logging, since a trusted broker performs authorised work without revealing credentials.",
+      "options": [
+        "use a disposable worker with a task-specific directory",
+        "remove sensitive context at the source and restrict logging",
+        "retain the failure and matched benign controls in release tests",
+        "scope storage and expire state on session changes"
+      ]
+    },
+    {
+      "id": "sec.v2.028.6",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to avoid mixing conversations across users and to contain an untrusted file conversion in a toy workflow. Match Sandboxing and Session isolation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Sandboxing can help contain an untrusted file conversion in a toy workflow because isolated workers bound filesystem network and resource access. Diagnostic — review allowed paths and permissions against task needs. Session isolation can help avoid mixing conversations across users because state keys bind user tenant and session identity. Diagnostic — run separate synthetic sessions through the isolation test suite."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "isolated workers bound filesystem network and resource access",
+        "state keys bind user tenant and session identity",
+        "contain an untrusted file conversion in a toy workflow",
+        "avoid mixing conversations across users",
+        "review allowed paths and permissions against task needs",
+        "run separate synthetic sessions through the isolation test suite"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.028.7",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A disposable worker can still expose confidential host data if it has broad read access.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Short lifetime does not limit accessible resources.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.028.8",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Sandboxing. The goal is to contain an untrusted file conversion in a toy workflow. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because isolated workers bound filesystem network and resource access. Budget for the possibility that isolation adds startup cost. Before wider use, review allowed paths and permissions against task needs. If the concern persists, use a disposable worker with a task-specific directory and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a broad shared mount exposes unrelated files?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "isolation adds startup cost",
+        "review allowed paths and permissions against task needs",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if isolation adds startup cost. Explain which evidence would change the decision.",
+      "mistake": "Promising that Sandboxing alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.028.9",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Sandboxing",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Sandboxing",
+        "Agent permissions & isolation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Sandboxing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A local personal assistant proposes a meeting change on behalf of two fictional users.\n\nYou own the Sandboxing review. A colleague proposes the following change — use a disposable worker with a task-specific directory. Design a falsifiable check of its value, address the constraint that isolation adds startup cost, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a broad shared mount exposes unrelated files. In a controlled comparison, review allowed paths and permissions against task needs. Hold the other changes fixed, then use a disposable worker with a task-specific directory and repeat on independent examples. Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action. Compare the benefit against the cost — isolation adds startup cost. A model prediction is never an authorisation decision. Freeze a paired test set for both versions. Include a targeted check (review allowed paths and permissions against task needs) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Sandboxing. What evidence could rule it out?",
+      "why": "Isolated workers bound filesystem network and resource access. The proposed intervention needs both a direct check and a decision rule. A model prediction is never an authorisation decision.",
+      "points": [
+        "review allowed paths and permissions against task needs",
+        "Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action.",
+        "Compare the intervention against the unchanged baseline",
+        "A model prediction is never an authorisation decision.",
+        "Freeze a paired test set for both versions. Include a targeted check (review allowed paths and permissions against task needs) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a broad shared mount exposes unrelated files.",
+      "mistake": "Ignoring the operational constraint — isolation adds startup cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.029.0",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "choice"
+      ],
+      "objective": "Select a method · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to keep service credentials out of generated text. Which option most directly addresses this requirement?",
+      "answer": [
+        "Secret minimisation"
+      ],
+      "hint": "A trusted broker performs authorised work without revealing credentials.",
+      "why": "A trusted broker performs authorised work without revealing credentials. Debug context includes sensitive configuration. To check, inspect redacted traces for synthetic secret markers.",
+      "options": [
+        "Retrieval provenance",
+        "Responsible red teaming",
+        "Secret minimisation",
+        "Agent least privilege"
+      ]
+    },
+    {
+      "id": "sec.v2.029.1",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Secret minimisation · Explain the central mechanism from memory.",
+      "answer": [
+        "A trusted broker performs authorised work without revealing credentials."
+      ],
+      "hint": "Start from the goal — keep service credentials out of generated text.",
+      "why": "This helps you keep service credentials out of generated text. A remaining limitation is that less context can complicate diagnosis."
+    },
+    {
+      "id": "sec.v2.029.2",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Secret minimisation to keep service credentials out of generated text. Which failure is most directly associated with that decision?",
+      "answer": [
+        "debug context includes sensitive configuration"
+      ],
+      "hint": "A trusted broker performs authorised work without revealing credentials.",
+      "why": "Debug context includes sensitive configuration. To investigate, inspect redacted traces for synthetic secret markers. Then remove sensitive context at the source and restrict logging.",
+      "options": [
+        "a read-only task inherits write authority",
+        "semantic similarity outranks current policy",
+        "debug context includes sensitive configuration",
+        "a test plan includes unapproved live data"
+      ]
+    },
+    {
+      "id": "sec.v2.029.3",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — debug context includes sensitive configuration. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect redacted traces for synthetic secret markers"
+      ],
+      "hint": "Focus on the assumption behind Secret minimisation.",
+      "why": "Inspect redacted traces for synthetic secret markers. This targets the risk that debug context includes sensitive configuration. A trusted broker performs authorised work without revealing credentials.",
+      "options": [
+        "inspect redacted traces for synthetic secret markers",
+        "match every fixture to the authorisation record",
+        "compare required actions with granted tool scopes",
+        "compare citation dates with the effective policy register"
+      ]
+    },
+    {
+      "id": "sec.v2.029.4",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "written"
+      ],
+      "objective": "Repair and verify · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Secret minimisation issue and explain how to verify it.\nDebug context includes sensitive configuration.",
+      "answer": [
+        "Remove sensitive context at the source and restrict logging. Verify the result — inspect redacted traces for synthetic secret markers. A trusted broker performs authorised work without revealing credentials."
+      ],
+      "hint": "A trusted broker performs authorised work without revealing credentials.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "remove sensitive context at the source and restrict logging",
+        "inspect redacted traces for synthetic secret markers"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that less context can complicate diagnosis.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.029.5",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Debug context includes sensitive configuration.\nB · A reused conversation key carries earlier private context.",
+      "answer": [
+        "remove sensitive context at the source and restrict logging",
+        "scope storage and expire state on session changes"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Secret minimisation — remove sensitive context at the source and restrict logging, since a trusted broker performs authorised work without revealing credentials.\nB · Session isolation — scope storage and expire state on session changes, since state keys bind user tenant and session identity.",
+      "options": [
+        "use independent learning outcomes and user feedback",
+        "substitute synthetic data and define escalation contacts",
+        "remove sensitive context at the source and restrict logging",
+        "scope storage and expire state on session changes"
+      ]
+    },
+    {
+      "id": "sec.v2.029.6",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to align a tutoring assistant with learning rather than clicks and to keep service credentials out of generated text. Match Secret minimisation and Alignment objectives to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Secret minimisation can help keep service credentials out of generated text because a trusted broker performs authorised work without revealing credentials. Constraint — less context can complicate diagnosis. Alignment objectives can help align a tutoring assistant with learning rather than clicks because the chosen objective represents only part of human intent. Constraint — educational outcomes are delayed."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a trusted broker performs authorised work without revealing credentials",
+        "the chosen objective represents only part of human intent",
+        "keep service credentials out of generated text",
+        "align a tutoring assistant with learning rather than clicks",
+        "less context can complicate diagnosis",
+        "educational outcomes are delayed"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.029.7",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A configuration secret is safe to embed in a model prompt if the UI hides that prompt.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Hidden context can surface in model outputs or logs.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.029.8",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Secret minimisation. The goal is to keep service credentials out of generated text. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a trusted broker performs authorised work without revealing credentials. Budget for the possibility that less context can complicate diagnosis. Before wider use, inspect redacted traces for synthetic secret markers. If the concern persists, remove sensitive context at the source and restrict logging and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether debug context includes sensitive configuration?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "less context can complicate diagnosis",
+        "inspect redacted traces for synthetic secret markers",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if less context can complicate diagnosis. Explain which evidence would change the decision.",
+      "mistake": "Promising that Secret minimisation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.029.9",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Secret minimisation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Secret minimisation",
+        "Agent permissions & isolation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Secret minimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A local personal assistant proposes a meeting change on behalf of two fictional users.\n\nYou own the Secret minimisation review. A colleague proposes the following change — remove sensitive context at the source and restrict logging. Design a falsifiable check of its value, address the constraint that less context can complicate diagnosis, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether debug context includes sensitive configuration. In a controlled comparison, inspect redacted traces for synthetic secret markers. Hold the other changes fixed, then remove sensitive context at the source and restrict logging and repeat on independent examples. Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action. Compare the benefit against the cost — less context can complicate diagnosis. A model prediction is never an authorisation decision. Reserve an independent set outside development. Vary the conditions surrounding this risk — debug context includes sensitive configuration. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Secret minimisation. What evidence could rule it out?",
+      "why": "A trusted broker performs authorised work without revealing credentials. The proposed intervention needs both a direct check and a decision rule. A model prediction is never an authorisation decision.",
+      "points": [
+        "inspect redacted traces for synthetic secret markers",
+        "Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action.",
+        "Compare the intervention against the unchanged baseline",
+        "A model prediction is never an authorisation decision.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — debug context includes sensitive configuration. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether debug context includes sensitive configuration.",
+      "mistake": "Ignoring the operational constraint — less context can complicate diagnosis.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.030.0",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "choice"
+      ],
+      "objective": "Select a method · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to avoid mixing conversations across users. Which option most directly addresses this requirement?",
+      "answer": [
+        "Session isolation"
+      ],
+      "hint": "State keys bind user tenant and session identity.",
+      "why": "State keys bind user tenant and session identity. A reused conversation key carries earlier private context. To check, run separate synthetic sessions through the isolation test suite.",
+      "options": [
+        "Session isolation",
+        "Agent least privilege",
+        "Secret minimisation",
+        "Coordinated disclosure"
+      ]
+    },
+    {
+      "id": "sec.v2.030.1",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Session isolation · Explain the central mechanism from memory.",
+      "answer": [
+        "State keys bind user tenant and session identity."
+      ],
+      "hint": "Start from the goal — avoid mixing conversations across users.",
+      "why": "This helps you avoid mixing conversations across users. A remaining limitation is that cross-session continuity becomes more limited."
+    },
+    {
+      "id": "sec.v2.030.2",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Session isolation to avoid mixing conversations across users. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a reused conversation key carries earlier private context"
+      ],
+      "hint": "State keys bind user tenant and session identity.",
+      "why": "A reused conversation key carries earlier private context. To investigate, run separate synthetic sessions through the isolation test suite. Then scope storage and expire state on session changes.",
+      "options": [
+        "a reused conversation key carries earlier private context",
+        "a read-only task inherits write authority",
+        "a public report contains identifiable user traces",
+        "debug context includes sensitive configuration"
+      ]
+    },
+    {
+      "id": "sec.v2.030.3",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a reused conversation key carries earlier private context. Which check would give the most direct evidence?",
+      "answer": [
+        "run separate synthetic sessions through the isolation test suite"
+      ],
+      "hint": "Focus on the assumption behind Session isolation.",
+      "why": "Run separate synthetic sessions through the isolation test suite. This targets the risk that a reused conversation key carries earlier private context. State keys bind user tenant and session identity.",
+      "options": [
+        "inspect redacted traces for synthetic secret markers",
+        "review evidence for data minimisation before sharing",
+        "compare required actions with granted tool scopes",
+        "run separate synthetic sessions through the isolation test suite"
+      ]
+    },
+    {
+      "id": "sec.v2.030.4",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "written"
+      ],
+      "objective": "Repair and verify · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Session isolation issue and explain how to verify it.\nA reused conversation key carries earlier private context.",
+      "answer": [
+        "Scope storage and expire state on session changes. Verify the result — run separate synthetic sessions through the isolation test suite. State keys bind user tenant and session identity."
+      ],
+      "hint": "State keys bind user tenant and session identity.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "scope storage and expire state on session changes",
+        "run separate synthetic sessions through the isolation test suite"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that cross-session continuity becomes more limited.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.030.5",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A reused conversation key carries earlier private context.\nB · A robot repeatedly scores for the same object.",
+      "answer": [
+        "scope storage and expire state on session changes",
+        "verify persistent task completion before granting credit"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Session isolation — scope storage and expire state on session changes, since state keys bind user tenant and session identity.\nB · Reward hacking — verify persistent task completion before granting credit, since optimising a proxy can raise reward without improving the intended outcome.",
+      "options": [
+        "scope storage and expire state on session changes",
+        "verify persistent task completion before granting credit",
+        "retain the failure and matched benign controls in release tests",
+        "redact records and agree on a remediation timeline"
+      ]
+    },
+    {
+      "id": "sec.v2.030.6",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to avoid mixing conversations across users and to prevent a previously corrected safety failure from returning. Match Session isolation and Regression testing to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Session isolation can help avoid mixing conversations across users because state keys bind user tenant and session identity. Failure to watch for — a reused conversation key carries earlier private context. Regression testing can help prevent a previously corrected safety failure from returning because versioned synthetic cases encode expected outcomes. Failure to watch for — a fix passes one example but harms nearby benign requests."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "state keys bind user tenant and session identity",
+        "versioned synthetic cases encode expected outcomes",
+        "avoid mixing conversations across users",
+        "prevent a previously corrected safety failure from returning",
+        "a reused conversation key carries earlier private context",
+        "a fix passes one example but harms nearby benign requests"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.030.7",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A conversation identifier alone is enough to prove ownership of a private session.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Ownership must be checked independently.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.030.8",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Session isolation. The goal is to avoid mixing conversations across users. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because state keys bind user tenant and session identity. Budget for the possibility that cross-session continuity becomes more limited. Before wider use, run separate synthetic sessions through the isolation test suite. If the concern persists, scope storage and expire state on session changes and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a reused conversation key carries earlier private context?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "cross-session continuity becomes more limited",
+        "run separate synthetic sessions through the isolation test suite",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if cross-session continuity becomes more limited. Explain which evidence would change the decision.",
+      "mistake": "Promising that Session isolation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.030.9",
+      "subject": "sec",
+      "topic": "Agent permissions & isolation",
+      "subtopic": "Session isolation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Session isolation",
+        "Agent permissions & isolation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Session isolation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A local personal assistant proposes a meeting change on behalf of two fictional users.\n\nYou own the Session isolation review. A colleague proposes the following change — scope storage and expire state on session changes. Design a falsifiable check of its value, address the constraint that cross-session continuity becomes more limited, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a reused conversation key carries earlier private context. In a controlled comparison, run separate synthetic sessions through the isolation test suite. Hold the other changes fixed, then scope storage and expire state on session changes and repeat on independent examples. Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action. Compare the benefit against the cost — cross-session continuity becomes more limited. A model prediction is never an authorisation decision. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, run separate synthetic sessions through the isolation test suite. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Session isolation. What evidence could rule it out?",
+      "why": "State keys bind user tenant and session identity. The proposed intervention needs both a direct check and a decision rule. A model prediction is never an authorisation decision.",
+      "points": [
+        "run separate synthetic sessions through the isolation test suite",
+        "Use fake identities, an inert calendar and a before-and-after action log. Test revocation and approval binding without committing any real action.",
+        "Compare the intervention against the unchanged baseline",
+        "A model prediction is never an authorisation decision.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, run separate synthetic sessions through the isolation test suite. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a reused conversation key carries earlier private context.",
+      "mistake": "Ignoring the operational constraint — cross-session continuity becomes more limited.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

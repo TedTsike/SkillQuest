@@ -1,0 +1,20 @@
+1|head,*tail=[]|ValueError|IndexError,KeyError,TypeError|The left side needs at least one value. Check for empty input before unpacking it.
+3|d={([1,2],3):4}|TypeError|KeyError,ValueError,IndexError|The tuple contains an unhashable list. Freeze the coordinate with tuple before using it as a key.
+5|int({'limit':None}.get('limit',10))|TypeError|KeyError,ValueError,AttributeError|The key exists. Handle an explicit null before converting the stored value.
+12|def price(x,*,tax): return x*(1+tax)~price(3,0.2)|TypeError|NameError,ValueError,KeyError|A bare star requires the following parameter to be supplied by name. Use price(3,tax=0.2).
+14|def outer():~    n=0~    def step():~        n+=1~    step()~outer()|UnboundLocalError|SyntaxError,AttributeError,TypeError|The assignment makes n local to step. Declare nonlocal n before incrementing the enclosing counter.
+16|class Gauge:~    @property~    def x(self): return self._x~    @x.setter~    def x(self,v): self.x=v~Gauge().x=2|RecursionError|NameError,ValueError,KeyError|Assigning the property inside its own setter calls the same setter again. Store the value in self._x.
+19|it=iter([2])~next(it)~next(it)|StopIteration|IndexError,TypeError,EOFError|The first call consumes the only element. Use next(it, default) if exhaustion is expected.
+20|with io.StringIO('5') as f:~    rows=(int(x) for x in f)~sum(rows)|ValueError|StopIteration,TypeError,ZeroDivisionError|The generator tries to read a closed stream. Move the reduction inside the context.
+23|try:~    int('x')~except ValueError as exc:~    raise RuntimeError('bad row') from exc|RuntimeError|ValueError,TypeError,KeyError|The handler raises RuntimeError. ValueError is retained as its explicit cause.
+25|bytes([255]).decode('utf-8')|UnicodeDecodeError|UnicodeEncodeError,KeyError,IndexError|The byte cannot begin a UTF-8 character. Verify the source encoding or reject the malformed row.
+26|re.fullmatch('[A-Z]+','ABC1').group()|AttributeError|IndexError,KeyError,TypeError|The digit prevents a full match. Test for None before accessing match groups.
+27|values=map(int,['3','bad'])~next(values)~next(values)|ValueError|StopIteration,TypeError,KeyError|Lazy conversion fails only when the malformed value is requested. Validate or quarantine it during iteration.
+30|queue=collections.deque()~queue.popleft()|IndexError|KeyError,StopIteration,AttributeError|An empty deque has no first element. Establish a nonempty invariant before removal.
+31|h=[(1,{'a':1})]~heapq.heappush(h,(1,{'b':2}))|TypeError|KeyError,IndexError,ValueError|Equal priorities force comparison of unordered dictionaries. Insert a unique counter before each payload.
+34|@functools.lru_cache()~def count(xs): return len(xs)~count([1,2])|TypeError|ValueError,KeyError,RecursionError|Cache keys require hashable arguments. Convert this list of integers to a tuple.
+44|np.ones((2,3))-np.ones(2)|ValueError|TypeError,IndexError,AttributeError|Trailing sizes three and two do not align. For row offsets reshape the vector to (2,1).
+45|x=np.arange(4)~x[[1,4]]=0|IndexError|KeyError,ValueError,TypeError|Valid indices end at three. Validate the selected indices before assignment.
+46|x=pd.Series([1],index=['a'])~x.loc['b']|KeyError|IndexError,NameError,ValueError|The requested label is absent. Reindex or use get if a missing value is permitted.
+50|json.dumps({'users':{1,2}})|TypeError|ValueError,KeyError,AttributeError|Sets have no standard JSON representation. Define a deterministic list representation first.
+55|@functools.lru_cache(maxsize=8)~def square(x): return x*x~square({})|TypeError|RecursionError,ValueError,KeyError|The mutable mapping is not a legal cache key. Restrict square to the numerical input contract.

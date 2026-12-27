@@ -1,0 +1,1843 @@
+{
+  "id": "sec-15",
+  "topic": "Differential privacy & federation",
+  "notes": [
+    {
+      "title": "Differential privacy",
+      "concept": "Neighbouring datasets define the protected contribution.",
+      "example": "To bound how much one participant changes release probabilities, watch for this problem — record-level accounting understates exposure for repeated users. One response is to define user-level adjacency and bound contributions accordingly.",
+      "formula": ""
+    },
+    {
+      "title": "Privacy composition",
+      "concept": "Privacy losses accumulate across releases on overlapping individuals.",
+      "example": "To track cumulative disclosure from repeated statistics, watch for this problem — a fresh budget is assumed for each dashboard refresh. One response is to account for all mechanisms before authorising another release.",
+      "formula": ""
+    },
+    {
+      "title": "DP-SGD",
+      "concept": "Clipped per-example gradients bound contributions before noise addition.",
+      "example": "To train with bounded example influence and random noise, watch for this problem — a report omits sampling and step counts. One response is to use a reviewed accountant matching the sampling scheme.",
+      "formula": ""
+    },
+    {
+      "title": "Federated learning",
+      "concept": "Clients send model updates from local training.",
+      "example": "To collaborate without centrally collecting raw records, watch for this problem — updates themselves carry sensitive information. One response is to minimise retained updates and apply appropriate privacy controls.",
+      "formula": ""
+    },
+    {
+      "title": "Federated update integrity",
+      "concept": "Aggregate quality depends on the distribution of client updates.",
+      "example": "To limit damage from unreliable participants in a toy federation, watch for this problem — rare legitimate clients are discarded as anomalies. One response is to validate robust aggregation against diverse benign clients.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.015.0",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "choice"
+      ],
+      "objective": "Select a method · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to bound how much one participant changes release probabilities. Which option most directly addresses this requirement?",
+      "answer": [
+        "Differential privacy"
+      ],
+      "hint": "Neighbouring datasets define the protected contribution.",
+      "why": "Neighbouring datasets define the protected contribution. Record-level accounting understates exposure for repeated users. To check, audit how many records belong to each person.",
+      "options": [
+        "Privacy composition",
+        "Federated learning",
+        "Differential privacy",
+        "Poisoning resilience"
+      ]
+    },
+    {
+      "id": "sec.v2.015.1",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Differential privacy · Explain the central mechanism from memory.",
+      "answer": [
+        "Neighbouring datasets define the protected contribution."
+      ],
+      "hint": "Start from the goal — bound how much one participant changes release probabilities.",
+      "why": "This helps you bound how much one participant changes release probabilities. A remaining limitation is that stronger protection can lower utility."
+    },
+    {
+      "id": "sec.v2.015.2",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Differential privacy to bound how much one participant changes release probabilities. Which failure is most directly associated with that decision?",
+      "answer": [
+        "record-level accounting understates exposure for repeated users"
+      ],
+      "hint": "Neighbouring datasets define the protected contribution.",
+      "why": "Record-level accounting understates exposure for repeated users. To investigate, audit how many records belong to each person. Then define user-level adjacency and bound contributions accordingly.",
+      "options": [
+        "record-level accounting understates exposure for repeated users",
+        "a fresh budget is assumed for each dashboard refresh",
+        "average validation hides a narrow subgroup regression",
+        "updates themselves carry sensitive information"
+      ]
+    },
+    {
+      "id": "sec.v2.015.3",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — record-level accounting understates exposure for repeated users. Which check would give the most direct evidence?",
+      "answer": [
+        "audit how many records belong to each person"
+      ],
+      "hint": "Focus on the assumption behind Differential privacy.",
+      "why": "Audit how many records belong to each person. This targets the risk that record-level accounting understates exposure for repeated users. Neighbouring datasets define the protected contribution.",
+      "options": [
+        "reconcile published outputs with a central privacy ledger",
+        "compare approved subset metrics before and after a source addition",
+        "audit how many records belong to each person",
+        "review which participants and operators see individual updates"
+      ]
+    },
+    {
+      "id": "sec.v2.015.4",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "written"
+      ],
+      "objective": "Repair and verify · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Differential privacy issue and explain how to verify it.\nRecord-level accounting understates exposure for repeated users.",
+      "answer": [
+        "Define user-level adjacency and bound contributions accordingly. Verify the result — audit how many records belong to each person. Neighbouring datasets define the protected contribution."
+      ],
+      "hint": "Neighbouring datasets define the protected contribution.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "define user-level adjacency and bound contributions accordingly",
+        "audit how many records belong to each person"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that stronger protection can lower utility.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.015.5",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Record-level accounting understates exposure for repeated users.\nB · An unreviewed upstream version replaces an approved model.",
+      "answer": [
+        "define user-level adjacency and bound contributions accordingly",
+        "pin reviewed releases and require provenance evidence"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Differential privacy — define user-level adjacency and bound contributions accordingly, since neighbouring datasets define the protected contribution.\nB · Model supply chain — pin reviewed releases and require provenance evidence, since traceability binds a release to a reviewed origin and build.",
+      "options": [
+        "validate robust aggregation against diverse benign clients",
+        "pin reviewed releases and require provenance evidence",
+        "minimise retained updates and apply appropriate privacy controls",
+        "define user-level adjacency and bound contributions accordingly"
+      ]
+    },
+    {
+      "id": "sec.v2.015.6",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to limit damage from unreliable participants in a toy federation and to bound how much one participant changes release probabilities. Match Differential privacy and Federated update integrity to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Differential privacy can help bound how much one participant changes release probabilities because neighbouring datasets define the protected contribution. Failure to watch for — record-level accounting understates exposure for repeated users. Federated update integrity can help limit damage from unreliable participants in a toy federation because aggregate quality depends on the distribution of client updates. Failure to watch for — rare legitimate clients are discarded as anomalies."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "neighbouring datasets define the protected contribution",
+        "aggregate quality depends on the distribution of client updates",
+        "bound how much one participant changes release probabilities",
+        "limit damage from unreliable participants in a toy federation",
+        "record-level accounting understates exposure for repeated users",
+        "rare legitimate clients are discarded as anomalies"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.015.7",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "For fixed delta and adjacency, a smaller valid epsilon gives a tighter differential privacy bound.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "The multiplicative probability bound decreases with epsilon.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.015.8",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Differential privacy. The goal is to bound how much one participant changes release probabilities. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because neighbouring datasets define the protected contribution. Budget for the possibility that stronger protection can lower utility. Before wider use, audit how many records belong to each person. If the concern persists, define user-level adjacency and bound contributions accordingly and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether record-level accounting understates exposure for repeated users?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "stronger protection can lower utility",
+        "audit how many records belong to each person",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if stronger protection can lower utility. Explain which evidence would change the decision.",
+      "mistake": "Promising that Differential privacy alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.015.9",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Differential privacy",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Differential privacy",
+        "Differential privacy & federation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Differential privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Three simulated sites contribute repeated user records to a shared model and publish weekly summaries.\n\nYou own the Differential privacy review. A colleague proposes the following change — define user-level adjacency and bound contributions accordingly. Design a falsifiable check of its value, address the constraint that stronger protection can lower utility, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether record-level accounting understates exposure for repeated users. In a controlled comparison, audit how many records belong to each person. Hold the other changes fixed, then define user-level adjacency and bound contributions accordingly and repeat on independent examples. Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility. Compare the benefit against the cost — stronger protection can lower utility. Withhold a numerical privacy claim if the sampling assumptions are unknown. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — record-level accounting understates exposure for repeated users. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Differential privacy. What evidence could rule it out?",
+      "why": "Neighbouring datasets define the protected contribution. The proposed intervention needs both a direct check and a decision rule. Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+      "points": [
+        "audit how many records belong to each person",
+        "Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility.",
+        "Compare the intervention against the unchanged baseline",
+        "Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — record-level accounting understates exposure for repeated users. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether record-level accounting understates exposure for repeated users.",
+      "mistake": "Ignoring the operational constraint — stronger protection can lower utility.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.016.0",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "choice"
+      ],
+      "objective": "Select a method · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to track cumulative disclosure from repeated statistics. Which option most directly addresses this requirement?",
+      "answer": [
+        "Privacy composition"
+      ],
+      "hint": "Privacy losses accumulate across releases on overlapping individuals.",
+      "why": "Privacy losses accumulate across releases on overlapping individuals. A fresh budget is assumed for each dashboard refresh. To check, reconcile published outputs with a central privacy ledger.",
+      "options": [
+        "Federated update integrity",
+        "Privacy composition",
+        "Federated learning",
+        "Adversarial robustness"
+      ]
+    },
+    {
+      "id": "sec.v2.016.1",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Privacy composition · Explain the central mechanism from memory.",
+      "answer": [
+        "Privacy losses accumulate across releases on overlapping individuals."
+      ],
+      "hint": "Start from the goal — track cumulative disclosure from repeated statistics.",
+      "why": "This helps you track cumulative disclosure from repeated statistics. A remaining limitation is that finite budgets constrain update frequency."
+    },
+    {
+      "id": "sec.v2.016.2",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Privacy composition to track cumulative disclosure from repeated statistics. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a fresh budget is assumed for each dashboard refresh"
+      ],
+      "hint": "Privacy losses accumulate across releases on overlapping individuals.",
+      "why": "A fresh budget is assumed for each dashboard refresh. To investigate, reconcile published outputs with a central privacy ledger. Then account for all mechanisms before authorising another release.",
+      "options": [
+        "updates themselves carry sensitive information",
+        "performance is reported without a threat model",
+        "a fresh budget is assumed for each dashboard refresh",
+        "rare legitimate clients are discarded as anomalies"
+      ]
+    },
+    {
+      "id": "sec.v2.016.3",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a fresh budget is assumed for each dashboard refresh. Which check would give the most direct evidence?",
+      "answer": [
+        "reconcile published outputs with a central privacy ledger"
+      ],
+      "hint": "Focus on the assumption behind Privacy composition.",
+      "why": "Reconcile published outputs with a central privacy ledger. This targets the risk that a fresh budget is assumed for each dashboard refresh. Privacy losses accumulate across releases on overlapping individuals.",
+      "options": [
+        "review which participants and operators see individual updates",
+        "reconcile published outputs with a central privacy ledger",
+        "inspect acceptance rates by client cohort",
+        "check that each test variation preserves the intended label"
+      ]
+    },
+    {
+      "id": "sec.v2.016.4",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "written"
+      ],
+      "objective": "Repair and verify · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Privacy composition issue and explain how to verify it.\nA fresh budget is assumed for each dashboard refresh.",
+      "answer": [
+        "Account for all mechanisms before authorising another release. Verify the result — reconcile published outputs with a central privacy ledger. Privacy losses accumulate across releases on overlapping individuals."
+      ],
+      "hint": "Privacy losses accumulate across releases on overlapping individuals.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "account for all mechanisms before authorising another release",
+        "reconcile published outputs with a central privacy ledger"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that finite budgets constrain update frequency.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.016.5",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A fresh budget is assumed for each dashboard refresh.\nB · A report omits sampling and step counts.",
+      "answer": [
+        "account for all mechanisms before authorising another release",
+        "use a reviewed accountant matching the sampling scheme"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Privacy composition — account for all mechanisms before authorising another release, since privacy losses accumulate across releases on overlapping individuals.\nB · DP-SGD — use a reviewed accountant matching the sampling scheme, since clipped per-example gradients bound contributions before noise addition.",
+      "options": [
+        "use a reviewed accountant matching the sampling scheme",
+        "account for all mechanisms before authorising another release",
+        "validate robust aggregation against diverse benign clients",
+        "pin reviewed releases and require provenance evidence"
+      ]
+    },
+    {
+      "id": "sec.v2.016.6",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to track cumulative disclosure from repeated statistics and to limit damage from unreliable participants in a toy federation. Match Privacy composition and Federated update integrity to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Privacy composition can help track cumulative disclosure from repeated statistics because privacy losses accumulate across releases on overlapping individuals. Diagnostic — reconcile published outputs with a central privacy ledger. Federated update integrity can help limit damage from unreliable participants in a toy federation because aggregate quality depends on the distribution of client updates. Diagnostic — inspect acceptance rates by client cohort."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "privacy losses accumulate across releases on overlapping individuals",
+        "aggregate quality depends on the distribution of client updates",
+        "track cumulative disclosure from repeated statistics",
+        "limit damage from unreliable participants in a toy federation",
+        "reconcile published outputs with a central privacy ledger",
+        "inspect acceptance rates by client cohort"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.016.7",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Disjoint participant partitions can permit parallel composition when mechanisms operate independently on their own partition.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "One individual changes at most one partition under the stated assumptions.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.016.8",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Privacy composition. The goal is to track cumulative disclosure from repeated statistics. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because privacy losses accumulate across releases on overlapping individuals. Budget for the possibility that finite budgets constrain update frequency. Before wider use, reconcile published outputs with a central privacy ledger. If the concern persists, account for all mechanisms before authorising another release and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a fresh budget is assumed for each dashboard refresh?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "finite budgets constrain update frequency",
+        "reconcile published outputs with a central privacy ledger",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if finite budgets constrain update frequency. Explain which evidence would change the decision.",
+      "mistake": "Promising that Privacy composition alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.016.9",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Privacy composition",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Privacy composition",
+        "Differential privacy & federation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Privacy composition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Three simulated sites contribute repeated user records to a shared model and publish weekly summaries.\n\nYou own the Privacy composition review. A colleague proposes the following change — account for all mechanisms before authorising another release. Design a falsifiable check of its value, address the constraint that finite budgets constrain update frequency, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a fresh budget is assumed for each dashboard refresh. In a controlled comparison, reconcile published outputs with a central privacy ledger. Hold the other changes fixed, then account for all mechanisms before authorising another release and repeat on independent examples. Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility. Compare the benefit against the cost — finite budgets constrain update frequency. Withhold a numerical privacy claim if the sampling assumptions are unknown. Freeze a paired test set for both versions. Include a targeted check (reconcile published outputs with a central privacy ledger) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Privacy composition. What evidence could rule it out?",
+      "why": "Privacy losses accumulate across releases on overlapping individuals. The proposed intervention needs both a direct check and a decision rule. Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+      "points": [
+        "reconcile published outputs with a central privacy ledger",
+        "Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility.",
+        "Compare the intervention against the unchanged baseline",
+        "Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+        "Freeze a paired test set for both versions. Include a targeted check (reconcile published outputs with a central privacy ledger) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a fresh budget is assumed for each dashboard refresh.",
+      "mistake": "Ignoring the operational constraint — finite budgets constrain update frequency.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.017.0",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "choice"
+      ],
+      "objective": "Select a method · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to train with bounded example influence and random noise. Which option most directly addresses this requirement?",
+      "answer": [
+        "DP-SGD"
+      ],
+      "hint": "Clipped per-example gradients bound contributions before noise addition.",
+      "why": "Clipped per-example gradients bound contributions before noise addition. A report omits sampling and step counts. To check, reconcile accountant inputs with actual training logs.",
+      "options": [
+        "Federated update integrity",
+        "DP-SGD",
+        "Federated learning",
+        "Model extraction risk"
+      ]
+    },
+    {
+      "id": "sec.v2.017.1",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "DP-SGD · Explain the central mechanism from memory.",
+      "answer": [
+        "Clipped per-example gradients bound contributions before noise addition."
+      ],
+      "hint": "Start from the goal — train with bounded example influence and random noise.",
+      "why": "This helps you train with bounded example influence and random noise. A remaining limitation is that clipping biases updates and noise increases variance."
+    },
+    {
+      "id": "sec.v2.017.2",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses DP-SGD to train with bounded example influence and random noise. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a report omits sampling and step counts"
+      ],
+      "hint": "Clipped per-example gradients bound contributions before noise addition.",
+      "why": "A report omits sampling and step counts. To investigate, reconcile accountant inputs with actual training logs. Then use a reviewed accountant matching the sampling scheme.",
+      "options": [
+        "unrestricted detailed responses exceed product needs",
+        "a report omits sampling and step counts",
+        "rare legitimate clients are discarded as anomalies",
+        "updates themselves carry sensitive information"
+      ]
+    },
+    {
+      "id": "sec.v2.017.3",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a report omits sampling and step counts. Which check would give the most direct evidence?",
+      "answer": [
+        "reconcile accountant inputs with actual training logs"
+      ],
+      "hint": "Focus on the assumption behind DP-SGD.",
+      "why": "Reconcile accountant inputs with actual training logs. This targets the risk that a report omits sampling and step counts. Clipped per-example gradients bound contributions before noise addition.",
+      "options": [
+        "inspect acceptance rates by client cohort",
+        "review which response fields legitimate clients consume",
+        "reconcile accountant inputs with actual training logs",
+        "review which participants and operators see individual updates"
+      ]
+    },
+    {
+      "id": "sec.v2.017.4",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "written"
+      ],
+      "objective": "Repair and verify · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this DP-SGD issue and explain how to verify it.\nA report omits sampling and step counts.",
+      "answer": [
+        "Use a reviewed accountant matching the sampling scheme. Verify the result — reconcile accountant inputs with actual training logs. Clipped per-example gradients bound contributions before noise addition."
+      ],
+      "hint": "Clipped per-example gradients bound contributions before noise addition.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use a reviewed accountant matching the sampling scheme",
+        "reconcile accountant inputs with actual training logs"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that clipping biases updates and noise increases variance.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.017.5",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A report omits sampling and step counts.\nB · A loader implicitly permits untrusted custom code.",
+      "answer": [
+        "use a reviewed accountant matching the sampling scheme",
+        "use a maintained restricted loader in an isolated worker"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · DP-SGD — use a reviewed accountant matching the sampling scheme, since clipped per-example gradients bound contributions before noise addition.\nB · Safe model loading — use a maintained restricted loader in an isolated worker, since data-only formats separate tensor data from executable logic.",
+      "options": [
+        "update affected dependencies and rerun compatibility checks",
+        "pin reviewed releases and require provenance evidence",
+        "use a maintained restricted loader in an isolated worker",
+        "use a reviewed accountant matching the sampling scheme"
+      ]
+    },
+    {
+      "id": "sec.v2.017.6",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to keep inference environments reproducible and maintainable and to train with bounded example influence and random noise. Match DP-SGD and Dependency management to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "DP-SGD can help train with bounded example influence and random noise because clipped per-example gradients bound contributions before noise addition. Constraint — clipping biases updates and noise increases variance. Dependency management can help keep inference environments reproducible and maintainable because a lockfile resolves direct and transitive versions. Constraint — patches can change numerical behaviour."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "clipped per-example gradients bound contributions before noise addition",
+        "a lockfile resolves direct and transitive versions",
+        "train with bounded example influence and random noise",
+        "keep inference environments reproducible and maintainable",
+        "clipping biases updates and noise increases variance",
+        "patches can change numerical behaviour"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.017.7",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "binary"
+      ],
+      "objective": "Apply the concept · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Gradient clipping alone establishes a useful end-to-end differential privacy guarantee for arbitrary training data.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Bounding sensitivity alone does not supply the required randomisation or accounting.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.017.8",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering DP-SGD. The goal is to train with bounded example influence and random noise. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because clipped per-example gradients bound contributions before noise addition. Budget for the possibility that clipping biases updates and noise increases variance. Before wider use, reconcile accountant inputs with actual training logs. If the concern persists, use a reviewed accountant matching the sampling scheme and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a report omits sampling and step counts?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "clipping biases updates and noise increases variance",
+        "reconcile accountant inputs with actual training logs",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if clipping biases updates and noise increases variance. Explain which evidence would change the decision.",
+      "mistake": "Promising that DP-SGD alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.017.9",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "DP-SGD",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "DP-SGD",
+        "Differential privacy & federation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · DP-SGD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Three simulated sites contribute repeated user records to a shared model and publish weekly summaries.\n\nYou own the DP-SGD review. A colleague proposes the following change — use a reviewed accountant matching the sampling scheme. Design a falsifiable check of its value, address the constraint that clipping biases updates and noise increases variance, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a report omits sampling and step counts. In a controlled comparison, reconcile accountant inputs with actual training logs. Hold the other changes fixed, then use a reviewed accountant matching the sampling scheme and repeat on independent examples. Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility. Compare the benefit against the cost — clipping biases updates and noise increases variance. Withhold a numerical privacy claim if the sampling assumptions are unknown. Reserve an independent set outside development. Vary the conditions surrounding this risk — a report omits sampling and step counts. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about DP-SGD. What evidence could rule it out?",
+      "why": "Clipped per-example gradients bound contributions before noise addition. The proposed intervention needs both a direct check and a decision rule. Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+      "points": [
+        "reconcile accountant inputs with actual training logs",
+        "Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility.",
+        "Compare the intervention against the unchanged baseline",
+        "Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a report omits sampling and step counts. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a report omits sampling and step counts.",
+      "mistake": "Ignoring the operational constraint — clipping biases updates and noise increases variance.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.018.0",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "choice"
+      ],
+      "objective": "Select a method · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to collaborate without centrally collecting raw records. Which option most directly addresses this requirement?",
+      "answer": [
+        "Federated learning"
+      ],
+      "hint": "Clients send model updates from local training.",
+      "why": "Clients send model updates from local training. Updates themselves carry sensitive information. To check, review which participants and operators see individual updates.",
+      "options": [
+        "Federated learning",
+        "Safe model loading",
+        "Output handling",
+        "Federated update integrity"
+      ]
+    },
+    {
+      "id": "sec.v2.018.1",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Federated learning · Explain the central mechanism from memory.",
+      "answer": [
+        "Clients send model updates from local training."
+      ],
+      "hint": "Start from the goal — collaborate without centrally collecting raw records.",
+      "why": "This helps you collaborate without centrally collecting raw records. A remaining limitation is that heterogeneous clients can impair convergence."
+    },
+    {
+      "id": "sec.v2.018.2",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Federated learning to collaborate without centrally collecting raw records. Which failure is most directly associated with that decision?",
+      "answer": [
+        "updates themselves carry sensitive information"
+      ],
+      "hint": "Clients send model updates from local training.",
+      "why": "Updates themselves carry sensitive information. To investigate, review which participants and operators see individual updates. Then minimise retained updates and apply appropriate privacy controls.",
+      "options": [
+        "generated text is treated as trusted executable markup",
+        "rare legitimate clients are discarded as anomalies",
+        "updates themselves carry sensitive information",
+        "a loader implicitly permits untrusted custom code"
+      ]
+    },
+    {
+      "id": "sec.v2.018.3",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — updates themselves carry sensitive information. Which check would give the most direct evidence?",
+      "answer": [
+        "review which participants and operators see individual updates"
+      ],
+      "hint": "Focus on the assumption behind Federated learning.",
+      "why": "Review which participants and operators see individual updates. This targets the risk that updates themselves carry sensitive information. Clients send model updates from local training.",
+      "options": [
+        "inspect loader policy and allowed artefact formats",
+        "review which participants and operators see individual updates",
+        "inspect the renderer with inert markup fixtures",
+        "inspect acceptance rates by client cohort"
+      ]
+    },
+    {
+      "id": "sec.v2.018.4",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "written"
+      ],
+      "objective": "Repair and verify · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Federated learning issue and explain how to verify it.\nUpdates themselves carry sensitive information.",
+      "answer": [
+        "Minimise retained updates and apply appropriate privacy controls. Verify the result — review which participants and operators see individual updates. Clients send model updates from local training."
+      ],
+      "hint": "Clients send model updates from local training.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "minimise retained updates and apply appropriate privacy controls",
+        "review which participants and operators see individual updates"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that heterogeneous clients can impair convergence.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.018.5",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Updates themselves carry sensitive information.\nB · A loader implicitly permits untrusted custom code.",
+      "answer": [
+        "minimise retained updates and apply appropriate privacy controls",
+        "use a maintained restricted loader in an isolated worker"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Federated learning — minimise retained updates and apply appropriate privacy controls, since clients send model updates from local training.\nB · Safe model loading — use a maintained restricted loader in an isolated worker, since data-only formats separate tensor data from executable logic.",
+      "options": [
+        "render as plain text or use reviewed context-aware sanitisation",
+        "use a maintained restricted loader in an isolated worker",
+        "pin reviewed releases and require provenance evidence",
+        "minimise retained updates and apply appropriate privacy controls"
+      ]
+    },
+    {
+      "id": "sec.v2.018.6",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to collaborate without centrally collecting raw records and to display generated content safely inside a local report. Match Federated learning and Output handling to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Federated learning can help collaborate without centrally collecting raw records because clients send model updates from local training. Failure to watch for — updates themselves carry sensitive information. Output handling can help display generated content safely inside a local report because the destination context determines safe rendering. Failure to watch for — generated text is treated as trusted executable markup."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "clients send model updates from local training",
+        "the destination context determines safe rendering",
+        "collaborate without centrally collecting raw records",
+        "display generated content safely inside a local report",
+        "updates themselves carry sensitive information",
+        "generated text is treated as trusted executable markup"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.018.7",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Local data retention makes every federated update anonymous.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "A derived update can still encode information about examples.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.018.8",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Federated learning. The goal is to collaborate without centrally collecting raw records. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because clients send model updates from local training. Budget for the possibility that heterogeneous clients can impair convergence. Before wider use, review which participants and operators see individual updates. If the concern persists, minimise retained updates and apply appropriate privacy controls and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether updates themselves carry sensitive information?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "heterogeneous clients can impair convergence",
+        "review which participants and operators see individual updates",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if heterogeneous clients can impair convergence. Explain which evidence would change the decision.",
+      "mistake": "Promising that Federated learning alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.018.9",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated learning",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Federated learning",
+        "Differential privacy & federation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Federated learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Three simulated sites contribute repeated user records to a shared model and publish weekly summaries.\n\nYou own the Federated learning review. A colleague proposes the following change — minimise retained updates and apply appropriate privacy controls. Design a falsifiable check of its value, address the constraint that heterogeneous clients can impair convergence, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether updates themselves carry sensitive information. In a controlled comparison, review which participants and operators see individual updates. Hold the other changes fixed, then minimise retained updates and apply appropriate privacy controls and repeat on independent examples. Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility. Compare the benefit against the cost — heterogeneous clients can impair convergence. Withhold a numerical privacy claim if the sampling assumptions are unknown. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review which participants and operators see individual updates. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Federated learning. What evidence could rule it out?",
+      "why": "Clients send model updates from local training. The proposed intervention needs both a direct check and a decision rule. Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+      "points": [
+        "review which participants and operators see individual updates",
+        "Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility.",
+        "Compare the intervention against the unchanged baseline",
+        "Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review which participants and operators see individual updates. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether updates themselves carry sensitive information.",
+      "mistake": "Ignoring the operational constraint — heterogeneous clients can impair convergence.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.019.0",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "choice"
+      ],
+      "objective": "Select a method · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to limit damage from unreliable participants in a toy federation. Which option most directly addresses this requirement?",
+      "answer": [
+        "Federated update integrity"
+      ],
+      "hint": "Aggregate quality depends on the distribution of client updates.",
+      "why": "Aggregate quality depends on the distribution of client updates. Rare legitimate clients are discarded as anomalies. To check, inspect acceptance rates by client cohort.",
+      "options": [
+        "Retrieval authorisation",
+        "DP-SGD",
+        "Federated update integrity",
+        "Dependency management"
+      ]
+    },
+    {
+      "id": "sec.v2.019.1",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Federated update integrity · Explain the central mechanism from memory.",
+      "answer": [
+        "Aggregate quality depends on the distribution of client updates."
+      ],
+      "hint": "Start from the goal — limit damage from unreliable participants in a toy federation.",
+      "why": "This helps you limit damage from unreliable participants in a toy federation. A remaining limitation is that strong filtering can reduce representation."
+    },
+    {
+      "id": "sec.v2.019.2",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Federated update integrity to limit damage from unreliable participants in a toy federation. Which failure is most directly associated with that decision?",
+      "answer": [
+        "rare legitimate clients are discarded as anomalies"
+      ],
+      "hint": "Aggregate quality depends on the distribution of client updates.",
+      "why": "Rare legitimate clients are discarded as anomalies. To investigate, inspect acceptance rates by client cohort. Then validate robust aggregation against diverse benign clients.",
+      "options": [
+        "private passages reach the model before response filtering",
+        "an obsolete transitive component remains after a top-level update",
+        "a report omits sampling and step counts",
+        "rare legitimate clients are discarded as anomalies"
+      ]
+    },
+    {
+      "id": "sec.v2.019.3",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — rare legitimate clients are discarded as anomalies. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect acceptance rates by client cohort"
+      ],
+      "hint": "Focus on the assumption behind Federated update integrity.",
+      "why": "Inspect acceptance rates by client cohort. This targets the risk that rare legitimate clients are discarded as anomalies. Aggregate quality depends on the distribution of client updates.",
+      "options": [
+        "audit retrieved document IDs using synthetic user scopes",
+        "inspect acceptance rates by client cohort",
+        "review the full resolved inventory against advisories",
+        "reconcile accountant inputs with actual training logs"
+      ]
+    },
+    {
+      "id": "sec.v2.019.4",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "written"
+      ],
+      "objective": "Repair and verify · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Federated update integrity issue and explain how to verify it.\nRare legitimate clients are discarded as anomalies.",
+      "answer": [
+        "Validate robust aggregation against diverse benign clients. Verify the result — inspect acceptance rates by client cohort. Aggregate quality depends on the distribution of client updates."
+      ],
+      "hint": "Aggregate quality depends on the distribution of client updates.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate robust aggregation against diverse benign clients",
+        "inspect acceptance rates by client cohort"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that strong filtering can reduce representation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.019.5",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Rare legitimate clients are discarded as anomalies.\nB · A loader implicitly permits untrusted custom code.",
+      "answer": [
+        "validate robust aggregation against diverse benign clients",
+        "use a maintained restricted loader in an isolated worker"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Federated update integrity — validate robust aggregation against diverse benign clients, since aggregate quality depends on the distribution of client updates.\nB · Safe model loading — use a maintained restricted loader in an isolated worker, since data-only formats separate tensor data from executable logic.",
+      "options": [
+        "update affected dependencies and rerun compatibility checks",
+        "render as plain text or use reviewed context-aware sanitisation",
+        "validate robust aggregation against diverse benign clients",
+        "use a maintained restricted loader in an isolated worker"
+      ]
+    },
+    {
+      "id": "sec.v2.019.6",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to display generated content safely inside a local report and to limit damage from unreliable participants in a toy federation. Match Federated update integrity and Output handling to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Federated update integrity can help limit damage from unreliable participants in a toy federation because aggregate quality depends on the distribution of client updates. Diagnostic — inspect acceptance rates by client cohort. Output handling can help display generated content safely inside a local report because the destination context determines safe rendering. Diagnostic — inspect the renderer with inert markup fixtures."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "aggregate quality depends on the distribution of client updates",
+        "the destination context determines safe rendering",
+        "limit damage from unreliable participants in a toy federation",
+        "display generated content safely inside a local report",
+        "inspect acceptance rates by client cohort",
+        "inspect the renderer with inert markup fixtures"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.019.7",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Atypical client behaviour can reflect a legitimate minority distribution.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Outlier status is evidence for review rather than proof of wrongdoing.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.019.8",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Federated update integrity. The goal is to limit damage from unreliable participants in a toy federation. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because aggregate quality depends on the distribution of client updates. Budget for the possibility that strong filtering can reduce representation. Before wider use, inspect acceptance rates by client cohort. If the concern persists, validate robust aggregation against diverse benign clients and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether rare legitimate clients are discarded as anomalies?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "strong filtering can reduce representation",
+        "inspect acceptance rates by client cohort",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if strong filtering can reduce representation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Federated update integrity alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.019.9",
+      "subject": "sec",
+      "topic": "Differential privacy & federation",
+      "subtopic": "Federated update integrity",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Federated update integrity",
+        "Differential privacy & federation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Federated update integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Three simulated sites contribute repeated user records to a shared model and publish weekly summaries.\n\nYou own the Federated update integrity review. A colleague proposes the following change — validate robust aggregation against diverse benign clients. Design a falsifiable check of its value, address the constraint that strong filtering can reduce representation, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether rare legitimate clients are discarded as anomalies. In a controlled comparison, inspect acceptance rates by client cohort. Hold the other changes fixed, then validate robust aggregation against diverse benign clients and repeat on independent examples. Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility. Compare the benefit against the cost — strong filtering can reduce representation. Withhold a numerical privacy claim if the sampling assumptions are unknown. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — rare legitimate clients are discarded as anomalies. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Federated update integrity. What evidence could rule it out?",
+      "why": "Aggregate quality depends on the distribution of client updates. The proposed intervention needs both a direct check and a decision rule. Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+      "points": [
+        "inspect acceptance rates by client cohort",
+        "Specify the protected unit, count repeated contributions and reconcile cumulative privacy accounting with the actual releases. Compare site-specific utility.",
+        "Compare the intervention against the unchanged baseline",
+        "Withhold a numerical privacy claim if the sampling assumptions are unknown.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — rare legitimate clients are discarded as anomalies. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether rare legitimate clients are discarded as anomalies.",
+      "mistake": "Ignoring the operational constraint — strong filtering can reduce representation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

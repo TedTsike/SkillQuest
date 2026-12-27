@@ -1,0 +1,1388 @@
+{
+  "id": "py-52",
+  "topic": "Performance & complexity",
+  "notes": [
+    {
+      "title": "Profiling",
+      "concept": "Cumulative time includes descendant calls.",
+      "example": "To locate the dominant cost of a slow pipeline, watch for this problem — a slow parent is blamed for child work. One response is to profile representative inputs before refactoring.",
+      "formula": "Identify the slowest stage by exclusive duration with earliest tie winner. Implement solve(r) and justify its cost.\nsolve({'read':2,'fit':7}) → 'fit'"
+    },
+    {
+      "title": "String assembly",
+      "concept": "Join constructs the final string from the sequence.",
+      "example": "To combine many text fragments efficiently, watch for this problem — repeated concatenation can copy growing prefixes. One response is to collect fragments and join once.",
+      "formula": "Join nonempty strings with one dash. Implement solve(r) and justify its cost.\nsolve(['x','','y']) → 'x-y'"
+    },
+    {
+      "title": "Hash table complexity",
+      "concept": "Well-distributed hashes limit expected probes.",
+      "example": "To explain why membership is fast on typical dictionary keys, watch for this problem — many collisions make lookups approach linear time. One response is to use stable well-distributed built-in key components.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nCount distinct values under Python hashing and equality.\nsolve([1,True,1.0,2]) → 2"
+    },
+    {
+      "title": "LRU caching",
+      "concept": "Recent use moves an entry away from eviction.",
+      "example": "To bound storage for repeated pure calls, watch for this problem — a working set larger than the cache causes churn. One response is to size the cache against observed reuse distances.",
+      "formula": "Return unique keys from least to most recently accessed. Implement solve(r) and justify its cost.\nsolve(['a','b','a','c']) → ['b', 'a', 'c']"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.052.0",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "choice"
+      ],
+      "objective": "Select a method · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to locate the dominant cost of a slow pipeline. Which option most directly addresses this requirement?",
+      "answer": [
+        "Profiling"
+      ],
+      "hint": "Cumulative time includes descendant calls.",
+      "why": "Cumulative time includes descendant calls. A slow parent is blamed for child work. To check, compare internal with cumulative time.",
+      "options": [
+        "Pandas grouping",
+        "Parametrised testing",
+        "Profiling",
+        "Paginated APIs"
+      ]
+    },
+    {
+      "id": "py.v2.052.1",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Profiling · Explain the central mechanism from memory.",
+      "answer": [
+        "Cumulative time includes descendant calls."
+      ],
+      "hint": "Start from the goal — locate the dominant cost of a slow pipeline.",
+      "why": "This helps you locate the dominant cost of a slow pipeline. A remaining limitation is that instrumentation can perturb short calls."
+    },
+    {
+      "id": "py.v2.052.2",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Profiling to locate the dominant cost of a slow pipeline. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a slow parent is blamed for child work"
+      ],
+      "hint": "Cumulative time includes descendant calls.",
+      "why": "A slow parent is blamed for child work. To investigate, compare internal with cumulative time. Then profile representative inputs before refactoring.",
+      "options": [
+        "a slow parent is blamed for child work",
+        "plain aggregation loses row granularity",
+        "reusing mutable parameters contaminates later cases",
+        "a repeated token causes an infinite loop"
+      ]
+    },
+    {
+      "id": "py.v2.052.3",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a slow parent is blamed for child work. Which check would give the most direct evidence?",
+      "answer": [
+        "compare internal with cumulative time"
+      ],
+      "hint": "Focus on the assumption behind Profiling.",
+      "why": "Compare internal with cumulative time. This targets the risk that a slow parent is blamed for child work. Cumulative time includes descendant calls.",
+      "options": [
+        "check length and index equality",
+        "reverse case order and compare outcomes",
+        "simulate a duplicate cursor response",
+        "compare internal with cumulative time"
+      ]
+    },
+    {
+      "id": "py.v2.052.4",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "written"
+      ],
+      "objective": "Repair and verify · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Profiling issue and explain how to verify it.\nA slow parent is blamed for child work.",
+      "answer": [
+        "Profile representative inputs before refactoring. Verify the result — compare internal with cumulative time. Cumulative time includes descendant calls."
+      ],
+      "hint": "Cumulative time includes descendant calls.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "profile representative inputs before refactoring",
+        "compare internal with cumulative time"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that instrumentation can perturb short calls.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.052.5",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A slow parent is blamed for child work.\nB · A hidden wall-clock read makes tests flaky.",
+      "answer": [
+        "profile representative inputs before refactoring",
+        "route every time read through the dependency"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Profiling — profile representative inputs before refactoring, since cumulative time includes descendant calls.\nB · Dependency injection — route every time read through the dependency, since callers supply the clock instead of reading global time.",
+      "options": [
+        "profile representative inputs before refactoring",
+        "annotate the boundary and conforming implementations",
+        "collect fragments and join once",
+        "route every time read through the dependency"
+      ]
+    },
+    {
+      "id": "py.v2.052.6",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to combine many text fragments efficiently and to locate the dominant cost of a slow pipeline. Match Profiling and String assembly to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Profiling can help locate the dominant cost of a slow pipeline because cumulative time includes descendant calls. Diagnostic — compare internal with cumulative time. String assembly can help combine many text fragments efficiently because join constructs the final string from the sequence. Diagnostic — benchmark runtime against doubled input sizes."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "cumulative time includes descendant calls",
+        "join constructs the final string from the sequence",
+        "locate the dominant cost of a slow pipeline",
+        "combine many text fragments efficiently",
+        "compare internal with cumulative time",
+        "benchmark runtime against doubled input sizes"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.052.7",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "coding"
+      ],
+      "objective": "Apply the concept · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "max preserves the first winner.",
+      "hint": "max preserves the first winner",
+      "tests": "solve({'read':2,'fit':7}) → 'fit'\nsolve({'a':3,'b':3}) → 'a'",
+      "type": "coding",
+      "prompt": "Identify the slowest stage by exclusive duration with earliest tie winner. Implement solve(r) and justify its cost.",
+      "code": "solve({'read':2,'fit':7}) → 'fit'\nsolve({'a':3,'b':3}) → 'a'",
+      "answer": [
+        "def solve(r):\n    return max(r,key=r.get)"
+      ],
+      "points": [
+        "max preserves the first winner",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.052.8",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Profiling. The goal is to locate the dominant cost of a slow pipeline. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because cumulative time includes descendant calls. Budget for the possibility that instrumentation can perturb short calls. Before wider use, compare internal with cumulative time. If the concern persists, profile representative inputs before refactoring and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a slow parent is blamed for child work?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "instrumentation can perturb short calls",
+        "compare internal with cumulative time",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if instrumentation can perturb short calls. Explain which evidence would change the decision.",
+      "mistake": "Promising that Profiling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.052.9",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Profiling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Profiling",
+        "Performance & complexity",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A feature service has fast median response time but high tail latency after a cache warmup.\n\nYou own the Profiling review. A colleague proposes the following change — profile representative inputs before refactoring. Design a falsifiable check of its value, address the constraint that instrumentation can perturb short calls, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a slow parent is blamed for child work. In a controlled comparison, compare internal with cumulative time. Hold the other changes fixed, then profile representative inputs before refactoring and repeat on independent examples. Benchmark cold and warm traces separately, varying key reuse and payload length. Record p95 time, allocations and hit rate. Compare the benefit against the cost — instrumentation can perturb short calls. Reject a speedup bought by unbounded retained state. Freeze a paired test set for both versions. Include a targeted check (compare internal with cumulative time) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Profiling. What evidence could rule it out?",
+      "why": "Cumulative time includes descendant calls. The proposed intervention needs both a direct check and a decision rule. Reject a speedup bought by unbounded retained state.",
+      "points": [
+        "compare internal with cumulative time",
+        "Benchmark cold and warm traces separately, varying key reuse and payload length. Record p95 time, allocations and hit rate.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a speedup bought by unbounded retained state.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare internal with cumulative time) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a slow parent is blamed for child work.",
+      "mistake": "Ignoring the operational constraint — instrumentation can perturb short calls.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.053.0",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "choice"
+      ],
+      "objective": "Select a method · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to combine many text fragments efficiently. Which option most directly addresses this requirement?",
+      "answer": [
+        "String assembly"
+      ],
+      "hint": "Join constructs the final string from the sequence.",
+      "why": "Join constructs the final string from the sequence. Repeated concatenation can copy growing prefixes. To check, benchmark runtime against doubled input sizes.",
+      "options": [
+        "JSON serialisation",
+        "String assembly",
+        "Hash table complexity",
+        "Paginated APIs"
+      ]
+    },
+    {
+      "id": "py.v2.053.1",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "String assembly · Explain the central mechanism from memory.",
+      "answer": [
+        "Join constructs the final string from the sequence."
+      ],
+      "hint": "Start from the goal — combine many text fragments efficiently.",
+      "why": "This helps you combine many text fragments efficiently. A remaining limitation is that holding fragments increases peak storage."
+    },
+    {
+      "id": "py.v2.053.2",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses String assembly to combine many text fragments efficiently. Which failure is most directly associated with that decision?",
+      "answer": [
+        "repeated concatenation can copy growing prefixes"
+      ],
+      "hint": "Join constructs the final string from the sequence.",
+      "why": "Repeated concatenation can copy growing prefixes. To investigate, benchmark runtime against doubled input sizes. Then collect fragments and join once.",
+      "options": [
+        "repeated concatenation can copy growing prefixes",
+        "a repeated token causes an infinite loop",
+        "many collisions make lookups approach linear time",
+        "integer keys return as strings"
+      ]
+    },
+    {
+      "id": "py.v2.053.3",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — repeated concatenation can copy growing prefixes. Which check would give the most direct evidence?",
+      "answer": [
+        "benchmark runtime against doubled input sizes"
+      ],
+      "hint": "Focus on the assumption behind String assembly.",
+      "why": "Benchmark runtime against doubled input sizes. This targets the risk that repeated concatenation can copy growing prefixes. Join constructs the final string from the sequence.",
+      "options": [
+        "benchmark runtime against doubled input sizes",
+        "simulate a duplicate cursor response",
+        "compare types after dumps and loads",
+        "count equality calls with toy colliding keys"
+      ]
+    },
+    {
+      "id": "py.v2.053.4",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "written"
+      ],
+      "objective": "Repair and verify · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this String assembly issue and explain how to verify it.\nRepeated concatenation can copy growing prefixes.",
+      "answer": [
+        "Collect fragments and join once. Verify the result — benchmark runtime against doubled input sizes. Join constructs the final string from the sequence."
+      ],
+      "hint": "Join constructs the final string from the sequence.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "collect fragments and join once",
+        "benchmark runtime against doubled input sizes"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that holding fragments increases peak storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.053.5",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Repeated concatenation can copy growing prefixes.\nB · Many collisions make lookups approach linear time.",
+      "answer": [
+        "collect fragments and join once",
+        "use stable well-distributed built-in key components"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · String assembly — collect fragments and join once, since join constructs the final string from the sequence.\nB · Hash table complexity — use stable well-distributed built-in key components, since well-distributed hashes limit expected probes.",
+      "options": [
+        "route every time read through the dependency",
+        "size the cache against observed reuse distances",
+        "use stable well-distributed built-in key components",
+        "collect fragments and join once"
+      ]
+    },
+    {
+      "id": "py.v2.053.6",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to test time-dependent logic reproducibly and to combine many text fragments efficiently. Match String assembly and Dependency injection to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "String assembly can help combine many text fragments efficiently because join constructs the final string from the sequence. Constraint — holding fragments increases peak storage. Dependency injection can help test time-dependent logic reproducibly because callers supply the clock instead of reading global time. Constraint — more dependencies must be threaded through constructors."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "join constructs the final string from the sequence",
+        "callers supply the clock instead of reading global time",
+        "combine many text fragments efficiently",
+        "test time-dependent logic reproducibly",
+        "holding fragments increases peak storage",
+        "more dependencies must be threaded through constructors"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.053.7",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "coding"
+      ],
+      "objective": "Apply the concept · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Filter before joining.",
+      "hint": "Filter before joining",
+      "tests": "solve(['x','','y']) → 'x-y'\nsolve(['']) → ''",
+      "type": "coding",
+      "prompt": "Join nonempty strings with one dash. Implement solve(r) and justify its cost.",
+      "code": "solve(['x','','y']) → 'x-y'\nsolve(['']) → ''",
+      "answer": [
+        "def solve(r):\n    return '-'.join(x for x in r if x)"
+      ],
+      "points": [
+        "Filter before joining",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.053.8",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering String assembly. The goal is to combine many text fragments efficiently. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because join constructs the final string from the sequence. Budget for the possibility that holding fragments increases peak storage. Before wider use, benchmark runtime against doubled input sizes. If the concern persists, collect fragments and join once and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether repeated concatenation can copy growing prefixes?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "holding fragments increases peak storage",
+        "benchmark runtime against doubled input sizes",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if holding fragments increases peak storage. Explain which evidence would change the decision.",
+      "mistake": "Promising that String assembly alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.053.9",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "String assembly",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "String assembly",
+        "Performance & complexity",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · String assembly",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A feature service has fast median response time but high tail latency after a cache warmup.\n\nYou own the String assembly review. A colleague proposes the following change — collect fragments and join once. Design a falsifiable check of its value, address the constraint that holding fragments increases peak storage, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether repeated concatenation can copy growing prefixes. In a controlled comparison, benchmark runtime against doubled input sizes. Hold the other changes fixed, then collect fragments and join once and repeat on independent examples. Benchmark cold and warm traces separately, varying key reuse and payload length. Record p95 time, allocations and hit rate. Compare the benefit against the cost — holding fragments increases peak storage. Reject a speedup bought by unbounded retained state. Reserve an independent set outside development. Vary the conditions surrounding this risk — repeated concatenation can copy growing prefixes. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about String assembly. What evidence could rule it out?",
+      "why": "Join constructs the final string from the sequence. The proposed intervention needs both a direct check and a decision rule. Reject a speedup bought by unbounded retained state.",
+      "points": [
+        "benchmark runtime against doubled input sizes",
+        "Benchmark cold and warm traces separately, varying key reuse and payload length. Record p95 time, allocations and hit rate.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a speedup bought by unbounded retained state.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — repeated concatenation can copy growing prefixes. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether repeated concatenation can copy growing prefixes.",
+      "mistake": "Ignoring the operational constraint — holding fragments increases peak storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.054.0",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "choice"
+      ],
+      "objective": "Select a method · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to explain why membership is fast on typical dictionary keys. Which option most directly addresses this requirement?",
+      "answer": [
+        "Hash table complexity"
+      ],
+      "hint": "Well-distributed hashes limit expected probes.",
+      "why": "Well-distributed hashes limit expected probes. Many collisions make lookups approach linear time. To check, count equality calls with toy colliding keys.",
+      "options": [
+        "Topological sorting",
+        "Paginated APIs",
+        "Hash table complexity",
+        "JSON serialisation"
+      ]
+    },
+    {
+      "id": "py.v2.054.1",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Hash table complexity · Explain the central mechanism from memory.",
+      "answer": [
+        "Well-distributed hashes limit expected probes."
+      ],
+      "hint": "Start from the goal — explain why membership is fast on typical dictionary keys.",
+      "why": "This helps you explain why membership is fast on typical dictionary keys. A remaining limitation is that extra capacity costs memory."
+    },
+    {
+      "id": "py.v2.054.2",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Hash table complexity to explain why membership is fast on typical dictionary keys. Which failure is most directly associated with that decision?",
+      "answer": [
+        "many collisions make lookups approach linear time"
+      ],
+      "hint": "Well-distributed hashes limit expected probes.",
+      "why": "Many collisions make lookups approach linear time. To investigate, count equality calls with toy colliding keys. Then use stable well-distributed built-in key components.",
+      "options": [
+        "many collisions make lookups approach linear time",
+        "a repeated token causes an infinite loop",
+        "a dependency cycle leaves nodes unscheduled",
+        "integer keys return as strings"
+      ]
+    },
+    {
+      "id": "py.v2.054.3",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — many collisions make lookups approach linear time. Which check would give the most direct evidence?",
+      "answer": [
+        "count equality calls with toy colliding keys"
+      ],
+      "hint": "Focus on the assumption behind Hash table complexity.",
+      "why": "Count equality calls with toy colliding keys. This targets the risk that many collisions make lookups approach linear time. Well-distributed hashes limit expected probes.",
+      "options": [
+        "count equality calls with toy colliding keys",
+        "compare types after dumps and loads",
+        "compare processed count with the graph size",
+        "simulate a duplicate cursor response"
+      ]
+    },
+    {
+      "id": "py.v2.054.4",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "written"
+      ],
+      "objective": "Repair and verify · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Hash table complexity issue and explain how to verify it.\nMany collisions make lookups approach linear time.",
+      "answer": [
+        "Use stable well-distributed built-in key components. Verify the result — count equality calls with toy colliding keys. Well-distributed hashes limit expected probes."
+      ],
+      "hint": "Well-distributed hashes limit expected probes.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use stable well-distributed built-in key components",
+        "count equality calls with toy colliding keys"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that extra capacity costs memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.054.5",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Many collisions make lookups approach linear time.\nB · An untyped implementation violates the expected signature.",
+      "answer": [
+        "use stable well-distributed built-in key components",
+        "annotate the boundary and conforming implementations"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Hash table complexity — use stable well-distributed built-in key components, since well-distributed hashes limit expected probes.\nB · Protocol typing — annotate the boundary and conforming implementations, since a Protocol declares the required operations.",
+      "options": [
+        "size the cache against observed reuse distances",
+        "use stable well-distributed built-in key components",
+        "annotate the boundary and conforming implementations",
+        "route every time read through the dependency"
+      ]
+    },
+    {
+      "id": "py.v2.054.6",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to test time-dependent logic reproducibly and to explain why membership is fast on typical dictionary keys. Match Hash table complexity and Dependency injection to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Hash table complexity can help explain why membership is fast on typical dictionary keys because well-distributed hashes limit expected probes. Failure to watch for — many collisions make lookups approach linear time. Dependency injection can help test time-dependent logic reproducibly because callers supply the clock instead of reading global time. Failure to watch for — a hidden wall-clock read makes tests flaky."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "well-distributed hashes limit expected probes",
+        "callers supply the clock instead of reading global time",
+        "explain why membership is fast on typical dictionary keys",
+        "test time-dependent logic reproducibly",
+        "many collisions make lookups approach linear time",
+        "a hidden wall-clock read makes tests flaky"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.054.7",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "output"
+      ],
+      "objective": "Apply the concept · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Numerically equal values share membership.",
+      "hint": "Numerically equal values share membership",
+      "tests": "solve([1,True,1.0,2]) → 2\nsolve(['1',1]) → 2",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nCount distinct values under Python hashing and equality.",
+      "code": "def solve(r):\n    return len(set(r))\nprint(repr(solve([1,True,1.0,2])))",
+      "answer": [
+        "2"
+      ]
+    },
+    {
+      "id": "py.v2.054.8",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Hash table complexity. The goal is to explain why membership is fast on typical dictionary keys. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because well-distributed hashes limit expected probes. Budget for the possibility that extra capacity costs memory. Before wider use, count equality calls with toy colliding keys. If the concern persists, use stable well-distributed built-in key components and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether many collisions make lookups approach linear time?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "extra capacity costs memory",
+        "count equality calls with toy colliding keys",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if extra capacity costs memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that Hash table complexity alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.054.9",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "Hash table complexity",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Hash table complexity",
+        "Performance & complexity",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Hash table complexity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A feature service has fast median response time but high tail latency after a cache warmup.\n\nYou own the Hash table complexity review. A colleague proposes the following change — use stable well-distributed built-in key components. Design a falsifiable check of its value, address the constraint that extra capacity costs memory, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether many collisions make lookups approach linear time. In a controlled comparison, count equality calls with toy colliding keys. Hold the other changes fixed, then use stable well-distributed built-in key components and repeat on independent examples. Benchmark cold and warm traces separately, varying key reuse and payload length. Record p95 time, allocations and hit rate. Compare the benefit against the cost — extra capacity costs memory. Reject a speedup bought by unbounded retained state. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, count equality calls with toy colliding keys. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Hash table complexity. What evidence could rule it out?",
+      "why": "Well-distributed hashes limit expected probes. The proposed intervention needs both a direct check and a decision rule. Reject a speedup bought by unbounded retained state.",
+      "points": [
+        "count equality calls with toy colliding keys",
+        "Benchmark cold and warm traces separately, varying key reuse and payload length. Record p95 time, allocations and hit rate.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a speedup bought by unbounded retained state.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, count equality calls with toy colliding keys. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether many collisions make lookups approach linear time.",
+      "mistake": "Ignoring the operational constraint — extra capacity costs memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.055.0",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "choice"
+      ],
+      "objective": "Select a method · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to bound storage for repeated pure calls. Which option most directly addresses this requirement?",
+      "answer": [
+        "LRU caching"
+      ],
+      "hint": "Recent use moves an entry away from eviction.",
+      "why": "Recent use moves an entry away from eviction. A working set larger than the cache causes churn. To check, inspect hits and misses after a representative trace.",
+      "options": [
+        "Paginated APIs",
+        "LRU caching",
+        "Dependency injection",
+        "String assembly"
+      ]
+    },
+    {
+      "id": "py.v2.055.1",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "LRU caching · Explain the central mechanism from memory.",
+      "answer": [
+        "Recent use moves an entry away from eviction."
+      ],
+      "hint": "Start from the goal — bound storage for repeated pure calls.",
+      "why": "This helps you bound storage for repeated pure calls. A remaining limitation is that referenced results remain live until eviction."
+    },
+    {
+      "id": "py.v2.055.2",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses LRU caching to bound storage for repeated pure calls. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a working set larger than the cache causes churn"
+      ],
+      "hint": "Recent use moves an entry away from eviction.",
+      "why": "A working set larger than the cache causes churn. To investigate, inspect hits and misses after a representative trace. Then size the cache against observed reuse distances.",
+      "options": [
+        "a working set larger than the cache causes churn",
+        "a repeated token causes an infinite loop",
+        "a hidden wall-clock read makes tests flaky",
+        "repeated concatenation can copy growing prefixes"
+      ]
+    },
+    {
+      "id": "py.v2.055.3",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a working set larger than the cache causes churn. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect hits and misses after a representative trace"
+      ],
+      "hint": "Focus on the assumption behind LRU caching.",
+      "why": "Inspect hits and misses after a representative trace. This targets the risk that a working set larger than the cache causes churn. Recent use moves an entry away from eviction.",
+      "options": [
+        "freeze the injected clock at a date boundary",
+        "simulate a duplicate cursor response",
+        "benchmark runtime against doubled input sizes",
+        "inspect hits and misses after a representative trace"
+      ]
+    },
+    {
+      "id": "py.v2.055.4",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "written"
+      ],
+      "objective": "Repair and verify · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this LRU caching issue and explain how to verify it.\nA working set larger than the cache causes churn.",
+      "answer": [
+        "Size the cache against observed reuse distances. Verify the result — inspect hits and misses after a representative trace. Recent use moves an entry away from eviction."
+      ],
+      "hint": "Recent use moves an entry away from eviction.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "size the cache against observed reuse distances",
+        "inspect hits and misses after a representative trace"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that referenced results remain live until eviction.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.055.5",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A working set larger than the cache causes churn.\nB · A hidden wall-clock read makes tests flaky.",
+      "answer": [
+        "size the cache against observed reuse distances",
+        "route every time read through the dependency"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · LRU caching — size the cache against observed reuse distances, since recent use moves an entry away from eviction.\nB · Dependency injection — route every time read through the dependency, since callers supply the clock instead of reading global time.",
+      "options": [
+        "annotate the boundary and conforming implementations",
+        "size the cache against observed reuse distances",
+        "reject the schedule and report residual dependencies",
+        "route every time read through the dependency"
+      ]
+    },
+    {
+      "id": "py.v2.055.6",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to bound storage for repeated pure calls and to schedule tasks whose prerequisites must finish first. Match LRU caching and Topological sorting to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "LRU caching can help bound storage for repeated pure calls because recent use moves an entry away from eviction. Diagnostic — inspect hits and misses after a representative trace. Topological sorting can help schedule tasks whose prerequisites must finish first because zero-indegree nodes can be removed successively. Diagnostic — compare processed count with the graph size."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "recent use moves an entry away from eviction",
+        "zero-indegree nodes can be removed successively",
+        "bound storage for repeated pure calls",
+        "schedule tasks whose prerequisites must finish first",
+        "inspect hits and misses after a representative trace",
+        "compare processed count with the graph size"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.055.7",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "coding"
+      ],
+      "objective": "Apply the concept · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Reverse before deduplicating to keep last occurrences.",
+      "hint": "Reverse before deduplicating to keep last occurrences",
+      "tests": "solve(['a','b','a','c']) → ['b', 'a', 'c']\nsolve([]) → []",
+      "type": "coding",
+      "prompt": "Return unique keys from least to most recently accessed. Implement solve(r) and justify its cost.",
+      "code": "solve(['a','b','a','c']) → ['b', 'a', 'c']\nsolve([]) → []",
+      "answer": [
+        "def solve(r):\n    return list(dict.fromkeys(reversed(r)))[::-1]"
+      ],
+      "points": [
+        "Reverse before deduplicating to keep last occurrences",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.055.8",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering LRU caching. The goal is to bound storage for repeated pure calls. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because recent use moves an entry away from eviction. Budget for the possibility that referenced results remain live until eviction. Before wider use, inspect hits and misses after a representative trace. If the concern persists, size the cache against observed reuse distances and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a working set larger than the cache causes churn?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "referenced results remain live until eviction",
+        "inspect hits and misses after a representative trace",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if referenced results remain live until eviction. Explain which evidence would change the decision.",
+      "mistake": "Promising that LRU caching alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.055.9",
+      "subject": "py",
+      "topic": "Performance & complexity",
+      "subtopic": "LRU caching",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "LRU caching",
+        "Performance & complexity",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · LRU caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A feature service has fast median response time but high tail latency after a cache warmup.\n\nYou own the LRU caching review. A colleague proposes the following change — size the cache against observed reuse distances. Design a falsifiable check of its value, address the constraint that referenced results remain live until eviction, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a working set larger than the cache causes churn. In a controlled comparison, inspect hits and misses after a representative trace. Hold the other changes fixed, then size the cache against observed reuse distances and repeat on independent examples. Benchmark cold and warm traces separately, varying key reuse and payload length. Record p95 time, allocations and hit rate. Compare the benefit against the cost — referenced results remain live until eviction. Reject a speedup bought by unbounded retained state. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a working set larger than the cache causes churn. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about LRU caching. What evidence could rule it out?",
+      "why": "Recent use moves an entry away from eviction. The proposed intervention needs both a direct check and a decision rule. Reject a speedup bought by unbounded retained state.",
+      "points": [
+        "inspect hits and misses after a representative trace",
+        "Benchmark cold and warm traces separately, varying key reuse and payload length. Record p95 time, allocations and hit rate.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a speedup bought by unbounded retained state.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a working set larger than the cache causes churn. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a working set larger than the cache causes churn.",
+      "mistake": "Ignoring the operational constraint — referenced results remain live until eviction.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

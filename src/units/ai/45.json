@@ -1,0 +1,1010 @@
+{
+  "id": "ai-45",
+  "topic": "Reinforcement learning",
+  "notes": [
+    {
+      "title": "Q-learning",
+      "concept": "The bootstrap target uses the maximum next-state estimate.",
+      "example": "To learn action values from exploratory transitions, watch for this problem — bootstrapping through true terminal states overstates value. One response is to zero the bootstrap term for genuine termination.",
+      "formula": "Q=2, reward=1, discount=.9, next max=4, learning rate=.5, nonterminal. New Q?\nCompute 2+.5*(1+.9*4-2) = 3.3. Keep the units in the question."
+    },
+    {
+      "title": "Policy gradients",
+      "concept": "Sampled returns weight gradients of action log probabilities.",
+      "example": "To optimise a stochastic policy without differentiating the environment, watch for this problem — rare rewards make estimates noisy. One response is to subtract an action-independent state baseline.",
+      "formula": "Log-policy derivative −.4, return 7, baseline 2. Scalar ascent direction?\nCompute -.4*(7-2) = -2. Keep the units in the question."
+    },
+    {
+      "title": "Actor–critic methods",
+      "concept": "A critic supplies an advantage estimate to the actor.",
+      "example": "To reduce policy-gradient noise with learned value estimates, watch for this problem — a biased critic misdirects updates. One response is to tune critic learning and monitor explained variance.",
+      "formula": "Reward 3, next value 4, current value 5, discount .75. One-step nonterminal TD error?\nCompute 3+.75*4-5 = 1. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.045.0",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "choice"
+      ],
+      "objective": "Select a method · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to learn action values from exploratory transitions. Which option most directly addresses this requirement?",
+      "answer": [
+        "Q-learning"
+      ],
+      "hint": "The bootstrap target uses the maximum next-state estimate.",
+      "why": "The bootstrap target uses the maximum next-state estimate. Bootstrapping through true terminal states overstates value. To check, test a one-step terminal transition.",
+      "options": [
+        "Q-learning",
+        "Classifier-free guidance",
+        "Hybrid retrieval",
+        "Policy gradients"
+      ]
+    },
+    {
+      "id": "ai.v2.045.1",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Q-learning · Explain the central mechanism from memory.",
+      "answer": [
+        "The bootstrap target uses the maximum next-state estimate."
+      ],
+      "hint": "Start from the goal — learn action values from exploratory transitions.",
+      "why": "This helps you learn action values from exploratory transitions. A remaining limitation is that the maximum can amplify estimation noise."
+    },
+    {
+      "id": "ai.v2.045.2",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Q-learning to learn action values from exploratory transitions. Which failure is most directly associated with that decision?",
+      "answer": [
+        "bootstrapping through true terminal states overstates value"
+      ],
+      "hint": "The bootstrap target uses the maximum next-state estimate.",
+      "why": "Bootstrapping through true terminal states overstates value. To investigate, test a one-step terminal transition. Then zero the bootstrap term for genuine termination.",
+      "options": [
+        "rare rewards make estimates noisy",
+        "large guidance produces oversaturated repetitive samples",
+        "one unscaled score dominates fusion",
+        "bootstrapping through true terminal states overstates value"
+      ]
+    },
+    {
+      "id": "ai.v2.045.3",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — bootstrapping through true terminal states overstates value. Which check would give the most direct evidence?",
+      "answer": [
+        "test a one-step terminal transition"
+      ],
+      "hint": "Focus on the assumption behind Q-learning.",
+      "why": "Test a one-step terminal transition. This targets the risk that bootstrapping through true terminal states overstates value. The bootstrap target uses the maximum next-state estimate.",
+      "options": [
+        "compare gradient variance across trajectory batches",
+        "sweep guidance with matched initial noise",
+        "inspect rank contributions for identifier queries",
+        "test a one-step terminal transition"
+      ]
+    },
+    {
+      "id": "ai.v2.045.4",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "written"
+      ],
+      "objective": "Repair and verify · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Q-learning issue and explain how to verify it.\nBootstrapping through true terminal states overstates value.",
+      "answer": [
+        "Zero the bootstrap term for genuine termination. Verify the result — test a one-step terminal transition. The bootstrap target uses the maximum next-state estimate."
+      ],
+      "hint": "The bootstrap target uses the maximum next-state estimate.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "zero the bootstrap term for genuine termination",
+        "test a one-step terminal transition"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that the maximum can amplify estimation noise.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.045.5",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Bootstrapping through true terminal states overstates value.\nB · Language priors bypass visual evidence.",
+      "answer": [
+        "zero the bootstrap term for genuine termination",
+        "add counterbalanced examples requiring visual distinctions"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Q-learning — zero the bootstrap term for genuine termination, since the bootstrap target uses the maximum next-state estimate.\nB · Visual question answering — add counterbalanced examples requiring visual distinctions, since language and visual features jointly condition decoding.",
+      "options": [
+        "subtract an action-independent state baseline",
+        "zero the bootstrap term for genuine termination",
+        "validate semantic ranges and units before dispatch",
+        "add counterbalanced examples requiring visual distinctions"
+      ]
+    },
+    {
+      "id": "ai.v2.045.6",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to learn action values from exploratory transitions and to route a structured calculation to a deterministic service. Match Q-learning and Tool calling to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Q-learning can help learn action values from exploratory transitions because the bootstrap target uses the maximum next-state estimate. Failure to watch for — bootstrapping through true terminal states overstates value. Tool calling can help route a structured calculation to a deterministic service because a typed tool interface separates request generation from execution. Failure to watch for — syntactically valid arguments use the wrong units."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the bootstrap target uses the maximum next-state estimate",
+        "a typed tool interface separates request generation from execution",
+        "learn action values from exploratory transitions",
+        "route a structured calculation to a deterministic service",
+        "bootstrapping through true terminal states overstates value",
+        "syntactically valid arguments use the wrong units"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.045.7",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "calc"
+      ],
+      "objective": "Apply the concept · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Q=2, reward=1, discount=.9, next max=4, learning rate=.5, nonterminal. New Q?",
+      "answer": [
+        "3.3"
+      ],
+      "why": "Compute 2+.5*(1+.9*4-2) = 3.3. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2+.5*(1+.9*4-2)"
+    },
+    {
+      "id": "ai.v2.045.8",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Q-learning. The goal is to learn action values from exploratory transitions. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the bootstrap target uses the maximum next-state estimate. Budget for the possibility that the maximum can amplify estimation noise. Before wider use, test a one-step terminal transition. If the concern persists, zero the bootstrap term for genuine termination and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether bootstrapping through true terminal states overstates value?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "the maximum can amplify estimation noise",
+        "test a one-step terminal transition",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if the maximum can amplify estimation noise. Explain which evidence would change the decision.",
+      "mistake": "Promising that Q-learning alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.045.9",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Q-learning",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Q-learning",
+        "Reinforcement learning",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Q-learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A simulated delivery policy learns to wait near a reward zone and fails to finish routes.\n\nYou own the Q-learning review. A colleague proposes the following change — zero the bootstrap term for genuine termination. Design a falsifiable check of its value, address the constraint that the maximum can amplify estimation noise, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether bootstrapping through true terminal states overstates value. In a controlled comparison, test a one-step terminal transition. Hold the other changes fixed, then zero the bootstrap term for genuine termination and repeat on independent examples. Compare return, true completion and timeouts separately. Audit terminal transitions and evaluate multiple seeds under a held-out map distribution. Compare the benefit against the cost — the maximum can amplify estimation noise. Do not treat simulator reward as the sole success criterion. Reserve an independent set outside development. Vary the conditions surrounding this risk — bootstrapping through true terminal states overstates value. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Q-learning. What evidence could rule it out?",
+      "why": "The bootstrap target uses the maximum next-state estimate. The proposed intervention needs both a direct check and a decision rule. Do not treat simulator reward as the sole success criterion.",
+      "points": [
+        "test a one-step terminal transition",
+        "Compare return, true completion and timeouts separately. Audit terminal transitions and evaluate multiple seeds under a held-out map distribution.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not treat simulator reward as the sole success criterion.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — bootstrapping through true terminal states overstates value. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether bootstrapping through true terminal states overstates value.",
+      "mistake": "Ignoring the operational constraint — the maximum can amplify estimation noise.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.046.0",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "choice"
+      ],
+      "objective": "Select a method · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to optimise a stochastic policy without differentiating the environment. Which option most directly addresses this requirement?",
+      "answer": [
+        "Policy gradients"
+      ],
+      "hint": "Sampled returns weight gradients of action log probabilities.",
+      "why": "Sampled returns weight gradients of action log probabilities. Rare rewards make estimates noisy. To check, compare gradient variance across trajectory batches.",
+      "options": [
+        "Policy gradients",
+        "Visual question answering",
+        "Hybrid retrieval",
+        "Q-learning"
+      ]
+    },
+    {
+      "id": "ai.v2.046.1",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Policy gradients · Explain the central mechanism from memory.",
+      "answer": [
+        "Sampled returns weight gradients of action log probabilities."
+      ],
+      "hint": "Start from the goal — optimise a stochastic policy without differentiating the environment.",
+      "why": "This helps you optimise a stochastic policy without differentiating the environment. A remaining limitation is that fresh trajectories are expensive."
+    },
+    {
+      "id": "ai.v2.046.2",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Policy gradients to optimise a stochastic policy without differentiating the environment. Which failure is most directly associated with that decision?",
+      "answer": [
+        "rare rewards make estimates noisy"
+      ],
+      "hint": "Sampled returns weight gradients of action log probabilities.",
+      "why": "Rare rewards make estimates noisy. To investigate, compare gradient variance across trajectory batches. Then subtract an action-independent state baseline.",
+      "options": [
+        "bootstrapping through true terminal states overstates value",
+        "one unscaled score dominates fusion",
+        "rare rewards make estimates noisy",
+        "language priors bypass visual evidence"
+      ]
+    },
+    {
+      "id": "ai.v2.046.3",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — rare rewards make estimates noisy. Which check would give the most direct evidence?",
+      "answer": [
+        "compare gradient variance across trajectory batches"
+      ],
+      "hint": "Focus on the assumption behind Policy gradients.",
+      "why": "Compare gradient variance across trajectory batches. This targets the risk that rare rewards make estimates noisy. Sampled returns weight gradients of action log probabilities.",
+      "options": [
+        "compare gradient variance across trajectory batches",
+        "inspect rank contributions for identifier queries",
+        "test a one-step terminal transition",
+        "swap images while holding questions fixed"
+      ]
+    },
+    {
+      "id": "ai.v2.046.4",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "written"
+      ],
+      "objective": "Repair and verify · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Policy gradients issue and explain how to verify it.\nRare rewards make estimates noisy.",
+      "answer": [
+        "Subtract an action-independent state baseline. Verify the result — compare gradient variance across trajectory batches. Sampled returns weight gradients of action log probabilities."
+      ],
+      "hint": "Sampled returns weight gradients of action log probabilities.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "subtract an action-independent state baseline",
+        "compare gradient variance across trajectory batches"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that fresh trajectories are expensive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.046.5",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Rare rewards make estimates noisy.\nB · Language priors bypass visual evidence.",
+      "answer": [
+        "subtract an action-independent state baseline",
+        "add counterbalanced examples requiring visual distinctions"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Policy gradients — subtract an action-independent state baseline, since sampled returns weight gradients of action log probabilities.\nB · Visual question answering — add counterbalanced examples requiring visual distinctions, since language and visual features jointly condition decoding.",
+      "options": [
+        "add counterbalanced examples requiring visual distinctions",
+        "set explicit budgets and progress checks",
+        "validate semantic ranges and units before dispatch",
+        "subtract an action-independent state baseline"
+      ]
+    },
+    {
+      "id": "ai.v2.046.6",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to route a structured calculation to a deterministic service and to optimise a stochastic policy without differentiating the environment. Match Policy gradients and Tool calling to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Policy gradients can help optimise a stochastic policy without differentiating the environment because sampled returns weight gradients of action log probabilities. Diagnostic — compare gradient variance across trajectory batches. Tool calling can help route a structured calculation to a deterministic service because a typed tool interface separates request generation from execution. Diagnostic — trace units through a fixed conversion example."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "sampled returns weight gradients of action log probabilities",
+        "a typed tool interface separates request generation from execution",
+        "optimise a stochastic policy without differentiating the environment",
+        "route a structured calculation to a deterministic service",
+        "compare gradient variance across trajectory batches",
+        "trace units through a fixed conversion example"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.046.7",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "calc"
+      ],
+      "objective": "Apply the concept · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Log-policy derivative −.4, return 7, baseline 2. Scalar ascent direction?",
+      "answer": [
+        "-2"
+      ],
+      "why": "Compute -.4*(7-2) = -2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "-.4*(7-2)"
+    },
+    {
+      "id": "ai.v2.046.8",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Policy gradients. The goal is to optimise a stochastic policy without differentiating the environment. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because sampled returns weight gradients of action log probabilities. Budget for the possibility that fresh trajectories are expensive. Before wider use, compare gradient variance across trajectory batches. If the concern persists, subtract an action-independent state baseline and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether rare rewards make estimates noisy?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "fresh trajectories are expensive",
+        "compare gradient variance across trajectory batches",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if fresh trajectories are expensive. Explain which evidence would change the decision.",
+      "mistake": "Promising that Policy gradients alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.046.9",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Policy gradients",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Policy gradients",
+        "Reinforcement learning",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Policy gradients",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A simulated delivery policy learns to wait near a reward zone and fails to finish routes.\n\nYou own the Policy gradients review. A colleague proposes the following change — subtract an action-independent state baseline. Design a falsifiable check of its value, address the constraint that fresh trajectories are expensive, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether rare rewards make estimates noisy. In a controlled comparison, compare gradient variance across trajectory batches. Hold the other changes fixed, then subtract an action-independent state baseline and repeat on independent examples. Compare return, true completion and timeouts separately. Audit terminal transitions and evaluate multiple seeds under a held-out map distribution. Compare the benefit against the cost — fresh trajectories are expensive. Do not treat simulator reward as the sole success criterion. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare gradient variance across trajectory batches. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Policy gradients. What evidence could rule it out?",
+      "why": "Sampled returns weight gradients of action log probabilities. The proposed intervention needs both a direct check and a decision rule. Do not treat simulator reward as the sole success criterion.",
+      "points": [
+        "compare gradient variance across trajectory batches",
+        "Compare return, true completion and timeouts separately. Audit terminal transitions and evaluate multiple seeds under a held-out map distribution.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not treat simulator reward as the sole success criterion.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare gradient variance across trajectory batches. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether rare rewards make estimates noisy.",
+      "mistake": "Ignoring the operational constraint — fresh trajectories are expensive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.047.0",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "choice"
+      ],
+      "objective": "Select a method · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to reduce policy-gradient noise with learned value estimates. Which option most directly addresses this requirement?",
+      "answer": [
+        "Actor–critic methods"
+      ],
+      "hint": "A critic supplies an advantage estimate to the actor.",
+      "why": "A critic supplies an advantage estimate to the actor. A biased critic misdirects updates. To check, compare value estimates with held-out rollout returns.",
+      "options": [
+        "Agent planning",
+        "Cross-encoder reranking",
+        "Q-learning",
+        "Actor–critic methods"
+      ]
+    },
+    {
+      "id": "ai.v2.047.1",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Actor–critic methods · Explain the central mechanism from memory.",
+      "answer": [
+        "A critic supplies an advantage estimate to the actor."
+      ],
+      "hint": "Start from the goal — reduce policy-gradient noise with learned value estimates.",
+      "why": "This helps you reduce policy-gradient noise with learned value estimates. A remaining limitation is that bootstrapping introduces bias."
+    },
+    {
+      "id": "ai.v2.047.2",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Actor–critic methods to reduce policy-gradient noise with learned value estimates. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a biased critic misdirects updates"
+      ],
+      "hint": "A critic supplies an advantage estimate to the actor.",
+      "why": "A biased critic misdirects updates. To investigate, compare value estimates with held-out rollout returns. Then tune critic learning and monitor explained variance.",
+      "options": [
+        "a biased critic misdirects updates",
+        "bootstrapping through true terminal states overstates value",
+        "repeated actions never reach a terminal state",
+        "relevant documents omitted upstream cannot be recovered"
+      ]
+    },
+    {
+      "id": "ai.v2.047.3",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a biased critic misdirects updates. Which check would give the most direct evidence?",
+      "answer": [
+        "compare value estimates with held-out rollout returns"
+      ],
+      "hint": "Focus on the assumption behind Actor–critic methods.",
+      "why": "Compare value estimates with held-out rollout returns. This targets the risk that a biased critic misdirects updates. A critic supplies an advantage estimate to the actor.",
+      "options": [
+        "inspect repeated state-action pairs in traces",
+        "test a one-step terminal transition",
+        "compare value estimates with held-out rollout returns",
+        "measure candidate recall before reranking"
+      ]
+    },
+    {
+      "id": "ai.v2.047.4",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "written"
+      ],
+      "objective": "Repair and verify · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Actor–critic methods issue and explain how to verify it.\nA biased critic misdirects updates.",
+      "answer": [
+        "Tune critic learning and monitor explained variance. Verify the result — compare value estimates with held-out rollout returns. A critic supplies an advantage estimate to the actor."
+      ],
+      "hint": "A critic supplies an advantage estimate to the actor.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "tune critic learning and monitor explained variance",
+        "compare value estimates with held-out rollout returns"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that bootstrapping introduces bias.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.047.5",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A biased critic misdirects updates.\nB · Rare activation outliers waste quantisation range.",
+      "answer": [
+        "tune critic learning and monitor explained variance",
+        "select per-channel scales or retain sensitive layers in higher precision"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Actor–critic methods — tune critic learning and monitor explained variance, since a critic supplies an advantage estimate to the actor.\nB · Post-training quantisation — select per-channel scales or retain sensitive layers in higher precision, since scales map floating-point tensors to limited integer levels.",
+      "options": [
+        "add counterbalanced examples requiring visual distinctions",
+        "tune critic learning and monitor explained variance",
+        "validate semantic ranges and units before dispatch",
+        "select per-channel scales or retain sensitive layers in higher precision"
+      ]
+    },
+    {
+      "id": "ai.v2.047.6",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to answer text questions about an image and to reduce policy-gradient noise with learned value estimates. Match Actor–critic methods and Visual question answering to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Actor–critic methods can help reduce policy-gradient noise with learned value estimates because a critic supplies an advantage estimate to the actor. Constraint — bootstrapping introduces bias. Visual question answering can help answer text questions about an image because language and visual features jointly condition decoding. Constraint — valid multimodal annotation is expensive."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a critic supplies an advantage estimate to the actor",
+        "language and visual features jointly condition decoding",
+        "reduce policy-gradient noise with learned value estimates",
+        "answer text questions about an image",
+        "bootstrapping introduces bias",
+        "valid multimodal annotation is expensive"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.047.7",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "calc"
+      ],
+      "objective": "Apply the concept · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Reward 3, next value 4, current value 5, discount .75. One-step nonterminal TD error?",
+      "answer": [
+        "1"
+      ],
+      "why": "Compute 3+.75*4-5 = 1. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "3+.75*4-5"
+    },
+    {
+      "id": "ai.v2.047.8",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Actor–critic methods. The goal is to reduce policy-gradient noise with learned value estimates. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a critic supplies an advantage estimate to the actor. Budget for the possibility that bootstrapping introduces bias. Before wider use, compare value estimates with held-out rollout returns. If the concern persists, tune critic learning and monitor explained variance and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a biased critic misdirects updates?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "bootstrapping introduces bias",
+        "compare value estimates with held-out rollout returns",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if bootstrapping introduces bias. Explain which evidence would change the decision.",
+      "mistake": "Promising that Actor–critic methods alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.047.9",
+      "subject": "ai",
+      "topic": "Reinforcement learning",
+      "subtopic": "Actor–critic methods",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Actor–critic methods",
+        "Reinforcement learning",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Actor–critic methods",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A simulated delivery policy learns to wait near a reward zone and fails to finish routes.\n\nYou own the Actor–critic methods review. A colleague proposes the following change — tune critic learning and monitor explained variance. Design a falsifiable check of its value, address the constraint that bootstrapping introduces bias, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a biased critic misdirects updates. In a controlled comparison, compare value estimates with held-out rollout returns. Hold the other changes fixed, then tune critic learning and monitor explained variance and repeat on independent examples. Compare return, true completion and timeouts separately. Audit terminal transitions and evaluate multiple seeds under a held-out map distribution. Compare the benefit against the cost — bootstrapping introduces bias. Do not treat simulator reward as the sole success criterion. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a biased critic misdirects updates. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Actor–critic methods. What evidence could rule it out?",
+      "why": "A critic supplies an advantage estimate to the actor. The proposed intervention needs both a direct check and a decision rule. Do not treat simulator reward as the sole success criterion.",
+      "points": [
+        "compare value estimates with held-out rollout returns",
+        "Compare return, true completion and timeouts separately. Audit terminal transitions and evaluate multiple seeds under a held-out map distribution.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not treat simulator reward as the sole success criterion.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a biased critic misdirects updates. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a biased critic misdirects updates.",
+      "mistake": "Ignoring the operational constraint — bootstrapping introduces bias.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

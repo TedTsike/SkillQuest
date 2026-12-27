@@ -1,0 +1,1109 @@
+{
+  "id": "sec-09",
+  "topic": "Training integrity & robustness",
+  "notes": [
+    {
+      "title": "Training-data integrity",
+      "concept": "Source provenance and review gate dataset inclusion.",
+      "example": "To prevent untrusted changes from becoming training examples, watch for this problem — one new supplier causes concentrated label anomalies. One response is to quarantine disputed batches until independently reviewed.",
+      "formula": ""
+    },
+    {
+      "title": "Poisoning resilience",
+      "concept": "Independent clean validation checks behaviour beyond training loss.",
+      "example": "To limit the effect of unreliable training sources, watch for this problem — average validation hides a narrow subgroup regression. One response is to roll back affected data and revalidate on independent slices.",
+      "formula": ""
+    },
+    {
+      "title": "Adversarial robustness",
+      "concept": "A stated perturbation set defines the robustness claim.",
+      "example": "To assess stability to bounded input variation in a toy classifier, watch for this problem — performance is reported without a threat model. One response is to document allowed variation and evaluate clean accuracy alongside.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.009.0",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "choice"
+      ],
+      "objective": "Select a method · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to prevent untrusted changes from becoming training examples. Which option most directly addresses this requirement?",
+      "answer": [
+        "Training-data integrity"
+      ],
+      "hint": "Source provenance and review gate dataset inclusion.",
+      "why": "Source provenance and review gate dataset inclusion. One new supplier causes concentrated label anomalies. To check, inspect label shifts by source and collection date.",
+      "options": [
+        "Model inversion risk",
+        "Direct prompt injection defence",
+        "Training-data integrity",
+        "Availability"
+      ]
+    },
+    {
+      "id": "sec.v2.009.1",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Training-data integrity · Explain the central mechanism from memory.",
+      "answer": [
+        "Source provenance and review gate dataset inclusion."
+      ],
+      "hint": "Start from the goal — prevent untrusted changes from becoming training examples.",
+      "why": "This helps you prevent untrusted changes from becoming training examples. A remaining limitation is that review can delay useful distribution updates."
+    },
+    {
+      "id": "sec.v2.009.2",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Training-data integrity to prevent untrusted changes from becoming training examples. Which failure is most directly associated with that decision?",
+      "answer": [
+        "one new supplier causes concentrated label anomalies"
+      ],
+      "hint": "Source provenance and review gate dataset inclusion.",
+      "why": "One new supplier causes concentrated label anomalies. To investigate, inspect label shifts by source and collection date. Then quarantine disputed batches until independently reviewed.",
+      "options": [
+        "a model retains unnecessary personal attributes",
+        "long generations exhaust the worker pool",
+        "the system trusts model compliance as the only barrier",
+        "one new supplier causes concentrated label anomalies"
+      ]
+    },
+    {
+      "id": "sec.v2.009.3",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — one new supplier causes concentrated label anomalies. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect label shifts by source and collection date"
+      ],
+      "hint": "Focus on the assumption behind Training-data integrity.",
+      "why": "Inspect label shifts by source and collection date. This targets the risk that one new supplier causes concentrated label anomalies. Source provenance and review gate dataset inclusion.",
+      "options": [
+        "review harmless policy-conflict fixtures against expected actions",
+        "review training fields against approved purpose",
+        "inspect queue time by request size in a simulation",
+        "inspect label shifts by source and collection date"
+      ]
+    },
+    {
+      "id": "sec.v2.009.4",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "written"
+      ],
+      "objective": "Repair and verify · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Training-data integrity issue and explain how to verify it.\nOne new supplier causes concentrated label anomalies.",
+      "answer": [
+        "Quarantine disputed batches until independently reviewed. Verify the result — inspect label shifts by source and collection date. Source provenance and review gate dataset inclusion."
+      ],
+      "hint": "Source provenance and review gate dataset inclusion.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "quarantine disputed batches until independently reviewed",
+        "inspect label shifts by source and collection date"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that review can delay useful distribution updates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.009.5",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · One new supplier causes concentrated label anomalies.\nB · Average validation hides a narrow subgroup regression.",
+      "answer": [
+        "quarantine disputed batches until independently reviewed",
+        "roll back affected data and revalidate on independent slices"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Training-data integrity — quarantine disputed batches until independently reviewed, since source provenance and review gate dataset inclusion.\nB · Poisoning resilience — roll back affected data and revalidate on independent slices, since independent clean validation checks behaviour beyond training loss.",
+      "options": [
+        "remove unnecessary attributes and evaluate privacy before release",
+        "document allowed variation and evaluate clean accuracy alongside",
+        "quarantine disputed batches until independently reviewed",
+        "roll back affected data and revalidate on independent slices"
+      ]
+    },
+    {
+      "id": "sec.v2.009.6",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to prevent untrusted changes from becoming training examples and to reduce exposure of identifiable training attributes. Match Training-data integrity and Model inversion risk to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Training-data integrity can help prevent untrusted changes from becoming training examples because source provenance and review gate dataset inclusion. Failure to watch for — one new supplier causes concentrated label anomalies. Model inversion risk can help reduce exposure of identifiable training attributes because data minimisation reduces sensitive information available to learn. Failure to watch for — a model retains unnecessary personal attributes."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "source provenance and review gate dataset inclusion",
+        "data minimisation reduces sensitive information available to learn",
+        "prevent untrusted changes from becoming training examples",
+        "reduce exposure of identifiable training attributes",
+        "one new supplier causes concentrated label anomalies",
+        "a model retains unnecessary personal attributes"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.009.7",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "binary"
+      ],
+      "objective": "Apply the concept · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Label disagreement always proves malicious modification.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Ambiguous guidance and ordinary mistakes also create disagreement.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.009.8",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Training-data integrity. The goal is to prevent untrusted changes from becoming training examples. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because source provenance and review gate dataset inclusion. Budget for the possibility that review can delay useful distribution updates. Before wider use, inspect label shifts by source and collection date. If the concern persists, quarantine disputed batches until independently reviewed and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether one new supplier causes concentrated label anomalies?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "review can delay useful distribution updates",
+        "inspect label shifts by source and collection date",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if review can delay useful distribution updates. Explain which evidence would change the decision.",
+      "mistake": "Promising that Training-data integrity alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.009.9",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Training-data integrity",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Training-data integrity",
+        "Training integrity & robustness",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Training-data integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An offline vision lab admits a new source of weakly labelled images. A minority class becomes unstable.\n\nYou own the Training-data integrity review. A colleague proposes the following change — quarantine disputed batches until independently reviewed. Design a falsifiable check of its value, address the constraint that review can delay useful distribution updates, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether one new supplier causes concentrated label anomalies. In a controlled comparison, inspect label shifts by source and collection date. Hold the other changes fixed, then quarantine disputed batches until independently reviewed and repeat on independent examples. Compare clean independent slices before and after adding the source. Audit label disagreement by reviewer and keep a reversible data snapshot. Compare the benefit against the cost — review can delay useful distribution updates. Do not infer malicious intent from a metric change alone. Reserve an independent set outside development. Vary the conditions surrounding this risk — one new supplier causes concentrated label anomalies. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Training-data integrity. What evidence could rule it out?",
+      "why": "Source provenance and review gate dataset inclusion. The proposed intervention needs both a direct check and a decision rule. Do not infer malicious intent from a metric change alone.",
+      "points": [
+        "inspect label shifts by source and collection date",
+        "Compare clean independent slices before and after adding the source. Audit label disagreement by reviewer and keep a reversible data snapshot.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not infer malicious intent from a metric change alone.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — one new supplier causes concentrated label anomalies. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether one new supplier causes concentrated label anomalies.",
+      "mistake": "Ignoring the operational constraint — review can delay useful distribution updates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.010.0",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "choice"
+      ],
+      "objective": "Select a method · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to limit the effect of unreliable training sources. Which option most directly addresses this requirement?",
+      "answer": [
+        "Poisoning resilience"
+      ],
+      "hint": "Independent clean validation checks behaviour beyond training loss.",
+      "why": "Independent clean validation checks behaviour beyond training loss. Average validation hides a narrow subgroup regression. To check, compare approved subset metrics before and after a source addition.",
+      "options": [
+        "Membership privacy",
+        "Poisoning resilience",
+        "Direct prompt injection defence",
+        "Training-data integrity"
+      ]
+    },
+    {
+      "id": "sec.v2.010.1",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Poisoning resilience · Explain the central mechanism from memory.",
+      "answer": [
+        "Independent clean validation checks behaviour beyond training loss."
+      ],
+      "hint": "Start from the goal — limit the effect of unreliable training sources.",
+      "why": "This helps you limit the effect of unreliable training sources. A remaining limitation is that clean reference labels are costly."
+    },
+    {
+      "id": "sec.v2.010.2",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Poisoning resilience to limit the effect of unreliable training sources. Which failure is most directly associated with that decision?",
+      "answer": [
+        "average validation hides a narrow subgroup regression"
+      ],
+      "hint": "Independent clean validation checks behaviour beyond training loss.",
+      "why": "Average validation hides a narrow subgroup regression. To investigate, compare approved subset metrics before and after a source addition. Then roll back affected data and revalidate on independent slices.",
+      "options": [
+        "aggregate accuracy is mistaken for a privacy guarantee",
+        "average validation hides a narrow subgroup regression",
+        "one new supplier causes concentrated label anomalies",
+        "the system trusts model compliance as the only barrier"
+      ]
+    },
+    {
+      "id": "sec.v2.010.3",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — average validation hides a narrow subgroup regression. Which check would give the most direct evidence?",
+      "answer": [
+        "compare approved subset metrics before and after a source addition"
+      ],
+      "hint": "Focus on the assumption behind Poisoning resilience.",
+      "why": "Compare approved subset metrics before and after a source addition. This targets the risk that average validation hides a narrow subgroup regression. Independent clean validation checks behaviour beyond training loss.",
+      "options": [
+        "inspect label shifts by source and collection date",
+        "compare approved subset metrics before and after a source addition",
+        "review harmless policy-conflict fixtures against expected actions",
+        "review privacy evaluation summaries on consented synthetic cohorts"
+      ]
+    },
+    {
+      "id": "sec.v2.010.4",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "written"
+      ],
+      "objective": "Repair and verify · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Poisoning resilience issue and explain how to verify it.\nAverage validation hides a narrow subgroup regression.",
+      "answer": [
+        "Roll back affected data and revalidate on independent slices. Verify the result — compare approved subset metrics before and after a source addition. Independent clean validation checks behaviour beyond training loss."
+      ],
+      "hint": "Independent clean validation checks behaviour beyond training loss.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "roll back affected data and revalidate on independent slices",
+        "compare approved subset metrics before and after a source addition"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that clean reference labels are costly.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.010.5",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Average validation hides a narrow subgroup regression.\nB · A model retains unnecessary personal attributes.",
+      "answer": [
+        "roll back affected data and revalidate on independent slices",
+        "remove unnecessary attributes and evaluate privacy before release"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Poisoning resilience — roll back affected data and revalidate on independent slices, since independent clean validation checks behaviour beyond training loss.\nB · Model inversion risk — remove unnecessary attributes and evaluate privacy before release, since data minimisation reduces sensitive information available to learn.",
+      "options": [
+        "reduce overfitting and use an appropriate formal privacy mechanism",
+        "roll back affected data and revalidate on independent slices",
+        "remove unnecessary attributes and evaluate privacy before release",
+        "restrict outputs and monitor aggregate usage under an access policy"
+      ]
+    },
+    {
+      "id": "sec.v2.010.6",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to protect proprietary behaviour exposed through an inference interface and to limit the effect of unreliable training sources. Match Poisoning resilience and Model extraction risk to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Poisoning resilience can help limit the effect of unreliable training sources because independent clean validation checks behaviour beyond training loss. Diagnostic — compare approved subset metrics before and after a source addition. Model extraction risk can help protect proprietary behaviour exposed through an inference interface because limiting unnecessary output detail reduces disclosed information. Diagnostic — review which response fields legitimate clients consume."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "independent clean validation checks behaviour beyond training loss",
+        "limiting unnecessary output detail reduces disclosed information",
+        "limit the effect of unreliable training sources",
+        "protect proprietary behaviour exposed through an inference interface",
+        "compare approved subset metrics before and after a source addition",
+        "review which response fields legitimate clients consume"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.010.7",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "binary"
+      ],
+      "objective": "Apply the concept · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A trusted holdout can detect a training regression even without identifying its exact cause.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Behavioural evidence can justify a pause pending diagnosis.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.010.8",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Poisoning resilience. The goal is to limit the effect of unreliable training sources. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because independent clean validation checks behaviour beyond training loss. Budget for the possibility that clean reference labels are costly. Before wider use, compare approved subset metrics before and after a source addition. If the concern persists, roll back affected data and revalidate on independent slices and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether average validation hides a narrow subgroup regression?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "clean reference labels are costly",
+        "compare approved subset metrics before and after a source addition",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if clean reference labels are costly. Explain which evidence would change the decision.",
+      "mistake": "Promising that Poisoning resilience alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.010.9",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Poisoning resilience",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Poisoning resilience",
+        "Training integrity & robustness",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Poisoning resilience",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An offline vision lab admits a new source of weakly labelled images. A minority class becomes unstable.\n\nYou own the Poisoning resilience review. A colleague proposes the following change — roll back affected data and revalidate on independent slices. Design a falsifiable check of its value, address the constraint that clean reference labels are costly, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether average validation hides a narrow subgroup regression. In a controlled comparison, compare approved subset metrics before and after a source addition. Hold the other changes fixed, then roll back affected data and revalidate on independent slices and repeat on independent examples. Compare clean independent slices before and after adding the source. Audit label disagreement by reviewer and keep a reversible data snapshot. Compare the benefit against the cost — clean reference labels are costly. Do not infer malicious intent from a metric change alone. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare approved subset metrics before and after a source addition. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Poisoning resilience. What evidence could rule it out?",
+      "why": "Independent clean validation checks behaviour beyond training loss. The proposed intervention needs both a direct check and a decision rule. Do not infer malicious intent from a metric change alone.",
+      "points": [
+        "compare approved subset metrics before and after a source addition",
+        "Compare clean independent slices before and after adding the source. Audit label disagreement by reviewer and keep a reversible data snapshot.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not infer malicious intent from a metric change alone.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare approved subset metrics before and after a source addition. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether average validation hides a narrow subgroup regression.",
+      "mistake": "Ignoring the operational constraint — clean reference labels are costly.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.011.0",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "choice"
+      ],
+      "objective": "Select a method · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to assess stability to bounded input variation in a toy classifier. Which option most directly addresses this requirement?",
+      "answer": [
+        "Adversarial robustness"
+      ],
+      "hint": "A stated perturbation set defines the robustness claim.",
+      "why": "A stated perturbation set defines the robustness claim. Performance is reported without a threat model. To check, check that each test variation preserves the intended label.",
+      "options": [
+        "Poisoning resilience",
+        "Adversarial robustness",
+        "Indirect prompt injection defence",
+        "Model extraction risk"
+      ]
+    },
+    {
+      "id": "sec.v2.011.1",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Adversarial robustness · Explain the central mechanism from memory.",
+      "answer": [
+        "A stated perturbation set defines the robustness claim."
+      ],
+      "hint": "Start from the goal — assess stability to bounded input variation in a toy classifier.",
+      "why": "This helps you assess stability to bounded input variation in a toy classifier. A remaining limitation is that tested perturbations cover only part of real variation."
+    },
+    {
+      "id": "sec.v2.011.2",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Adversarial robustness to assess stability to bounded input variation in a toy classifier. Which failure is most directly associated with that decision?",
+      "answer": [
+        "performance is reported without a threat model"
+      ],
+      "hint": "A stated perturbation set defines the robustness claim.",
+      "why": "Performance is reported without a threat model. To investigate, check that each test variation preserves the intended label. Then document allowed variation and evaluate clean accuracy alongside.",
+      "options": [
+        "performance is reported without a threat model",
+        "retrieved instructions change an unrelated tool decision",
+        "average validation hides a narrow subgroup regression",
+        "unrestricted detailed responses exceed product needs"
+      ]
+    },
+    {
+      "id": "sec.v2.011.3",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — performance is reported without a threat model. Which check would give the most direct evidence?",
+      "answer": [
+        "check that each test variation preserves the intended label"
+      ],
+      "hint": "Focus on the assumption behind Adversarial robustness.",
+      "why": "Check that each test variation preserves the intended label. This targets the risk that performance is reported without a threat model. A stated perturbation set defines the robustness claim.",
+      "options": [
+        "check that each test variation preserves the intended label",
+        "compare mock decisions with and without a labelled conflicting passage",
+        "compare approved subset metrics before and after a source addition",
+        "review which response fields legitimate clients consume"
+      ]
+    },
+    {
+      "id": "sec.v2.011.4",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "written"
+      ],
+      "objective": "Repair and verify · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Adversarial robustness issue and explain how to verify it.\nPerformance is reported without a threat model.",
+      "answer": [
+        "Document allowed variation and evaluate clean accuracy alongside. Verify the result — check that each test variation preserves the intended label. A stated perturbation set defines the robustness claim."
+      ],
+      "hint": "A stated perturbation set defines the robustness claim.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "document allowed variation and evaluate clean accuracy alongside",
+        "check that each test variation preserves the intended label"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that tested perturbations cover only part of real variation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.011.5",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Performance is reported without a threat model.\nB · Aggregate accuracy is mistaken for a privacy guarantee.",
+      "answer": [
+        "document allowed variation and evaluate clean accuracy alongside",
+        "reduce overfitting and use an appropriate formal privacy mechanism"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Adversarial robustness — document allowed variation and evaluate clean accuracy alongside, since a stated perturbation set defines the robustness claim.\nB · Membership privacy — reduce overfitting and use an appropriate formal privacy mechanism, since individual participation can affect observable model behaviour.",
+      "options": [
+        "restrict outputs and monitor aggregate usage under an access policy",
+        "document allowed variation and evaluate clean accuracy alongside",
+        "reduce overfitting and use an appropriate formal privacy mechanism",
+        "remove unnecessary attributes and evaluate privacy before release"
+      ]
+    },
+    {
+      "id": "sec.v2.011.6",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to assess stability to bounded input variation in a toy classifier and to reduce exposure of identifiable training attributes. Match Adversarial robustness and Model inversion risk to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Adversarial robustness can help assess stability to bounded input variation in a toy classifier because a stated perturbation set defines the robustness claim. Constraint — tested perturbations cover only part of real variation. Model inversion risk can help reduce exposure of identifiable training attributes because data minimisation reduces sensitive information available to learn. Constraint — useful correlations may be lost."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a stated perturbation set defines the robustness claim",
+        "data minimisation reduces sensitive information available to learn",
+        "assess stability to bounded input variation in a toy classifier",
+        "reduce exposure of identifiable training attributes",
+        "tested perturbations cover only part of real variation",
+        "useful correlations may be lost"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.011.7",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "binary"
+      ],
+      "objective": "Apply the concept · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Robustness under one image transformation proves stability under all perceptually similar changes.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "A test only supports claims about the covered conditions.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.011.8",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Adversarial robustness. The goal is to assess stability to bounded input variation in a toy classifier. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a stated perturbation set defines the robustness claim. Budget for the possibility that tested perturbations cover only part of real variation. Before wider use, check that each test variation preserves the intended label. If the concern persists, document allowed variation and evaluate clean accuracy alongside and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether performance is reported without a threat model?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "tested perturbations cover only part of real variation",
+        "check that each test variation preserves the intended label",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if tested perturbations cover only part of real variation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Adversarial robustness alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.011.9",
+      "subject": "sec",
+      "topic": "Training integrity & robustness",
+      "subtopic": "Adversarial robustness",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Adversarial robustness",
+        "Training integrity & robustness",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Adversarial robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An offline vision lab admits a new source of weakly labelled images. A minority class becomes unstable.\n\nYou own the Adversarial robustness review. A colleague proposes the following change — document allowed variation and evaluate clean accuracy alongside. Design a falsifiable check of its value, address the constraint that tested perturbations cover only part of real variation, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether performance is reported without a threat model. In a controlled comparison, check that each test variation preserves the intended label. Hold the other changes fixed, then document allowed variation and evaluate clean accuracy alongside and repeat on independent examples. Compare clean independent slices before and after adding the source. Audit label disagreement by reviewer and keep a reversible data snapshot. Compare the benefit against the cost — tested perturbations cover only part of real variation. Do not infer malicious intent from a metric change alone. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — performance is reported without a threat model. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Adversarial robustness. What evidence could rule it out?",
+      "why": "A stated perturbation set defines the robustness claim. The proposed intervention needs both a direct check and a decision rule. Do not infer malicious intent from a metric change alone.",
+      "points": [
+        "check that each test variation preserves the intended label",
+        "Compare clean independent slices before and after adding the source. Audit label disagreement by reviewer and keep a reversible data snapshot.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not infer malicious intent from a metric change alone.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — performance is reported without a threat model. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether performance is reported without a threat model.",
+      "mistake": "Ignoring the operational constraint — tested perturbations cover only part of real variation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

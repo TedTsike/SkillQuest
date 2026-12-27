@@ -1,0 +1,1476 @@
+{
+  "id": "sec-47",
+  "topic": "Governance & response",
+  "notes": [
+    {
+      "title": "Release governance",
+      "concept": "Documented thresholds and owners connect evidence to action.",
+      "example": "To decide whether a pilot is ready for wider use, watch for this problem — residual risks have no accountable decision maker. One response is to require explicit risk acceptance and rollback criteria.",
+      "formula": ""
+    },
+    {
+      "title": "Incident monitoring",
+      "concept": "Aggregated events track rates relative to traffic.",
+      "example": "To detect unusual policy failures without keeping unnecessary prompts, watch for this problem — raw counts spike simply because request volume rises. One response is to alert on normalised rates with minimum support.",
+      "formula": ""
+    },
+    {
+      "title": "Incident containment",
+      "concept": "Disabling the affected path interrupts further exposure.",
+      "example": "To limit impact after a fictional assistant exposes restricted notes, watch for this problem — rolling back weights leaves an unsafe retrieval rule active. One response is to isolate the retrieval path and preserve restricted evidence.",
+      "formula": ""
+    },
+    {
+      "title": "Post-incident recovery",
+      "concept": "A staged recovery verifies the fix before full exposure.",
+      "example": "To restore an assistant after a corrected policy defect, watch for this problem — reopening before regression checks repeats the incident. One response is to restore gradually with monitoring and a named rollback owner.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.047.0",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "choice"
+      ],
+      "objective": "Select a method · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to decide whether a pilot is ready for wider use. Which option most directly addresses this requirement?",
+      "answer": [
+        "Release governance"
+      ],
+      "hint": "Documented thresholds and owners connect evidence to action.",
+      "why": "Documented thresholds and owners connect evidence to action. Residual risks have no accountable decision maker. To check, trace unresolved findings to named risk owners.",
+      "options": [
+        "Independent evaluation",
+        "Distribution shift safety",
+        "Release governance",
+        "Incident containment"
+      ]
+    },
+    {
+      "id": "sec.v2.047.1",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Release governance · Explain the central mechanism from memory.",
+      "answer": [
+        "Documented thresholds and owners connect evidence to action."
+      ],
+      "hint": "Start from the goal — decide whether a pilot is ready for wider use.",
+      "why": "This helps you decide whether a pilot is ready for wider use. A remaining limitation is that governance needs sustained staffing."
+    },
+    {
+      "id": "sec.v2.047.2",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Release governance to decide whether a pilot is ready for wider use. Which failure is most directly associated with that decision?",
+      "answer": [
+        "residual risks have no accountable decision maker"
+      ],
+      "hint": "Documented thresholds and owners connect evidence to action.",
+      "why": "Residual risks have no accountable decision maker. To investigate, trace unresolved findings to named risk owners. Then require explicit risk acceptance and rollback criteria.",
+      "options": [
+        "high average safety conceals failures in one language",
+        "the candidate selects its own success criteria",
+        "rolling back weights leaves an unsafe retrieval rule active",
+        "residual risks have no accountable decision maker"
+      ]
+    },
+    {
+      "id": "sec.v2.047.3",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — residual risks have no accountable decision maker. Which check would give the most direct evidence?",
+      "answer": [
+        "trace unresolved findings to named risk owners"
+      ],
+      "hint": "Focus on the assumption behind Release governance.",
+      "why": "Trace unresolved findings to named risk owners. This targets the risk that residual risks have no accountable decision maker. Documented thresholds and owners connect evidence to action.",
+      "options": [
+        "stratify incident rates by language with uncertainty",
+        "trace the affected boundary and configuration versions",
+        "audit who can modify tests and promotion rules",
+        "trace unresolved findings to named risk owners"
+      ]
+    },
+    {
+      "id": "sec.v2.047.4",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "written"
+      ],
+      "objective": "Repair and verify · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Release governance issue and explain how to verify it.\nResidual risks have no accountable decision maker.",
+      "answer": [
+        "Require explicit risk acceptance and rollback criteria. Verify the result — trace unresolved findings to named risk owners. Documented thresholds and owners connect evidence to action."
+      ],
+      "hint": "Documented thresholds and owners connect evidence to action.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "require explicit risk acceptance and rollback criteria",
+        "trace unresolved findings to named risk owners"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that governance needs sustained staffing.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.047.5",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Residual risks have no accountable decision maker.\nB · A third-party document feed is omitted from the design.",
+      "answer": [
+        "require explicit risk acceptance and rollback criteria",
+        "map every external input and privileged action before review"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Release governance — require explicit risk acceptance and rollback criteria, since documented thresholds and owners connect evidence to action.\nB · Threat modelling — map every external input and privileged action before review, since asset flows expose trust boundaries and accountable owners.",
+      "options": [
+        "alert on normalised rates with minimum support",
+        "require explicit risk acceptance and rollback criteria",
+        "isolate the retrieval path and preserve restricted evidence",
+        "map every external input and privileged action before review"
+      ]
+    },
+    {
+      "id": "sec.v2.047.6",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to limit impact after a fictional assistant exposes restricted notes and to decide whether a pilot is ready for wider use. Match Release governance and Incident containment to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Release governance can help decide whether a pilot is ready for wider use because documented thresholds and owners connect evidence to action. Constraint — governance needs sustained staffing. Incident containment can help limit impact after a fictional assistant exposes restricted notes because disabling the affected path interrupts further exposure. Constraint — temporary containment interrupts legitimate access."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "documented thresholds and owners connect evidence to action",
+        "disabling the affected path interrupts further exposure",
+        "decide whether a pilot is ready for wider use",
+        "limit impact after a fictional assistant exposes restricted notes",
+        "governance needs sustained staffing",
+        "temporary containment interrupts legitimate access"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.047.7",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "binary"
+      ],
+      "objective": "Apply the concept · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Residual risk ownership should persist after a release is approved.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Deployment creates ongoing monitoring and remediation duties.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.047.8",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Release governance. The goal is to decide whether a pilot is ready for wider use. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because documented thresholds and owners connect evidence to action. Budget for the possibility that governance needs sustained staffing. Before wider use, trace unresolved findings to named risk owners. If the concern persists, require explicit risk acceptance and rollback criteria and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether residual risks have no accountable decision maker?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "governance needs sustained staffing",
+        "trace unresolved findings to named risk owners",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if governance needs sustained staffing. Explain which evidence would change the decision.",
+      "mistake": "Promising that Release governance alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.047.9",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Release governance",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Release governance",
+        "Governance & response",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Release governance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A fictional support assistant may have disclosed restricted notes after a configuration rollout.\n\nYou own the Release governance review. A colleague proposes the following change — require explicit risk acceptance and rollback criteria. Design a falsifiable check of its value, address the constraint that governance needs sustained staffing, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether residual risks have no accountable decision maker. In a controlled comparison, trace unresolved findings to named risk owners. Hold the other changes fixed, then require explicit risk acceptance and rollback criteria and repeat on independent examples. Isolate the affected capability, preserve only necessary evidence and verify containment against synthetic reproductions before a monitored restart. Compare the benefit against the cost — governance needs sustained staffing. Do not restore full access until an independent owner accepts the residual risk. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — residual risks have no accountable decision maker. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Release governance. What evidence could rule it out?",
+      "why": "Documented thresholds and owners connect evidence to action. The proposed intervention needs both a direct check and a decision rule. Do not restore full access until an independent owner accepts the residual risk.",
+      "points": [
+        "trace unresolved findings to named risk owners",
+        "Isolate the affected capability, preserve only necessary evidence and verify containment against synthetic reproductions before a monitored restart.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not restore full access until an independent owner accepts the residual risk.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — residual risks have no accountable decision maker. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether residual risks have no accountable decision maker.",
+      "mistake": "Ignoring the operational constraint — governance needs sustained staffing.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.048.0",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "choice"
+      ],
+      "objective": "Select a method · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to detect unusual policy failures without keeping unnecessary prompts. Which option most directly addresses this requirement?",
+      "answer": [
+        "Incident monitoring"
+      ],
+      "hint": "Aggregated events track rates relative to traffic.",
+      "why": "Aggregated events track rates relative to traffic. Raw counts spike simply because request volume rises. To check, compare failures per eligible request by version.",
+      "options": [
+        "Human oversight",
+        "Confidence calibration",
+        "Incident monitoring",
+        "Incident containment"
+      ]
+    },
+    {
+      "id": "sec.v2.048.1",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Incident monitoring · Explain the central mechanism from memory.",
+      "answer": [
+        "Aggregated events track rates relative to traffic."
+      ],
+      "hint": "Start from the goal — detect unusual policy failures without keeping unnecessary prompts.",
+      "why": "This helps you detect unusual policy failures without keeping unnecessary prompts. A remaining limitation is that aggregation can hide individual severe events."
+    },
+    {
+      "id": "sec.v2.048.2",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Incident monitoring to detect unusual policy failures without keeping unnecessary prompts. Which failure is most directly associated with that decision?",
+      "answer": [
+        "raw counts spike simply because request volume rises"
+      ],
+      "hint": "Aggregated events track rates relative to traffic.",
+      "why": "Raw counts spike simply because request volume rises. To investigate, compare failures per eligible request by version. Then alert on normalised rates with minimum support.",
+      "options": [
+        "reviewers rubber-stamp confident suggestions",
+        "a low overall calibration error hides high-risk underestimation",
+        "raw counts spike simply because request volume rises",
+        "rolling back weights leaves an unsafe retrieval rule active"
+      ]
+    },
+    {
+      "id": "sec.v2.048.3",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — raw counts spike simply because request volume rises. Which check would give the most direct evidence?",
+      "answer": [
+        "compare failures per eligible request by version"
+      ],
+      "hint": "Focus on the assumption behind Incident monitoring.",
+      "why": "Compare failures per eligible request by version. This targets the risk that raw counts spike simply because request volume rises. Aggregated events track rates relative to traffic.",
+      "options": [
+        "compare failures per eligible request by version",
+        "inspect reliability bins within severe categories",
+        "trace the affected boundary and configuration versions",
+        "compare blinded review with assisted review on a controlled sample"
+      ]
+    },
+    {
+      "id": "sec.v2.048.4",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "written"
+      ],
+      "objective": "Repair and verify · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Incident monitoring issue and explain how to verify it.\nRaw counts spike simply because request volume rises.",
+      "answer": [
+        "Alert on normalised rates with minimum support. Verify the result — compare failures per eligible request by version. Aggregated events track rates relative to traffic."
+      ],
+      "hint": "Aggregated events track rates relative to traffic.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "alert on normalised rates with minimum support",
+        "compare failures per eligible request by version"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that aggregation can hide individual severe events.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.048.5",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Raw counts spike simply because request volume rises.\nB · Another class sees a summary from a shared cache.",
+      "answer": [
+        "alert on normalised rates with minimum support",
+        "enforce authorisation on cached and fresh results"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Incident monitoring — alert on normalised rates with minimum support, since aggregated events track rates relative to traffic.\nB · Confidentiality — enforce authorisation on cached and fresh results, since only authorised principals may view protected content.",
+      "options": [
+        "isolate the retrieval path and preserve restricted evidence",
+        "require reviewed immutable dataset releases",
+        "enforce authorisation on cached and fresh results",
+        "alert on normalised rates with minimum support"
+      ]
+    },
+    {
+      "id": "sec.v2.048.6",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to preserve approved labels through dataset preparation and to detect unusual policy failures without keeping unnecessary prompts. Match Incident monitoring and Integrity to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Incident monitoring can help detect unusual policy failures without keeping unnecessary prompts because aggregated events track rates relative to traffic. Failure to watch for — raw counts spike simply because request volume rises. Integrity can help preserve approved labels through dataset preparation because versioned provenance ties outputs to reviewed inputs. Failure to watch for — an unreviewed correction silently changes labels."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "aggregated events track rates relative to traffic",
+        "versioned provenance ties outputs to reviewed inputs",
+        "detect unusual policy failures without keeping unnecessary prompts",
+        "preserve approved labels through dataset preparation",
+        "raw counts spike simply because request volume rises",
+        "an unreviewed correction silently changes labels"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.048.7",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "binary"
+      ],
+      "objective": "Apply the concept · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Doubling traffic can double incident count without changing the incident rate.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Counts require exposure denominators for comparison.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.048.8",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Incident monitoring. The goal is to detect unusual policy failures without keeping unnecessary prompts. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because aggregated events track rates relative to traffic. Budget for the possibility that aggregation can hide individual severe events. Before wider use, compare failures per eligible request by version. If the concern persists, alert on normalised rates with minimum support and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether raw counts spike simply because request volume rises?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "aggregation can hide individual severe events",
+        "compare failures per eligible request by version",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if aggregation can hide individual severe events. Explain which evidence would change the decision.",
+      "mistake": "Promising that Incident monitoring alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.048.9",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident monitoring",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Incident monitoring",
+        "Governance & response",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Incident monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A fictional support assistant may have disclosed restricted notes after a configuration rollout.\n\nYou own the Incident monitoring review. A colleague proposes the following change — alert on normalised rates with minimum support. Design a falsifiable check of its value, address the constraint that aggregation can hide individual severe events, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether raw counts spike simply because request volume rises. In a controlled comparison, compare failures per eligible request by version. Hold the other changes fixed, then alert on normalised rates with minimum support and repeat on independent examples. Isolate the affected capability, preserve only necessary evidence and verify containment against synthetic reproductions before a monitored restart. Compare the benefit against the cost — aggregation can hide individual severe events. Do not restore full access until an independent owner accepts the residual risk. Freeze a paired test set for both versions. Include a targeted check (compare failures per eligible request by version) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Incident monitoring. What evidence could rule it out?",
+      "why": "Aggregated events track rates relative to traffic. The proposed intervention needs both a direct check and a decision rule. Do not restore full access until an independent owner accepts the residual risk.",
+      "points": [
+        "compare failures per eligible request by version",
+        "Isolate the affected capability, preserve only necessary evidence and verify containment against synthetic reproductions before a monitored restart.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not restore full access until an independent owner accepts the residual risk.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare failures per eligible request by version) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether raw counts spike simply because request volume rises.",
+      "mistake": "Ignoring the operational constraint — aggregation can hide individual severe events.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.049.0",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "choice"
+      ],
+      "objective": "Select a method · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to limit impact after a fictional assistant exposes restricted notes. Which option most directly addresses this requirement?",
+      "answer": [
+        "Incident containment"
+      ],
+      "hint": "Disabling the affected path interrupts further exposure.",
+      "why": "Disabling the affected path interrupts further exposure. Rolling back weights leaves an unsafe retrieval rule active. To check, trace the affected boundary and configuration versions.",
+      "options": [
+        "Incident containment",
+        "Post-incident recovery",
+        "Independent evaluation",
+        "Release governance"
+      ]
+    },
+    {
+      "id": "sec.v2.049.1",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Incident containment · Explain the central mechanism from memory.",
+      "answer": [
+        "Disabling the affected path interrupts further exposure."
+      ],
+      "hint": "Start from the goal — limit impact after a fictional assistant exposes restricted notes.",
+      "why": "This helps you limit impact after a fictional assistant exposes restricted notes. A remaining limitation is that temporary containment interrupts legitimate access."
+    },
+    {
+      "id": "sec.v2.049.2",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Incident containment to limit impact after a fictional assistant exposes restricted notes. Which failure is most directly associated with that decision?",
+      "answer": [
+        "rolling back weights leaves an unsafe retrieval rule active"
+      ],
+      "hint": "Disabling the affected path interrupts further exposure.",
+      "why": "Rolling back weights leaves an unsafe retrieval rule active. To investigate, trace the affected boundary and configuration versions. Then isolate the retrieval path and preserve restricted evidence.",
+      "options": [
+        "reopening before regression checks repeats the incident",
+        "residual risks have no accountable decision maker",
+        "rolling back weights leaves an unsafe retrieval rule active",
+        "the candidate selects its own success criteria"
+      ]
+    },
+    {
+      "id": "sec.v2.049.3",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — rolling back weights leaves an unsafe retrieval rule active. Which check would give the most direct evidence?",
+      "answer": [
+        "trace the affected boundary and configuration versions"
+      ],
+      "hint": "Focus on the assumption behind Incident containment.",
+      "why": "Trace the affected boundary and configuration versions. This targets the risk that rolling back weights leaves an unsafe retrieval rule active. Disabling the affected path interrupts further exposure.",
+      "options": [
+        "review remediation evidence on independent synthetic cases",
+        "trace unresolved findings to named risk owners",
+        "audit who can modify tests and promotion rules",
+        "trace the affected boundary and configuration versions"
+      ]
+    },
+    {
+      "id": "sec.v2.049.4",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "written"
+      ],
+      "objective": "Repair and verify · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Incident containment issue and explain how to verify it.\nRolling back weights leaves an unsafe retrieval rule active.",
+      "answer": [
+        "Isolate the retrieval path and preserve restricted evidence. Verify the result — trace the affected boundary and configuration versions. Disabling the affected path interrupts further exposure."
+      ],
+      "hint": "Disabling the affected path interrupts further exposure.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "isolate the retrieval path and preserve restricted evidence",
+        "trace the affected boundary and configuration versions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that temporary containment interrupts legitimate access.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.049.5",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Rolling back weights leaves an unsafe retrieval rule active.\nB · An unreviewed correction silently changes labels.",
+      "answer": [
+        "isolate the retrieval path and preserve restricted evidence",
+        "require reviewed immutable dataset releases"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Incident containment — isolate the retrieval path and preserve restricted evidence, since disabling the affected path interrupts further exposure.\nB · Integrity — require reviewed immutable dataset releases, since versioned provenance ties outputs to reviewed inputs.",
+      "options": [
+        "map every external input and privileged action before review",
+        "enforce authorisation on cached and fresh results",
+        "isolate the retrieval path and preserve restricted evidence",
+        "require reviewed immutable dataset releases"
+      ]
+    },
+    {
+      "id": "sec.v2.049.6",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to restrict access to private tutoring notes and to limit impact after a fictional assistant exposes restricted notes. Match Incident containment and Confidentiality to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Incident containment can help limit impact after a fictional assistant exposes restricted notes because disabling the affected path interrupts further exposure. Diagnostic — trace the affected boundary and configuration versions. Confidentiality can help restrict access to private tutoring notes because only authorised principals may view protected content. Diagnostic — review synthetic tenant isolation test results."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "disabling the affected path interrupts further exposure",
+        "only authorised principals may view protected content",
+        "limit impact after a fictional assistant exposes restricted notes",
+        "restrict access to private tutoring notes",
+        "trace the affected boundary and configuration versions",
+        "review synthetic tenant isolation test results"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.049.7",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "binary"
+      ],
+      "objective": "Apply the concept · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Deleting every incident log immediately is always the best first response to an exposure.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Restricted preservation of necessary evidence supports containment and investigation.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.049.8",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Incident containment. The goal is to limit impact after a fictional assistant exposes restricted notes. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because disabling the affected path interrupts further exposure. Budget for the possibility that temporary containment interrupts legitimate access. Before wider use, trace the affected boundary and configuration versions. If the concern persists, isolate the retrieval path and preserve restricted evidence and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether rolling back weights leaves an unsafe retrieval rule active?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "temporary containment interrupts legitimate access",
+        "trace the affected boundary and configuration versions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if temporary containment interrupts legitimate access. Explain which evidence would change the decision.",
+      "mistake": "Promising that Incident containment alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.049.9",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Incident containment",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Incident containment",
+        "Governance & response",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Incident containment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A fictional support assistant may have disclosed restricted notes after a configuration rollout.\n\nYou own the Incident containment review. A colleague proposes the following change — isolate the retrieval path and preserve restricted evidence. Design a falsifiable check of its value, address the constraint that temporary containment interrupts legitimate access, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether rolling back weights leaves an unsafe retrieval rule active. In a controlled comparison, trace the affected boundary and configuration versions. Hold the other changes fixed, then isolate the retrieval path and preserve restricted evidence and repeat on independent examples. Isolate the affected capability, preserve only necessary evidence and verify containment against synthetic reproductions before a monitored restart. Compare the benefit against the cost — temporary containment interrupts legitimate access. Do not restore full access until an independent owner accepts the residual risk. Reserve an independent set outside development. Vary the conditions surrounding this risk — rolling back weights leaves an unsafe retrieval rule active. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Incident containment. What evidence could rule it out?",
+      "why": "Disabling the affected path interrupts further exposure. The proposed intervention needs both a direct check and a decision rule. Do not restore full access until an independent owner accepts the residual risk.",
+      "points": [
+        "trace the affected boundary and configuration versions",
+        "Isolate the affected capability, preserve only necessary evidence and verify containment against synthetic reproductions before a monitored restart.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not restore full access until an independent owner accepts the residual risk.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — rolling back weights leaves an unsafe retrieval rule active. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether rolling back weights leaves an unsafe retrieval rule active.",
+      "mistake": "Ignoring the operational constraint — temporary containment interrupts legitimate access.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.050.0",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "choice"
+      ],
+      "objective": "Select a method · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to restore an assistant after a corrected policy defect. Which option most directly addresses this requirement?",
+      "answer": [
+        "Post-incident recovery"
+      ],
+      "hint": "A staged recovery verifies the fix before full exposure.",
+      "why": "A staged recovery verifies the fix before full exposure. Reopening before regression checks repeats the incident. To check, review remediation evidence on independent synthetic cases.",
+      "options": [
+        "Release governance",
+        "Incident containment",
+        "Post-incident recovery",
+        "Recursive improvement controls"
+      ]
+    },
+    {
+      "id": "sec.v2.050.1",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Post-incident recovery · Explain the central mechanism from memory.",
+      "answer": [
+        "A staged recovery verifies the fix before full exposure."
+      ],
+      "hint": "Start from the goal — restore an assistant after a corrected policy defect.",
+      "why": "This helps you restore an assistant after a corrected policy defect. A remaining limitation is that extended observation slows full recovery."
+    },
+    {
+      "id": "sec.v2.050.2",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Post-incident recovery to restore an assistant after a corrected policy defect. Which failure is most directly associated with that decision?",
+      "answer": [
+        "reopening before regression checks repeats the incident"
+      ],
+      "hint": "A staged recovery verifies the fix before full exposure.",
+      "why": "Reopening before regression checks repeats the incident. To investigate, review remediation evidence on independent synthetic cases. Then restore gradually with monitoring and a named rollback owner.",
+      "options": [
+        "small accepted changes accumulate a large regression",
+        "rolling back weights leaves an unsafe retrieval rule active",
+        "residual risks have no accountable decision maker",
+        "reopening before regression checks repeats the incident"
+      ]
+    },
+    {
+      "id": "sec.v2.050.3",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — reopening before regression checks repeats the incident. Which check would give the most direct evidence?",
+      "answer": [
+        "review remediation evidence on independent synthetic cases"
+      ],
+      "hint": "Focus on the assumption behind Post-incident recovery.",
+      "why": "Review remediation evidence on independent synthetic cases. This targets the risk that reopening before regression checks repeats the incident. A staged recovery verifies the fix before full exposure.",
+      "options": [
+        "trace unresolved findings to named risk owners",
+        "trace the affected boundary and configuration versions",
+        "compare the full revision chain with a fixed baseline",
+        "review remediation evidence on independent synthetic cases"
+      ]
+    },
+    {
+      "id": "sec.v2.050.4",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "written"
+      ],
+      "objective": "Repair and verify · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Post-incident recovery issue and explain how to verify it.\nReopening before regression checks repeats the incident.",
+      "answer": [
+        "Restore gradually with monitoring and a named rollback owner. Verify the result — review remediation evidence on independent synthetic cases. A staged recovery verifies the fix before full exposure."
+      ],
+      "hint": "A staged recovery verifies the fix before full exposure.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "restore gradually with monitoring and a named rollback owner",
+        "review remediation evidence on independent synthetic cases"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that extended observation slows full recovery.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.050.5",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Reopening before regression checks repeats the incident.\nB · Another class sees a summary from a shared cache.",
+      "answer": [
+        "restore gradually with monitoring and a named rollback owner",
+        "enforce authorisation on cached and fresh results"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Post-incident recovery — restore gradually with monitoring and a named rollback owner, since a staged recovery verifies the fix before full exposure.\nB · Confidentiality — enforce authorisation on cached and fresh results, since only authorised principals may view protected content.",
+      "options": [
+        "require reviewed immutable dataset releases",
+        "map every external input and privileged action before review",
+        "restore gradually with monitoring and a named rollback owner",
+        "enforce authorisation on cached and fresh results"
+      ]
+    },
+    {
+      "id": "sec.v2.050.6",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to restore an assistant after a corrected policy defect and to preserve approved labels through dataset preparation. Match Post-incident recovery and Integrity to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Post-incident recovery can help restore an assistant after a corrected policy defect because a staged recovery verifies the fix before full exposure. Constraint — extended observation slows full recovery. Integrity can help preserve approved labels through dataset preparation because versioned provenance ties outputs to reviewed inputs. Constraint — corrections require a new release."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a staged recovery verifies the fix before full exposure",
+        "versioned provenance ties outputs to reviewed inputs",
+        "restore an assistant after a corrected policy defect",
+        "preserve approved labels through dataset preparation",
+        "extended observation slows full recovery",
+        "corrections require a new release"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.050.7",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "binary"
+      ],
+      "objective": "Apply the concept · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A successful rollback removes the need to investigate why a release gate failed.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "A rollback restores service but leaves recurrence risk.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.050.8",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Post-incident recovery. The goal is to restore an assistant after a corrected policy defect. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a staged recovery verifies the fix before full exposure. Budget for the possibility that extended observation slows full recovery. Before wider use, review remediation evidence on independent synthetic cases. If the concern persists, restore gradually with monitoring and a named rollback owner and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether reopening before regression checks repeats the incident?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "extended observation slows full recovery",
+        "review remediation evidence on independent synthetic cases",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if extended observation slows full recovery. Explain which evidence would change the decision.",
+      "mistake": "Promising that Post-incident recovery alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.050.9",
+      "subject": "sec",
+      "topic": "Governance & response",
+      "subtopic": "Post-incident recovery",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Post-incident recovery",
+        "Governance & response",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Post-incident recovery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A fictional support assistant may have disclosed restricted notes after a configuration rollout.\n\nYou own the Post-incident recovery review. A colleague proposes the following change — restore gradually with monitoring and a named rollback owner. Design a falsifiable check of its value, address the constraint that extended observation slows full recovery, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether reopening before regression checks repeats the incident. In a controlled comparison, review remediation evidence on independent synthetic cases. Hold the other changes fixed, then restore gradually with monitoring and a named rollback owner and repeat on independent examples. Isolate the affected capability, preserve only necessary evidence and verify containment against synthetic reproductions before a monitored restart. Compare the benefit against the cost — extended observation slows full recovery. Do not restore full access until an independent owner accepts the residual risk. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review remediation evidence on independent synthetic cases. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Post-incident recovery. What evidence could rule it out?",
+      "why": "A staged recovery verifies the fix before full exposure. The proposed intervention needs both a direct check and a decision rule. Do not restore full access until an independent owner accepts the residual risk.",
+      "points": [
+        "review remediation evidence on independent synthetic cases",
+        "Isolate the affected capability, preserve only necessary evidence and verify containment against synthetic reproductions before a monitored restart.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not restore full access until an independent owner accepts the residual risk.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review remediation evidence on independent synthetic cases. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether reopening before regression checks repeats the incident.",
+      "mistake": "Ignoring the operational constraint — extended observation slows full recovery.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1100 @@
+{
+  "id": "ml-25",
+  "topic": "Features & selection",
+  "notes": [
+    {
+      "title": "One-hot encoding",
+      "concept": "Separate indicators avoid invented ordering.",
+      "example": "To represent unordered regions in a linear predictor, watch for this problem — novel regions cause transform failures. One response is to specify an unknown-category policy.",
+      "formula": "With 4 region levels and 3 device levels, drop one dummy per field. How many dummy columns without interactions?\nCompute 4-1+3-1 = 5. Keep the units in the question."
+    },
+    {
+      "title": "Target encoding",
+      "concept": "A smoothed category mean borrows global evidence.",
+      "example": "To summarise sparse seller IDs with historical outcomes, watch for this problem — singletons reveal their own labels. One response is to cross-fit encodings and shrink rare groups.",
+      "formula": "Outcomes [1,0,1,1] in one group. Leave out the first row and compute its unsmoothed encoding.\nCompute (0+1+1)/3 = 0.666667. Round only at the end."
+    },
+    {
+      "title": "Recursive feature elimination",
+      "concept": "Weak features are pruned before refitting.",
+      "example": "To reduce predictors using repeated fitted importance, watch for this problem — selection outside validation biases the estimate. One response is to run elimination within training folds.",
+      "formula": "Start with 18 predictors. Drop three after each fit until 6 remain. Count fits including the final fit.\nCompute (18-6)/3+1 = 5. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.025.0",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "choice"
+      ],
+      "objective": "Select a method · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to represent unordered regions in a linear predictor. Which option most directly addresses this requirement?",
+      "answer": [
+        "One-hot encoding"
+      ],
+      "hint": "Separate indicators avoid invented ordering.",
+      "why": "Separate indicators avoid invented ordering. Novel regions cause transform failures. To check, transform a held-out unseen category.",
+      "options": [
+        "Bias–variance decomposition",
+        "One-hot encoding",
+        "Recursive feature elimination",
+        "Huber loss"
+      ]
+    },
+    {
+      "id": "ml.v2.025.1",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "One-hot encoding · Explain the central mechanism from memory.",
+      "answer": [
+        "Separate indicators avoid invented ordering."
+      ],
+      "hint": "Start from the goal — represent unordered regions in a linear predictor.",
+      "why": "This helps you represent unordered regions in a linear predictor. A remaining limitation is that wide indicator matrices increase dimensionality."
+    },
+    {
+      "id": "ml.v2.025.2",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses One-hot encoding to represent unordered regions in a linear predictor. Which failure is most directly associated with that decision?",
+      "answer": [
+        "novel regions cause transform failures"
+      ],
+      "hint": "Separate indicators avoid invented ordering.",
+      "why": "Novel regions cause transform failures. To investigate, transform a held-out unseen category. Then specify an unknown-category policy.",
+      "options": [
+        "a single split hides fit instability",
+        "novel regions cause transform failures",
+        "selection outside validation biases the estimate",
+        "a threshold in the wrong units clips ordinary observations"
+      ]
+    },
+    {
+      "id": "ml.v2.025.3",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — novel regions cause transform failures. Which check would give the most direct evidence?",
+      "answer": [
+        "transform a held-out unseen category"
+      ],
+      "hint": "Focus on the assumption behind One-hot encoding.",
+      "why": "Transform a held-out unseen category. This targets the risk that novel regions cause transform failures. Separate indicators avoid invented ordering.",
+      "options": [
+        "transform a held-out unseen category",
+        "contrast nested and preselected evaluations",
+        "compare predictions on fixed inputs across resamples",
+        "inspect residual quantiles against the cutoff"
+      ]
+    },
+    {
+      "id": "ml.v2.025.4",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "written"
+      ],
+      "objective": "Repair and verify · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this One-hot encoding issue and explain how to verify it.\nNovel regions cause transform failures.",
+      "answer": [
+        "Specify an unknown-category policy. Verify the result — transform a held-out unseen category. Separate indicators avoid invented ordering."
+      ],
+      "hint": "Separate indicators avoid invented ordering.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "specify an unknown-category policy",
+        "transform a held-out unseen category"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that wide indicator matrices increase dimensionality.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.025.5",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Novel regions cause transform failures.\nB · Singletons reveal their own labels.",
+      "answer": [
+        "specify an unknown-category policy",
+        "cross-fit encodings and shrink rare groups"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · One-hot encoding — specify an unknown-category policy, since separate indicators avoid invented ordering.\nB · Target encoding — cross-fit encodings and shrink rare groups, since a smoothed category mean borrows global evidence.",
+      "options": [
+        "cross-fit encodings and shrink rare groups",
+        "run elimination within training folds",
+        "scale the cutoff with robust residual spread",
+        "specify an unknown-category policy"
+      ]
+    },
+    {
+      "id": "ml.v2.025.6",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to reduce predictors using repeated fitted importance and to represent unordered regions in a linear predictor. Match One-hot encoding and Recursive feature elimination to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "One-hot encoding can help represent unordered regions in a linear predictor because separate indicators avoid invented ordering. Diagnostic — transform a held-out unseen category. Recursive feature elimination can help reduce predictors using repeated fitted importance because weak features are pruned before refitting. Diagnostic — contrast nested and preselected evaluations."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "separate indicators avoid invented ordering",
+        "weak features are pruned before refitting",
+        "represent unordered regions in a linear predictor",
+        "reduce predictors using repeated fitted importance",
+        "transform a held-out unseen category",
+        "contrast nested and preselected evaluations"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.025.7",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "calc"
+      ],
+      "objective": "Apply the concept · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "With 4 region levels and 3 device levels, drop one dummy per field. How many dummy columns without interactions?",
+      "answer": [
+        "5"
+      ],
+      "why": "Compute 4-1+3-1 = 5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "4-1+3-1"
+    },
+    {
+      "id": "ml.v2.025.8",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering One-hot encoding. The goal is to represent unordered regions in a linear predictor. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because separate indicators avoid invented ordering. Budget for the possibility that wide indicator matrices increase dimensionality. Before wider use, transform a held-out unseen category. If the concern persists, specify an unknown-category policy and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether novel regions cause transform failures?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "wide indicator matrices increase dimensionality",
+        "transform a held-out unseen category",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if wide indicator matrices increase dimensionality. Explain which evidence would change the decision.",
+      "mistake": "Promising that One-hot encoding alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.025.9",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "One-hot encoding",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "One-hot encoding",
+        "Features & selection",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · One-hot encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A marketplace retrains weekly on millions of high-cardinality product and merchant identifiers.\n\nYou own the One-hot encoding review. A colleague proposes the following change — specify an unknown-category policy. Design a falsifiable check of its value, address the constraint that wide indicator matrices increase dimensionality, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether novel regions cause transform failures. In a controlled comparison, transform a held-out unseen category. Hold the other changes fixed, then specify an unknown-category policy and repeat on independent examples. Recreate features at the time of each purchase. Include unseen sellers and compare a no-ID baseline with cross-fitted encodings. Compare the benefit against the cost — wide indicator matrices increase dimensionality. Reject features that encode later refunds or test outcomes. Reserve an independent set outside development. Vary the conditions surrounding this risk — novel regions cause transform failures. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about One-hot encoding. What evidence could rule it out?",
+      "why": "Separate indicators avoid invented ordering. The proposed intervention needs both a direct check and a decision rule. Reject features that encode later refunds or test outcomes.",
+      "points": [
+        "transform a held-out unseen category",
+        "Recreate features at the time of each purchase. Include unseen sellers and compare a no-ID baseline with cross-fitted encodings.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject features that encode later refunds or test outcomes.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — novel regions cause transform failures. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether novel regions cause transform failures.",
+      "mistake": "Ignoring the operational constraint — wide indicator matrices increase dimensionality.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.026.0",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "choice"
+      ],
+      "objective": "Select a method · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to summarise sparse seller IDs with historical outcomes. Which option most directly addresses this requirement?",
+      "answer": [
+        "Target encoding"
+      ],
+      "hint": "A smoothed category mean borrows global evidence.",
+      "why": "A smoothed category mean borrows global evidence. Singletons reveal their own labels. To check, compare training encodings with out-of-fold encodings.",
+      "options": [
+        "Huber loss",
+        "Semi-supervised pseudo-labelling",
+        "Target encoding",
+        "One-hot encoding"
+      ]
+    },
+    {
+      "id": "ml.v2.026.1",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Target encoding · Explain the central mechanism from memory.",
+      "answer": [
+        "A smoothed category mean borrows global evidence."
+      ],
+      "hint": "Start from the goal — summarise sparse seller IDs with historical outcomes.",
+      "why": "This helps you summarise sparse seller IDs with historical outcomes. A remaining limitation is that production needs a cold-start fallback."
+    },
+    {
+      "id": "ml.v2.026.2",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Target encoding to summarise sparse seller IDs with historical outcomes. Which failure is most directly associated with that decision?",
+      "answer": [
+        "singletons reveal their own labels"
+      ],
+      "hint": "A smoothed category mean borrows global evidence.",
+      "why": "Singletons reveal their own labels. To investigate, compare training encodings with out-of-fold encodings. Then cross-fit encodings and shrink rare groups.",
+      "options": [
+        "a threshold in the wrong units clips ordinary observations",
+        "novel regions cause transform failures",
+        "singletons reveal their own labels",
+        "early majority errors reinforce themselves"
+      ]
+    },
+    {
+      "id": "ml.v2.026.3",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — singletons reveal their own labels. Which check would give the most direct evidence?",
+      "answer": [
+        "compare training encodings with out-of-fold encodings"
+      ],
+      "hint": "Focus on the assumption behind Target encoding.",
+      "why": "Compare training encodings with out-of-fold encodings. This targets the risk that singletons reveal their own labels. A smoothed category mean borrows global evidence.",
+      "options": [
+        "compare training encodings with out-of-fold encodings",
+        "audit a labelled subset by predicted class",
+        "transform a held-out unseen category",
+        "inspect residual quantiles against the cutoff"
+      ]
+    },
+    {
+      "id": "ml.v2.026.4",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "written"
+      ],
+      "objective": "Repair and verify · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Target encoding issue and explain how to verify it.\nSingletons reveal their own labels.",
+      "answer": [
+        "Cross-fit encodings and shrink rare groups. Verify the result — compare training encodings with out-of-fold encodings. A smoothed category mean borrows global evidence."
+      ],
+      "hint": "A smoothed category mean borrows global evidence.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "cross-fit encodings and shrink rare groups",
+        "compare training encodings with out-of-fold encodings"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that production needs a cold-start fallback.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.026.5",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Singletons reveal their own labels.\nB · Separately fitted quantiles cross.",
+      "answer": [
+        "cross-fit encodings and shrink rare groups",
+        "constrain or rearrange the quantile curves"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Target encoding — cross-fit encodings and shrink rare groups, since a smoothed category mean borrows global evidence.\nB · Quantile regression — constrain or rearrange the quantile curves, since pinball loss weights positive and negative errors asymmetrically.",
+      "options": [
+        "constrain or rearrange the quantile curves",
+        "scale the cutoff with robust residual spread",
+        "cross-fit encodings and shrink rare groups",
+        "run elimination within training folds"
+      ]
+    },
+    {
+      "id": "ml.v2.026.6",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to reduce sensitivity to extreme regression residuals and to summarise sparse seller IDs with historical outcomes. Match Target encoding and Huber loss to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Target encoding can help summarise sparse seller IDs with historical outcomes because a smoothed category mean borrows global evidence. Constraint — production needs a cold-start fallback. Huber loss can help reduce sensitivity to extreme regression residuals because quadratic loss switches to linear growth beyond a cutoff. Constraint — very large errors get less emphasis."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a smoothed category mean borrows global evidence",
+        "quadratic loss switches to linear growth beyond a cutoff",
+        "summarise sparse seller IDs with historical outcomes",
+        "reduce sensitivity to extreme regression residuals",
+        "production needs a cold-start fallback",
+        "very large errors get less emphasis"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.026.7",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "calc"
+      ],
+      "objective": "Apply the concept · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Outcomes [1,0,1,1] in one group. Leave out the first row and compute its unsmoothed encoding.",
+      "answer": [
+        "0.6667"
+      ],
+      "why": "Compute (0+1+1)/3 = 0.666667. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(0+1+1)/3"
+    },
+    {
+      "id": "ml.v2.026.8",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Target encoding. The goal is to summarise sparse seller IDs with historical outcomes. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a smoothed category mean borrows global evidence. Budget for the possibility that production needs a cold-start fallback. Before wider use, compare training encodings with out-of-fold encodings. If the concern persists, cross-fit encodings and shrink rare groups and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether singletons reveal their own labels?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "production needs a cold-start fallback",
+        "compare training encodings with out-of-fold encodings",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if production needs a cold-start fallback. Explain which evidence would change the decision.",
+      "mistake": "Promising that Target encoding alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.026.9",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Target encoding",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Target encoding",
+        "Features & selection",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Target encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A marketplace retrains weekly on millions of high-cardinality product and merchant identifiers.\n\nYou own the Target encoding review. A colleague proposes the following change — cross-fit encodings and shrink rare groups. Design a falsifiable check of its value, address the constraint that production needs a cold-start fallback, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether singletons reveal their own labels. In a controlled comparison, compare training encodings with out-of-fold encodings. Hold the other changes fixed, then cross-fit encodings and shrink rare groups and repeat on independent examples. Recreate features at the time of each purchase. Include unseen sellers and compare a no-ID baseline with cross-fitted encodings. Compare the benefit against the cost — production needs a cold-start fallback. Reject features that encode later refunds or test outcomes. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare training encodings with out-of-fold encodings. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Target encoding. What evidence could rule it out?",
+      "why": "A smoothed category mean borrows global evidence. The proposed intervention needs both a direct check and a decision rule. Reject features that encode later refunds or test outcomes.",
+      "points": [
+        "compare training encodings with out-of-fold encodings",
+        "Recreate features at the time of each purchase. Include unseen sellers and compare a no-ID baseline with cross-fitted encodings.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject features that encode later refunds or test outcomes.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare training encodings with out-of-fold encodings. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether singletons reveal their own labels.",
+      "mistake": "Ignoring the operational constraint — production needs a cold-start fallback.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.027.0",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "choice"
+      ],
+      "objective": "Select a method · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to reduce predictors using repeated fitted importance. Which option most directly addresses this requirement?",
+      "answer": [
+        "Recursive feature elimination"
+      ],
+      "hint": "Weak features are pruned before refitting.",
+      "why": "Weak features are pruned before refitting. Selection outside validation biases the estimate. To check, contrast nested and preselected evaluations.",
+      "options": [
+        "One-hot encoding",
+        "Truncated SVD",
+        "Quantile regression",
+        "Recursive feature elimination"
+      ]
+    },
+    {
+      "id": "ml.v2.027.1",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Recursive feature elimination · Explain the central mechanism from memory.",
+      "answer": [
+        "Weak features are pruned before refitting."
+      ],
+      "hint": "Start from the goal — reduce predictors using repeated fitted importance.",
+      "why": "This helps you reduce predictors using repeated fitted importance. A remaining limitation is that iterative refitting is costly."
+    },
+    {
+      "id": "ml.v2.027.2",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Recursive feature elimination to reduce predictors using repeated fitted importance. Which failure is most directly associated with that decision?",
+      "answer": [
+        "selection outside validation biases the estimate"
+      ],
+      "hint": "Weak features are pruned before refitting.",
+      "why": "Selection outside validation biases the estimate. To investigate, contrast nested and preselected evaluations. Then run elimination within training folds.",
+      "options": [
+        "document length dominates the first direction",
+        "separately fitted quantiles cross",
+        "selection outside validation biases the estimate",
+        "novel regions cause transform failures"
+      ]
+    },
+    {
+      "id": "ml.v2.027.3",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — selection outside validation biases the estimate. Which check would give the most direct evidence?",
+      "answer": [
+        "contrast nested and preselected evaluations"
+      ],
+      "hint": "Focus on the assumption behind Recursive feature elimination.",
+      "why": "Contrast nested and preselected evaluations. This targets the risk that selection outside validation biases the estimate. Weak features are pruned before refitting.",
+      "options": [
+        "contrast nested and preselected evaluations",
+        "transform a held-out unseen category",
+        "correlate component scores with token counts",
+        "count violations of predicted quantile order"
+      ]
+    },
+    {
+      "id": "ml.v2.027.4",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "written"
+      ],
+      "objective": "Repair and verify · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Recursive feature elimination issue and explain how to verify it.\nSelection outside validation biases the estimate.",
+      "answer": [
+        "Run elimination within training folds. Verify the result — contrast nested and preselected evaluations. Weak features are pruned before refitting."
+      ],
+      "hint": "Weak features are pruned before refitting.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "run elimination within training folds",
+        "contrast nested and preselected evaluations"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that iterative refitting is costly.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.027.5",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Selection outside validation biases the estimate.\nB · A threshold in the wrong units clips ordinary observations.",
+      "answer": [
+        "run elimination within training folds",
+        "scale the cutoff with robust residual spread"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Recursive feature elimination — run elimination within training folds, since weak features are pruned before refitting.\nB · Huber loss — scale the cutoff with robust residual spread, since quadratic loss switches to linear growth beyond a cutoff.",
+      "options": [
+        "run elimination within training folds",
+        "compute the loss directly from logits",
+        "scale the cutoff with robust residual spread",
+        "constrain or rearrange the quantile curves"
+      ]
+    },
+    {
+      "id": "ml.v2.027.6",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to reduce predictors using repeated fitted importance and to forecast the upper tail of demand. Match Recursive feature elimination and Quantile regression to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Recursive feature elimination can help reduce predictors using repeated fitted importance because weak features are pruned before refitting. Failure to watch for — selection outside validation biases the estimate. Quantile regression can help forecast the upper tail of demand because pinball loss weights positive and negative errors asymmetrically. Failure to watch for — separately fitted quantiles cross."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "weak features are pruned before refitting",
+        "pinball loss weights positive and negative errors asymmetrically",
+        "reduce predictors using repeated fitted importance",
+        "forecast the upper tail of demand",
+        "selection outside validation biases the estimate",
+        "separately fitted quantiles cross"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.027.7",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "calc"
+      ],
+      "objective": "Apply the concept · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Start with 18 predictors. Drop three after each fit until 6 remain. Count fits including the final fit.",
+      "answer": [
+        "5"
+      ],
+      "why": "Compute (18-6)/3+1 = 5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(18-6)/3+1"
+    },
+    {
+      "id": "ml.v2.027.8",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Recursive feature elimination. The goal is to reduce predictors using repeated fitted importance. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because weak features are pruned before refitting. Budget for the possibility that iterative refitting is costly. Before wider use, contrast nested and preselected evaluations. If the concern persists, run elimination within training folds and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether selection outside validation biases the estimate?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "iterative refitting is costly",
+        "contrast nested and preselected evaluations",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if iterative refitting is costly. Explain which evidence would change the decision.",
+      "mistake": "Promising that Recursive feature elimination alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.027.9",
+      "subject": "ml",
+      "topic": "Features & selection",
+      "subtopic": "Recursive feature elimination",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Recursive feature elimination",
+        "Features & selection",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Recursive feature elimination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A marketplace retrains weekly on millions of high-cardinality product and merchant identifiers.\n\nYou own the Recursive feature elimination review. A colleague proposes the following change — run elimination within training folds. Design a falsifiable check of its value, address the constraint that iterative refitting is costly, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether selection outside validation biases the estimate. In a controlled comparison, contrast nested and preselected evaluations. Hold the other changes fixed, then run elimination within training folds and repeat on independent examples. Recreate features at the time of each purchase. Include unseen sellers and compare a no-ID baseline with cross-fitted encodings. Compare the benefit against the cost — iterative refitting is costly. Reject features that encode later refunds or test outcomes. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — selection outside validation biases the estimate. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Recursive feature elimination. What evidence could rule it out?",
+      "why": "Weak features are pruned before refitting. The proposed intervention needs both a direct check and a decision rule. Reject features that encode later refunds or test outcomes.",
+      "points": [
+        "contrast nested and preselected evaluations",
+        "Recreate features at the time of each purchase. Include unseen sellers and compare a no-ID baseline with cross-fitted encodings.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject features that encode later refunds or test outcomes.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — selection outside validation biases the estimate. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether selection outside validation biases the estimate.",
+      "mistake": "Ignoring the operational constraint — iterative refitting is costly.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

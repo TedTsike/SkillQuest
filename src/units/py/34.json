@@ -1,0 +1,1402 @@
+{
+  "id": "py-34",
+  "topic": "Dynamic programming & windows",
+  "notes": [
+    {
+      "title": "Memoised recursion",
+      "concept": "A cache maps argument states to results.",
+      "example": "To avoid solving identical subproblems repeatedly, watch for this problem — mutable ambient state leaves stale entries. One response is to include all relevant state in cache keys.",
+      "formula": "Count unordered pairs of distinct indices among r items recursively. Implement solve(r) and justify its cost.\nsolve(5) → 10"
+    },
+    {
+      "title": "Bottom-up dynamic programming",
+      "concept": "Each reachable cell adds counts from valid predecessors.",
+      "example": "To count paths across a grid with obstacles, watch for this problem — a blocked origin incorrectly seeds paths. One response is to zero blocked states before applying the recurrence.",
+      "formula": "Count right-and-down corner-to-corner paths in an open m by n grid. Implement solve(r) and justify its cost.\nsolve([3,3]) → 6"
+    },
+    {
+      "title": "Two pointers",
+      "concept": "Moving one endpoint eliminates impossible pairs.",
+      "example": "To find a target sum in a sorted array without extra storage, watch for this problem — the same index can be reused accidentally. One response is to require left to be strictly below right.",
+      "formula": "Check whether two distinct positions sum to ten. Implement solve(r) and justify its cost.\nsolve([5]) → False"
+    },
+    {
+      "title": "Sliding window",
+      "concept": "The left boundary advances beyond prior occurrences.",
+      "example": "To find the longest substring without repeated characters, watch for this problem — an old duplicate moves the boundary backwards. One response is to take the maximum of old and proposed left bounds.",
+      "formula": "Find the longest nonrepeating substring length by brute force. Implement solve(r) and justify its cost.\nsolve('abba') → 2"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.034.0",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "choice"
+      ],
+      "objective": "Select a method · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to avoid solving identical subproblems repeatedly. Which option most directly addresses this requirement?",
+      "answer": [
+        "Memoised recursion"
+      ],
+      "hint": "A cache maps argument states to results.",
+      "why": "A cache maps argument states to results. Mutable ambient state leaves stale entries. To check, change a dependency and repeat an input.",
+      "options": [
+        "Two pointers",
+        "Weak references",
+        "Graph BFS",
+        "Memoised recursion"
+      ]
+    },
+    {
+      "id": "py.v2.034.1",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Memoised recursion · Explain the central mechanism from memory.",
+      "answer": [
+        "A cache maps argument states to results."
+      ],
+      "hint": "Start from the goal — avoid solving identical subproblems repeatedly.",
+      "why": "This helps you avoid solving identical subproblems repeatedly. A remaining limitation is that distinct states consume cache memory."
+    },
+    {
+      "id": "py.v2.034.2",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Memoised recursion to avoid solving identical subproblems repeatedly. Which failure is most directly associated with that decision?",
+      "answer": [
+        "mutable ambient state leaves stale entries"
+      ],
+      "hint": "A cache maps argument states to results.",
+      "why": "Mutable ambient state leaves stale entries. To investigate, change a dependency and repeat an input. Then include all relevant state in cache keys.",
+      "options": [
+        "mutable ambient state leaves stale entries",
+        "late marking enqueues duplicates in cycles",
+        "a lookup disappears after the last strong reference",
+        "the same index can be reused accidentally"
+      ]
+    },
+    {
+      "id": "py.v2.034.3",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Memoised recursion · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "TypeError"
+      ],
+      "hint": "A cache maps argument states to results.",
+      "why": "Cache keys require hashable arguments. Convert this list of integers to a tuple.",
+      "options": [
+        "TypeError",
+        "ValueError",
+        "RecursionError",
+        "KeyError"
+      ],
+      "code": "@functools.lru_cache()\ndef count(xs): return len(xs)\ncount([1,2])",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.034.4",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "written"
+      ],
+      "objective": "Repair and verify · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Memoised recursion issue and explain how to verify it.\nMutable ambient state leaves stale entries.",
+      "answer": [
+        "Include all relevant state in cache keys. Verify the result — change a dependency and repeat an input. A cache maps argument states to results."
+      ],
+      "hint": "A cache maps argument states to results.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "include all relevant state in cache keys",
+        "change a dependency and repeat an input"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that distinct states consume cache memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.034.5",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Mutable ambient state leaves stale entries.\nB · Nested mutations leak to the original.",
+      "answer": [
+        "include all relevant state in cache keys",
+        "copy the mutable children that need isolation"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Memoised recursion — include all relevant state in cache keys, since a cache maps argument states to results.\nB · Shallow copy — copy the mutable children that need isolation, since only the outer container is rebuilt.",
+      "options": [
+        "zero blocked states before applying the recurrence",
+        "include all relevant state in cache keys",
+        "hold a local strong reference during use",
+        "copy the mutable children that need isolation"
+      ]
+    },
+    {
+      "id": "py.v2.034.6",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to avoid solving identical subproblems repeatedly and to cache objects without extending their lifetime. Match Memoised recursion and Weak references to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Memoised recursion can help avoid solving identical subproblems repeatedly because a cache maps argument states to results. Diagnostic — change a dependency and repeat an input. Weak references can help cache objects without extending their lifetime because weak references do not keep referents alive. Diagnostic — drop owners and force collection in a fixture."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a cache maps argument states to results",
+        "weak references do not keep referents alive",
+        "avoid solving identical subproblems repeatedly",
+        "cache objects without extending their lifetime",
+        "change a dependency and repeat an input",
+        "drop owners and force collection in a fixture"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.034.7",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "coding"
+      ],
+      "objective": "Apply the concept · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Each new element pairs with earlier elements.",
+      "hint": "Each new element pairs with earlier elements",
+      "tests": "solve(5) → 10\nsolve(1) → 0\nsolve(3) → 3",
+      "type": "coding",
+      "prompt": "Count unordered pairs of distinct indices among r items recursively. Implement solve(r) and justify its cost.",
+      "code": "solve(5) → 10\nsolve(1) → 0\nsolve(3) → 3",
+      "answer": [
+        "def solve(r):\n    return 0 if r<2 else r-1+solve(r-1)"
+      ],
+      "points": [
+        "Each new element pairs with earlier elements",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.034.8",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Memoised recursion. The goal is to avoid solving identical subproblems repeatedly. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a cache maps argument states to results. Budget for the possibility that distinct states consume cache memory. Before wider use, change a dependency and repeat an input. If the concern persists, include all relevant state in cache keys and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether mutable ambient state leaves stale entries?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "distinct states consume cache memory",
+        "change a dependency and repeat an input",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if distinct states consume cache memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that Memoised recursion alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.034.9",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Memoised recursion",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Memoised recursion",
+        "Dynamic programming & windows",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Memoised recursion",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An interview candidate replaces a simple exhaustive solver under a two-second limit.\n\nYou own the Memoised recursion review. A colleague proposes the following change — include all relevant state in cache keys. Design a falsifiable check of its value, address the constraint that distinct states consume cache memory, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether mutable ambient state leaves stale entries. In a controlled comparison, change a dependency and repeat an input. Hold the other changes fixed, then include all relevant state in cache keys and repeat on independent examples. Enumerate tiny cases with an independent implementation. Check a degenerate input, record asymptotic growth and profile a worst-case family. Compare the benefit against the cost — distinct states consume cache memory. Keep the oracle for regression testing even after retiring it from production. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, change a dependency and repeat an input. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Memoised recursion. What evidence could rule it out?",
+      "why": "A cache maps argument states to results. The proposed intervention needs both a direct check and a decision rule. Keep the oracle for regression testing even after retiring it from production.",
+      "points": [
+        "change a dependency and repeat an input",
+        "Enumerate tiny cases with an independent implementation. Check a degenerate input, record asymptotic growth and profile a worst-case family.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep the oracle for regression testing even after retiring it from production.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, change a dependency and repeat an input. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether mutable ambient state leaves stale entries.",
+      "mistake": "Ignoring the operational constraint — distinct states consume cache memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.035.0",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "choice"
+      ],
+      "objective": "Select a method · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to count paths across a grid with obstacles. Which option most directly addresses this requirement?",
+      "answer": [
+        "Bottom-up dynamic programming"
+      ],
+      "hint": "Each reachable cell adds counts from valid predecessors.",
+      "why": "Each reachable cell adds counts from valid predecessors. A blocked origin incorrectly seeds paths. To check, test a grid with a blocked start.",
+      "options": [
+        "Shallow copy",
+        "Bottom-up dynamic programming",
+        "Two pointers",
+        "Graph BFS"
+      ]
+    },
+    {
+      "id": "py.v2.035.1",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Bottom-up dynamic programming · Explain the central mechanism from memory.",
+      "answer": [
+        "Each reachable cell adds counts from valid predecessors."
+      ],
+      "hint": "Start from the goal — count paths across a grid with obstacles.",
+      "why": "This helps you count paths across a grid with obstacles. A remaining limitation is that tabulation can visit irrelevant states."
+    },
+    {
+      "id": "py.v2.035.2",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Bottom-up dynamic programming to count paths across a grid with obstacles. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a blocked origin incorrectly seeds paths"
+      ],
+      "hint": "Each reachable cell adds counts from valid predecessors.",
+      "why": "A blocked origin incorrectly seeds paths. To investigate, test a grid with a blocked start. Then zero blocked states before applying the recurrence.",
+      "options": [
+        "the same index can be reused accidentally",
+        "a blocked origin incorrectly seeds paths",
+        "nested mutations leak to the original",
+        "late marking enqueues duplicates in cycles"
+      ]
+    },
+    {
+      "id": "py.v2.035.3",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a blocked origin incorrectly seeds paths. Which check would give the most direct evidence?",
+      "answer": [
+        "test a grid with a blocked start"
+      ],
+      "hint": "Focus on the assumption behind Bottom-up dynamic programming.",
+      "why": "Test a grid with a blocked start. This targets the risk that a blocked origin incorrectly seeds paths. Each reachable cell adds counts from valid predecessors.",
+      "options": [
+        "test a singleton equal to half the target",
+        "mutate a child and inspect both parents",
+        "trace a diamond with a back edge",
+        "test a grid with a blocked start"
+      ]
+    },
+    {
+      "id": "py.v2.035.4",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "written"
+      ],
+      "objective": "Repair and verify · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Bottom-up dynamic programming issue and explain how to verify it.\nA blocked origin incorrectly seeds paths.",
+      "answer": [
+        "Zero blocked states before applying the recurrence. Verify the result — test a grid with a blocked start. Each reachable cell adds counts from valid predecessors."
+      ],
+      "hint": "Each reachable cell adds counts from valid predecessors.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "zero blocked states before applying the recurrence",
+        "test a grid with a blocked start"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that tabulation can visit irrelevant states.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.035.5",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A blocked origin incorrectly seeds paths.\nB · Nested mutations leak to the original.",
+      "answer": [
+        "zero blocked states before applying the recurrence",
+        "copy the mutable children that need isolation"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Bottom-up dynamic programming — zero blocked states before applying the recurrence, since each reachable cell adds counts from valid predecessors.\nB · Shallow copy — copy the mutable children that need isolation, since only the outer container is rebuilt.",
+      "options": [
+        "zero blocked states before applying the recurrence",
+        "protect the whole read-modify-write sequence",
+        "copy the mutable children that need isolation",
+        "require left to be strictly below right"
+      ]
+    },
+    {
+      "id": "py.v2.035.6",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to find a target sum in a sorted array without extra storage and to count paths across a grid with obstacles. Match Bottom-up dynamic programming and Two pointers to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Bottom-up dynamic programming can help count paths across a grid with obstacles because each reachable cell adds counts from valid predecessors. Constraint — tabulation can visit irrelevant states. Two pointers can help find a target sum in a sorted array without extra storage because moving one endpoint eliminates impossible pairs. Constraint — sorting unsorted input adds cost."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each reachable cell adds counts from valid predecessors",
+        "moving one endpoint eliminates impossible pairs",
+        "count paths across a grid with obstacles",
+        "find a target sum in a sorted array without extra storage",
+        "tabulation can visit irrelevant states",
+        "sorting unsorted input adds cost"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.035.7",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "coding"
+      ],
+      "objective": "Apply the concept · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Choose positions of downward moves.",
+      "hint": "Choose positions of downward moves",
+      "tests": "solve([3,3]) → 6\nsolve([1,4]) → 1",
+      "type": "coding",
+      "prompt": "Count right-and-down corner-to-corner paths in an open m by n grid. Implement solve(r) and justify its cost.",
+      "code": "solve([3,3]) → 6\nsolve([1,4]) → 1\nAvailable modules or aliases · math",
+      "answer": [
+        "def solve(r):\n    return math.comb(sum(r)-2,r[0]-1)"
+      ],
+      "points": [
+        "Choose positions of downward moves",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.035.8",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Bottom-up dynamic programming. The goal is to count paths across a grid with obstacles. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each reachable cell adds counts from valid predecessors. Budget for the possibility that tabulation can visit irrelevant states. Before wider use, test a grid with a blocked start. If the concern persists, zero blocked states before applying the recurrence and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a blocked origin incorrectly seeds paths?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "tabulation can visit irrelevant states",
+        "test a grid with a blocked start",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if tabulation can visit irrelevant states. Explain which evidence would change the decision.",
+      "mistake": "Promising that Bottom-up dynamic programming alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.035.9",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Bottom-up dynamic programming",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Bottom-up dynamic programming",
+        "Dynamic programming & windows",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Bottom-up dynamic programming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An interview candidate replaces a simple exhaustive solver under a two-second limit.\n\nYou own the Bottom-up dynamic programming review. A colleague proposes the following change — zero blocked states before applying the recurrence. Design a falsifiable check of its value, address the constraint that tabulation can visit irrelevant states, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a blocked origin incorrectly seeds paths. In a controlled comparison, test a grid with a blocked start. Hold the other changes fixed, then zero blocked states before applying the recurrence and repeat on independent examples. Enumerate tiny cases with an independent implementation. Check a degenerate input, record asymptotic growth and profile a worst-case family. Compare the benefit against the cost — tabulation can visit irrelevant states. Keep the oracle for regression testing even after retiring it from production. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a blocked origin incorrectly seeds paths. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Bottom-up dynamic programming. What evidence could rule it out?",
+      "why": "Each reachable cell adds counts from valid predecessors. The proposed intervention needs both a direct check and a decision rule. Keep the oracle for regression testing even after retiring it from production.",
+      "points": [
+        "test a grid with a blocked start",
+        "Enumerate tiny cases with an independent implementation. Check a degenerate input, record asymptotic growth and profile a worst-case family.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep the oracle for regression testing even after retiring it from production.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a blocked origin incorrectly seeds paths. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a blocked origin incorrectly seeds paths.",
+      "mistake": "Ignoring the operational constraint — tabulation can visit irrelevant states.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.036.0",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "choice"
+      ],
+      "objective": "Select a method · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to find a target sum in a sorted array without extra storage. Which option most directly addresses this requirement?",
+      "answer": [
+        "Two pointers"
+      ],
+      "hint": "Moving one endpoint eliminates impossible pairs.",
+      "why": "Moving one endpoint eliminates impossible pairs. The same index can be reused accidentally. To check, test a singleton equal to half the target.",
+      "options": [
+        "Shallow copy",
+        "Memoised recursion",
+        "Thread locks",
+        "Two pointers"
+      ]
+    },
+    {
+      "id": "py.v2.036.1",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Two pointers · Explain the central mechanism from memory.",
+      "answer": [
+        "Moving one endpoint eliminates impossible pairs."
+      ],
+      "hint": "Start from the goal — find a target sum in a sorted array without extra storage.",
+      "why": "This helps you find a target sum in a sorted array without extra storage. A remaining limitation is that sorting unsorted input adds cost."
+    },
+    {
+      "id": "py.v2.036.2",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Two pointers to find a target sum in a sorted array without extra storage. Which failure is most directly associated with that decision?",
+      "answer": [
+        "the same index can be reused accidentally"
+      ],
+      "hint": "Moving one endpoint eliminates impossible pairs.",
+      "why": "The same index can be reused accidentally. To investigate, test a singleton equal to half the target. Then require left to be strictly below right.",
+      "options": [
+        "mutable ambient state leaves stale entries",
+        "the same index can be reused accidentally",
+        "separate read and write locks permit lost updates",
+        "nested mutations leak to the original"
+      ]
+    },
+    {
+      "id": "py.v2.036.3",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — the same index can be reused accidentally. Which check would give the most direct evidence?",
+      "answer": [
+        "test a singleton equal to half the target"
+      ],
+      "hint": "Focus on the assumption behind Two pointers.",
+      "why": "Test a singleton equal to half the target. This targets the risk that the same index can be reused accidentally. Moving one endpoint eliminates impossible pairs.",
+      "options": [
+        "change a dependency and repeat an input",
+        "test a singleton equal to half the target",
+        "mutate a child and inspect both parents",
+        "synchronise competing reads with a test barrier"
+      ]
+    },
+    {
+      "id": "py.v2.036.4",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "written"
+      ],
+      "objective": "Repair and verify · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Two pointers issue and explain how to verify it.\nThe same index can be reused accidentally.",
+      "answer": [
+        "Require left to be strictly below right. Verify the result — test a singleton equal to half the target. Moving one endpoint eliminates impossible pairs."
+      ],
+      "hint": "Moving one endpoint eliminates impossible pairs.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "require left to be strictly below right",
+        "test a singleton equal to half the target"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that sorting unsorted input adds cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.036.5",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · The same index can be reused accidentally.\nB · Nested mutations leak to the original.",
+      "answer": [
+        "require left to be strictly below right",
+        "copy the mutable children that need isolation"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Two pointers — require left to be strictly below right, since moving one endpoint eliminates impossible pairs.\nB · Shallow copy — copy the mutable children that need isolation, since only the outer container is rebuilt.",
+      "options": [
+        "copy the mutable children that need isolation",
+        "hold a local strong reference during use",
+        "take the maximum of old and proposed left bounds",
+        "require left to be strictly below right"
+      ]
+    },
+    {
+      "id": "py.v2.036.6",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to find a target sum in a sorted array without extra storage and to find the longest substring without repeated characters. Match Two pointers and Sliding window to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Two pointers can help find a target sum in a sorted array without extra storage because moving one endpoint eliminates impossible pairs. Failure to watch for — the same index can be reused accidentally. Sliding window can help find the longest substring without repeated characters because the left boundary advances beyond prior occurrences. Failure to watch for — an old duplicate moves the boundary backwards."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "moving one endpoint eliminates impossible pairs",
+        "the left boundary advances beyond prior occurrences",
+        "find a target sum in a sorted array without extra storage",
+        "find the longest substring without repeated characters",
+        "the same index can be reused accidentally",
+        "an old duplicate moves the boundary backwards"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.036.7",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "coding"
+      ],
+      "objective": "Apply the concept · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Combinations use distinct indices.",
+      "hint": "Combinations use distinct indices",
+      "tests": "solve([5]) → False\nsolve([5,5]) → True\nsolve([1,3,4]) → False",
+      "type": "coding",
+      "prompt": "Check whether two distinct positions sum to ten. Implement solve(r) and justify its cost.",
+      "code": "solve([5]) → False\nsolve([5,5]) → True\nsolve([1,3,4]) → False\nAvailable modules or aliases · itertools",
+      "answer": [
+        "def solve(r):\n    return any(x+y==10 for x,y in itertools.combinations(r,2))"
+      ],
+      "points": [
+        "Combinations use distinct indices",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.036.8",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Two pointers. The goal is to find a target sum in a sorted array without extra storage. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because moving one endpoint eliminates impossible pairs. Budget for the possibility that sorting unsorted input adds cost. Before wider use, test a singleton equal to half the target. If the concern persists, require left to be strictly below right and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether the same index can be reused accidentally?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "sorting unsorted input adds cost",
+        "test a singleton equal to half the target",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if sorting unsorted input adds cost. Explain which evidence would change the decision.",
+      "mistake": "Promising that Two pointers alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.036.9",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Two pointers",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Two pointers",
+        "Dynamic programming & windows",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Two pointers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An interview candidate replaces a simple exhaustive solver under a two-second limit.\n\nYou own the Two pointers review. A colleague proposes the following change — require left to be strictly below right. Design a falsifiable check of its value, address the constraint that sorting unsorted input adds cost, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether the same index can be reused accidentally. In a controlled comparison, test a singleton equal to half the target. Hold the other changes fixed, then require left to be strictly below right and repeat on independent examples. Enumerate tiny cases with an independent implementation. Check a degenerate input, record asymptotic growth and profile a worst-case family. Compare the benefit against the cost — sorting unsorted input adds cost. Keep the oracle for regression testing even after retiring it from production. Freeze a paired test set for both versions. Include a targeted check (test a singleton equal to half the target) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Two pointers. What evidence could rule it out?",
+      "why": "Moving one endpoint eliminates impossible pairs. The proposed intervention needs both a direct check and a decision rule. Keep the oracle for regression testing even after retiring it from production.",
+      "points": [
+        "test a singleton equal to half the target",
+        "Enumerate tiny cases with an independent implementation. Check a degenerate input, record asymptotic growth and profile a worst-case family.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep the oracle for regression testing even after retiring it from production.",
+        "Freeze a paired test set for both versions. Include a targeted check (test a singleton equal to half the target) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether the same index can be reused accidentally.",
+      "mistake": "Ignoring the operational constraint — sorting unsorted input adds cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.037.0",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "choice"
+      ],
+      "objective": "Select a method · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to find the longest substring without repeated characters. Which option most directly addresses this requirement?",
+      "answer": [
+        "Sliding window"
+      ],
+      "hint": "The left boundary advances beyond prior occurrences.",
+      "why": "The left boundary advances beyond prior occurrences. An old duplicate moves the boundary backwards. To check, trace abba character by character.",
+      "options": [
+        "Sliding window",
+        "Asyncio scheduling",
+        "Graph BFS",
+        "Process pools"
+      ]
+    },
+    {
+      "id": "py.v2.037.1",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Sliding window · Explain the central mechanism from memory.",
+      "answer": [
+        "The left boundary advances beyond prior occurrences."
+      ],
+      "hint": "Start from the goal — find the longest substring without repeated characters.",
+      "why": "This helps you find the longest substring without repeated characters. A remaining limitation is that last-seen positions require a map."
+    },
+    {
+      "id": "py.v2.037.2",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Sliding window to find the longest substring without repeated characters. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an old duplicate moves the boundary backwards"
+      ],
+      "hint": "The left boundary advances beyond prior occurrences.",
+      "why": "An old duplicate moves the boundary backwards. To investigate, trace abba character by character. Then take the maximum of old and proposed left bounds.",
+      "options": [
+        "blocking calls stall unrelated coroutines",
+        "late marking enqueues duplicates in cycles",
+        "local lambdas fail under spawn serialisation",
+        "an old duplicate moves the boundary backwards"
+      ]
+    },
+    {
+      "id": "py.v2.037.3",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — an old duplicate moves the boundary backwards. Which check would give the most direct evidence?",
+      "answer": [
+        "trace abba character by character"
+      ],
+      "hint": "Focus on the assumption behind Sliding window.",
+      "why": "Trace abba character by character. This targets the risk that an old duplicate moves the boundary backwards. The left boundary advances beyond prior occurrences.",
+      "options": [
+        "run a minimal job with spawn",
+        "trace a diamond with a back edge",
+        "trace abba character by character",
+        "measure heartbeat lag during a slow call"
+      ]
+    },
+    {
+      "id": "py.v2.037.4",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "written"
+      ],
+      "objective": "Repair and verify · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Sliding window issue and explain how to verify it.\nAn old duplicate moves the boundary backwards.",
+      "answer": [
+        "Take the maximum of old and proposed left bounds. Verify the result — trace abba character by character. The left boundary advances beyond prior occurrences."
+      ],
+      "hint": "The left boundary advances beyond prior occurrences.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "take the maximum of old and proposed left bounds",
+        "trace abba character by character"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that last-seen positions require a map.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.037.5",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An old duplicate moves the boundary backwards.\nB · Separate read and write locks permit lost updates.",
+      "answer": [
+        "take the maximum of old and proposed left bounds",
+        "protect the whole read-modify-write sequence"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Sliding window — take the maximum of old and proposed left bounds, since the left boundary advances beyond prior occurrences.\nB · Thread locks — protect the whole read-modify-write sequence, since mutual exclusion serialises the critical region.",
+      "options": [
+        "hold a local strong reference during use",
+        "use module-level workers and a guarded main entry",
+        "protect the whole read-modify-write sequence",
+        "take the maximum of old and proposed left bounds"
+      ]
+    },
+    {
+      "id": "py.v2.037.6",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to cache objects without extending their lifetime and to find the longest substring without repeated characters. Match Sliding window and Weak references to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Sliding window can help find the longest substring without repeated characters because the left boundary advances beyond prior occurrences. Diagnostic — trace abba character by character. Weak references can help cache objects without extending their lifetime because weak references do not keep referents alive. Diagnostic — drop owners and force collection in a fixture."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the left boundary advances beyond prior occurrences",
+        "weak references do not keep referents alive",
+        "find the longest substring without repeated characters",
+        "cache objects without extending their lifetime",
+        "trace abba character by character",
+        "drop owners and force collection in a fixture"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.037.7",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "coding"
+      ],
+      "objective": "Apply the concept · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Distinct count must equal window size.",
+      "hint": "Distinct count must equal window size",
+      "tests": "solve('abba') → 2\nsolve('abcabc') → 3\nsolve('') → 0",
+      "type": "coding",
+      "prompt": "Find the longest nonrepeating substring length by brute force. Implement solve(r) and justify its cost.",
+      "code": "solve('abba') → 2\nsolve('abcabc') → 3\nsolve('') → 0",
+      "answer": [
+        "def solve(r):\n    return max((j-i for i in range(len(r)) for j in range(i+1,len(r)+1) if len(set(r[i:j]))==j-i),default=0)"
+      ],
+      "points": [
+        "Distinct count must equal window size",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.037.8",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Sliding window. The goal is to find the longest substring without repeated characters. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the left boundary advances beyond prior occurrences. Budget for the possibility that last-seen positions require a map. Before wider use, trace abba character by character. If the concern persists, take the maximum of old and proposed left bounds and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an old duplicate moves the boundary backwards?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "last-seen positions require a map",
+        "trace abba character by character",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if last-seen positions require a map. Explain which evidence would change the decision.",
+      "mistake": "Promising that Sliding window alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.037.9",
+      "subject": "py",
+      "topic": "Dynamic programming & windows",
+      "subtopic": "Sliding window",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Sliding window",
+        "Dynamic programming & windows",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Sliding window",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An interview candidate replaces a simple exhaustive solver under a two-second limit.\n\nYou own the Sliding window review. A colleague proposes the following change — take the maximum of old and proposed left bounds. Design a falsifiable check of its value, address the constraint that last-seen positions require a map, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether an old duplicate moves the boundary backwards. In a controlled comparison, trace abba character by character. Hold the other changes fixed, then take the maximum of old and proposed left bounds and repeat on independent examples. Enumerate tiny cases with an independent implementation. Check a degenerate input, record asymptotic growth and profile a worst-case family. Compare the benefit against the cost — last-seen positions require a map. Keep the oracle for regression testing even after retiring it from production. Reserve an independent set outside development. Vary the conditions surrounding this risk — an old duplicate moves the boundary backwards. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Sliding window. What evidence could rule it out?",
+      "why": "The left boundary advances beyond prior occurrences. The proposed intervention needs both a direct check and a decision rule. Keep the oracle for regression testing even after retiring it from production.",
+      "points": [
+        "trace abba character by character",
+        "Enumerate tiny cases with an independent implementation. Check a degenerate input, record asymptotic growth and profile a worst-case family.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep the oracle for regression testing even after retiring it from production.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — an old duplicate moves the boundary backwards. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an old duplicate moves the boundary backwards.",
+      "mistake": "Ignoring the operational constraint — last-seen positions require a map.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

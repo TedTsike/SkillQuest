@@ -1,0 +1,1070 @@
+{
+  "id": "ml-42",
+  "topic": "Imbalance & leakage",
+  "notes": [
+    {
+      "title": "Class weighting",
+      "concept": "Weighted losses amplify minority gradients.",
+      "example": "To train on rare fraud without duplicating examples, watch for this problem — raw scores cease to reflect natural class prevalence. One response is to recalibrate and choose thresholds on natural prevalence.",
+      "formula": "80 negatives each weight 1 and 20 positives. Which positive weight balances total class weight?\nCompute 80/20 = 4. Keep the units in the question."
+    },
+    {
+      "title": "Synthetic oversampling",
+      "concept": "Nearby minority examples define synthetic points.",
+      "example": "To increase minority representation through interpolation, watch for this problem — sampling before splitting produces related validation examples. One response is to resample only in training folds.",
+      "formula": "Interpolate 30% of the way from x=−2 to x=8. Synthetic coordinate?\nCompute -2+.3*(8+2) = 1. Keep the units in the question."
+    },
+    {
+      "title": "Point-in-time joins",
+      "concept": "Feature availability time constrains each lookup.",
+      "example": "To build transaction features that were actually knowable, watch for this problem — late corrections leak retrospective information. One response is to join on availability as well as event time.",
+      "formula": "Feature event days 1,3,4 have availability days 2,6,5 respectively. How many features are known by end of day 4?\nCompute sum(x<=4 for x in [2,6,5]) = 1. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.042.0",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "choice"
+      ],
+      "objective": "Select a method · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to train on rare fraud without duplicating examples. Which option most directly addresses this requirement?",
+      "answer": [
+        "Class weighting"
+      ],
+      "hint": "Weighted losses amplify minority gradients.",
+      "why": "Weighted losses amplify minority gradients. Raw scores cease to reflect natural class prevalence. To check, check calibration on untouched representative data.",
+      "options": [
+        "Precision–recall analysis",
+        "Class weighting",
+        "Seasonal naive forecasting",
+        "Macro F1"
+      ]
+    },
+    {
+      "id": "ml.v2.042.1",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Class weighting · Explain the central mechanism from memory.",
+      "answer": [
+        "Weighted losses amplify minority gradients."
+      ],
+      "hint": "Start from the goal — train on rare fraud without duplicating examples.",
+      "why": "This helps you train on rare fraud without duplicating examples. A remaining limitation is that minority label noise is amplified."
+    },
+    {
+      "id": "ml.v2.042.2",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Class weighting to train on rare fraud without duplicating examples. Which failure is most directly associated with that decision?",
+      "answer": [
+        "raw scores cease to reflect natural class prevalence"
+      ],
+      "hint": "Weighted losses amplify minority gradients.",
+      "why": "Raw scores cease to reflect natural class prevalence. To investigate, check calibration on untouched representative data. Then recalibrate and choose thresholds on natural prevalence.",
+      "options": [
+        "raw scores cease to reflect natural class prevalence",
+        "a tiny class makes the average unstable",
+        "moving holidays misalign demand peaks",
+        "a prevalence change invalidates observed precision"
+      ]
+    },
+    {
+      "id": "ml.v2.042.3",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — raw scores cease to reflect natural class prevalence. Which check would give the most direct evidence?",
+      "answer": [
+        "check calibration on untouched representative data"
+      ],
+      "hint": "Focus on the assumption behind Class weighting.",
+      "why": "Check calibration on untouched representative data. This targets the risk that raw scores cease to reflect natural class prevalence. Weighted losses amplify minority gradients.",
+      "options": [
+        "slice errors around calendar exceptions",
+        "report class supports and bootstrap intervals",
+        "check calibration on untouched representative data",
+        "recompute precision at expected deployment prevalence"
+      ]
+    },
+    {
+      "id": "ml.v2.042.4",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "written"
+      ],
+      "objective": "Repair and verify · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Class weighting issue and explain how to verify it.\nRaw scores cease to reflect natural class prevalence.",
+      "answer": [
+        "Recalibrate and choose thresholds on natural prevalence. Verify the result — check calibration on untouched representative data. Weighted losses amplify minority gradients."
+      ],
+      "hint": "Weighted losses amplify minority gradients.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "recalibrate and choose thresholds on natural prevalence",
+        "check calibration on untouched representative data"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that minority label noise is amplified.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.042.5",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Raw scores cease to reflect natural class prevalence.\nB · In-sample predictions make weak learners look perfect.",
+      "answer": [
+        "recalibrate and choose thresholds on natural prevalence",
+        "construct meta-features by cross-fitting"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Class weighting — recalibrate and choose thresholds on natural prevalence, since weighted losses amplify minority gradients.\nB · Stacking — construct meta-features by cross-fitting, since a meta-model trains on held-out base predictions.",
+      "options": [
+        "resample only in training folds",
+        "construct meta-features by cross-fitting",
+        "align columns by class label before aggregation",
+        "recalibrate and choose thresholds on natural prevalence"
+      ]
+    },
+    {
+      "id": "ml.v2.042.6",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to train on rare fraud without duplicating examples and to combine probabilities from diverse classifiers. Match Class weighting and Soft voting to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Class weighting can help train on rare fraud without duplicating examples because weighted losses amplify minority gradients. Failure to watch for — raw scores cease to reflect natural class prevalence. Soft voting can help combine probabilities from diverse classifiers because weighted probabilities determine the winning class. Failure to watch for — mismatched class-column ordering corrupts the average."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "weighted losses amplify minority gradients",
+        "weighted probabilities determine the winning class",
+        "train on rare fraud without duplicating examples",
+        "combine probabilities from diverse classifiers",
+        "raw scores cease to reflect natural class prevalence",
+        "mismatched class-column ordering corrupts the average"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.042.7",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "calc"
+      ],
+      "objective": "Apply the concept · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "80 negatives each weight 1 and 20 positives. Which positive weight balances total class weight?",
+      "answer": [
+        "4"
+      ],
+      "why": "Compute 80/20 = 4. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "80/20"
+    },
+    {
+      "id": "ml.v2.042.8",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Class weighting. The goal is to train on rare fraud without duplicating examples. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because weighted losses amplify minority gradients. Budget for the possibility that minority label noise is amplified. Before wider use, check calibration on untouched representative data. If the concern persists, recalibrate and choose thresholds on natural prevalence and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether raw scores cease to reflect natural class prevalence?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "minority label noise is amplified",
+        "check calibration on untouched representative data",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if minority label noise is amplified. Explain which evidence would change the decision.",
+      "mistake": "Promising that Class weighting alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.042.9",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Class weighting",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Class weighting",
+        "Imbalance & leakage",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Class weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An incident model uses corrections entered three days after a prediction. Positives are below 1%.\n\nYou own the Class weighting review. A colleague proposes the following change — recalibrate and choose thresholds on natural prevalence. Design a falsifiable check of its value, address the constraint that minority label noise is amplified, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether raw scores cease to reflect natural class prevalence. In a controlled comparison, check calibration on untouched representative data. Hold the other changes fixed, then recalibrate and choose thresholds on natural prevalence and repeat on independent examples. Backtest using availability timestamps, fit rebalancing only on training rows and assess calibration on natural prevalence. Compare the benefit against the cost — minority label noise is amplified. Withhold deployment if future information is necessary to match results. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, check calibration on untouched representative data. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Class weighting. What evidence could rule it out?",
+      "why": "Weighted losses amplify minority gradients. The proposed intervention needs both a direct check and a decision rule. Withhold deployment if future information is necessary to match results.",
+      "points": [
+        "check calibration on untouched representative data",
+        "Backtest using availability timestamps, fit rebalancing only on training rows and assess calibration on natural prevalence.",
+        "Compare the intervention against the unchanged baseline",
+        "Withhold deployment if future information is necessary to match results.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, check calibration on untouched representative data. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether raw scores cease to reflect natural class prevalence.",
+      "mistake": "Ignoring the operational constraint — minority label noise is amplified.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.043.0",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "choice"
+      ],
+      "objective": "Select a method · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to increase minority representation through interpolation. Which option most directly addresses this requirement?",
+      "answer": [
+        "Synthetic oversampling"
+      ],
+      "hint": "Nearby minority examples define synthetic points.",
+      "why": "Nearby minority examples define synthetic points. Sampling before splitting produces related validation examples. To check, audit the order of transforms and splits.",
+      "options": [
+        "ROC AUC",
+        "Synthetic oversampling",
+        "RMSE",
+        "Permutation importance"
+      ]
+    },
+    {
+      "id": "ml.v2.043.1",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Synthetic oversampling · Explain the central mechanism from memory.",
+      "answer": [
+        "Nearby minority examples define synthetic points."
+      ],
+      "hint": "Start from the goal — increase minority representation through interpolation.",
+      "why": "This helps you increase minority representation through interpolation. A remaining limitation is that interpolation can create implausible inputs."
+    },
+    {
+      "id": "ml.v2.043.2",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Synthetic oversampling to increase minority representation through interpolation. Which failure is most directly associated with that decision?",
+      "answer": [
+        "sampling before splitting produces related validation examples"
+      ],
+      "hint": "Nearby minority examples define synthetic points.",
+      "why": "Sampling before splitting produces related validation examples. To investigate, audit the order of transforms and splits. Then resample only in training folds.",
+      "options": [
+        "one corrupted record dominates model selection",
+        "correlated proxies hide individual reliance",
+        "strong global ranking hides poor low-FPR performance",
+        "sampling before splitting produces related validation examples"
+      ]
+    },
+    {
+      "id": "ml.v2.043.3",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — sampling before splitting produces related validation examples. Which check would give the most direct evidence?",
+      "answer": [
+        "audit the order of transforms and splits"
+      ],
+      "hint": "Focus on the assumption behind Synthetic oversampling.",
+      "why": "Audit the order of transforms and splits. This targets the risk that sampling before splitting produces related validation examples. Nearby minority examples define synthetic points.",
+      "options": [
+        "compare single-column and joint permutations",
+        "measure the share of squared error from the largest residuals",
+        "audit the order of transforms and splits",
+        "inspect the partial curve in the allowed region"
+      ]
+    },
+    {
+      "id": "ml.v2.043.4",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "written"
+      ],
+      "objective": "Repair and verify · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Synthetic oversampling issue and explain how to verify it.\nSampling before splitting produces related validation examples.",
+      "answer": [
+        "Resample only in training folds. Verify the result — audit the order of transforms and splits. Nearby minority examples define synthetic points."
+      ],
+      "hint": "Nearby minority examples define synthetic points.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "resample only in training folds",
+        "audit the order of transforms and splits"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that interpolation can create implausible inputs.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.043.5",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Sampling before splitting produces related validation examples.\nB · Moving holidays misalign demand peaks.",
+      "answer": [
+        "resample only in training folds",
+        "add a holiday-aware baseline comparison"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Synthetic oversampling — resample only in training folds, since nearby minority examples define synthetic points.\nB · Seasonal naive forecasting — add a holiday-aware baseline comparison, since each prediction repeats the corresponding previous season.",
+      "options": [
+        "add a holiday-aware baseline comparison",
+        "resample only in training folds",
+        "construct meta-features by cross-fitting",
+        "report group-level reliance for correlated predictors"
+      ]
+    },
+    {
+      "id": "ml.v2.043.6",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to combine predictions with a learned second stage and to increase minority representation through interpolation. Match Synthetic oversampling and Stacking to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Synthetic oversampling can help increase minority representation through interpolation because nearby minority examples define synthetic points. Diagnostic — audit the order of transforms and splits. Stacking can help combine predictions with a learned second stage because a meta-model trains on held-out base predictions. Diagnostic — compare base training and out-of-fold errors."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "nearby minority examples define synthetic points",
+        "a meta-model trains on held-out base predictions",
+        "increase minority representation through interpolation",
+        "combine predictions with a learned second stage",
+        "audit the order of transforms and splits",
+        "compare base training and out-of-fold errors"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.043.7",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "calc"
+      ],
+      "objective": "Apply the concept · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Interpolate 30% of the way from x=−2 to x=8. Synthetic coordinate?",
+      "answer": [
+        "1"
+      ],
+      "why": "Compute -2+.3*(8+2) = 1. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "-2+.3*(8+2)"
+    },
+    {
+      "id": "ml.v2.043.8",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Synthetic oversampling. The goal is to increase minority representation through interpolation. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because nearby minority examples define synthetic points. Budget for the possibility that interpolation can create implausible inputs. Before wider use, audit the order of transforms and splits. If the concern persists, resample only in training folds and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether sampling before splitting produces related validation examples?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "interpolation can create implausible inputs",
+        "audit the order of transforms and splits",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if interpolation can create implausible inputs. Explain which evidence would change the decision.",
+      "mistake": "Promising that Synthetic oversampling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.043.9",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Synthetic oversampling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Synthetic oversampling",
+        "Imbalance & leakage",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Synthetic oversampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An incident model uses corrections entered three days after a prediction. Positives are below 1%.\n\nYou own the Synthetic oversampling review. A colleague proposes the following change — resample only in training folds. Design a falsifiable check of its value, address the constraint that interpolation can create implausible inputs, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether sampling before splitting produces related validation examples. In a controlled comparison, audit the order of transforms and splits. Hold the other changes fixed, then resample only in training folds and repeat on independent examples. Backtest using availability timestamps, fit rebalancing only on training rows and assess calibration on natural prevalence. Compare the benefit against the cost — interpolation can create implausible inputs. Withhold deployment if future information is necessary to match results. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — sampling before splitting produces related validation examples. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Synthetic oversampling. What evidence could rule it out?",
+      "why": "Nearby minority examples define synthetic points. The proposed intervention needs both a direct check and a decision rule. Withhold deployment if future information is necessary to match results.",
+      "points": [
+        "audit the order of transforms and splits",
+        "Backtest using availability timestamps, fit rebalancing only on training rows and assess calibration on natural prevalence.",
+        "Compare the intervention against the unchanged baseline",
+        "Withhold deployment if future information is necessary to match results.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — sampling before splitting produces related validation examples. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether sampling before splitting produces related validation examples.",
+      "mistake": "Ignoring the operational constraint — interpolation can create implausible inputs.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.044.0",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "choice"
+      ],
+      "objective": "Select a method · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to build transaction features that were actually knowable. Which option most directly addresses this requirement?",
+      "answer": [
+        "Point-in-time joins"
+      ],
+      "hint": "Feature availability time constrains each lookup.",
+      "why": "Feature availability time constrains each lookup. Late corrections leak retrospective information. To check, reconstruct a historical prediction from archived snapshots.",
+      "options": [
+        "Soft voting",
+        "Point-in-time joins",
+        "Seasonal naive forecasting",
+        "ROC AUC"
+      ]
+    },
+    {
+      "id": "ml.v2.044.1",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Point-in-time joins · Explain the central mechanism from memory.",
+      "answer": [
+        "Feature availability time constrains each lookup."
+      ],
+      "hint": "Start from the goal — build transaction features that were actually knowable.",
+      "why": "This helps you build transaction features that were actually knowable. A remaining limitation is that versioned history needs storage."
+    },
+    {
+      "id": "ml.v2.044.2",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Point-in-time joins to build transaction features that were actually knowable. Which failure is most directly associated with that decision?",
+      "answer": [
+        "late corrections leak retrospective information"
+      ],
+      "hint": "Feature availability time constrains each lookup.",
+      "why": "Late corrections leak retrospective information. To investigate, reconstruct a historical prediction from archived snapshots. Then join on availability as well as event time.",
+      "options": [
+        "moving holidays misalign demand peaks",
+        "mismatched class-column ordering corrupts the average",
+        "late corrections leak retrospective information",
+        "strong global ranking hides poor low-FPR performance"
+      ]
+    },
+    {
+      "id": "ml.v2.044.3",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — late corrections leak retrospective information. Which check would give the most direct evidence?",
+      "answer": [
+        "reconstruct a historical prediction from archived snapshots"
+      ],
+      "hint": "Focus on the assumption behind Point-in-time joins.",
+      "why": "Reconstruct a historical prediction from archived snapshots. This targets the risk that late corrections leak retrospective information. Feature availability time constrains each lookup.",
+      "options": [
+        "inspect the partial curve in the allowed region",
+        "reconstruct a historical prediction from archived snapshots",
+        "slice errors around calendar exceptions",
+        "inspect label order on a common fixture"
+      ]
+    },
+    {
+      "id": "ml.v2.044.4",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "written"
+      ],
+      "objective": "Repair and verify · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Point-in-time joins issue and explain how to verify it.\nLate corrections leak retrospective information.",
+      "answer": [
+        "Join on availability as well as event time. Verify the result — reconstruct a historical prediction from archived snapshots. Feature availability time constrains each lookup."
+      ],
+      "hint": "Feature availability time constrains each lookup.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "join on availability as well as event time",
+        "reconstruct a historical prediction from archived snapshots"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that versioned history needs storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.044.5",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Late corrections leak retrospective information.\nB · Mismatched class-column ordering corrupts the average.",
+      "answer": [
+        "join on availability as well as event time",
+        "align columns by class label before aggregation"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Point-in-time joins — join on availability as well as event time, since feature availability time constrains each lookup.\nB · Soft voting — align columns by class label before aggregation, since weighted probabilities determine the winning class.",
+      "options": [
+        "join on availability as well as event time",
+        "align columns by class label before aggregation",
+        "report group-level reliance for correlated predictors",
+        "add a holiday-aware baseline comparison"
+      ]
+    },
+    {
+      "id": "ml.v2.044.6",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to build transaction features that were actually knowable and to measure performance reliance on one feature. Match Point-in-time joins and Permutation importance to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Point-in-time joins can help build transaction features that were actually knowable because feature availability time constrains each lookup. Constraint — versioned history needs storage. Permutation importance can help measure performance reliance on one feature because shuffling breaks that feature's association with outcomes. Constraint — shuffled inputs can be unrealistic."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "feature availability time constrains each lookup",
+        "shuffling breaks that feature's association with outcomes",
+        "build transaction features that were actually knowable",
+        "measure performance reliance on one feature",
+        "versioned history needs storage",
+        "shuffled inputs can be unrealistic"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.044.7",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "calc"
+      ],
+      "objective": "Apply the concept · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Feature event days 1,3,4 have availability days 2,6,5 respectively. How many features are known by end of day 4?",
+      "answer": [
+        "1"
+      ],
+      "why": "Compute sum(x<=4 for x in [2,6,5]) = 1. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "sum(x<=4 for x in [2,6,5])"
+    },
+    {
+      "id": "ml.v2.044.8",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Point-in-time joins. The goal is to build transaction features that were actually knowable. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because feature availability time constrains each lookup. Budget for the possibility that versioned history needs storage. Before wider use, reconstruct a historical prediction from archived snapshots. If the concern persists, join on availability as well as event time and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether late corrections leak retrospective information?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "versioned history needs storage",
+        "reconstruct a historical prediction from archived snapshots",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if versioned history needs storage. Explain which evidence would change the decision.",
+      "mistake": "Promising that Point-in-time joins alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.044.9",
+      "subject": "ml",
+      "topic": "Imbalance & leakage",
+      "subtopic": "Point-in-time joins",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Point-in-time joins",
+        "Imbalance & leakage",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Point-in-time joins",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An incident model uses corrections entered three days after a prediction. Positives are below 1%.\n\nYou own the Point-in-time joins review. A colleague proposes the following change — join on availability as well as event time. Design a falsifiable check of its value, address the constraint that versioned history needs storage, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether late corrections leak retrospective information. In a controlled comparison, reconstruct a historical prediction from archived snapshots. Hold the other changes fixed, then join on availability as well as event time and repeat on independent examples. Backtest using availability timestamps, fit rebalancing only on training rows and assess calibration on natural prevalence. Compare the benefit against the cost — versioned history needs storage. Withhold deployment if future information is necessary to match results. Freeze a paired test set for both versions. Include a targeted check (reconstruct a historical prediction from archived snapshots) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Point-in-time joins. What evidence could rule it out?",
+      "why": "Feature availability time constrains each lookup. The proposed intervention needs both a direct check and a decision rule. Withhold deployment if future information is necessary to match results.",
+      "points": [
+        "reconstruct a historical prediction from archived snapshots",
+        "Backtest using availability timestamps, fit rebalancing only on training rows and assess calibration on natural prevalence.",
+        "Compare the intervention against the unchanged baseline",
+        "Withhold deployment if future information is necessary to match results.",
+        "Freeze a paired test set for both versions. Include a targeted check (reconstruct a historical prediction from archived snapshots) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether late corrections leak retrospective information.",
+      "mistake": "Ignoring the operational constraint — versioned history needs storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

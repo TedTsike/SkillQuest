@@ -1,0 +1,1400 @@
+{
+  "id": "py-44",
+  "topic": "NumPy & Pandas",
+  "notes": [
+    {
+      "title": "NumPy broadcasting",
+      "concept": "Trailing dimensions align when equal or singleton.",
+      "example": "To subtract per-feature means from a matrix without tiling, watch for this problem — a square matrix hides wrong-axis subtraction. One response is to keep reduced dimensions explicit.",
+      "formula": "Centre NumPy columns and return nested lists. Supply the missing name.\nsolve([[1,4],[3,6]]) → [[-1.0, -1.0], [1.0, 1.0]]"
+    },
+    {
+      "title": "NumPy views",
+      "concept": "Basic slicing generally shares the data buffer.",
+      "example": "To modify a rectangular region of an array in place, watch for this problem — advanced indexing returns an independent array. One response is to assign through the original array index.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nCheck whether a reversed NumPy slice shares storage.\nsolve([1,2]) → True"
+    },
+    {
+      "title": "Pandas alignment",
+      "concept": "Arithmetic matches index labels.",
+      "example": "To combine labelled series with different row orders, watch for this problem — missing labels introduce nulls. One response is to reindex to a documented target index.",
+      "formula": "Add labelled series with zero for absent labels and return values in sorted key order. Implement solve(r) and justify its cost.\nsolve([{'a':3},{'b':4}]) → [3.0, 4.0]"
+    },
+    {
+      "title": "Pandas grouping",
+      "concept": "Transform broadcasts each group result to its rows.",
+      "example": "To compute group means without changing row count, watch for this problem — plain aggregation loses row granularity. One response is to use groupby transform with mean.",
+      "formula": "Return per-row group means given labels and values. Supply the missing name.\nsolve([['a','b','a'],[1,7,3]]) → [2.0, 7.0, 2.0]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.044.0",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "choice"
+      ],
+      "objective": "Select a method · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to subtract per-feature means from a matrix without tiling. Which option most directly addresses this requirement?",
+      "answer": [
+        "NumPy broadcasting"
+      ],
+      "hint": "Trailing dimensions align when equal or singleton.",
+      "why": "Trailing dimensions align when equal or singleton. A square matrix hides wrong-axis subtraction. To check, try a nonsquare input with distinct means.",
+      "options": [
+        "NumPy broadcasting",
+        "NumPy views",
+        "Weak references",
+        "Structured concurrency"
+      ]
+    },
+    {
+      "id": "py.v2.044.1",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "NumPy broadcasting · Explain the central mechanism from memory.",
+      "answer": [
+        "Trailing dimensions align when equal or singleton."
+      ],
+      "hint": "Start from the goal — subtract per-feature means from a matrix without tiling.",
+      "why": "This helps you subtract per-feature means from a matrix without tiling. A remaining limitation is that broadcasted results can still be large."
+    },
+    {
+      "id": "py.v2.044.2",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses NumPy broadcasting to subtract per-feature means from a matrix without tiling. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a square matrix hides wrong-axis subtraction"
+      ],
+      "hint": "Trailing dimensions align when equal or singleton.",
+      "why": "A square matrix hides wrong-axis subtraction. To investigate, try a nonsquare input with distinct means. Then keep reduced dimensions explicit.",
+      "options": [
+        "a square matrix hides wrong-axis subtraction",
+        "swallowing cancellation can stall shutdown",
+        "a lookup disappears after the last strong reference",
+        "advanced indexing returns an independent array"
+      ]
+    },
+    {
+      "id": "py.v2.044.3",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "NumPy broadcasting · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "ValueError"
+      ],
+      "hint": "Trailing dimensions align when equal or singleton.",
+      "why": "Trailing sizes three and two do not align. For row offsets reshape the vector to (2,1).",
+      "options": [
+        "IndexError",
+        "ValueError",
+        "AttributeError",
+        "TypeError"
+      ],
+      "code": "np.ones((2,3))-np.ones(2)",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.044.4",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "written"
+      ],
+      "objective": "Repair and verify · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this NumPy broadcasting issue and explain how to verify it.\nA square matrix hides wrong-axis subtraction.",
+      "answer": [
+        "Keep reduced dimensions explicit. Verify the result — try a nonsquare input with distinct means. Trailing dimensions align when equal or singleton."
+      ],
+      "hint": "Trailing dimensions align when equal or singleton.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "keep reduced dimensions explicit",
+        "try a nonsquare input with distinct means"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that broadcasted results can still be large.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.044.5",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A square matrix hides wrong-axis subtraction.\nB · Advanced indexing returns an independent array.",
+      "answer": [
+        "keep reduced dimensions explicit",
+        "assign through the original array index"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · NumPy broadcasting — keep reduced dimensions explicit, since trailing dimensions align when equal or singleton.\nB · NumPy views — assign through the original array index, since basic slicing generally shares the data buffer.",
+      "options": [
+        "assign through the original array index",
+        "patch in the consuming namespace",
+        "use groupby transform with mean",
+        "keep reduced dimensions explicit"
+      ]
+    },
+    {
+      "id": "py.v2.044.6",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to isolate an API client in a unit test and to subtract per-feature means from a matrix without tiling. Match NumPy broadcasting and Mock boundaries to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "NumPy broadcasting can help subtract per-feature means from a matrix without tiling because trailing dimensions align when equal or singleton. Constraint — broadcasted results can still be large. Mock boundaries can help isolate an API client in a unit test because patching replaces the name looked up at runtime. Constraint — mocks can diverge from the real API."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "trailing dimensions align when equal or singleton",
+        "patching replaces the name looked up at runtime",
+        "subtract per-feature means from a matrix without tiling",
+        "isolate an API client in a unit test",
+        "broadcasted results can still be large",
+        "mocks can diverge from the real API"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.044.7",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "completion"
+      ],
+      "objective": "Apply the concept · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "The feature axis survives reduction.",
+      "hint": "The feature axis survives reduction",
+      "tests": "solve([[1,4],[3,6]]) → [[-1.0, -1.0], [1.0, 1.0]]\nsolve([[1,2,3]]) → [[0.0, 0.0, 0.0]]",
+      "type": "completion",
+      "prompt": "Centre NumPy columns and return nested lists. Supply the missing name.",
+      "code": "def solve(r):\n    return (np.array(r)-np.___(r,axis=0)).tolist()\nsolve([[1,4],[3,6]]) → [[-1.0, -1.0], [1.0, 1.0]]\nsolve([[1,2,3]]) → [[0.0, 0.0, 0.0]]\nAvailable modules or aliases · np",
+      "answer": [
+        "mean"
+      ]
+    },
+    {
+      "id": "py.v2.044.8",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering NumPy broadcasting. The goal is to subtract per-feature means from a matrix without tiling. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because trailing dimensions align when equal or singleton. Budget for the possibility that broadcasted results can still be large. Before wider use, try a nonsquare input with distinct means. If the concern persists, keep reduced dimensions explicit and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a square matrix hides wrong-axis subtraction?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "broadcasted results can still be large",
+        "try a nonsquare input with distinct means",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if broadcasted results can still be large. Explain which evidence would change the decision.",
+      "mistake": "Promising that NumPy broadcasting alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.044.9",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy broadcasting",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "NumPy broadcasting",
+        "NumPy & Pandas",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · NumPy broadcasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NumPy · Broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A data frame pipeline is ported to vectorised arrays with repeated labels and occasionally transposed input.\n\nYou own the NumPy broadcasting review. A colleague proposes the following change — keep reduced dimensions explicit. Design a falsifiable check of its value, address the constraint that broadcasted results can still be large, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a square matrix hides wrong-axis subtraction. In a controlled comparison, try a nonsquare input with distinct means. Hold the other changes fixed, then keep reduced dimensions explicit and repeat on independent examples. Compare against a labelled scalar oracle on a nonsquare fixture with a shuffled index. Check shape, labels, nulls and aliasing before timing. Compare the benefit against the cost — broadcasted results can still be large. Numeric agreement on a square matrix does not establish correct alignment. Freeze a paired test set for both versions. Include a targeted check (try a nonsquare input with distinct means) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about NumPy broadcasting. What evidence could rule it out?",
+      "why": "Trailing dimensions align when equal or singleton. The proposed intervention needs both a direct check and a decision rule. Numeric agreement on a square matrix does not establish correct alignment.",
+      "points": [
+        "try a nonsquare input with distinct means",
+        "Compare against a labelled scalar oracle on a nonsquare fixture with a shuffled index. Check shape, labels, nulls and aliasing before timing.",
+        "Compare the intervention against the unchanged baseline",
+        "Numeric agreement on a square matrix does not establish correct alignment.",
+        "Freeze a paired test set for both versions. Include a targeted check (try a nonsquare input with distinct means) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a square matrix hides wrong-axis subtraction.",
+      "mistake": "Ignoring the operational constraint — broadcasted results can still be large.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.045.0",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "choice"
+      ],
+      "objective": "Select a method · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to modify a rectangular region of an array in place. Which option most directly addresses this requirement?",
+      "answer": [
+        "NumPy views"
+      ],
+      "hint": "Basic slicing generally shares the data buffer.",
+      "why": "Basic slicing generally shares the data buffer. Advanced indexing returns an independent array. To check, check shares_memory on the selection.",
+      "options": [
+        "Parametrised testing",
+        "Thread locks",
+        "Pandas alignment",
+        "NumPy views"
+      ]
+    },
+    {
+      "id": "py.v2.045.1",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "NumPy views · Explain the central mechanism from memory.",
+      "answer": [
+        "Basic slicing generally shares the data buffer."
+      ],
+      "hint": "Start from the goal — modify a rectangular region of an array in place.",
+      "why": "This helps you modify a rectangular region of an array in place. A remaining limitation is that small views can pin a large buffer."
+    },
+    {
+      "id": "py.v2.045.2",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses NumPy views to modify a rectangular region of an array in place. Which failure is most directly associated with that decision?",
+      "answer": [
+        "advanced indexing returns an independent array"
+      ],
+      "hint": "Basic slicing generally shares the data buffer.",
+      "why": "Advanced indexing returns an independent array. To investigate, check shares_memory on the selection. Then assign through the original array index.",
+      "options": [
+        "advanced indexing returns an independent array",
+        "reusing mutable parameters contaminates later cases",
+        "separate read and write locks permit lost updates",
+        "missing labels introduce nulls"
+      ]
+    },
+    {
+      "id": "py.v2.045.3",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "NumPy views · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "IndexError"
+      ],
+      "hint": "Basic slicing generally shares the data buffer.",
+      "why": "Valid indices end at three. Validate the selected indices before assignment.",
+      "options": [
+        "IndexError",
+        "ValueError",
+        "TypeError",
+        "KeyError"
+      ],
+      "code": "x=np.arange(4)\nx[[1,4]]=0",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.045.4",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "written"
+      ],
+      "objective": "Repair and verify · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this NumPy views issue and explain how to verify it.\nAdvanced indexing returns an independent array.",
+      "answer": [
+        "Assign through the original array index. Verify the result — check shares_memory on the selection. Basic slicing generally shares the data buffer."
+      ],
+      "hint": "Basic slicing generally shares the data buffer.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "assign through the original array index",
+        "check shares_memory on the selection"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that small views can pin a large buffer.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.045.5",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Advanced indexing returns an independent array.\nB · Integer keys return as strings.",
+      "answer": [
+        "assign through the original array index",
+        "encode typed keys as explicit fields"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · NumPy views — assign through the original array index, since basic slicing generally shares the data buffer.\nB · JSON serialisation — encode typed keys as explicit fields, since JSON object keys are strings.",
+      "options": [
+        "encode typed keys as explicit fields",
+        "assign through the original array index",
+        "use groupby transform with mean",
+        "build fresh fixtures per invocation"
+      ]
+    },
+    {
+      "id": "py.v2.045.6",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compute group means without changing row count and to modify a rectangular region of an array in place. Match NumPy views and Pandas grouping to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "NumPy views can help modify a rectangular region of an array in place because basic slicing generally shares the data buffer. Failure to watch for — advanced indexing returns an independent array. Pandas grouping can help compute group means without changing row count because transform broadcasts each group result to its rows. Failure to watch for — plain aggregation loses row granularity."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "basic slicing generally shares the data buffer",
+        "transform broadcasts each group result to its rows",
+        "modify a rectangular region of an array in place",
+        "compute group means without changing row count",
+        "advanced indexing returns an independent array",
+        "plain aggregation loses row granularity"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.045.7",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "output"
+      ],
+      "objective": "Apply the concept · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Negative strides can reference original storage.",
+      "hint": "Negative strides can reference original storage",
+      "tests": "solve([1,2]) → True\nsolve([8]) → True",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nCheck whether a reversed NumPy slice shares storage.",
+      "code": "def solve(r):\n    return (lambda x:bool(np.shares_memory(x,x[::-1])))(np.array(r))\nprint(repr(solve([1,2])))\nAvailable modules or aliases · np",
+      "answer": [
+        "True"
+      ]
+    },
+    {
+      "id": "py.v2.045.8",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering NumPy views. The goal is to modify a rectangular region of an array in place. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because basic slicing generally shares the data buffer. Budget for the possibility that small views can pin a large buffer. Before wider use, check shares_memory on the selection. If the concern persists, assign through the original array index and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether advanced indexing returns an independent array?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "small views can pin a large buffer",
+        "check shares_memory on the selection",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if small views can pin a large buffer. Explain which evidence would change the decision.",
+      "mistake": "Promising that NumPy views alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.045.9",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "NumPy views",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "NumPy views",
+        "NumPy & Pandas",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · NumPy views",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A data frame pipeline is ported to vectorised arrays with repeated labels and occasionally transposed input.\n\nYou own the NumPy views review. A colleague proposes the following change — assign through the original array index. Design a falsifiable check of its value, address the constraint that small views can pin a large buffer, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether advanced indexing returns an independent array. In a controlled comparison, check shares_memory on the selection. Hold the other changes fixed, then assign through the original array index and repeat on independent examples. Compare against a labelled scalar oracle on a nonsquare fixture with a shuffled index. Check shape, labels, nulls and aliasing before timing. Compare the benefit against the cost — small views can pin a large buffer. Numeric agreement on a square matrix does not establish correct alignment. Reserve an independent set outside development. Vary the conditions surrounding this risk — advanced indexing returns an independent array. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about NumPy views. What evidence could rule it out?",
+      "why": "Basic slicing generally shares the data buffer. The proposed intervention needs both a direct check and a decision rule. Numeric agreement on a square matrix does not establish correct alignment.",
+      "points": [
+        "check shares_memory on the selection",
+        "Compare against a labelled scalar oracle on a nonsquare fixture with a shuffled index. Check shape, labels, nulls and aliasing before timing.",
+        "Compare the intervention against the unchanged baseline",
+        "Numeric agreement on a square matrix does not establish correct alignment.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — advanced indexing returns an independent array. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether advanced indexing returns an independent array.",
+      "mistake": "Ignoring the operational constraint — small views can pin a large buffer.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.046.0",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "choice"
+      ],
+      "objective": "Select a method · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to combine labelled series with different row orders. Which option most directly addresses this requirement?",
+      "answer": [
+        "Pandas alignment"
+      ],
+      "hint": "Arithmetic matches index labels.",
+      "why": "Arithmetic matches index labels. Missing labels introduce nulls. To check, compare the two index sets.",
+      "options": [
+        "Pandas alignment",
+        "Mock boundaries",
+        "NumPy broadcasting",
+        "Asyncio scheduling"
+      ]
+    },
+    {
+      "id": "py.v2.046.1",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Pandas alignment · Explain the central mechanism from memory.",
+      "answer": [
+        "Arithmetic matches index labels."
+      ],
+      "hint": "Start from the goal — combine labelled series with different row orders.",
+      "why": "This helps you combine labelled series with different row orders. A remaining limitation is that alignment can expand the result."
+    },
+    {
+      "id": "py.v2.046.2",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Pandas alignment to combine labelled series with different row orders. Which failure is most directly associated with that decision?",
+      "answer": [
+        "missing labels introduce nulls"
+      ],
+      "hint": "Arithmetic matches index labels.",
+      "why": "Missing labels introduce nulls. To investigate, compare the two index sets. Then reindex to a documented target index.",
+      "options": [
+        "patching the source module misses an imported alias",
+        "missing labels introduce nulls",
+        "a square matrix hides wrong-axis subtraction",
+        "blocking calls stall unrelated coroutines"
+      ]
+    },
+    {
+      "id": "py.v2.046.3",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Pandas alignment · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "KeyError"
+      ],
+      "hint": "Arithmetic matches index labels.",
+      "why": "The requested label is absent. Reindex or use get if a missing value is permitted.",
+      "options": [
+        "NameError",
+        "ValueError",
+        "KeyError",
+        "IndexError"
+      ],
+      "code": "x=pd.Series([1],index=['a'])\nx.loc['b']",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.046.4",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "written"
+      ],
+      "objective": "Repair and verify · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Pandas alignment issue and explain how to verify it.\nMissing labels introduce nulls.",
+      "answer": [
+        "Reindex to a documented target index. Verify the result — compare the two index sets. Arithmetic matches index labels."
+      ],
+      "hint": "Arithmetic matches index labels.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "reindex to a documented target index",
+        "compare the two index sets"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that alignment can expand the result.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.046.5",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Missing labels introduce nulls.\nB · Patching the source module misses an imported alias.",
+      "answer": [
+        "reindex to a documented target index",
+        "patch in the consuming namespace"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Pandas alignment — reindex to a documented target index, since arithmetic matches index labels.\nB · Mock boundaries — patch in the consuming namespace, since patching replaces the name looked up at runtime.",
+      "options": [
+        "patch in the consuming namespace",
+        "encode typed keys as explicit fields",
+        "reindex to a documented target index",
+        "remember seen tokens and stop on repeats"
+      ]
+    },
+    {
+      "id": "py.v2.046.6",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to combine labelled series with different row orders and to preserve an API payload through a round trip. Match Pandas alignment and JSON serialisation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Pandas alignment can help combine labelled series with different row orders because arithmetic matches index labels. Diagnostic — compare the two index sets. JSON serialisation can help preserve an API payload through a round trip because JSON object keys are strings. Diagnostic — compare types after dumps and loads."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "arithmetic matches index labels",
+        "JSON object keys are strings",
+        "combine labelled series with different row orders",
+        "preserve an API payload through a round trip",
+        "compare the two index sets",
+        "compare types after dumps and loads"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.046.7",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "coding"
+      ],
+      "objective": "Apply the concept · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Addition aligns the label union.",
+      "hint": "Addition aligns the label union",
+      "tests": "solve([{'a':3},{'b':4}]) → [3.0, 4.0]\nsolve([{'a':2},{'a':6}]) → [8]",
+      "type": "coding",
+      "prompt": "Add labelled series with zero for absent labels and return values in sorted key order. Implement solve(r) and justify its cost.",
+      "code": "solve([{'a':3},{'b':4}]) → [3.0, 4.0]\nsolve([{'a':2},{'a':6}]) → [8]\nAvailable modules or aliases · pd",
+      "answer": [
+        "def solve(r):\n    return pd.Series(r[0]).add(pd.Series(r[1]),fill_value=0).sort_index().tolist()"
+      ],
+      "points": [
+        "Addition aligns the label union",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.046.8",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Pandas alignment. The goal is to combine labelled series with different row orders. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because arithmetic matches index labels. Budget for the possibility that alignment can expand the result. Before wider use, compare the two index sets. If the concern persists, reindex to a documented target index and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether missing labels introduce nulls?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "alignment can expand the result",
+        "compare the two index sets",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if alignment can expand the result. Explain which evidence would change the decision.",
+      "mistake": "Promising that Pandas alignment alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.046.9",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas alignment",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Pandas alignment",
+        "NumPy & Pandas",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Pandas alignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A data frame pipeline is ported to vectorised arrays with repeated labels and occasionally transposed input.\n\nYou own the Pandas alignment review. A colleague proposes the following change — reindex to a documented target index. Design a falsifiable check of its value, address the constraint that alignment can expand the result, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether missing labels introduce nulls. In a controlled comparison, compare the two index sets. Hold the other changes fixed, then reindex to a documented target index and repeat on independent examples. Compare against a labelled scalar oracle on a nonsquare fixture with a shuffled index. Check shape, labels, nulls and aliasing before timing. Compare the benefit against the cost — alignment can expand the result. Numeric agreement on a square matrix does not establish correct alignment. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare the two index sets. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Pandas alignment. What evidence could rule it out?",
+      "why": "Arithmetic matches index labels. The proposed intervention needs both a direct check and a decision rule. Numeric agreement on a square matrix does not establish correct alignment.",
+      "points": [
+        "compare the two index sets",
+        "Compare against a labelled scalar oracle on a nonsquare fixture with a shuffled index. Check shape, labels, nulls and aliasing before timing.",
+        "Compare the intervention against the unchanged baseline",
+        "Numeric agreement on a square matrix does not establish correct alignment.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare the two index sets. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether missing labels introduce nulls.",
+      "mistake": "Ignoring the operational constraint — alignment can expand the result.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.047.0",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "choice"
+      ],
+      "objective": "Select a method · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compute group means without changing row count. Which option most directly addresses this requirement?",
+      "answer": [
+        "Pandas grouping"
+      ],
+      "hint": "Transform broadcasts each group result to its rows.",
+      "why": "Transform broadcasts each group result to its rows. Plain aggregation loses row granularity. To check, check length and index equality.",
+      "options": [
+        "Pandas grouping",
+        "Paginated APIs",
+        "JSON serialisation",
+        "Profiling"
+      ]
+    },
+    {
+      "id": "py.v2.047.1",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Pandas grouping · Explain the central mechanism from memory.",
+      "answer": [
+        "Transform broadcasts each group result to its rows."
+      ],
+      "hint": "Start from the goal — compute group means without changing row count.",
+      "why": "This helps you compute group means without changing row count. A remaining limitation is that group results repeat in memory."
+    },
+    {
+      "id": "py.v2.047.2",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Pandas grouping to compute group means without changing row count. Which failure is most directly associated with that decision?",
+      "answer": [
+        "plain aggregation loses row granularity"
+      ],
+      "hint": "Transform broadcasts each group result to its rows.",
+      "why": "Plain aggregation loses row granularity. To investigate, check length and index equality. Then use groupby transform with mean.",
+      "options": [
+        "plain aggregation loses row granularity",
+        "integer keys return as strings",
+        "a slow parent is blamed for child work",
+        "a repeated token causes an infinite loop"
+      ]
+    },
+    {
+      "id": "py.v2.047.3",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — plain aggregation loses row granularity. Which check would give the most direct evidence?",
+      "answer": [
+        "check length and index equality"
+      ],
+      "hint": "Focus on the assumption behind Pandas grouping.",
+      "why": "Check length and index equality. This targets the risk that plain aggregation loses row granularity. Transform broadcasts each group result to its rows.",
+      "options": [
+        "compare types after dumps and loads",
+        "compare internal with cumulative time",
+        "simulate a duplicate cursor response",
+        "check length and index equality"
+      ]
+    },
+    {
+      "id": "py.v2.047.4",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "written"
+      ],
+      "objective": "Repair and verify · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Pandas grouping issue and explain how to verify it.\nPlain aggregation loses row granularity.",
+      "answer": [
+        "Use groupby transform with mean. Verify the result — check length and index equality. Transform broadcasts each group result to its rows."
+      ],
+      "hint": "Transform broadcasts each group result to its rows.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use groupby transform with mean",
+        "check length and index equality"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that group results repeat in memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.047.5",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Plain aggregation loses row granularity.\nB · A repeated token causes an infinite loop.",
+      "answer": [
+        "use groupby transform with mean",
+        "remember seen tokens and stop on repeats"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Pandas grouping — use groupby transform with mean, since transform broadcasts each group result to its rows.\nB · Paginated APIs — remember seen tokens and stop on repeats, since the next cursor carries continuation state.",
+      "options": [
+        "remember seen tokens and stop on repeats",
+        "use groupby transform with mean",
+        "encode typed keys as explicit fields",
+        "build fresh fixtures per invocation"
+      ]
+    },
+    {
+      "id": "py.v2.047.6",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compute group means without changing row count and to preserve an API payload through a round trip. Match Pandas grouping and JSON serialisation to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Pandas grouping can help compute group means without changing row count because transform broadcasts each group result to its rows. Constraint — group results repeat in memory. JSON serialisation can help preserve an API payload through a round trip because JSON object keys are strings. Constraint — a conversion schema needs versioning."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "transform broadcasts each group result to its rows",
+        "JSON object keys are strings",
+        "compute group means without changing row count",
+        "preserve an API payload through a round trip",
+        "group results repeat in memory",
+        "a conversion schema needs versioning"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.047.7",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "completion"
+      ],
+      "objective": "Apply the concept · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Transform restores row alignment.",
+      "hint": "Transform restores row alignment",
+      "tests": "solve([['a','b','a'],[1,7,3]]) → [2.0, 7.0, 2.0]\nsolve([['x'],[5]]) → [5.0]",
+      "type": "completion",
+      "prompt": "Return per-row group means given labels and values. Supply the missing name.",
+      "code": "def solve(r):\n    return pd.Series(r[1]).groupby(pd.Series(r[0])).___('mean').tolist()\nsolve([['a','b','a'],[1,7,3]]) → [2.0, 7.0, 2.0]\nsolve([['x'],[5]]) → [5.0]\nAvailable modules or aliases · pd",
+      "answer": [
+        "transform"
+      ]
+    },
+    {
+      "id": "py.v2.047.8",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Pandas grouping. The goal is to compute group means without changing row count. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because transform broadcasts each group result to its rows. Budget for the possibility that group results repeat in memory. Before wider use, check length and index equality. If the concern persists, use groupby transform with mean and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether plain aggregation loses row granularity?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "group results repeat in memory",
+        "check length and index equality",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if group results repeat in memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that Pandas grouping alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.047.9",
+      "subject": "py",
+      "topic": "NumPy & Pandas",
+      "subtopic": "Pandas grouping",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Pandas grouping",
+        "NumPy & Pandas",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Pandas grouping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A data frame pipeline is ported to vectorised arrays with repeated labels and occasionally transposed input.\n\nYou own the Pandas grouping review. A colleague proposes the following change — use groupby transform with mean. Design a falsifiable check of its value, address the constraint that group results repeat in memory, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether plain aggregation loses row granularity. In a controlled comparison, check length and index equality. Hold the other changes fixed, then use groupby transform with mean and repeat on independent examples. Compare against a labelled scalar oracle on a nonsquare fixture with a shuffled index. Check shape, labels, nulls and aliasing before timing. Compare the benefit against the cost — group results repeat in memory. Numeric agreement on a square matrix does not establish correct alignment. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — plain aggregation loses row granularity. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Pandas grouping. What evidence could rule it out?",
+      "why": "Transform broadcasts each group result to its rows. The proposed intervention needs both a direct check and a decision rule. Numeric agreement on a square matrix does not establish correct alignment.",
+      "points": [
+        "check length and index equality",
+        "Compare against a labelled scalar oracle on a nonsquare fixture with a shuffled index. Check shape, labels, nulls and aliasing before timing.",
+        "Compare the intervention against the unchanged baseline",
+        "Numeric agreement on a square matrix does not establish correct alignment.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — plain aggregation loses row granularity. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether plain aggregation loses row granularity.",
+      "mistake": "Ignoring the operational constraint — group results repeat in memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

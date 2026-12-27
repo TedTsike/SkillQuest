@@ -1,0 +1,1344 @@
+{
+  "id": "ml-28",
+  "topic": "Bias, variance & losses",
+  "notes": [
+    {
+      "title": "Bias–variance decomposition",
+      "concept": "Mean error splits into squared bias variance and irreducible noise under standard assumptions.",
+      "example": "To explain squared prediction error across repeated training samples, watch for this problem — a single split hides fit instability. One response is to average unstable estimators when variance dominates.",
+      "formula": "Independent fit noise variance 3, bias −2 and irreducible noise variance 1. Expected squared error?\nCompute 3+(-2)**2+1 = 8. Keep the units in the question."
+    },
+    {
+      "title": "Huber loss",
+      "concept": "Quadratic loss switches to linear growth beyond a cutoff.",
+      "example": "To reduce sensitivity to extreme regression residuals, watch for this problem — a threshold in the wrong units clips ordinary observations. One response is to scale the cutoff with robust residual spread.",
+      "formula": "Huber cutoff 2, residual −5, quadratic branch 0.5r². Loss?\nCompute 2*(5-.5*2) = 8. Keep the units in the question."
+    },
+    {
+      "title": "Quantile regression",
+      "concept": "Pinball loss weights positive and negative errors asymmetrically.",
+      "example": "To forecast the upper tail of demand, watch for this problem — separately fitted quantiles cross. One response is to constrain or rearrange the quantile curves.",
+      "formula": "Observed demand 13, prediction 18, quantile .9. Pinball loss?\nCompute (1-.9)*(18-13) = 0.5. Round only at the end."
+    },
+    {
+      "title": "Binary cross-entropy",
+      "concept": "The true outcome contributes its negative log probability.",
+      "example": "To train a probabilistic binary classifier with log loss, watch for this problem — taking logs of saturated probabilities creates infinities. One response is to compute the loss directly from logits.",
+      "formula": "A positive example gets p=.2. Binary log loss in nats?\nCompute -log(.2) = 1.60944. Round only at the end."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.028.0",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "choice"
+      ],
+      "objective": "Select a method · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to explain squared prediction error across repeated training samples. Which option most directly addresses this requirement?",
+      "answer": [
+        "Bias–variance decomposition"
+      ],
+      "hint": "Mean error splits into squared bias variance and irreducible noise under standard assumptions.",
+      "why": "Mean error splits into squared bias variance and irreducible noise under standard assumptions. A single split hides fit instability. To check, compare predictions on fixed inputs across resamples.",
+      "options": [
+        "Stochastic gradient descent",
+        "Active learning",
+        "Bias–variance decomposition",
+        "Huber loss"
+      ]
+    },
+    {
+      "id": "ml.v2.028.1",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Bias–variance decomposition · Explain the central mechanism from memory.",
+      "answer": [
+        "Mean error splits into squared bias variance and irreducible noise under standard assumptions."
+      ],
+      "hint": "Start from the goal — explain squared prediction error across repeated training samples.",
+      "why": "This helps you explain squared prediction error across repeated training samples. A remaining limitation is that averaging does little for shared bias."
+    },
+    {
+      "id": "ml.v2.028.2",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Bias–variance decomposition to explain squared prediction error across repeated training samples. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a single split hides fit instability"
+      ],
+      "hint": "Mean error splits into squared bias variance and irreducible noise under standard assumptions.",
+      "why": "A single split hides fit instability. To investigate, compare predictions on fixed inputs across resamples. Then average unstable estimators when variance dominates.",
+      "options": [
+        "a single split hides fit instability",
+        "a threshold in the wrong units clips ordinary observations",
+        "ordered batches bias early updates toward one class",
+        "uncertainty alone repeatedly chooses near duplicates"
+      ]
+    },
+    {
+      "id": "ml.v2.028.3",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a single split hides fit instability. Which check would give the most direct evidence?",
+      "answer": [
+        "compare predictions on fixed inputs across resamples"
+      ],
+      "hint": "Focus on the assumption behind Bias–variance decomposition.",
+      "why": "Compare predictions on fixed inputs across resamples. This targets the risk that a single split hides fit instability. Mean error splits into squared bias variance and irreducible noise under standard assumptions.",
+      "options": [
+        "compare predictions on fixed inputs across resamples",
+        "inspect per-batch class frequencies",
+        "inspect distances within each queried batch",
+        "inspect residual quantiles against the cutoff"
+      ]
+    },
+    {
+      "id": "ml.v2.028.4",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "written"
+      ],
+      "objective": "Repair and verify · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Bias–variance decomposition issue and explain how to verify it.\nA single split hides fit instability.",
+      "answer": [
+        "Average unstable estimators when variance dominates. Verify the result — compare predictions on fixed inputs across resamples. Mean error splits into squared bias variance and irreducible noise under standard assumptions."
+      ],
+      "hint": "Mean error splits into squared bias variance and irreducible noise under standard assumptions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "average unstable estimators when variance dominates",
+        "compare predictions on fixed inputs across resamples"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that averaging does little for shared bias.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.028.5",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A single split hides fit instability.\nB · Separately fitted quantiles cross.",
+      "answer": [
+        "average unstable estimators when variance dominates",
+        "constrain or rearrange the quantile curves"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Bias–variance decomposition — average unstable estimators when variance dominates, since mean error splits into squared bias variance and irreducible noise under standard assumptions.\nB · Quantile regression — constrain or rearrange the quantile curves, since pinball loss weights positive and negative errors asymmetrically.",
+      "options": [
+        "constrain or rearrange the quantile curves",
+        "scale the cutoff with robust residual spread",
+        "average unstable estimators when variance dominates",
+        "reduce the step or precondition features"
+      ]
+    },
+    {
+      "id": "ml.v2.028.6",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to optimise a smooth objective from full gradients and to explain squared prediction error across repeated training samples. Match Bias–variance decomposition and Gradient descent to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Bias–variance decomposition can help explain squared prediction error across repeated training samples because mean error splits into squared bias variance and irreducible noise under standard assumptions. Diagnostic — compare predictions on fixed inputs across resamples. Gradient descent can help optimise a smooth objective from full gradients because each step subtracts a scaled gradient. Diagnostic — plot loss and gradient norm per update."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "mean error splits into squared bias variance and irreducible noise under standard assumptions",
+        "each step subtracts a scaled gradient",
+        "explain squared prediction error across repeated training samples",
+        "optimise a smooth objective from full gradients",
+        "compare predictions on fixed inputs across resamples",
+        "plot loss and gradient norm per update"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.028.7",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "calc"
+      ],
+      "objective": "Apply the concept · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Independent fit noise variance 3, bias −2 and irreducible noise variance 1. Expected squared error?",
+      "answer": [
+        "8"
+      ],
+      "why": "Compute 3+(-2)**2+1 = 8. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "3+(-2)**2+1"
+    },
+    {
+      "id": "ml.v2.028.8",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Bias–variance decomposition. The goal is to explain squared prediction error across repeated training samples. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because mean error splits into squared bias variance and irreducible noise under standard assumptions. Budget for the possibility that averaging does little for shared bias. Before wider use, compare predictions on fixed inputs across resamples. If the concern persists, average unstable estimators when variance dominates and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a single split hides fit instability?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "averaging does little for shared bias",
+        "compare predictions on fixed inputs across resamples",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if averaging does little for shared bias. Explain which evidence would change the decision.",
+      "mistake": "Promising that Bias–variance decomposition alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.028.9",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Bias–variance decomposition",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Bias–variance decomposition",
+        "Bias, variance & losses",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Bias–variance decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A factory's sensor forecast has long-tailed errors and a missed production peak is more expensive than excess stock.\n\nYou own the Bias–variance decomposition review. A colleague proposes the following change — average unstable estimators when variance dominates. Design a falsifiable check of its value, address the constraint that averaging does little for shared bias, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a single split hides fit instability. In a controlled comparison, compare predictions on fixed inputs across resamples. Hold the other changes fixed, then average unstable estimators when variance dominates and repeat on independent examples. Estimate the loss asymmetry from actual costs. Compare peak shortfall and ordinary-day residuals on chronological windows. Compare the benefit against the cost — averaging does little for shared bias. Inspect whether large errors are data defects or genuine costly events. Freeze a paired test set for both versions. Include a targeted check (compare predictions on fixed inputs across resamples) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Bias–variance decomposition. What evidence could rule it out?",
+      "why": "Mean error splits into squared bias variance and irreducible noise under standard assumptions. The proposed intervention needs both a direct check and a decision rule. Inspect whether large errors are data defects or genuine costly events.",
+      "points": [
+        "compare predictions on fixed inputs across resamples",
+        "Estimate the loss asymmetry from actual costs. Compare peak shortfall and ordinary-day residuals on chronological windows.",
+        "Compare the intervention against the unchanged baseline",
+        "Inspect whether large errors are data defects or genuine costly events.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare predictions on fixed inputs across resamples) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a single split hides fit instability.",
+      "mistake": "Ignoring the operational constraint — averaging does little for shared bias.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.029.0",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "choice"
+      ],
+      "objective": "Select a method · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to reduce sensitivity to extreme regression residuals. Which option most directly addresses this requirement?",
+      "answer": [
+        "Huber loss"
+      ],
+      "hint": "Quadratic loss switches to linear growth beyond a cutoff.",
+      "why": "Quadratic loss switches to linear growth beyond a cutoff. A threshold in the wrong units clips ordinary observations. To check, inspect residual quantiles against the cutoff.",
+      "options": [
+        "Huber loss",
+        "Active learning",
+        "Bias–variance decomposition",
+        "Recursive feature elimination"
+      ]
+    },
+    {
+      "id": "ml.v2.029.1",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Huber loss · Explain the central mechanism from memory.",
+      "answer": [
+        "Quadratic loss switches to linear growth beyond a cutoff."
+      ],
+      "hint": "Start from the goal — reduce sensitivity to extreme regression residuals.",
+      "why": "This helps you reduce sensitivity to extreme regression residuals. A remaining limitation is that very large errors get less emphasis."
+    },
+    {
+      "id": "ml.v2.029.2",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Huber loss to reduce sensitivity to extreme regression residuals. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a threshold in the wrong units clips ordinary observations"
+      ],
+      "hint": "Quadratic loss switches to linear growth beyond a cutoff.",
+      "why": "A threshold in the wrong units clips ordinary observations. To investigate, inspect residual quantiles against the cutoff. Then scale the cutoff with robust residual spread.",
+      "options": [
+        "a single split hides fit instability",
+        "uncertainty alone repeatedly chooses near duplicates",
+        "selection outside validation biases the estimate",
+        "a threshold in the wrong units clips ordinary observations"
+      ]
+    },
+    {
+      "id": "ml.v2.029.3",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a threshold in the wrong units clips ordinary observations. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect residual quantiles against the cutoff"
+      ],
+      "hint": "Focus on the assumption behind Huber loss.",
+      "why": "Inspect residual quantiles against the cutoff. This targets the risk that a threshold in the wrong units clips ordinary observations. Quadratic loss switches to linear growth beyond a cutoff.",
+      "options": [
+        "inspect distances within each queried batch",
+        "inspect residual quantiles against the cutoff",
+        "contrast nested and preselected evaluations",
+        "compare predictions on fixed inputs across resamples"
+      ]
+    },
+    {
+      "id": "ml.v2.029.4",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "written"
+      ],
+      "objective": "Repair and verify · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Huber loss issue and explain how to verify it.\nA threshold in the wrong units clips ordinary observations.",
+      "answer": [
+        "Scale the cutoff with robust residual spread. Verify the result — inspect residual quantiles against the cutoff. Quadratic loss switches to linear growth beyond a cutoff."
+      ],
+      "hint": "Quadratic loss switches to linear growth beyond a cutoff.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "scale the cutoff with robust residual spread",
+        "inspect residual quantiles against the cutoff"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that very large errors get less emphasis.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.029.5",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A threshold in the wrong units clips ordinary observations.\nB · Excessive step size oscillates across a narrow valley.",
+      "answer": [
+        "scale the cutoff with robust residual spread",
+        "reduce the step or precondition features"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Huber loss — scale the cutoff with robust residual spread, since quadratic loss switches to linear growth beyond a cutoff.\nB · Gradient descent — reduce the step or precondition features, since each step subtracts a scaled gradient.",
+      "options": [
+        "freeze the search policy before the outer loop",
+        "compute the loss directly from logits",
+        "reduce the step or precondition features",
+        "scale the cutoff with robust residual spread"
+      ]
+    },
+    {
+      "id": "ml.v2.029.6",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to train a probabilistic binary classifier with log loss and to reduce sensitivity to extreme regression residuals. Match Huber loss and Binary cross-entropy to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Huber loss can help reduce sensitivity to extreme regression residuals because quadratic loss switches to linear growth beyond a cutoff. Constraint — very large errors get less emphasis. Binary cross-entropy can help train a probabilistic binary classifier with log loss because the true outcome contributes its negative log probability. Constraint — confident label mistakes are heavily penalised."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "quadratic loss switches to linear growth beyond a cutoff",
+        "the true outcome contributes its negative log probability",
+        "reduce sensitivity to extreme regression residuals",
+        "train a probabilistic binary classifier with log loss",
+        "very large errors get less emphasis",
+        "confident label mistakes are heavily penalised"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.029.7",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "calc"
+      ],
+      "objective": "Apply the concept · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Huber cutoff 2, residual −5, quadratic branch 0.5r². Loss?",
+      "answer": [
+        "8"
+      ],
+      "why": "Compute 2*(5-.5*2) = 8. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2*(5-.5*2)"
+    },
+    {
+      "id": "ml.v2.029.8",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Huber loss. The goal is to reduce sensitivity to extreme regression residuals. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because quadratic loss switches to linear growth beyond a cutoff. Budget for the possibility that very large errors get less emphasis. Before wider use, inspect residual quantiles against the cutoff. If the concern persists, scale the cutoff with robust residual spread and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a threshold in the wrong units clips ordinary observations?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "very large errors get less emphasis",
+        "inspect residual quantiles against the cutoff",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if very large errors get less emphasis. Explain which evidence would change the decision.",
+      "mistake": "Promising that Huber loss alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.029.9",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Huber loss",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Huber loss",
+        "Bias, variance & losses",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Huber loss",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A factory's sensor forecast has long-tailed errors and a missed production peak is more expensive than excess stock.\n\nYou own the Huber loss review. A colleague proposes the following change — scale the cutoff with robust residual spread. Design a falsifiable check of its value, address the constraint that very large errors get less emphasis, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a threshold in the wrong units clips ordinary observations. In a controlled comparison, inspect residual quantiles against the cutoff. Hold the other changes fixed, then scale the cutoff with robust residual spread and repeat on independent examples. Estimate the loss asymmetry from actual costs. Compare peak shortfall and ordinary-day residuals on chronological windows. Compare the benefit against the cost — very large errors get less emphasis. Inspect whether large errors are data defects or genuine costly events. Reserve an independent set outside development. Vary the conditions surrounding this risk — a threshold in the wrong units clips ordinary observations. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Huber loss. What evidence could rule it out?",
+      "why": "Quadratic loss switches to linear growth beyond a cutoff. The proposed intervention needs both a direct check and a decision rule. Inspect whether large errors are data defects or genuine costly events.",
+      "points": [
+        "inspect residual quantiles against the cutoff",
+        "Estimate the loss asymmetry from actual costs. Compare peak shortfall and ordinary-day residuals on chronological windows.",
+        "Compare the intervention against the unchanged baseline",
+        "Inspect whether large errors are data defects or genuine costly events.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a threshold in the wrong units clips ordinary observations. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a threshold in the wrong units clips ordinary observations.",
+      "mistake": "Ignoring the operational constraint — very large errors get less emphasis.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.030.0",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "choice"
+      ],
+      "objective": "Select a method · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to forecast the upper tail of demand. Which option most directly addresses this requirement?",
+      "answer": [
+        "Quantile regression"
+      ],
+      "hint": "Pinball loss weights positive and negative errors asymmetrically.",
+      "why": "Pinball loss weights positive and negative errors asymmetrically. Separately fitted quantiles cross. To check, count violations of predicted quantile order.",
+      "options": [
+        "Huber loss",
+        "Recursive feature elimination",
+        "Quantile regression",
+        "Bias–variance decomposition"
+      ]
+    },
+    {
+      "id": "ml.v2.030.1",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Quantile regression · Explain the central mechanism from memory.",
+      "answer": [
+        "Pinball loss weights positive and negative errors asymmetrically."
+      ],
+      "hint": "Start from the goal — forecast the upper tail of demand.",
+      "why": "This helps you forecast the upper tail of demand. A remaining limitation is that individual tail estimates need substantial data."
+    },
+    {
+      "id": "ml.v2.030.2",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Quantile regression to forecast the upper tail of demand. Which failure is most directly associated with that decision?",
+      "answer": [
+        "separately fitted quantiles cross"
+      ],
+      "hint": "Pinball loss weights positive and negative errors asymmetrically.",
+      "why": "Separately fitted quantiles cross. To investigate, count violations of predicted quantile order. Then constrain or rearrange the quantile curves.",
+      "options": [
+        "selection outside validation biases the estimate",
+        "a single split hides fit instability",
+        "separately fitted quantiles cross",
+        "a threshold in the wrong units clips ordinary observations"
+      ]
+    },
+    {
+      "id": "ml.v2.030.3",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — separately fitted quantiles cross. Which check would give the most direct evidence?",
+      "answer": [
+        "count violations of predicted quantile order"
+      ],
+      "hint": "Focus on the assumption behind Quantile regression.",
+      "why": "Count violations of predicted quantile order. This targets the risk that separately fitted quantiles cross. Pinball loss weights positive and negative errors asymmetrically.",
+      "options": [
+        "count violations of predicted quantile order",
+        "compare predictions on fixed inputs across resamples",
+        "contrast nested and preselected evaluations",
+        "inspect residual quantiles against the cutoff"
+      ]
+    },
+    {
+      "id": "ml.v2.030.4",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "written"
+      ],
+      "objective": "Repair and verify · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Quantile regression issue and explain how to verify it.\nSeparately fitted quantiles cross.",
+      "answer": [
+        "Constrain or rearrange the quantile curves. Verify the result — count violations of predicted quantile order. Pinball loss weights positive and negative errors asymmetrically."
+      ],
+      "hint": "Pinball loss weights positive and negative errors asymmetrically.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "constrain or rearrange the quantile curves",
+        "count violations of predicted quantile order"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that individual tail estimates need substantial data.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.030.5",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Separately fitted quantiles cross.\nB · Repeated images from one patient cross splits.",
+      "answer": [
+        "constrain or rearrange the quantile curves",
+        "split by patient before augmentation"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Quantile regression — constrain or rearrange the quantile curves, since pinball loss weights positive and negative errors asymmetrically.\nB · Grouped cross-validation — split by patient before augmentation, since entire entities stay within a single fold.",
+      "options": [
+        "freeze the search policy before the outer loop",
+        "compute the loss directly from logits",
+        "split by patient before augmentation",
+        "constrain or rearrange the quantile curves"
+      ]
+    },
+    {
+      "id": "ml.v2.030.6",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate performance after hyperparameter tuning and to forecast the upper tail of demand. Match Quantile regression and Nested cross-validation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Quantile regression can help forecast the upper tail of demand because pinball loss weights positive and negative errors asymmetrically. Failure to watch for — separately fitted quantiles cross. Nested cross-validation can help estimate performance after hyperparameter tuning because outer folds evaluate a search confined to inner folds. Failure to watch for — using outer scores to choose the final search leaks evaluation evidence."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "pinball loss weights positive and negative errors asymmetrically",
+        "outer folds evaluate a search confined to inner folds",
+        "forecast the upper tail of demand",
+        "estimate performance after hyperparameter tuning",
+        "separately fitted quantiles cross",
+        "using outer scores to choose the final search leaks evaluation evidence"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.030.7",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "calc"
+      ],
+      "objective": "Apply the concept · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Observed demand 13, prediction 18, quantile .9. Pinball loss?",
+      "answer": [
+        "0.5"
+      ],
+      "why": "Compute (1-.9)*(18-13) = 0.5. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(1-.9)*(18-13)"
+    },
+    {
+      "id": "ml.v2.030.8",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Quantile regression. The goal is to forecast the upper tail of demand. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because pinball loss weights positive and negative errors asymmetrically. Budget for the possibility that individual tail estimates need substantial data. Before wider use, count violations of predicted quantile order. If the concern persists, constrain or rearrange the quantile curves and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether separately fitted quantiles cross?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "individual tail estimates need substantial data",
+        "count violations of predicted quantile order",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if individual tail estimates need substantial data. Explain which evidence would change the decision.",
+      "mistake": "Promising that Quantile regression alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.030.9",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Quantile regression",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Quantile regression",
+        "Bias, variance & losses",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Quantile regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A factory's sensor forecast has long-tailed errors and a missed production peak is more expensive than excess stock.\n\nYou own the Quantile regression review. A colleague proposes the following change — constrain or rearrange the quantile curves. Design a falsifiable check of its value, address the constraint that individual tail estimates need substantial data, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether separately fitted quantiles cross. In a controlled comparison, count violations of predicted quantile order. Hold the other changes fixed, then constrain or rearrange the quantile curves and repeat on independent examples. Estimate the loss asymmetry from actual costs. Compare peak shortfall and ordinary-day residuals on chronological windows. Compare the benefit against the cost — individual tail estimates need substantial data. Inspect whether large errors are data defects or genuine costly events. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, count violations of predicted quantile order. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Quantile regression. What evidence could rule it out?",
+      "why": "Pinball loss weights positive and negative errors asymmetrically. The proposed intervention needs both a direct check and a decision rule. Inspect whether large errors are data defects or genuine costly events.",
+      "points": [
+        "count violations of predicted quantile order",
+        "Estimate the loss asymmetry from actual costs. Compare peak shortfall and ordinary-day residuals on chronological windows.",
+        "Compare the intervention against the unchanged baseline",
+        "Inspect whether large errors are data defects or genuine costly events.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, count violations of predicted quantile order. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether separately fitted quantiles cross.",
+      "mistake": "Ignoring the operational constraint — individual tail estimates need substantial data.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.031.0",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "choice"
+      ],
+      "objective": "Select a method · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to train a probabilistic binary classifier with log loss. Which option most directly addresses this requirement?",
+      "answer": [
+        "Binary cross-entropy"
+      ],
+      "hint": "The true outcome contributes its negative log probability.",
+      "why": "The true outcome contributes its negative log probability. Taking logs of saturated probabilities creates infinities. To check, evaluate extreme positive and negative logits.",
+      "options": [
+        "Stochastic gradient descent",
+        "Rolling-origin evaluation",
+        "Binary cross-entropy",
+        "Recursive feature elimination"
+      ]
+    },
+    {
+      "id": "ml.v2.031.1",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Binary cross-entropy · Explain the central mechanism from memory.",
+      "answer": [
+        "The true outcome contributes its negative log probability."
+      ],
+      "hint": "Start from the goal — train a probabilistic binary classifier with log loss.",
+      "why": "This helps you train a probabilistic binary classifier with log loss. A remaining limitation is that confident label mistakes are heavily penalised."
+    },
+    {
+      "id": "ml.v2.031.2",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Binary cross-entropy to train a probabilistic binary classifier with log loss. Which failure is most directly associated with that decision?",
+      "answer": [
+        "taking logs of saturated probabilities creates infinities"
+      ],
+      "hint": "The true outcome contributes its negative log probability.",
+      "why": "Taking logs of saturated probabilities creates infinities. To investigate, evaluate extreme positive and negative logits. Then compute the loss directly from logits.",
+      "options": [
+        "selection outside validation biases the estimate",
+        "overlapping target windows expose future labels",
+        "taking logs of saturated probabilities creates infinities",
+        "ordered batches bias early updates toward one class"
+      ]
+    },
+    {
+      "id": "ml.v2.031.3",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — taking logs of saturated probabilities creates infinities. Which check would give the most direct evidence?",
+      "answer": [
+        "evaluate extreme positive and negative logits"
+      ],
+      "hint": "Focus on the assumption behind Binary cross-entropy.",
+      "why": "Evaluate extreme positive and negative logits. This targets the risk that taking logs of saturated probabilities creates infinities. The true outcome contributes its negative log probability.",
+      "options": [
+        "contrast nested and preselected evaluations",
+        "evaluate extreme positive and negative logits",
+        "compare label end times with the prediction cutoff",
+        "inspect per-batch class frequencies"
+      ]
+    },
+    {
+      "id": "ml.v2.031.4",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "written"
+      ],
+      "objective": "Repair and verify · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Binary cross-entropy issue and explain how to verify it.\nTaking logs of saturated probabilities creates infinities.",
+      "answer": [
+        "Compute the loss directly from logits. Verify the result — evaluate extreme positive and negative logits. The true outcome contributes its negative log probability."
+      ],
+      "hint": "The true outcome contributes its negative log probability.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "compute the loss directly from logits",
+        "evaluate extreme positive and negative logits"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that confident label mistakes are heavily penalised.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.031.5",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Taking logs of saturated probabilities creates infinities.\nB · Ordered batches bias early updates toward one class.",
+      "answer": [
+        "compute the loss directly from logits",
+        "shuffle independent records each epoch"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Binary cross-entropy — compute the loss directly from logits, since the true outcome contributes its negative log probability.\nB · Stochastic gradient descent — shuffle independent records each epoch, since random mini-batches approximate the population of training gradients.",
+      "options": [
+        "shuffle independent records each epoch",
+        "compute the loss directly from logits",
+        "split by patient before augmentation",
+        "freeze the search policy before the outer loop"
+      ]
+    },
+    {
+      "id": "ml.v2.031.6",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate generalisation to unseen patients and to train a probabilistic binary classifier with log loss. Match Binary cross-entropy and Grouped cross-validation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Binary cross-entropy can help train a probabilistic binary classifier with log loss because the true outcome contributes its negative log probability. Diagnostic — evaluate extreme positive and negative logits. Grouped cross-validation can help estimate generalisation to unseen patients because entire entities stay within a single fold. Diagnostic — intersect patient identifiers across partitions."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the true outcome contributes its negative log probability",
+        "entire entities stay within a single fold",
+        "train a probabilistic binary classifier with log loss",
+        "estimate generalisation to unseen patients",
+        "evaluate extreme positive and negative logits",
+        "intersect patient identifiers across partitions"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.031.7",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "calc"
+      ],
+      "objective": "Apply the concept · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A positive example gets p=.2. Binary log loss in nats?",
+      "answer": [
+        "1.6094"
+      ],
+      "why": "Compute -log(.2) = 1.60944. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "-log(.2)"
+    },
+    {
+      "id": "ml.v2.031.8",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Binary cross-entropy. The goal is to train a probabilistic binary classifier with log loss. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the true outcome contributes its negative log probability. Budget for the possibility that confident label mistakes are heavily penalised. Before wider use, evaluate extreme positive and negative logits. If the concern persists, compute the loss directly from logits and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether taking logs of saturated probabilities creates infinities?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "confident label mistakes are heavily penalised",
+        "evaluate extreme positive and negative logits",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if confident label mistakes are heavily penalised. Explain which evidence would change the decision.",
+      "mistake": "Promising that Binary cross-entropy alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.031.9",
+      "subject": "ml",
+      "topic": "Bias, variance & losses",
+      "subtopic": "Binary cross-entropy",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Binary cross-entropy",
+        "Bias, variance & losses",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Binary cross-entropy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A factory's sensor forecast has long-tailed errors and a missed production peak is more expensive than excess stock.\n\nYou own the Binary cross-entropy review. A colleague proposes the following change — compute the loss directly from logits. Design a falsifiable check of its value, address the constraint that confident label mistakes are heavily penalised, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether taking logs of saturated probabilities creates infinities. In a controlled comparison, evaluate extreme positive and negative logits. Hold the other changes fixed, then compute the loss directly from logits and repeat on independent examples. Estimate the loss asymmetry from actual costs. Compare peak shortfall and ordinary-day residuals on chronological windows. Compare the benefit against the cost — confident label mistakes are heavily penalised. Inspect whether large errors are data defects or genuine costly events. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — taking logs of saturated probabilities creates infinities. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Binary cross-entropy. What evidence could rule it out?",
+      "why": "The true outcome contributes its negative log probability. The proposed intervention needs both a direct check and a decision rule. Inspect whether large errors are data defects or genuine costly events.",
+      "points": [
+        "evaluate extreme positive and negative logits",
+        "Estimate the loss asymmetry from actual costs. Compare peak shortfall and ordinary-day residuals on chronological windows.",
+        "Compare the intervention against the unchanged baseline",
+        "Inspect whether large errors are data defects or genuine costly events.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — taking logs of saturated probabilities creates infinities. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether taking logs of saturated probabilities creates infinities.",
+      "mistake": "Ignoring the operational constraint — confident label mistakes are heavily penalised.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

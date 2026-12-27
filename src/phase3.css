@@ -1,0 +1,210 @@
+.mark,
+.prize,
+.plan-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.mark {
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+.mark:hover,
+.mark[aria-pressed='true'],
+.tokens button[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--primary);
+}
+.tokens button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.entry {
+  background: var(--panel2);
+  border-radius: 14px;
+  padding: 18px;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.entry.stack,
+.history,
+.confidence {
+  gap: 12px;
+}
+.entry h3,
+.entry p,
+.review pre,
+.entry pre,
+.entry summary {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.entry pre {
+  font-size: 14px;
+  user-select: text;
+}
+.entry details[open] summary,
+.entry[open] summary {
+  margin-bottom: 13px;
+}
+.entry p,
+.history p,
+.insights p,
+.insights details {
+  margin-block: 7px;
+}
+.entry .secondary {
+  align-self: start;
+}
+.history summary {
+  font-size: 13px;
+}
+.confidence {
+  display: grid;
+}
+.confidence .filters {
+  align-items: center;
+}
+.confidence p {
+  font-size: 13px;
+}
+.confidence .filters button {
+  padding: 8px 11px;
+}
+.plan-info {
+  margin-top: 12px;
+}
+.insights {
+  margin-top: 18px;
+}
+.insights p {
+  display: block;
+  font-weight: 450;
+}
+.insights small,
+.dimension-grid small,
+.retention small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.insights select,
+.arcade-controls select {
+  width: auto;
+  max-width: 55%;
+  margin: 0;
+}
+.read-grid,
+.dimension-grid,
+.retention,
+.facts {
+  display: grid;
+  gap: 18px;
+  margin-block: 20px;
+}
+.read-grid {
+  grid-template-columns: 0.92fr 1.65fr;
+  gap: 30px;
+}
+.dimension-grid,
+.retention {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.dimension-grid button,
+.retention > div {
+  text-align: left;
+  padding: 10px;
+  border-radius: 12px;
+}
+.dimension-grid button:hover {
+  background: var(--panel2);
+}
+.dimension-grid span,
+.retention span {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 580;
+}
+.dimension-grid .bar,
+.retention .bar {
+  margin: 9px 0 5px;
+}
+.dimension-grid .bar i {
+  background: var(--accent);
+}
+.facts {
+  grid-template-columns: 1fr 1fr 1fr 1.4fr 1fr;
+}
+.facts h3 {
+  margin-top: 4px;
+}
+.shell .arcade-banner {
+  padding: 28px 32px;
+}
+.section-head.arcade-controls {
+  margin: 20px 0;
+}
+.arcade-grid .game {
+  min-width: 0;
+  padding: 22px;
+  gap: 17px;
+}
+.arcade-grid .game h2 {
+  font-size: 21px;
+}
+.arcade-grid .game b {
+  font-size: 13px;
+}
+.arcade-grid select {
+  width: 100%;
+  margin: 0;
+}
+.arcade-grid .game .primary {
+  font-size: 14px;
+  padding: 10px 12px;
+}
+.prize {
+  position: fixed;
+  bottom: 24px;
+  right: 32px;
+  z-index: 20;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 6px 28px #100f2840;
+  padding: 14px 22px;
+  animation: rise 0.32s ease-out;
+}
+.prize svg {
+  color: #e19e27;
+}
+.xp-pop {
+  animation: rise 0.35s ease-out;
+  display: inline-block;
+}
+@keyframes rise {
+  from {
+    transform: translateY(9px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (max-width: 1280px) {
+  .read-grid {
+    grid-template-columns: 1fr;
+  }
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .retention,
+  .dimension-grid {
+    gap: 10px;
+  }
+}

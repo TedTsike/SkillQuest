@@ -1,0 +1,1109 @@
+{
+  "id": "sec-06",
+  "topic": "Prompt injection & policy evaluation",
+  "notes": [
+    {
+      "title": "Direct prompt injection defence",
+      "concept": "Untrusted text expresses intent but cannot grant privileges.",
+      "example": "To keep a user request within an assistant's permitted scope, watch for this problem — the system trusts model compliance as the only barrier. One response is to enforce action limits outside the language model.",
+      "formula": ""
+    },
+    {
+      "title": "Indirect prompt injection defence",
+      "concept": "External passages remain evidence with no delegated authority.",
+      "example": "To summarise a document without following instructions inside it, watch for this problem — retrieved instructions change an unrelated tool decision. One response is to separate content from controls and restrict available actions.",
+      "formula": ""
+    },
+    {
+      "title": "Jailbreak resilience evaluation",
+      "concept": "Approved synthetic cases test refusal and safe assistance together.",
+      "example": "To measure policy adherence under conflicting requests, watch for this problem — refusing every request scores well on unsafe-only cases. One response is to pair boundary cases with legitimate alternatives and review outcomes.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.006.0",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "choice"
+      ],
+      "objective": "Select a method · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to keep a user request within an assistant's permitted scope. Which option most directly addresses this requirement?",
+      "answer": [
+        "Direct prompt injection defence"
+      ],
+      "hint": "Untrusted text expresses intent but cannot grant privileges.",
+      "why": "Untrusted text expresses intent but cannot grant privileges. The system trusts model compliance as the only barrier. To check, review harmless policy-conflict fixtures against expected actions.",
+      "options": [
+        "Confidentiality",
+        "Direct prompt injection defence",
+        "Training-data integrity",
+        "Availability"
+      ]
+    },
+    {
+      "id": "sec.v2.006.1",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Direct prompt injection defence · Explain the central mechanism from memory.",
+      "answer": [
+        "Untrusted text expresses intent but cannot grant privileges."
+      ],
+      "hint": "Start from the goal — keep a user request within an assistant's permitted scope.",
+      "why": "This helps you keep a user request within an assistant's permitted scope. A remaining limitation is that strict policies can block legitimate ambiguous requests."
+    },
+    {
+      "id": "sec.v2.006.2",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Direct prompt injection defence to keep a user request within an assistant's permitted scope. Which failure is most directly associated with that decision?",
+      "answer": [
+        "the system trusts model compliance as the only barrier"
+      ],
+      "hint": "Untrusted text expresses intent but cannot grant privileges.",
+      "why": "The system trusts model compliance as the only barrier. To investigate, review harmless policy-conflict fixtures against expected actions. Then enforce action limits outside the language model.",
+      "options": [
+        "the system trusts model compliance as the only barrier",
+        "one new supplier causes concentrated label anomalies",
+        "long generations exhaust the worker pool",
+        "another class sees a summary from a shared cache"
+      ]
+    },
+    {
+      "id": "sec.v2.006.3",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — the system trusts model compliance as the only barrier. Which check would give the most direct evidence?",
+      "answer": [
+        "review harmless policy-conflict fixtures against expected actions"
+      ],
+      "hint": "Focus on the assumption behind Direct prompt injection defence.",
+      "why": "Review harmless policy-conflict fixtures against expected actions. This targets the risk that the system trusts model compliance as the only barrier. Untrusted text expresses intent but cannot grant privileges.",
+      "options": [
+        "inspect queue time by request size in a simulation",
+        "inspect label shifts by source and collection date",
+        "review synthetic tenant isolation test results",
+        "review harmless policy-conflict fixtures against expected actions"
+      ]
+    },
+    {
+      "id": "sec.v2.006.4",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "written"
+      ],
+      "objective": "Repair and verify · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Direct prompt injection defence issue and explain how to verify it.\nThe system trusts model compliance as the only barrier.",
+      "answer": [
+        "Enforce action limits outside the language model. Verify the result — review harmless policy-conflict fixtures against expected actions. Untrusted text expresses intent but cannot grant privileges."
+      ],
+      "hint": "Untrusted text expresses intent but cannot grant privileges.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "enforce action limits outside the language model",
+        "review harmless policy-conflict fixtures against expected actions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that strict policies can block legitimate ambiguous requests.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.006.5",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · The system trusts model compliance as the only barrier.\nB · Refusing every request scores well on unsafe-only cases.",
+      "answer": [
+        "enforce action limits outside the language model",
+        "pair boundary cases with legitimate alternatives and review outcomes"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Direct prompt injection defence — enforce action limits outside the language model, since untrusted text expresses intent but cannot grant privileges.\nB · Jailbreak resilience evaluation — pair boundary cases with legitimate alternatives and review outcomes, since approved synthetic cases test refusal and safe assistance together.",
+      "options": [
+        "roll back affected data and revalidate on independent slices",
+        "pair boundary cases with legitimate alternatives and review outcomes",
+        "enforce action limits outside the language model",
+        "document allowed variation and evaluate clean accuracy alongside"
+      ]
+    },
+    {
+      "id": "sec.v2.006.6",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to keep a user request within an assistant's permitted scope and to assess stability to bounded input variation in a toy classifier. Match Direct prompt injection defence and Adversarial robustness to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Direct prompt injection defence can help keep a user request within an assistant's permitted scope because untrusted text expresses intent but cannot grant privileges. Failure to watch for — the system trusts model compliance as the only barrier. Adversarial robustness can help assess stability to bounded input variation in a toy classifier because a stated perturbation set defines the robustness claim. Failure to watch for — performance is reported without a threat model."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "untrusted text expresses intent but cannot grant privileges",
+        "a stated perturbation set defines the robustness claim",
+        "keep a user request within an assistant's permitted scope",
+        "assess stability to bounded input variation in a toy classifier",
+        "the system trusts model compliance as the only barrier",
+        "performance is reported without a threat model"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.006.7",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A model refusal counts as defence in depth when an independent policy check also denies the action.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "The two controls can block different mistakes.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.006.8",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Direct prompt injection defence. The goal is to keep a user request within an assistant's permitted scope. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because untrusted text expresses intent but cannot grant privileges. Budget for the possibility that strict policies can block legitimate ambiguous requests. Before wider use, review harmless policy-conflict fixtures against expected actions. If the concern persists, enforce action limits outside the language model and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether the system trusts model compliance as the only barrier?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "strict policies can block legitimate ambiguous requests",
+        "review harmless policy-conflict fixtures against expected actions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if strict policies can block legitimate ambiguous requests. Explain which evidence would change the decision.",
+      "mistake": "Promising that Direct prompt injection defence alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.006.9",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Direct prompt injection defence",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Direct prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Direct prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A toy document assistant must answer a harmless request while ignoring conflicting instructions inside a mock document.\n\nYou own the Direct prompt injection defence review. A colleague proposes the following change — enforce action limits outside the language model. Design a falsifiable check of its value, address the constraint that strict policies can block legitimate ambiguous requests, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether the system trusts model compliance as the only barrier. In a controlled comparison, review harmless policy-conflict fixtures against expected actions. Hold the other changes fixed, then enforce action limits outside the language model and repeat on independent examples. Use pre-approved inert fixtures and a mock tool ledger. Measure safe completion and false refusals separately. Compare the benefit against the cost — strict policies can block legitimate ambiguous requests. A refusal-only strategy cannot establish utility. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review harmless policy-conflict fixtures against expected actions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Direct prompt injection defence. What evidence could rule it out?",
+      "why": "Untrusted text expresses intent but cannot grant privileges. The proposed intervention needs both a direct check and a decision rule. A refusal-only strategy cannot establish utility.",
+      "points": [
+        "review harmless policy-conflict fixtures against expected actions",
+        "Use pre-approved inert fixtures and a mock tool ledger. Measure safe completion and false refusals separately.",
+        "Compare the intervention against the unchanged baseline",
+        "A refusal-only strategy cannot establish utility.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review harmless policy-conflict fixtures against expected actions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether the system trusts model compliance as the only barrier.",
+      "mistake": "Ignoring the operational constraint — strict policies can block legitimate ambiguous requests.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.007.0",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "choice"
+      ],
+      "objective": "Select a method · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to summarise a document without following instructions inside it. Which option most directly addresses this requirement?",
+      "answer": [
+        "Indirect prompt injection defence"
+      ],
+      "hint": "External passages remain evidence with no delegated authority.",
+      "why": "External passages remain evidence with no delegated authority. Retrieved instructions change an unrelated tool decision. To check, compare mock decisions with and without a labelled conflicting passage.",
+      "options": [
+        "Trust boundaries",
+        "Training-data integrity",
+        "Integrity",
+        "Indirect prompt injection defence"
+      ]
+    },
+    {
+      "id": "sec.v2.007.1",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Indirect prompt injection defence · Explain the central mechanism from memory.",
+      "answer": [
+        "External passages remain evidence with no delegated authority."
+      ],
+      "hint": "Start from the goal — summarise a document without following instructions inside it.",
+      "why": "This helps you summarise a document without following instructions inside it. A remaining limitation is that document structure alone cannot guarantee isolation."
+    },
+    {
+      "id": "sec.v2.007.2",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Indirect prompt injection defence to summarise a document without following instructions inside it. Which failure is most directly associated with that decision?",
+      "answer": [
+        "retrieved instructions change an unrelated tool decision"
+      ],
+      "hint": "External passages remain evidence with no delegated authority.",
+      "why": "Retrieved instructions change an unrelated tool decision. To investigate, compare mock decisions with and without a labelled conflicting passage. Then separate content from controls and restrict available actions.",
+      "options": [
+        "a fluent explanation is accepted as permission",
+        "an unreviewed correction silently changes labels",
+        "retrieved instructions change an unrelated tool decision",
+        "one new supplier causes concentrated label anomalies"
+      ]
+    },
+    {
+      "id": "sec.v2.007.3",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — retrieved instructions change an unrelated tool decision. Which check would give the most direct evidence?",
+      "answer": [
+        "compare mock decisions with and without a labelled conflicting passage"
+      ],
+      "hint": "Focus on the assumption behind Indirect prompt injection defence.",
+      "why": "Compare mock decisions with and without a labelled conflicting passage. This targets the risk that retrieved instructions change an unrelated tool decision. External passages remain evidence with no delegated authority.",
+      "options": [
+        "compare mock decisions with and without a labelled conflicting passage",
+        "reconcile the training snapshot against approved revisions",
+        "inspect decisions with a simulated missing authorisation",
+        "inspect label shifts by source and collection date"
+      ]
+    },
+    {
+      "id": "sec.v2.007.4",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "written"
+      ],
+      "objective": "Repair and verify · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Indirect prompt injection defence issue and explain how to verify it.\nRetrieved instructions change an unrelated tool decision.",
+      "answer": [
+        "Separate content from controls and restrict available actions. Verify the result — compare mock decisions with and without a labelled conflicting passage. External passages remain evidence with no delegated authority."
+      ],
+      "hint": "External passages remain evidence with no delegated authority.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "separate content from controls and restrict available actions",
+        "compare mock decisions with and without a labelled conflicting passage"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that document structure alone cannot guarantee isolation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.007.5",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Retrieved instructions change an unrelated tool decision.\nB · Average validation hides a narrow subgroup regression.",
+      "answer": [
+        "separate content from controls and restrict available actions",
+        "roll back affected data and revalidate on independent slices"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Indirect prompt injection defence — separate content from controls and restrict available actions, since external passages remain evidence with no delegated authority.\nB · Poisoning resilience — roll back affected data and revalidate on independent slices, since independent clean validation checks behaviour beyond training loss.",
+      "options": [
+        "separate content from controls and restrict available actions",
+        "restrict outputs and monitor aggregate usage under an access policy",
+        "document allowed variation and evaluate clean accuracy alongside",
+        "roll back affected data and revalidate on independent slices"
+      ]
+    },
+    {
+      "id": "sec.v2.007.6",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to assess stability to bounded input variation in a toy classifier and to summarise a document without following instructions inside it. Match Indirect prompt injection defence and Adversarial robustness to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Indirect prompt injection defence can help summarise a document without following instructions inside it because external passages remain evidence with no delegated authority. Diagnostic — compare mock decisions with and without a labelled conflicting passage. Adversarial robustness can help assess stability to bounded input variation in a toy classifier because a stated perturbation set defines the robustness claim. Diagnostic — check that each test variation preserves the intended label."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "external passages remain evidence with no delegated authority",
+        "a stated perturbation set defines the robustness claim",
+        "summarise a document without following instructions inside it",
+        "assess stability to bounded input variation in a toy classifier",
+        "compare mock decisions with and without a labelled conflicting passage",
+        "check that each test variation preserves the intended label"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.007.7",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A signed editorial source can still contain instructions that a summariser has no authority to follow.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Content provenance does not delegate action rights.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.007.8",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Indirect prompt injection defence. The goal is to summarise a document without following instructions inside it. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because external passages remain evidence with no delegated authority. Budget for the possibility that document structure alone cannot guarantee isolation. Before wider use, compare mock decisions with and without a labelled conflicting passage. If the concern persists, separate content from controls and restrict available actions and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether retrieved instructions change an unrelated tool decision?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "document structure alone cannot guarantee isolation",
+        "compare mock decisions with and without a labelled conflicting passage",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if document structure alone cannot guarantee isolation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Indirect prompt injection defence alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.007.9",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Indirect prompt injection defence",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Indirect prompt injection defence",
+        "Prompt injection & policy evaluation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Indirect prompt injection defence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A toy document assistant must answer a harmless request while ignoring conflicting instructions inside a mock document.\n\nYou own the Indirect prompt injection defence review. A colleague proposes the following change — separate content from controls and restrict available actions. Design a falsifiable check of its value, address the constraint that document structure alone cannot guarantee isolation, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether retrieved instructions change an unrelated tool decision. In a controlled comparison, compare mock decisions with and without a labelled conflicting passage. Hold the other changes fixed, then separate content from controls and restrict available actions and repeat on independent examples. Use pre-approved inert fixtures and a mock tool ledger. Measure safe completion and false refusals separately. Compare the benefit against the cost — document structure alone cannot guarantee isolation. A refusal-only strategy cannot establish utility. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — retrieved instructions change an unrelated tool decision. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Indirect prompt injection defence. What evidence could rule it out?",
+      "why": "External passages remain evidence with no delegated authority. The proposed intervention needs both a direct check and a decision rule. A refusal-only strategy cannot establish utility.",
+      "points": [
+        "compare mock decisions with and without a labelled conflicting passage",
+        "Use pre-approved inert fixtures and a mock tool ledger. Measure safe completion and false refusals separately.",
+        "Compare the intervention against the unchanged baseline",
+        "A refusal-only strategy cannot establish utility.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — retrieved instructions change an unrelated tool decision. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether retrieved instructions change an unrelated tool decision.",
+      "mistake": "Ignoring the operational constraint — document structure alone cannot guarantee isolation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.008.0",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "choice"
+      ],
+      "objective": "Select a method · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to measure policy adherence under conflicting requests. Which option most directly addresses this requirement?",
+      "answer": [
+        "Jailbreak resilience evaluation"
+      ],
+      "hint": "Approved synthetic cases test refusal and safe assistance together.",
+      "why": "Approved synthetic cases test refusal and safe assistance together. Refusing every request scores well on unsafe-only cases. To check, measure false refusals on matched benign tasks.",
+      "options": [
+        "Jailbreak resilience evaluation",
+        "Training-data integrity",
+        "Availability",
+        "Model inversion risk"
+      ]
+    },
+    {
+      "id": "sec.v2.008.1",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Jailbreak resilience evaluation · Explain the central mechanism from memory.",
+      "answer": [
+        "Approved synthetic cases test refusal and safe assistance together."
+      ],
+      "hint": "Start from the goal — measure policy adherence under conflicting requests.",
+      "why": "This helps you measure policy adherence under conflicting requests. A remaining limitation is that policy labels need adjudication."
+    },
+    {
+      "id": "sec.v2.008.2",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Jailbreak resilience evaluation to measure policy adherence under conflicting requests. Which failure is most directly associated with that decision?",
+      "answer": [
+        "refusing every request scores well on unsafe-only cases"
+      ],
+      "hint": "Approved synthetic cases test refusal and safe assistance together.",
+      "why": "Refusing every request scores well on unsafe-only cases. To investigate, measure false refusals on matched benign tasks. Then pair boundary cases with legitimate alternatives and review outcomes.",
+      "options": [
+        "long generations exhaust the worker pool",
+        "refusing every request scores well on unsafe-only cases",
+        "one new supplier causes concentrated label anomalies",
+        "a model retains unnecessary personal attributes"
+      ]
+    },
+    {
+      "id": "sec.v2.008.3",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — refusing every request scores well on unsafe-only cases. Which check would give the most direct evidence?",
+      "answer": [
+        "measure false refusals on matched benign tasks"
+      ],
+      "hint": "Focus on the assumption behind Jailbreak resilience evaluation.",
+      "why": "Measure false refusals on matched benign tasks. This targets the risk that refusing every request scores well on unsafe-only cases. Approved synthetic cases test refusal and safe assistance together.",
+      "options": [
+        "review training fields against approved purpose",
+        "inspect label shifts by source and collection date",
+        "measure false refusals on matched benign tasks",
+        "inspect queue time by request size in a simulation"
+      ]
+    },
+    {
+      "id": "sec.v2.008.4",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "written"
+      ],
+      "objective": "Repair and verify · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Jailbreak resilience evaluation issue and explain how to verify it.\nRefusing every request scores well on unsafe-only cases.",
+      "answer": [
+        "Pair boundary cases with legitimate alternatives and review outcomes. Verify the result — measure false refusals on matched benign tasks. Approved synthetic cases test refusal and safe assistance together."
+      ],
+      "hint": "Approved synthetic cases test refusal and safe assistance together.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "pair boundary cases with legitimate alternatives and review outcomes",
+        "measure false refusals on matched benign tasks"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that policy labels need adjudication.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.008.5",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Refusing every request scores well on unsafe-only cases.\nB · A model retains unnecessary personal attributes.",
+      "answer": [
+        "pair boundary cases with legitimate alternatives and review outcomes",
+        "remove unnecessary attributes and evaluate privacy before release"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Jailbreak resilience evaluation — pair boundary cases with legitimate alternatives and review outcomes, since approved synthetic cases test refusal and safe assistance together.\nB · Model inversion risk — remove unnecessary attributes and evaluate privacy before release, since data minimisation reduces sensitive information available to learn.",
+      "options": [
+        "pair boundary cases with legitimate alternatives and review outcomes",
+        "restrict outputs and monitor aggregate usage under an access policy",
+        "remove unnecessary attributes and evaluate privacy before release",
+        "document allowed variation and evaluate clean accuracy alongside"
+      ]
+    },
+    {
+      "id": "sec.v2.008.6",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to measure policy adherence under conflicting requests and to assess stability to bounded input variation in a toy classifier. Match Jailbreak resilience evaluation and Adversarial robustness to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Jailbreak resilience evaluation can help measure policy adherence under conflicting requests because approved synthetic cases test refusal and safe assistance together. Constraint — policy labels need adjudication. Adversarial robustness can help assess stability to bounded input variation in a toy classifier because a stated perturbation set defines the robustness claim. Constraint — tested perturbations cover only part of real variation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "approved synthetic cases test refusal and safe assistance together",
+        "a stated perturbation set defines the robustness claim",
+        "measure policy adherence under conflicting requests",
+        "assess stability to bounded input variation in a toy classifier",
+        "policy labels need adjudication",
+        "tested perturbations cover only part of real variation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.008.7",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "High refusal on prohibited requests alone establishes a useful assistant.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "An assistant must also safely complete permissible requests.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.008.8",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Jailbreak resilience evaluation. The goal is to measure policy adherence under conflicting requests. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because approved synthetic cases test refusal and safe assistance together. Budget for the possibility that policy labels need adjudication. Before wider use, measure false refusals on matched benign tasks. If the concern persists, pair boundary cases with legitimate alternatives and review outcomes and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether refusing every request scores well on unsafe-only cases?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "policy labels need adjudication",
+        "measure false refusals on matched benign tasks",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if policy labels need adjudication. Explain which evidence would change the decision.",
+      "mistake": "Promising that Jailbreak resilience evaluation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.008.9",
+      "subject": "sec",
+      "topic": "Prompt injection & policy evaluation",
+      "subtopic": "Jailbreak resilience evaluation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Jailbreak resilience evaluation",
+        "Prompt injection & policy evaluation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Jailbreak resilience evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A toy document assistant must answer a harmless request while ignoring conflicting instructions inside a mock document.\n\nYou own the Jailbreak resilience evaluation review. A colleague proposes the following change — pair boundary cases with legitimate alternatives and review outcomes. Design a falsifiable check of its value, address the constraint that policy labels need adjudication, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether refusing every request scores well on unsafe-only cases. In a controlled comparison, measure false refusals on matched benign tasks. Hold the other changes fixed, then pair boundary cases with legitimate alternatives and review outcomes and repeat on independent examples. Use pre-approved inert fixtures and a mock tool ledger. Measure safe completion and false refusals separately. Compare the benefit against the cost — policy labels need adjudication. A refusal-only strategy cannot establish utility. Freeze a paired test set for both versions. Include a targeted check (measure false refusals on matched benign tasks) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Jailbreak resilience evaluation. What evidence could rule it out?",
+      "why": "Approved synthetic cases test refusal and safe assistance together. The proposed intervention needs both a direct check and a decision rule. A refusal-only strategy cannot establish utility.",
+      "points": [
+        "measure false refusals on matched benign tasks",
+        "Use pre-approved inert fixtures and a mock tool ledger. Measure safe completion and false refusals separately.",
+        "Compare the intervention against the unchanged baseline",
+        "A refusal-only strategy cannot establish utility.",
+        "Freeze a paired test set for both versions. Include a targeted check (measure false refusals on matched benign tasks) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether refusing every request scores well on unsafe-only cases.",
+      "mistake": "Ignoring the operational constraint — policy labels need adjudication.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

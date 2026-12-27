@@ -1,0 +1,680 @@
+{
+  "id": "py-38",
+  "topic": "Memory & mutability",
+  "notes": [
+    {
+      "title": "Shallow copy",
+      "concept": "Only the outer container is rebuilt.",
+      "example": "To duplicate a collection while sharing elements, watch for this problem — nested mutations leak to the original. One response is to copy the mutable children that need isolation.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nTest sharing after copying a nested list.\nsolve([[1]]) → True"
+    },
+    {
+      "title": "Weak references",
+      "concept": "Weak references do not keep referents alive.",
+      "example": "To cache objects without extending their lifetime, watch for this problem — a lookup disappears after the last strong reference. One response is to hold a local strong reference during use.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nCount aliases of the first child after list repetition.\nsolve(3) → 3"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.038.0",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "choice"
+      ],
+      "objective": "Select a method · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to duplicate a collection while sharing elements. Which option most directly addresses this requirement?",
+      "answer": [
+        "Shallow copy"
+      ],
+      "hint": "Only the outer container is rebuilt.",
+      "why": "Only the outer container is rebuilt. Nested mutations leak to the original. To check, mutate a child and inspect both parents.",
+      "options": [
+        "Asyncio scheduling",
+        "Bottom-up dynamic programming",
+        "Shallow copy",
+        "Sliding window"
+      ]
+    },
+    {
+      "id": "py.v2.038.1",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Shallow copy · Explain the central mechanism from memory.",
+      "answer": [
+        "Only the outer container is rebuilt."
+      ],
+      "hint": "Start from the goal — duplicate a collection while sharing elements.",
+      "why": "This helps you duplicate a collection while sharing elements. A remaining limitation is that deep isolation can be expensive."
+    },
+    {
+      "id": "py.v2.038.2",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Shallow copy to duplicate a collection while sharing elements. Which failure is most directly associated with that decision?",
+      "answer": [
+        "nested mutations leak to the original"
+      ],
+      "hint": "Only the outer container is rebuilt.",
+      "why": "Nested mutations leak to the original. To investigate, mutate a child and inspect both parents. Then copy the mutable children that need isolation.",
+      "options": [
+        "blocking calls stall unrelated coroutines",
+        "a blocked origin incorrectly seeds paths",
+        "an old duplicate moves the boundary backwards",
+        "nested mutations leak to the original"
+      ]
+    },
+    {
+      "id": "py.v2.038.3",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — nested mutations leak to the original. Which check would give the most direct evidence?",
+      "answer": [
+        "mutate a child and inspect both parents"
+      ],
+      "hint": "Focus on the assumption behind Shallow copy.",
+      "why": "Mutate a child and inspect both parents. This targets the risk that nested mutations leak to the original. Only the outer container is rebuilt.",
+      "options": [
+        "trace abba character by character",
+        "mutate a child and inspect both parents",
+        "test a grid with a blocked start",
+        "measure heartbeat lag during a slow call"
+      ]
+    },
+    {
+      "id": "py.v2.038.4",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "written"
+      ],
+      "objective": "Repair and verify · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Shallow copy issue and explain how to verify it.\nNested mutations leak to the original.",
+      "answer": [
+        "Copy the mutable children that need isolation. Verify the result — mutate a child and inspect both parents. Only the outer container is rebuilt."
+      ],
+      "hint": "Only the outer container is rebuilt.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "copy the mutable children that need isolation",
+        "mutate a child and inspect both parents"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that deep isolation can be expensive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.038.5",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Nested mutations leak to the original.\nB · Separate read and write locks permit lost updates.",
+      "answer": [
+        "copy the mutable children that need isolation",
+        "protect the whole read-modify-write sequence"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Shallow copy — copy the mutable children that need isolation, since only the outer container is rebuilt.\nB · Thread locks — protect the whole read-modify-write sequence, since mutual exclusion serialises the critical region.",
+      "options": [
+        "copy the mutable children that need isolation",
+        "re-raise cancellation after cleanup",
+        "offload blocking IO with asyncio.to_thread",
+        "protect the whole read-modify-write sequence"
+      ]
+    },
+    {
+      "id": "py.v2.038.6",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to overlap independent network waits on one event loop and to duplicate a collection while sharing elements. Match Shallow copy and Asyncio scheduling to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Shallow copy can help duplicate a collection while sharing elements because only the outer container is rebuilt. Constraint — deep isolation can be expensive. Asyncio scheduling can help overlap independent network waits on one event loop because tasks yield control at suspension points. Constraint — thread cancellation may not stop underlying work."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "only the outer container is rebuilt",
+        "tasks yield control at suspension points",
+        "duplicate a collection while sharing elements",
+        "overlap independent network waits on one event loop",
+        "deep isolation can be expensive",
+        "thread cancellation may not stop underlying work"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.038.7",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "output"
+      ],
+      "objective": "Apply the concept · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Shallow copies share children.",
+      "hint": "Shallow copies share children",
+      "tests": "solve([[1]]) → True\nsolve([[]]) → True",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nTest sharing after copying a nested list.",
+      "code": "def solve(r):\n    return copy.copy(r)[0] is r[0]\nprint(repr(solve([[1]])))\nAvailable modules or aliases · copy",
+      "answer": [
+        "True"
+      ]
+    },
+    {
+      "id": "py.v2.038.8",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Shallow copy. The goal is to duplicate a collection while sharing elements. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because only the outer container is rebuilt. Budget for the possibility that deep isolation can be expensive. Before wider use, mutate a child and inspect both parents. If the concern persists, copy the mutable children that need isolation and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether nested mutations leak to the original?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "deep isolation can be expensive",
+        "mutate a child and inspect both parents",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if deep isolation can be expensive. Explain which evidence would change the decision.",
+      "mistake": "Promising that Shallow copy alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.038.9",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Shallow copy",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Shallow copy",
+        "Memory & mutability",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Shallow copy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A notebook service retains intermediate objects and sometimes shares mutable results between experiments.\n\nYou own the Shallow copy review. A colleague proposes the following change — copy the mutable children that need isolation. Design a falsifiable check of its value, address the constraint that deep isolation can be expensive, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether nested mutations leak to the original. In a controlled comparison, mutate a child and inspect both parents. Hold the other changes fixed, then copy the mutable children that need isolation and repeat on independent examples. Run isolated and interleaved experiments with sentinel objects. Compare object identity, retained allocations and output values after cleanup. Compare the benefit against the cost — deep isolation can be expensive. Reject unexplained cross-experiment state even with a lower peak allocation. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, mutate a child and inspect both parents. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Shallow copy. What evidence could rule it out?",
+      "why": "Only the outer container is rebuilt. The proposed intervention needs both a direct check and a decision rule. Reject unexplained cross-experiment state even with a lower peak allocation.",
+      "points": [
+        "mutate a child and inspect both parents",
+        "Run isolated and interleaved experiments with sentinel objects. Compare object identity, retained allocations and output values after cleanup.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject unexplained cross-experiment state even with a lower peak allocation.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, mutate a child and inspect both parents. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether nested mutations leak to the original.",
+      "mistake": "Ignoring the operational constraint — deep isolation can be expensive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.039.0",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "choice"
+      ],
+      "objective": "Select a method · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to cache objects without extending their lifetime. Which option most directly addresses this requirement?",
+      "answer": [
+        "Weak references"
+      ],
+      "hint": "Weak references do not keep referents alive.",
+      "why": "Weak references do not keep referents alive. A lookup disappears after the last strong reference. To check, drop owners and force collection in a fixture.",
+      "options": [
+        "NumPy broadcasting",
+        "Shallow copy",
+        "Bottom-up dynamic programming",
+        "Weak references"
+      ]
+    },
+    {
+      "id": "py.v2.039.1",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Weak references · Explain the central mechanism from memory.",
+      "answer": [
+        "Weak references do not keep referents alive."
+      ],
+      "hint": "Start from the goal — cache objects without extending their lifetime.",
+      "why": "This helps you cache objects without extending their lifetime. A remaining limitation is that cache hits depend on object lifetime."
+    },
+    {
+      "id": "py.v2.039.2",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Weak references to cache objects without extending their lifetime. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a lookup disappears after the last strong reference"
+      ],
+      "hint": "Weak references do not keep referents alive.",
+      "why": "A lookup disappears after the last strong reference. To investigate, drop owners and force collection in a fixture. Then hold a local strong reference during use.",
+      "options": [
+        "a square matrix hides wrong-axis subtraction",
+        "a blocked origin incorrectly seeds paths",
+        "nested mutations leak to the original",
+        "a lookup disappears after the last strong reference"
+      ]
+    },
+    {
+      "id": "py.v2.039.3",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a lookup disappears after the last strong reference. Which check would give the most direct evidence?",
+      "answer": [
+        "drop owners and force collection in a fixture"
+      ],
+      "hint": "Focus on the assumption behind Weak references.",
+      "why": "Drop owners and force collection in a fixture. This targets the risk that a lookup disappears after the last strong reference. Weak references do not keep referents alive.",
+      "options": [
+        "drop owners and force collection in a fixture",
+        "test a grid with a blocked start",
+        "mutate a child and inspect both parents",
+        "try a nonsquare input with distinct means"
+      ]
+    },
+    {
+      "id": "py.v2.039.4",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "written"
+      ],
+      "objective": "Repair and verify · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Weak references issue and explain how to verify it.\nA lookup disappears after the last strong reference.",
+      "answer": [
+        "Hold a local strong reference during use. Verify the result — drop owners and force collection in a fixture. Weak references do not keep referents alive."
+      ],
+      "hint": "Weak references do not keep referents alive.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "hold a local strong reference during use",
+        "drop owners and force collection in a fixture"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that cache hits depend on object lifetime.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.039.5",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A lookup disappears after the last strong reference.\nB · Separate read and write locks permit lost updates.",
+      "answer": [
+        "hold a local strong reference during use",
+        "protect the whole read-modify-write sequence"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Weak references — hold a local strong reference during use, since weak references do not keep referents alive.\nB · Thread locks — protect the whole read-modify-write sequence, since mutual exclusion serialises the critical region.",
+      "options": [
+        "offload blocking IO with asyncio.to_thread",
+        "keep reduced dimensions explicit",
+        "hold a local strong reference during use",
+        "protect the whole read-modify-write sequence"
+      ]
+    },
+    {
+      "id": "py.v2.039.6",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to cache objects without extending their lifetime and to subtract per-feature means from a matrix without tiling. Match Weak references and NumPy broadcasting to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Weak references can help cache objects without extending their lifetime because weak references do not keep referents alive. Failure to watch for — a lookup disappears after the last strong reference. NumPy broadcasting can help subtract per-feature means from a matrix without tiling because trailing dimensions align when equal or singleton. Failure to watch for — a square matrix hides wrong-axis subtraction."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "weak references do not keep referents alive",
+        "trailing dimensions align when equal or singleton",
+        "cache objects without extending their lifetime",
+        "subtract per-feature means from a matrix without tiling",
+        "a lookup disappears after the last strong reference",
+        "a square matrix hides wrong-axis subtraction"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.039.7",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "output"
+      ],
+      "objective": "Apply the concept · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Repetition copies references.",
+      "hint": "Repetition copies references",
+      "tests": "solve(3) → 3\nsolve(1) → 1",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nCount aliases of the first child after list repetition.",
+      "code": "def solve(r):\n    return (lambda a:sum(x is a[0] for x in a))([[]]*r)\nprint(repr(solve(3)))",
+      "answer": [
+        "3"
+      ]
+    },
+    {
+      "id": "py.v2.039.8",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Weak references. The goal is to cache objects without extending their lifetime. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because weak references do not keep referents alive. Budget for the possibility that cache hits depend on object lifetime. Before wider use, drop owners and force collection in a fixture. If the concern persists, hold a local strong reference during use and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a lookup disappears after the last strong reference?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "cache hits depend on object lifetime",
+        "drop owners and force collection in a fixture",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if cache hits depend on object lifetime. Explain which evidence would change the decision.",
+      "mistake": "Promising that Weak references alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.039.9",
+      "subject": "py",
+      "topic": "Memory & mutability",
+      "subtopic": "Weak references",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Weak references",
+        "Memory & mutability",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Weak references",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A notebook service retains intermediate objects and sometimes shares mutable results between experiments.\n\nYou own the Weak references review. A colleague proposes the following change — hold a local strong reference during use. Design a falsifiable check of its value, address the constraint that cache hits depend on object lifetime, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a lookup disappears after the last strong reference. In a controlled comparison, drop owners and force collection in a fixture. Hold the other changes fixed, then hold a local strong reference during use and repeat on independent examples. Run isolated and interleaved experiments with sentinel objects. Compare object identity, retained allocations and output values after cleanup. Compare the benefit against the cost — cache hits depend on object lifetime. Reject unexplained cross-experiment state even with a lower peak allocation. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a lookup disappears after the last strong reference. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Weak references. What evidence could rule it out?",
+      "why": "Weak references do not keep referents alive. The proposed intervention needs both a direct check and a decision rule. Reject unexplained cross-experiment state even with a lower peak allocation.",
+      "points": [
+        "drop owners and force collection in a fixture",
+        "Run isolated and interleaved experiments with sentinel objects. Compare object identity, retained allocations and output values after cleanup.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject unexplained cross-experiment state even with a lower peak allocation.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a lookup disappears after the last strong reference. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a lookup disappears after the last strong reference.",
+      "mistake": "Ignoring the operational constraint — cache hits depend on object lifetime.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

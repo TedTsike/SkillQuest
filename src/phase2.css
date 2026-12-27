@@ -1,0 +1,280 @@
+.paths {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.path {
+  min-height: 190px;
+}
+.path h3 {
+  font-size: clamp(14px, 1.14vw, 19px);
+  text-wrap: balance;
+}
+.hero-detail {
+  max-width: 70%;
+}
+
+.mastery {
+  max-height: 286px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.mastery > div:first-child {
+  position: sticky;
+  top: -24px;
+  background: var(--surface);
+  padding-block: 10px;
+  z-index: 1;
+}
+.prep {
+  max-width: 750px;
+  margin: auto;
+}
+.prep .filters {
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.prep .builder {
+  gap: 18px;
+}
+.focus-dialog {
+  width: 650px;
+  padding: 30px;
+  max-height: 90vh;
+  overflow: auto;
+}
+.focus-dialog:not([open]) {
+  display: none;
+}
+.weight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+.weight-grid label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.weight-grid label select {
+  width: 74px;
+  height: 36px;
+  padding: 0 10px;
+  margin: 0;
+}
+.checks {
+  max-height: 200px;
+  overflow: auto;
+}
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px;
+}
+.link,
+summary {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.link {
+  margin: 12px 0;
+}
+.navigator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.navigator button {
+  width: 36px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+}
+.navigator button.answered {
+  background: var(--selected);
+  color: var(--primary);
+}
+.navigator button[aria-pressed='true'] {
+  color: white;
+  background: var(--accent);
+}
+.assessment .question,
+.assessment .run-status {
+  margin-top: 0;
+}
+.assessment .builder {
+  margin-inline: 0;
+  max-width: none;
+}
+.assessment .metric p {
+  display: block;
+  margin-block: 12px;
+}
+.assessment summary {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+.assessment h2,
+.question h2,
+.feedback p,
+.review p,
+.note p {
+  white-space: pre-line;
+  line-height: 1.5;
+}
+.question h2 {
+  font-size: 21px;
+}
+.session pre,
+.session textarea {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #10121e;
+  padding: 16px 18px;
+  border-radius: 10px;
+  color: #d9d3ff;
+  font:
+    15px/1.55 Consolas,
+    'Microsoft YaHei UI',
+    monospace;
+  user-select: text;
+}
+.session textarea {
+  border: 1px solid var(--edge);
+  width: 100%;
+  min-height: 130px;
+  display: block;
+  margin-top: 10px;
+  resize: vertical;
+  font-size: 16px;
+}
+.light .session textarea {
+  background: white;
+  color: var(--text);
+}
+.guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  justify-content: space-between;
+}
+.guide summary {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.guide p {
+  margin-top: 5px;
+}
+.review {
+  display: grid;
+  gap: 9px;
+  font-size: 14px;
+}
+.review ul {
+  list-style: disc;
+  padding-inline-start: 20px;
+}
+.review small,
+.review .source {
+  color: var(--muted);
+  font-size: 12px;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.review h4 {
+  margin-top: 6px;
+  font-weight: 650;
+}
+.review .sound {
+  justify-self: start;
+}
+.rubric {
+  height: auto;
+  min-height: 44px;
+  text-align: left;
+  padding: 12px 15px;
+}
+.lesson-notes {
+  margin-top: 20px;
+}
+.note {
+  border-left: 3px solid var(--accent);
+  padding: 5px 0 5px 16px;
+  display: grid;
+  gap: 7px;
+}
+.note p {
+  color: var(--text);
+}
+.note p + p {
+  color: var(--muted);
+}
+.session .question .options button {
+  line-height: 1.5;
+}
+.lesson-grid .lesson h3 {
+  min-height: 2.4em;
+}
+@media (max-width: 1160px) {
+  .paths {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .path {
+    min-height: 143px;
+  }
+  .path h3 {
+    margin-top: 8px;
+  }
+  .path .items-center {
+    margin-block: 8px;
+  }
+  .compact {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 780px) {
+  .path {
+    min-height: 165px;
+  }
+  .prep .builder {
+    gap: 12px;
+    padding: 22px;
+  }
+  .prep label select {
+    height: 42px;
+  }
+}
+.options .picture,
+.tokens .picture {
+  font-size: 32px;
+}
+.legacy {
+  padding: 18px 24px;
+  margin-top: 24px;
+}
+.legacy p {
+  margin-top: 9px;
+}
+.guide {
+  flex-wrap: wrap;
+}
+.assignment {
+  font-size: 13px;
+}
+.review dl {
+  display: grid;
+  gap: 10px;
+}
+.note h3 {
+  line-height: 1.5;
+}

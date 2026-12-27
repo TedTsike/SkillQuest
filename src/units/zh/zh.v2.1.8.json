@@ -1,0 +1,1503 @@
+{
+  "topic": "HSK 1 · Tones & pinyin",
+  "id": "zh.v2.1.8",
+  "questions": [
+    {
+      "id": "zh.v2.1.tone1",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "爱",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "爱",
+      "english": "to love",
+      "pinyin": "ài",
+      "pronunciation": "爱",
+      "audio": "m0117",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 爱",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "爱 · ài · to love. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 爱 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone3",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "个",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "个",
+      "english": "general classifier",
+      "pinyin": "gè",
+      "pronunciation": "个",
+      "audio": "m0012",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 个",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "个 · gè · general classifier. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 个 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone5",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "下午",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "下午",
+      "english": "afternoon",
+      "pinyin": "xià wǔ",
+      "pronunciation": "下午",
+      "audio": "m0007",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 下午",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "下午 · xià wǔ · afternoon. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 下午 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone7",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "家",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "家",
+      "english": "home",
+      "pinyin": "jiā",
+      "pronunciation": "家",
+      "audio": "m0080",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 家",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "家 · jiā · home. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 家 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone9",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "水果",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "水果",
+      "english": "fruit",
+      "pinyin": "shuǐ guǒ",
+      "pronunciation": "水果",
+      "audio": "m0110",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 水果",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "水果 · shuǐ guǒ · fruit. The first syllable takes tone 3.",
+      "type": "choice",
+      "prompt": "Which tone starts 水果 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Third"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone11",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "叫",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "叫",
+      "english": "to be called",
+      "pinyin": "jiào",
+      "pronunciation": "叫",
+      "audio": "m0046",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 叫",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "叫 · jiào · to be called. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 叫 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone13",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "北京",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "北京",
+      "english": "Beijing",
+      "pinyin": "běi jīng",
+      "pronunciation": "北京",
+      "audio": "m0041",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 北京",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "北京 · běi jīng · Beijing. The first syllable takes tone 3.",
+      "type": "choice",
+      "prompt": "Which tone starts 北京 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Third"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone15",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "打电话",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "打电话",
+      "english": "make a phone call",
+      "pinyin": "dǎ diàn huà",
+      "pronunciation": "打电话",
+      "audio": "m0095",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 打电话",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "打电话 · dǎ diàn huà · make a phone call. The first syllable takes tone 3.",
+      "type": "choice",
+      "prompt": "Which tone starts 打电话 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Third"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone17",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "朋友",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "朋友",
+      "english": "friend",
+      "pinyin": "péng you",
+      "pronunciation": "朋友",
+      "audio": "m0103",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 朋友",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "朋友 · péng you · friend. The first syllable takes tone 2.",
+      "type": "choice",
+      "prompt": "Which tone starts 朋友 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Second"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone19",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "医院",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "医院",
+      "english": "hospital",
+      "pinyin": "yī yuàn",
+      "pronunciation": "医院",
+      "audio": "m0043",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 医院",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "医院 · yī yuàn · hospital. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 医院 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone21",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "看",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "看",
+      "english": "to look",
+      "pinyin": "kàn",
+      "pronunciation": "看",
+      "audio": "m0126",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 看",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "看 · kàn · to look. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 看 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone23",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "呢",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "呢",
+      "english": "follow-up question particle",
+      "pinyin": "ne",
+      "pronunciation": "呢",
+      "audio": "m0054",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 呢",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "呢 · ne · follow-up question particle. The first syllable takes the neutral tone.",
+      "type": "choice",
+      "prompt": "Which tone starts 呢 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Neutral"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone25",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "睡觉",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "睡觉",
+      "english": "to sleep",
+      "pinyin": "shuì jiào",
+      "pronunciation": "睡觉",
+      "audio": "m0128",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 睡觉",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "睡觉 · shuì jiào · to sleep. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 睡觉 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone27",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "有",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "有",
+      "english": "to have",
+      "pinyin": "yǒu",
+      "pronunciation": "有",
+      "audio": "m0102",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 有",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "有 · yǒu · to have. The first syllable takes tone 3.",
+      "type": "choice",
+      "prompt": "Which tone starts 有 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Third"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone29",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "天气",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "天气",
+      "english": "weather",
+      "pinyin": "tiān qì",
+      "pronunciation": "天气",
+      "audio": "m0070",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 天气",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "天气 · tiān qì · weather. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 天气 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone31",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "热",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "热",
+      "english": "hot",
+      "pinyin": "rè",
+      "pronunciation": "热",
+      "audio": "m0116",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 热",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "热 · rè · hot. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 热 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone33",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "好",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "好",
+      "english": "good",
+      "pinyin": "hǎo",
+      "pronunciation": "好",
+      "audio": "m0074",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 好",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "好 · hǎo · good. The first syllable takes tone 3.",
+      "type": "choice",
+      "prompt": "Which tone starts 好 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Third"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone35",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "怎么样",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "怎么样",
+      "english": "how about",
+      "pinyin": "zěn me yàng",
+      "pronunciation": "怎么样",
+      "audio": "m0091",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 怎么样",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "怎么样 · zěn me yàng · how about. The first syllable takes tone 3.",
+      "type": "choice",
+      "prompt": "Which tone starts 怎么样 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Third"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone37",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "多",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "多",
+      "english": "many",
+      "pinyin": "duō",
+      "pronunciation": "多",
+      "audio": "m0067",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 多",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "多 · duō · many. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 多 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone39",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "同学",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "同学",
+      "english": "classmate",
+      "pinyin": "tóng xué",
+      "pronunciation": "同学",
+      "audio": "m0049",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 同学",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "同学 · tóng xué · classmate. The first syllable takes tone 2.",
+      "type": "choice",
+      "prompt": "Which tone starts 同学 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Second"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone41",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "飞机",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "飞机",
+      "english": "airplane",
+      "pinyin": "fēi jī",
+      "pronunciation": "飞机",
+      "audio": "m0147",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 飞机",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "飞机 · fēi jī · airplane. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 飞机 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone43",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "里",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "里",
+      "english": "inside",
+      "pinyin": "lǐ",
+      "pronunciation": "里",
+      "audio": "m0145",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 里",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "里 · lǐ · inside. The first syllable takes tone 3.",
+      "type": "choice",
+      "prompt": "Which tone starts 里 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Third"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone45",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "坐",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "坐",
+      "english": "to sit",
+      "pinyin": "zuò",
+      "pronunciation": "坐",
+      "audio": "m0065",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 坐",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "坐 · zuò · to sit. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 坐 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone47",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "猫",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "猫",
+      "english": "cat",
+      "pinyin": "māo",
+      "pronunciation": "猫",
+      "audio": "m0120",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 猫",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "猫 · māo · cat. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 猫 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone49",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "人",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "人",
+      "english": "person",
+      "pinyin": "rén",
+      "pronunciation": "人",
+      "audio": "m0022",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 人",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "人 · rén · person. The first syllable takes tone 2.",
+      "type": "choice",
+      "prompt": "Which tone starts 人 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Second"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone51",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "多少",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "多少",
+      "english": "how much",
+      "pinyin": "duō shao",
+      "pronunciation": "多少",
+      "audio": "m0068",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 多少",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "多少 · duō shao · how much. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 多少 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone53",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "后面",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "后面",
+      "english": "behind",
+      "pinyin": "hòu miàn",
+      "pronunciation": "后面",
+      "audio": "m0051",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 后面",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "后面 · hòu miàn · behind. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 后面 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone55",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "开",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "开",
+      "english": "to open",
+      "pinyin": "kāi",
+      "pronunciation": "开",
+      "audio": "m0088",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 开",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "开 · kāi · to open. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 开 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone57",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "汉语",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "汉语",
+      "english": "Chinese language",
+      "pinyin": "hàn yǔ",
+      "pronunciation": "汉语",
+      "audio": "m0111",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 汉语",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "汉语 · hàn yǔ · Chinese language. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 汉语 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone59",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "会",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "会",
+      "english": "know how to",
+      "pinyin": "huì",
+      "pronunciation": "会",
+      "audio": "m0026",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 会",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "会 · huì · know how to. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 会 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone61",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "医生",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "医生",
+      "english": "doctor",
+      "pinyin": "yī shēng",
+      "pronunciation": "医生",
+      "audio": "m0042",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 医生",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "医生 · yī shēng · doctor. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 医生 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone63",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "电脑",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "电脑",
+      "english": "computer",
+      "pinyin": "diàn nǎo",
+      "pronunciation": "电脑",
+      "audio": "m0123",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 电脑",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "电脑 · diàn nǎo · computer. The first syllable takes tone 4.",
+      "type": "choice",
+      "prompt": "Which tone starts 电脑 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Fourth"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone65",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "商店",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "商店",
+      "english": "shop",
+      "pinyin": "shāng diàn",
+      "pronunciation": "商店",
+      "audio": "m0058",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 商店",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "商店 · shāng diàn · shop. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 商店 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone67",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "都",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "都",
+      "english": "all",
+      "pinyin": "dōu",
+      "pronunciation": "都",
+      "audio": "m0144",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 都",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "都 · dōu · all. The first syllable takes tone 1.",
+      "type": "choice",
+      "prompt": "Which tone starts 都 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "First"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "zh.v2.1.tone69",
+      "subject": "zh",
+      "topic": "HSK 1 · Tones & pinyin",
+      "subtopic": "苹果",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "苹果",
+      "english": "apple",
+      "pinyin": "píng guǒ",
+      "pronunciation": "苹果",
+      "audio": "m0132",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Tones & pinyin",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Tones & pinyin · 苹果",
+      "hint": "Say the first syllable slowly. Does it rise, dip, stay high, fall or sound light?",
+      "why": "苹果 · píng guǒ · apple. The first syllable takes tone 2.",
+      "type": "choice",
+      "prompt": "Which tone starts 苹果 in this reading? Use the spoken form, including 一 or 不 tone changes.",
+      "answer": [
+        "Second"
+      ],
+      "options": [
+        "Neutral",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Tones & pinyin",
+      "concept": "Use a high level pitch for first tone, rising for second, low or dipping for third and sharply falling for fourth. Neutral syllables have no tone mark.",
+      "example": "爸爸去了北京 · bà ba qù le běi jīng · Dad went to Beijing."
+    },
+    {
+      "title": "爱",
+      "concept": "ài",
+      "example": "to love"
+    },
+    {
+      "title": "个",
+      "concept": "gè",
+      "example": "general classifier"
+    },
+    {
+      "title": "下午",
+      "concept": "xià wǔ",
+      "example": "afternoon"
+    },
+    {
+      "title": "家",
+      "concept": "jiā",
+      "example": "home"
+    }
+  ]
+}

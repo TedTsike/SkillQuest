@@ -1,0 +1,1344 @@
+{
+  "id": "ml-38",
+  "topic": "Evaluation metrics",
+  "notes": [
+    {
+      "title": "Precision–recall analysis",
+      "concept": "Precision measures alert purity and recall measures positive coverage.",
+      "example": "To choose an alert policy for scarce positives, watch for this problem — a prevalence change invalidates observed precision. One response is to evaluate thresholds on representative traffic.",
+      "formula": "Sensitivity .8, false positive rate .1, prevalence .2. Precision?\nCompute .8*.2/(.8*.2+.1*.8) = 0.666667. Round only at the end."
+    },
+    {
+      "title": "ROC AUC",
+      "concept": "Area corresponds to pairwise ranking with half credit for ties.",
+      "example": "To compare positive-negative ranking across thresholds, watch for this problem — strong global ranking hides poor low-FPR performance. One response is to report recall at the operational false alarm budget.",
+      "formula": "Positives score .7,.5 and negatives .5,.3. Pairwise AUC giving half credit to ties?\nCompute (1+1+.5+1)/4 = 0.875. Keep the units in the question."
+    },
+    {
+      "title": "Macro F1",
+      "concept": "Per-class harmonic means are averaged without support weighting.",
+      "example": "To give each class equal influence despite unequal support, watch for this problem — a tiny class makes the average unstable. One response is to show per-class scores alongside the aggregate.",
+      "formula": "Class A has precision .5 and recall 1. Class B F1=.8. Macro F1?\nCompute (2*.5/(.5+1)+.8)/2 = 0.733333. Round only at the end."
+    },
+    {
+      "title": "RMSE",
+      "concept": "Squaring before averaging magnifies large residuals.",
+      "example": "To penalise occasional large forecast misses strongly, watch for this problem — one corrupted record dominates model selection. One response is to audit high-error records and report MAE alongside.",
+      "formula": "Residuals [0,3,4,0]. Root mean squared error?\nCompute sqrt((9+16)/4) = 2.5. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.038.0",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "choice"
+      ],
+      "objective": "Select a method · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to choose an alert policy for scarce positives. Which option most directly addresses this requirement?",
+      "answer": [
+        "Precision–recall analysis"
+      ],
+      "hint": "Precision measures alert purity and recall measures positive coverage.",
+      "why": "Precision measures alert purity and recall measures positive coverage. A prevalence change invalidates observed precision. To check, recompute precision at expected deployment prevalence.",
+      "options": [
+        "ROC AUC",
+        "Precision–recall analysis",
+        "Nested cross-validation",
+        "Synthetic oversampling"
+      ]
+    },
+    {
+      "id": "ml.v2.038.1",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Precision–recall analysis · Explain the central mechanism from memory.",
+      "answer": [
+        "Precision measures alert purity and recall measures positive coverage."
+      ],
+      "hint": "Start from the goal — choose an alert policy for scarce positives.",
+      "why": "This helps you choose an alert policy for scarce positives. A remaining limitation is that precision may be noisy with few alerts."
+    },
+    {
+      "id": "ml.v2.038.2",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Precision–recall analysis to choose an alert policy for scarce positives. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a prevalence change invalidates observed precision"
+      ],
+      "hint": "Precision measures alert purity and recall measures positive coverage.",
+      "why": "A prevalence change invalidates observed precision. To investigate, recompute precision at expected deployment prevalence. Then evaluate thresholds on representative traffic.",
+      "options": [
+        "strong global ranking hides poor low-FPR performance",
+        "using outer scores to choose the final search leaks evaluation evidence",
+        "sampling before splitting produces related validation examples",
+        "a prevalence change invalidates observed precision"
+      ]
+    },
+    {
+      "id": "ml.v2.038.3",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a prevalence change invalidates observed precision. Which check would give the most direct evidence?",
+      "answer": [
+        "recompute precision at expected deployment prevalence"
+      ],
+      "hint": "Focus on the assumption behind Precision–recall analysis.",
+      "why": "Recompute precision at expected deployment prevalence. This targets the risk that a prevalence change invalidates observed precision. Precision measures alert purity and recall measures positive coverage.",
+      "options": [
+        "recompute precision at expected deployment prevalence",
+        "trace which labels informed each choice",
+        "inspect the partial curve in the allowed region",
+        "audit the order of transforms and splits"
+      ]
+    },
+    {
+      "id": "ml.v2.038.4",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "written"
+      ],
+      "objective": "Repair and verify · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Precision–recall analysis issue and explain how to verify it.\nA prevalence change invalidates observed precision.",
+      "answer": [
+        "Evaluate thresholds on representative traffic. Verify the result — recompute precision at expected deployment prevalence. Precision measures alert purity and recall measures positive coverage."
+      ],
+      "hint": "Precision measures alert purity and recall measures positive coverage.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "evaluate thresholds on representative traffic",
+        "recompute precision at expected deployment prevalence"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that precision may be noisy with few alerts.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.038.5",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A prevalence change invalidates observed precision.\nB · Sampling before splitting produces related validation examples.",
+      "answer": [
+        "evaluate thresholds on representative traffic",
+        "resample only in training folds"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Precision–recall analysis — evaluate thresholds on representative traffic, since precision measures alert purity and recall measures positive coverage.\nB · Synthetic oversampling — resample only in training folds, since nearby minority examples define synthetic points.",
+      "options": [
+        "resample only in training folds",
+        "evaluate thresholds on representative traffic",
+        "show per-class scores alongside the aggregate",
+        "recalibrate and choose thresholds on natural prevalence"
+      ]
+    },
+    {
+      "id": "ml.v2.038.6",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to choose an alert policy for scarce positives and to give each class equal influence despite unequal support. Match Precision–recall analysis and Macro F1 to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Precision–recall analysis can help choose an alert policy for scarce positives because precision measures alert purity and recall measures positive coverage. Constraint — precision may be noisy with few alerts. Macro F1 can help give each class equal influence despite unequal support because per-class harmonic means are averaged without support weighting. Constraint — equal weights may conflict with deployment costs."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "precision measures alert purity and recall measures positive coverage",
+        "per-class harmonic means are averaged without support weighting",
+        "choose an alert policy for scarce positives",
+        "give each class equal influence despite unequal support",
+        "precision may be noisy with few alerts",
+        "equal weights may conflict with deployment costs"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.038.7",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "calc"
+      ],
+      "objective": "Apply the concept · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Sensitivity .8, false positive rate .1, prevalence .2. Precision?",
+      "answer": [
+        "0.6667"
+      ],
+      "why": "Compute .8*.2/(.8*.2+.1*.8) = 0.666667. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".8*.2/(.8*.2+.1*.8)"
+    },
+    {
+      "id": "ml.v2.038.8",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Precision–recall analysis. The goal is to choose an alert policy for scarce positives. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because precision measures alert purity and recall measures positive coverage. Budget for the possibility that precision may be noisy with few alerts. Before wider use, recompute precision at expected deployment prevalence. If the concern persists, evaluate thresholds on representative traffic and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a prevalence change invalidates observed precision?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "precision may be noisy with few alerts",
+        "recompute precision at expected deployment prevalence",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if precision may be noisy with few alerts. Explain which evidence would change the decision.",
+      "mistake": "Promising that Precision–recall analysis alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.038.9",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Precision–recall analysis",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Precision–recall analysis",
+        "Evaluation metrics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Precision–recall analysis",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A visual inspection system will trigger at most 30 manual reviews per shift. Defects are rare.\n\nYou own the Precision–recall analysis review. A colleague proposes the following change — evaluate thresholds on representative traffic. Design a falsifiable check of its value, address the constraint that precision may be noisy with few alerts, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a prevalence change invalidates observed precision. In a controlled comparison, recompute precision at expected deployment prevalence. Hold the other changes fixed, then evaluate thresholds on representative traffic and repeat on independent examples. Estimate recall at the capacity limit and the number of false alarms per shift. Report confidence intervals using independent shifts. Compare the benefit against the cost — precision may be noisy with few alerts. An improvement in aggregate AUC is insufficient at a fixed review budget. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, recompute precision at expected deployment prevalence. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Precision–recall analysis. What evidence could rule it out?",
+      "why": "Precision measures alert purity and recall measures positive coverage. The proposed intervention needs both a direct check and a decision rule. An improvement in aggregate AUC is insufficient at a fixed review budget.",
+      "points": [
+        "recompute precision at expected deployment prevalence",
+        "Estimate recall at the capacity limit and the number of false alarms per shift. Report confidence intervals using independent shifts.",
+        "Compare the intervention against the unchanged baseline",
+        "An improvement in aggregate AUC is insufficient at a fixed review budget.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, recompute precision at expected deployment prevalence. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a prevalence change invalidates observed precision.",
+      "mistake": "Ignoring the operational constraint — precision may be noisy with few alerts.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.039.0",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "choice"
+      ],
+      "objective": "Select a method · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compare positive-negative ranking across thresholds. Which option most directly addresses this requirement?",
+      "answer": [
+        "ROC AUC"
+      ],
+      "hint": "Area corresponds to pairwise ranking with half credit for ties.",
+      "why": "Area corresponds to pairwise ranking with half credit for ties. Strong global ranking hides poor low-FPR performance. To check, inspect the partial curve in the allowed region.",
+      "options": [
+        "ROC AUC",
+        "Class weighting",
+        "RMSE",
+        "Macro F1"
+      ]
+    },
+    {
+      "id": "ml.v2.039.1",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "ROC AUC · Explain the central mechanism from memory.",
+      "answer": [
+        "Area corresponds to pairwise ranking with half credit for ties."
+      ],
+      "hint": "Start from the goal — compare positive-negative ranking across thresholds.",
+      "why": "This helps you compare positive-negative ranking across thresholds. A remaining limitation is that a ranking metric ignores calibration."
+    },
+    {
+      "id": "ml.v2.039.2",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses ROC AUC to compare positive-negative ranking across thresholds. Which failure is most directly associated with that decision?",
+      "answer": [
+        "strong global ranking hides poor low-FPR performance"
+      ],
+      "hint": "Area corresponds to pairwise ranking with half credit for ties.",
+      "why": "Strong global ranking hides poor low-FPR performance. To investigate, inspect the partial curve in the allowed region. Then report recall at the operational false alarm budget.",
+      "options": [
+        "a tiny class makes the average unstable",
+        "one corrupted record dominates model selection",
+        "strong global ranking hides poor low-FPR performance",
+        "raw scores cease to reflect natural class prevalence"
+      ]
+    },
+    {
+      "id": "ml.v2.039.3",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — strong global ranking hides poor low-FPR performance. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect the partial curve in the allowed region"
+      ],
+      "hint": "Focus on the assumption behind ROC AUC.",
+      "why": "Inspect the partial curve in the allowed region. This targets the risk that strong global ranking hides poor low-FPR performance. Area corresponds to pairwise ranking with half credit for ties.",
+      "options": [
+        "check calibration on untouched representative data",
+        "inspect the partial curve in the allowed region",
+        "report class supports and bootstrap intervals",
+        "measure the share of squared error from the largest residuals"
+      ]
+    },
+    {
+      "id": "ml.v2.039.4",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "written"
+      ],
+      "objective": "Repair and verify · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this ROC AUC issue and explain how to verify it.\nStrong global ranking hides poor low-FPR performance.",
+      "answer": [
+        "Report recall at the operational false alarm budget. Verify the result — inspect the partial curve in the allowed region. Area corresponds to pairwise ranking with half credit for ties."
+      ],
+      "hint": "Area corresponds to pairwise ranking with half credit for ties.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "report recall at the operational false alarm budget",
+        "inspect the partial curve in the allowed region"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a ranking metric ignores calibration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.039.5",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Strong global ranking hides poor low-FPR performance.\nB · Sampling before splitting produces related validation examples.",
+      "answer": [
+        "report recall at the operational false alarm budget",
+        "resample only in training folds"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · ROC AUC — report recall at the operational false alarm budget, since area corresponds to pairwise ranking with half credit for ties.\nB · Synthetic oversampling — resample only in training folds, since nearby minority examples define synthetic points.",
+      "options": [
+        "recalibrate and choose thresholds on natural prevalence",
+        "resample only in training folds",
+        "report recall at the operational false alarm budget",
+        "show per-class scores alongside the aggregate"
+      ]
+    },
+    {
+      "id": "ml.v2.039.6",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compare positive-negative ranking across thresholds and to give each class equal influence despite unequal support. Match ROC AUC and Macro F1 to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "ROC AUC can help compare positive-negative ranking across thresholds because area corresponds to pairwise ranking with half credit for ties. Failure to watch for — strong global ranking hides poor low-FPR performance. Macro F1 can help give each class equal influence despite unequal support because per-class harmonic means are averaged without support weighting. Failure to watch for — a tiny class makes the average unstable."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "area corresponds to pairwise ranking with half credit for ties",
+        "per-class harmonic means are averaged without support weighting",
+        "compare positive-negative ranking across thresholds",
+        "give each class equal influence despite unequal support",
+        "strong global ranking hides poor low-FPR performance",
+        "a tiny class makes the average unstable"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.039.7",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "calc"
+      ],
+      "objective": "Apply the concept · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Positives score .7,.5 and negatives .5,.3. Pairwise AUC giving half credit to ties?",
+      "answer": [
+        "0.875"
+      ],
+      "why": "Compute (1+1+.5+1)/4 = 0.875. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(1+1+.5+1)/4"
+    },
+    {
+      "id": "ml.v2.039.8",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering ROC AUC. The goal is to compare positive-negative ranking across thresholds. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because area corresponds to pairwise ranking with half credit for ties. Budget for the possibility that a ranking metric ignores calibration. Before wider use, inspect the partial curve in the allowed region. If the concern persists, report recall at the operational false alarm budget and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether strong global ranking hides poor low-FPR performance?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a ranking metric ignores calibration",
+        "inspect the partial curve in the allowed region",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a ranking metric ignores calibration. Explain which evidence would change the decision.",
+      "mistake": "Promising that ROC AUC alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.039.9",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "ROC AUC",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "ROC AUC",
+        "Evaluation metrics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · ROC AUC",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A visual inspection system will trigger at most 30 manual reviews per shift. Defects are rare.\n\nYou own the ROC AUC review. A colleague proposes the following change — report recall at the operational false alarm budget. Design a falsifiable check of its value, address the constraint that a ranking metric ignores calibration, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether strong global ranking hides poor low-FPR performance. In a controlled comparison, inspect the partial curve in the allowed region. Hold the other changes fixed, then report recall at the operational false alarm budget and repeat on independent examples. Estimate recall at the capacity limit and the number of false alarms per shift. Report confidence intervals using independent shifts. Compare the benefit against the cost — a ranking metric ignores calibration. An improvement in aggregate AUC is insufficient at a fixed review budget. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — strong global ranking hides poor low-FPR performance. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about ROC AUC. What evidence could rule it out?",
+      "why": "Area corresponds to pairwise ranking with half credit for ties. The proposed intervention needs both a direct check and a decision rule. An improvement in aggregate AUC is insufficient at a fixed review budget.",
+      "points": [
+        "inspect the partial curve in the allowed region",
+        "Estimate recall at the capacity limit and the number of false alarms per shift. Report confidence intervals using independent shifts.",
+        "Compare the intervention against the unchanged baseline",
+        "An improvement in aggregate AUC is insufficient at a fixed review budget.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — strong global ranking hides poor low-FPR performance. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether strong global ranking hides poor low-FPR performance.",
+      "mistake": "Ignoring the operational constraint — a ranking metric ignores calibration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.040.0",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "choice"
+      ],
+      "objective": "Select a method · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to give each class equal influence despite unequal support. Which option most directly addresses this requirement?",
+      "answer": [
+        "Macro F1"
+      ],
+      "hint": "Per-class harmonic means are averaged without support weighting.",
+      "why": "Per-class harmonic means are averaged without support weighting. A tiny class makes the average unstable. To check, report class supports and bootstrap intervals.",
+      "options": [
+        "Rolling-origin evaluation",
+        "Synthetic oversampling",
+        "Seasonal naive forecasting",
+        "Macro F1"
+      ]
+    },
+    {
+      "id": "ml.v2.040.1",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Macro F1 · Explain the central mechanism from memory.",
+      "answer": [
+        "Per-class harmonic means are averaged without support weighting."
+      ],
+      "hint": "Start from the goal — give each class equal influence despite unequal support.",
+      "why": "This helps you give each class equal influence despite unequal support. A remaining limitation is that equal weights may conflict with deployment costs."
+    },
+    {
+      "id": "ml.v2.040.2",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Macro F1 to give each class equal influence despite unequal support. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a tiny class makes the average unstable"
+      ],
+      "hint": "Per-class harmonic means are averaged without support weighting.",
+      "why": "A tiny class makes the average unstable. To investigate, report class supports and bootstrap intervals. Then show per-class scores alongside the aggregate.",
+      "options": [
+        "a tiny class makes the average unstable",
+        "sampling before splitting produces related validation examples",
+        "overlapping target windows expose future labels",
+        "moving holidays misalign demand peaks"
+      ]
+    },
+    {
+      "id": "ml.v2.040.3",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a tiny class makes the average unstable. Which check would give the most direct evidence?",
+      "answer": [
+        "report class supports and bootstrap intervals"
+      ],
+      "hint": "Focus on the assumption behind Macro F1.",
+      "why": "Report class supports and bootstrap intervals. This targets the risk that a tiny class makes the average unstable. Per-class harmonic means are averaged without support weighting.",
+      "options": [
+        "compare label end times with the prediction cutoff",
+        "report class supports and bootstrap intervals",
+        "audit the order of transforms and splits",
+        "slice errors around calendar exceptions"
+      ]
+    },
+    {
+      "id": "ml.v2.040.4",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "written"
+      ],
+      "objective": "Repair and verify · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Macro F1 issue and explain how to verify it.\nA tiny class makes the average unstable.",
+      "answer": [
+        "Show per-class scores alongside the aggregate. Verify the result — report class supports and bootstrap intervals. Per-class harmonic means are averaged without support weighting."
+      ],
+      "hint": "Per-class harmonic means are averaged without support weighting.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "show per-class scores alongside the aggregate",
+        "report class supports and bootstrap intervals"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that equal weights may conflict with deployment costs.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.040.5",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A tiny class makes the average unstable.\nB · Moving holidays misalign demand peaks.",
+      "answer": [
+        "show per-class scores alongside the aggregate",
+        "add a holiday-aware baseline comparison"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Macro F1 — show per-class scores alongside the aggregate, since per-class harmonic means are averaged without support weighting.\nB · Seasonal naive forecasting — add a holiday-aware baseline comparison, since each prediction repeats the corresponding previous season.",
+      "options": [
+        "resample only in training folds",
+        "show per-class scores alongside the aggregate",
+        "join on availability as well as event time",
+        "add a holiday-aware baseline comparison"
+      ]
+    },
+    {
+      "id": "ml.v2.040.6",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to give each class equal influence despite unequal support and to build transaction features that were actually knowable. Match Macro F1 and Point-in-time joins to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Macro F1 can help give each class equal influence despite unequal support because per-class harmonic means are averaged without support weighting. Diagnostic — report class supports and bootstrap intervals. Point-in-time joins can help build transaction features that were actually knowable because feature availability time constrains each lookup. Diagnostic — reconstruct a historical prediction from archived snapshots."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "per-class harmonic means are averaged without support weighting",
+        "feature availability time constrains each lookup",
+        "give each class equal influence despite unequal support",
+        "build transaction features that were actually knowable",
+        "report class supports and bootstrap intervals",
+        "reconstruct a historical prediction from archived snapshots"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.040.7",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "calc"
+      ],
+      "objective": "Apply the concept · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Class A has precision .5 and recall 1. Class B F1=.8. Macro F1?",
+      "answer": [
+        "0.7333"
+      ],
+      "why": "Compute (2*.5/(.5+1)+.8)/2 = 0.733333. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(2*.5/(.5+1)+.8)/2"
+    },
+    {
+      "id": "ml.v2.040.8",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Macro F1. The goal is to give each class equal influence despite unequal support. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because per-class harmonic means are averaged without support weighting. Budget for the possibility that equal weights may conflict with deployment costs. Before wider use, report class supports and bootstrap intervals. If the concern persists, show per-class scores alongside the aggregate and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a tiny class makes the average unstable?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "equal weights may conflict with deployment costs",
+        "report class supports and bootstrap intervals",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if equal weights may conflict with deployment costs. Explain which evidence would change the decision.",
+      "mistake": "Promising that Macro F1 alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.040.9",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "Macro F1",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Macro F1",
+        "Evaluation metrics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Macro F1",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A visual inspection system will trigger at most 30 manual reviews per shift. Defects are rare.\n\nYou own the Macro F1 review. A colleague proposes the following change — show per-class scores alongside the aggregate. Design a falsifiable check of its value, address the constraint that equal weights may conflict with deployment costs, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a tiny class makes the average unstable. In a controlled comparison, report class supports and bootstrap intervals. Hold the other changes fixed, then show per-class scores alongside the aggregate and repeat on independent examples. Estimate recall at the capacity limit and the number of false alarms per shift. Report confidence intervals using independent shifts. Compare the benefit against the cost — equal weights may conflict with deployment costs. An improvement in aggregate AUC is insufficient at a fixed review budget. Freeze a paired test set for both versions. Include a targeted check (report class supports and bootstrap intervals) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Macro F1. What evidence could rule it out?",
+      "why": "Per-class harmonic means are averaged without support weighting. The proposed intervention needs both a direct check and a decision rule. An improvement in aggregate AUC is insufficient at a fixed review budget.",
+      "points": [
+        "report class supports and bootstrap intervals",
+        "Estimate recall at the capacity limit and the number of false alarms per shift. Report confidence intervals using independent shifts.",
+        "Compare the intervention against the unchanged baseline",
+        "An improvement in aggregate AUC is insufficient at a fixed review budget.",
+        "Freeze a paired test set for both versions. Include a targeted check (report class supports and bootstrap intervals) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a tiny class makes the average unstable.",
+      "mistake": "Ignoring the operational constraint — equal weights may conflict with deployment costs.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.041.0",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "choice"
+      ],
+      "objective": "Select a method · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to penalise occasional large forecast misses strongly. Which option most directly addresses this requirement?",
+      "answer": [
+        "RMSE"
+      ],
+      "hint": "Squaring before averaging magnifies large residuals.",
+      "why": "Squaring before averaging magnifies large residuals. One corrupted record dominates model selection. To check, measure the share of squared error from the largest residuals.",
+      "options": [
+        "Synthetic oversampling",
+        "Seasonal naive forecasting",
+        "Rolling-origin evaluation",
+        "RMSE"
+      ]
+    },
+    {
+      "id": "ml.v2.041.1",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "RMSE · Explain the central mechanism from memory.",
+      "answer": [
+        "Squaring before averaging magnifies large residuals."
+      ],
+      "hint": "Start from the goal — penalise occasional large forecast misses strongly.",
+      "why": "This helps you penalise occasional large forecast misses strongly. A remaining limitation is that the summary hides error direction."
+    },
+    {
+      "id": "ml.v2.041.2",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses RMSE to penalise occasional large forecast misses strongly. Which failure is most directly associated with that decision?",
+      "answer": [
+        "one corrupted record dominates model selection"
+      ],
+      "hint": "Squaring before averaging magnifies large residuals.",
+      "why": "One corrupted record dominates model selection. To investigate, measure the share of squared error from the largest residuals. Then audit high-error records and report MAE alongside.",
+      "options": [
+        "sampling before splitting produces related validation examples",
+        "overlapping target windows expose future labels",
+        "one corrupted record dominates model selection",
+        "moving holidays misalign demand peaks"
+      ]
+    },
+    {
+      "id": "ml.v2.041.3",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — one corrupted record dominates model selection. Which check would give the most direct evidence?",
+      "answer": [
+        "measure the share of squared error from the largest residuals"
+      ],
+      "hint": "Focus on the assumption behind RMSE.",
+      "why": "Measure the share of squared error from the largest residuals. This targets the risk that one corrupted record dominates model selection. Squaring before averaging magnifies large residuals.",
+      "options": [
+        "measure the share of squared error from the largest residuals",
+        "slice errors around calendar exceptions",
+        "compare label end times with the prediction cutoff",
+        "audit the order of transforms and splits"
+      ]
+    },
+    {
+      "id": "ml.v2.041.4",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "written"
+      ],
+      "objective": "Repair and verify · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this RMSE issue and explain how to verify it.\nOne corrupted record dominates model selection.",
+      "answer": [
+        "Audit high-error records and report MAE alongside. Verify the result — measure the share of squared error from the largest residuals. Squaring before averaging magnifies large residuals."
+      ],
+      "hint": "Squaring before averaging magnifies large residuals.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "audit high-error records and report MAE alongside",
+        "measure the share of squared error from the largest residuals"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that the summary hides error direction.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.041.5",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · One corrupted record dominates model selection.\nB · Late corrections leak retrospective information.",
+      "answer": [
+        "audit high-error records and report MAE alongside",
+        "join on availability as well as event time"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · RMSE — audit high-error records and report MAE alongside, since squaring before averaging magnifies large residuals.\nB · Point-in-time joins — join on availability as well as event time, since feature availability time constrains each lookup.",
+      "options": [
+        "recalibrate and choose thresholds on natural prevalence",
+        "add a holiday-aware baseline comparison",
+        "audit high-error records and report MAE alongside",
+        "join on availability as well as event time"
+      ]
+    },
+    {
+      "id": "ml.v2.041.6",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to penalise occasional large forecast misses strongly and to set a transparent baseline for recurring demand. Match RMSE and Seasonal naive forecasting to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "RMSE can help penalise occasional large forecast misses strongly because squaring before averaging magnifies large residuals. Constraint — the summary hides error direction. Seasonal naive forecasting can help set a transparent baseline for recurring demand because each prediction repeats the corresponding previous season. Constraint — a fixed lag cannot capture evolving trends."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "squaring before averaging magnifies large residuals",
+        "each prediction repeats the corresponding previous season",
+        "penalise occasional large forecast misses strongly",
+        "set a transparent baseline for recurring demand",
+        "the summary hides error direction",
+        "a fixed lag cannot capture evolving trends"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.041.7",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "calc"
+      ],
+      "objective": "Apply the concept · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Residuals [0,3,4,0]. Root mean squared error?",
+      "answer": [
+        "2.5"
+      ],
+      "why": "Compute sqrt((9+16)/4) = 2.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "sqrt((9+16)/4)"
+    },
+    {
+      "id": "ml.v2.041.8",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering RMSE. The goal is to penalise occasional large forecast misses strongly. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because squaring before averaging magnifies large residuals. Budget for the possibility that the summary hides error direction. Before wider use, measure the share of squared error from the largest residuals. If the concern persists, audit high-error records and report MAE alongside and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether one corrupted record dominates model selection?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "the summary hides error direction",
+        "measure the share of squared error from the largest residuals",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if the summary hides error direction. Explain which evidence would change the decision.",
+      "mistake": "Promising that RMSE alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.041.9",
+      "subject": "ml",
+      "topic": "Evaluation metrics",
+      "subtopic": "RMSE",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "RMSE",
+        "Evaluation metrics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · RMSE",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A visual inspection system will trigger at most 30 manual reviews per shift. Defects are rare.\n\nYou own the RMSE review. A colleague proposes the following change — audit high-error records and report MAE alongside. Design a falsifiable check of its value, address the constraint that the summary hides error direction, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether one corrupted record dominates model selection. In a controlled comparison, measure the share of squared error from the largest residuals. Hold the other changes fixed, then audit high-error records and report MAE alongside and repeat on independent examples. Estimate recall at the capacity limit and the number of false alarms per shift. Report confidence intervals using independent shifts. Compare the benefit against the cost — the summary hides error direction. An improvement in aggregate AUC is insufficient at a fixed review budget. Reserve an independent set outside development. Vary the conditions surrounding this risk — one corrupted record dominates model selection. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about RMSE. What evidence could rule it out?",
+      "why": "Squaring before averaging magnifies large residuals. The proposed intervention needs both a direct check and a decision rule. An improvement in aggregate AUC is insufficient at a fixed review budget.",
+      "points": [
+        "measure the share of squared error from the largest residuals",
+        "Estimate recall at the capacity limit and the number of false alarms per shift. Report confidence intervals using independent shifts.",
+        "Compare the intervention against the unchanged baseline",
+        "An improvement in aggregate AUC is insufficient at a fixed review budget.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — one corrupted record dominates model selection. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether one corrupted record dominates model selection.",
+      "mistake": "Ignoring the operational constraint — the summary hides error direction.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

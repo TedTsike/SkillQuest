@@ -1,0 +1,676 @@
+{
+  "id": "ai-43",
+  "topic": "Diffusion models",
+  "notes": [
+    {
+      "title": "Diffusion training",
+      "concept": "A network predicts a target such as added noise conditioned on timestep.",
+      "example": "To learn to recover structure from noised images, watch for this problem — a mismatched noise schedule corrupts reconstruction. One response is to share schedule definitions between training and sampling.",
+      "formula": "With xₜ=√a x₀+√(1−a)ε, a=.36, x₀=5 and ε=−1, compute xₜ.\nCompute sqrt(.36)*5-sqrt(.64) = 2.2. Keep the units in the question."
+    },
+    {
+      "title": "Classifier-free guidance",
+      "concept": "Conditional and unconditional predictions are combined at sampling.",
+      "example": "To increase text adherence in generated images, watch for this problem — large guidance produces oversaturated repetitive samples. One response is to choose a scale using fidelity and diversity together.",
+      "formula": "Use unconditioned + scale × (conditioned−unconditioned). Values 2 and 5 respectively, scale 3. Guided estimate?\nCompute 2+3*(5-2) = 11. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.043.0",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "choice"
+      ],
+      "objective": "Select a method · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to learn to recover structure from noised images. Which option most directly addresses this requirement?",
+      "answer": [
+        "Diffusion training"
+      ],
+      "hint": "A network predicts a target such as added noise conditioned on timestep.",
+      "why": "A network predicts a target such as added noise conditioned on timestep. A mismatched noise schedule corrupts reconstruction. To check, reconstruct known synthetic perturbations at several timesteps.",
+      "options": [
+        "Classifier-free guidance",
+        "Hybrid retrieval",
+        "Diffusion training",
+        "Actor–critic methods"
+      ]
+    },
+    {
+      "id": "ai.v2.043.1",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Diffusion training · Explain the central mechanism from memory.",
+      "answer": [
+        "A network predicts a target such as added noise conditioned on timestep."
+      ],
+      "hint": "Start from the goal — learn to recover structure from noised images.",
+      "why": "This helps you learn to recover structure from noised images. A remaining limitation is that iterative sampling can be slow."
+    },
+    {
+      "id": "ai.v2.043.2",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Diffusion training to learn to recover structure from noised images. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a mismatched noise schedule corrupts reconstruction"
+      ],
+      "hint": "A network predicts a target such as added noise conditioned on timestep.",
+      "why": "A mismatched noise schedule corrupts reconstruction. To investigate, reconstruct known synthetic perturbations at several timesteps. Then share schedule definitions between training and sampling.",
+      "options": [
+        "one unscaled score dominates fusion",
+        "large guidance produces oversaturated repetitive samples",
+        "a mismatched noise schedule corrupts reconstruction",
+        "a biased critic misdirects updates"
+      ]
+    },
+    {
+      "id": "ai.v2.043.3",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a mismatched noise schedule corrupts reconstruction. Which check would give the most direct evidence?",
+      "answer": [
+        "reconstruct known synthetic perturbations at several timesteps"
+      ],
+      "hint": "Focus on the assumption behind Diffusion training.",
+      "why": "Reconstruct known synthetic perturbations at several timesteps. This targets the risk that a mismatched noise schedule corrupts reconstruction. A network predicts a target such as added noise conditioned on timestep.",
+      "options": [
+        "compare value estimates with held-out rollout returns",
+        "sweep guidance with matched initial noise",
+        "reconstruct known synthetic perturbations at several timesteps",
+        "inspect rank contributions for identifier queries"
+      ]
+    },
+    {
+      "id": "ai.v2.043.4",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "written"
+      ],
+      "objective": "Repair and verify · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Diffusion training issue and explain how to verify it.\nA mismatched noise schedule corrupts reconstruction.",
+      "answer": [
+        "Share schedule definitions between training and sampling. Verify the result — reconstruct known synthetic perturbations at several timesteps. A network predicts a target such as added noise conditioned on timestep."
+      ],
+      "hint": "A network predicts a target such as added noise conditioned on timestep.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "share schedule definitions between training and sampling",
+        "reconstruct known synthetic perturbations at several timesteps"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that iterative sampling can be slow.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.043.5",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A mismatched noise schedule corrupts reconstruction.\nB · Duplicate captions become false negatives.",
+      "answer": [
+        "share schedule definitions between training and sampling",
+        "use a multi-positive objective where appropriate"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Diffusion training — share schedule definitions between training and sampling, since a network predicts a target such as added noise conditioned on timestep.\nB · Contrastive multimodal learning — use a multi-positive objective where appropriate, since paired embeddings are pulled ahead of mismatched examples.",
+      "options": [
+        "share schedule definitions between training and sampling",
+        "use a multi-positive objective where appropriate",
+        "choose a scale using fidelity and diversity together",
+        "tune critic learning and monitor explained variance"
+      ]
+    },
+    {
+      "id": "ai.v2.043.6",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to learn to recover structure from noised images and to reduce policy-gradient noise with learned value estimates. Match Diffusion training and Actor–critic methods to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Diffusion training can help learn to recover structure from noised images because a network predicts a target such as added noise conditioned on timestep. Diagnostic — reconstruct known synthetic perturbations at several timesteps. Actor–critic methods can help reduce policy-gradient noise with learned value estimates because a critic supplies an advantage estimate to the actor. Diagnostic — compare value estimates with held-out rollout returns."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a network predicts a target such as added noise conditioned on timestep",
+        "a critic supplies an advantage estimate to the actor",
+        "learn to recover structure from noised images",
+        "reduce policy-gradient noise with learned value estimates",
+        "reconstruct known synthetic perturbations at several timesteps",
+        "compare value estimates with held-out rollout returns"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.043.7",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "calc"
+      ],
+      "objective": "Apply the concept · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "With xₜ=√a x₀+√(1−a)ε, a=.36, x₀=5 and ε=−1, compute xₜ.",
+      "answer": [
+        "2.2"
+      ],
+      "why": "Compute sqrt(.36)*5-sqrt(.64) = 2.2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "sqrt(.36)*5-sqrt(.64)"
+    },
+    {
+      "id": "ai.v2.043.8",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Diffusion training. The goal is to learn to recover structure from noised images. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a network predicts a target such as added noise conditioned on timestep. Budget for the possibility that iterative sampling can be slow. Before wider use, reconstruct known synthetic perturbations at several timesteps. If the concern persists, share schedule definitions between training and sampling and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a mismatched noise schedule corrupts reconstruction?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "iterative sampling can be slow",
+        "reconstruct known synthetic perturbations at several timesteps",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if iterative sampling can be slow. Explain which evidence would change the decision.",
+      "mistake": "Promising that Diffusion training alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.043.9",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Diffusion training",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Diffusion training",
+        "Diffusion models",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Diffusion training",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A diffusion model follows prompts better but produces nearly identical outputs for distinct seeds.\n\nYou own the Diffusion training review. A colleague proposes the following change — share schedule definitions between training and sampling. Design a falsifiable check of its value, address the constraint that iterative sampling can be slow, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a mismatched noise schedule corrupts reconstruction. In a controlled comparison, reconstruct known synthetic perturbations at several timesteps. Hold the other changes fixed, then share schedule definitions between training and sampling and repeat on independent examples. Use paired prompts and seeds across sampling settings. Measure fidelity and within-prompt diversity separately with blinded review. Compare the benefit against the cost — iterative sampling can be slow. Avoid selecting the setting on the same prompts used for reporting. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a mismatched noise schedule corrupts reconstruction. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Diffusion training. What evidence could rule it out?",
+      "why": "A network predicts a target such as added noise conditioned on timestep. The proposed intervention needs both a direct check and a decision rule. Avoid selecting the setting on the same prompts used for reporting.",
+      "points": [
+        "reconstruct known synthetic perturbations at several timesteps",
+        "Use paired prompts and seeds across sampling settings. Measure fidelity and within-prompt diversity separately with blinded review.",
+        "Compare the intervention against the unchanged baseline",
+        "Avoid selecting the setting on the same prompts used for reporting.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a mismatched noise schedule corrupts reconstruction. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a mismatched noise schedule corrupts reconstruction.",
+      "mistake": "Ignoring the operational constraint — iterative sampling can be slow.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.044.0",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "choice"
+      ],
+      "objective": "Select a method · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to increase text adherence in generated images. Which option most directly addresses this requirement?",
+      "answer": [
+        "Classifier-free guidance"
+      ],
+      "hint": "Conditional and unconditional predictions are combined at sampling.",
+      "why": "Conditional and unconditional predictions are combined at sampling. Large guidance produces oversaturated repetitive samples. To check, sweep guidance with matched initial noise.",
+      "options": [
+        "Actor–critic methods",
+        "Cross-encoder reranking",
+        "Policy gradients",
+        "Classifier-free guidance"
+      ]
+    },
+    {
+      "id": "ai.v2.044.1",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Classifier-free guidance · Explain the central mechanism from memory.",
+      "answer": [
+        "Conditional and unconditional predictions are combined at sampling."
+      ],
+      "hint": "Start from the goal — increase text adherence in generated images.",
+      "why": "This helps you increase text adherence in generated images. A remaining limitation is that two prediction branches add inference cost."
+    },
+    {
+      "id": "ai.v2.044.2",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Classifier-free guidance to increase text adherence in generated images. Which failure is most directly associated with that decision?",
+      "answer": [
+        "large guidance produces oversaturated repetitive samples"
+      ],
+      "hint": "Conditional and unconditional predictions are combined at sampling.",
+      "why": "Large guidance produces oversaturated repetitive samples. To investigate, sweep guidance with matched initial noise. Then choose a scale using fidelity and diversity together.",
+      "options": [
+        "a biased critic misdirects updates",
+        "large guidance produces oversaturated repetitive samples",
+        "relevant documents omitted upstream cannot be recovered",
+        "rare rewards make estimates noisy"
+      ]
+    },
+    {
+      "id": "ai.v2.044.3",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — large guidance produces oversaturated repetitive samples. Which check would give the most direct evidence?",
+      "answer": [
+        "sweep guidance with matched initial noise"
+      ],
+      "hint": "Focus on the assumption behind Classifier-free guidance.",
+      "why": "Sweep guidance with matched initial noise. This targets the risk that large guidance produces oversaturated repetitive samples. Conditional and unconditional predictions are combined at sampling.",
+      "options": [
+        "sweep guidance with matched initial noise",
+        "compare gradient variance across trajectory batches",
+        "compare value estimates with held-out rollout returns",
+        "measure candidate recall before reranking"
+      ]
+    },
+    {
+      "id": "ai.v2.044.4",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "written"
+      ],
+      "objective": "Repair and verify · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Classifier-free guidance issue and explain how to verify it.\nLarge guidance produces oversaturated repetitive samples.",
+      "answer": [
+        "Choose a scale using fidelity and diversity together. Verify the result — sweep guidance with matched initial noise. Conditional and unconditional predictions are combined at sampling."
+      ],
+      "hint": "Conditional and unconditional predictions are combined at sampling.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "choose a scale using fidelity and diversity together",
+        "sweep guidance with matched initial noise"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that two prediction branches add inference cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.044.5",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Large guidance produces oversaturated repetitive samples.\nB · Duplicate captions become false negatives.",
+      "answer": [
+        "choose a scale using fidelity and diversity together",
+        "use a multi-positive objective where appropriate"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Classifier-free guidance — choose a scale using fidelity and diversity together, since conditional and unconditional predictions are combined at sampling.\nB · Contrastive multimodal learning — use a multi-positive objective where appropriate, since paired embeddings are pulled ahead of mismatched examples.",
+      "options": [
+        "choose a scale using fidelity and diversity together",
+        "add counterbalanced examples requiring visual distinctions",
+        "zero the bootstrap term for genuine termination",
+        "use a multi-positive objective where appropriate"
+      ]
+    },
+    {
+      "id": "ai.v2.044.6",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to learn action values from exploratory transitions and to increase text adherence in generated images. Match Classifier-free guidance and Q-learning to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Classifier-free guidance can help increase text adherence in generated images because conditional and unconditional predictions are combined at sampling. Constraint — two prediction branches add inference cost. Q-learning can help learn action values from exploratory transitions because the bootstrap target uses the maximum next-state estimate. Constraint — the maximum can amplify estimation noise."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "conditional and unconditional predictions are combined at sampling",
+        "the bootstrap target uses the maximum next-state estimate",
+        "increase text adherence in generated images",
+        "learn action values from exploratory transitions",
+        "two prediction branches add inference cost",
+        "the maximum can amplify estimation noise"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.044.7",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "calc"
+      ],
+      "objective": "Apply the concept · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Use unconditioned + scale × (conditioned−unconditioned). Values 2 and 5 respectively, scale 3. Guided estimate?",
+      "answer": [
+        "11"
+      ],
+      "why": "Compute 2+3*(5-2) = 11. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2+3*(5-2)"
+    },
+    {
+      "id": "ai.v2.044.8",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Classifier-free guidance. The goal is to increase text adherence in generated images. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because conditional and unconditional predictions are combined at sampling. Budget for the possibility that two prediction branches add inference cost. Before wider use, sweep guidance with matched initial noise. If the concern persists, choose a scale using fidelity and diversity together and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether large guidance produces oversaturated repetitive samples?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "two prediction branches add inference cost",
+        "sweep guidance with matched initial noise",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if two prediction branches add inference cost. Explain which evidence would change the decision.",
+      "mistake": "Promising that Classifier-free guidance alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.044.9",
+      "subject": "ai",
+      "topic": "Diffusion models",
+      "subtopic": "Classifier-free guidance",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Classifier-free guidance",
+        "Diffusion models",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Classifier-free guidance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A diffusion model follows prompts better but produces nearly identical outputs for distinct seeds.\n\nYou own the Classifier-free guidance review. A colleague proposes the following change — choose a scale using fidelity and diversity together. Design a falsifiable check of its value, address the constraint that two prediction branches add inference cost, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether large guidance produces oversaturated repetitive samples. In a controlled comparison, sweep guidance with matched initial noise. Hold the other changes fixed, then choose a scale using fidelity and diversity together and repeat on independent examples. Use paired prompts and seeds across sampling settings. Measure fidelity and within-prompt diversity separately with blinded review. Compare the benefit against the cost — two prediction branches add inference cost. Avoid selecting the setting on the same prompts used for reporting. Freeze a paired test set for both versions. Include a targeted check (sweep guidance with matched initial noise) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Classifier-free guidance. What evidence could rule it out?",
+      "why": "Conditional and unconditional predictions are combined at sampling. The proposed intervention needs both a direct check and a decision rule. Avoid selecting the setting on the same prompts used for reporting.",
+      "points": [
+        "sweep guidance with matched initial noise",
+        "Use paired prompts and seeds across sampling settings. Measure fidelity and within-prompt diversity separately with blinded review.",
+        "Compare the intervention against the unchanged baseline",
+        "Avoid selecting the setting on the same prompts used for reporting.",
+        "Freeze a paired test set for both versions. Include a targeted check (sweep guidance with matched initial noise) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether large guidance produces oversaturated repetitive samples.",
+      "mistake": "Ignoring the operational constraint — two prediction branches add inference cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

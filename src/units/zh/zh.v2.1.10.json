@@ -1,0 +1,477 @@
+{
+  "topic": "HSK 1 · Reading & dialogue",
+  "id": "zh.v2.1.10",
+  "questions": [
+    {
+      "id": "zh.v2.1.read0",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "你女儿多大了？七岁了。",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你女儿多大了？七岁了。",
+      "english": "How old is your daughter? She is seven.",
+      "pinyin": "nǐ nǚ ér duō dà le ？ qī suì le 。",
+      "pronunciation": "你女儿多大了？七岁了。",
+      "audio": "m0811",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 你女儿多大了？七岁了。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "多大 asks about age here. Use 岁 for years of age.\n你女儿多大了？七岁了。 · nǐ nǚ ér duō dà le ？ qī suì le 。 · How old is your daughter? She is seven.",
+      "type": "reading",
+      "prompt": "甲：你女儿多大了？乙：___",
+      "options": [
+        "七月。",
+        "七点了。",
+        "七岁了。"
+      ],
+      "answer": [
+        "七岁了。"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read1",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "对不起！没关系。",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "对不起！没关系。",
+      "english": "Sorry! That's all right.",
+      "pinyin": "duì bu qǐ ！ méi guān xì 。",
+      "pronunciation": "对不起！没关系。",
+      "audio": "m0812",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 对不起！没关系。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "没关系 accepts an apology. 不客气 usually responds to thanks.\n对不起！没关系。 · duì bu qǐ ！ méi guān xì 。 · Sorry! That's all right.",
+      "type": "reading",
+      "prompt": "甲：对不起！乙：___",
+      "options": [
+        "再见。",
+        "不客气。",
+        "没关系。"
+      ],
+      "answer": [
+        "没关系。"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read2",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "这是谁的书？是我的。",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "这是谁的书？是我的。",
+      "english": "Whose book is this? Mine.",
+      "pinyin": "zhè shì shuí de shū ？ shì wǒ de 。",
+      "pronunciation": "这是谁的书？是我的。",
+      "audio": "m0813",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 这是谁的书？是我的。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "的 marks possession. The already understood noun can be left out.\n这是谁的书？是我的。 · zhè shì shuí de shū ？ shì wǒ de 。 · Whose book is this? Mine.",
+      "type": "reading",
+      "prompt": "甲：这是谁的书？乙：___",
+      "options": [
+        "我看书。",
+        "在学校。",
+        "是我的。"
+      ],
+      "answer": [
+        "是我的。"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read3",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "我想买三本书。",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我想买三本书。",
+      "english": "I want to buy three books.",
+      "pinyin": "wǒ xiǎng mǎi sān běn shū 。",
+      "pronunciation": "我想买三本书。",
+      "audio": "m0814",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 我想买三本书。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "Use 本 between a number and a bound volume.\n我想买三本书。 · wǒ xiǎng mǎi sān běn shū 。 · I want to buy three books.",
+      "type": "reading",
+      "prompt": "我想买三___书。",
+      "options": [
+        "岁",
+        "本",
+        "杯"
+      ],
+      "answer": [
+        "本"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read4",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "你想喝什么？我想喝茶。",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你想喝什么？我想喝茶。",
+      "english": "What would you like to drink? I'd like tea.",
+      "pinyin": "nǐ xiǎng hē shén me ？ wǒ xiǎng hē chá 。",
+      "pronunciation": "你想喝什么？我想喝茶。",
+      "audio": "m0815",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 你想喝什么？我想喝茶。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "什么 asks for the object of 喝.\n你想喝什么？我想喝茶。 · nǐ xiǎng hē shén me ？ wǒ xiǎng hē chá 。 · What would you like to drink? I'd like tea.",
+      "type": "reading",
+      "prompt": "甲：你想喝什么？乙：___",
+      "options": [
+        "我想喝茶。",
+        "我在家。",
+        "我叫小林。"
+      ],
+      "answer": [
+        "我想喝茶。"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read5",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "今天是星期五。昨天是星期几？",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "今天是星期五。昨天是星期几？",
+      "english": "Today is Friday. What day was yesterday?",
+      "pinyin": "jīn tiān shì xīng qī wǔ 。 zuó tiān shì xīng qī jǐ ？",
+      "pronunciation": "今天是星期五。昨天是星期几？",
+      "audio": "m0816",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 今天是星期五。昨天是星期几？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "昨天 moves one day back from Friday.\n今天是星期五。昨天是星期几？ · jīn tiān shì xīng qī wǔ 。 zuó tiān shì xīng qī jǐ ？ · Today is Friday. What day was yesterday?",
+      "type": "reading",
+      "prompt": "今天是星期五。昨天是星期几？",
+      "options": [
+        "星期五",
+        "星期四",
+        "星期六"
+      ],
+      "answer": [
+        "星期四"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read6",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "我家有爸爸、妈妈、姐姐和我。我们家有几口人？",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我家有爸爸、妈妈、姐姐和我。我们家有几口人？",
+      "english": "My family consists of my father, mother, elder sister and me. How many of us are there?",
+      "pinyin": "wǒ jiā yǒu bà ba 、 mā ma 、 jiě jie hé wǒ 。 wǒ men jiā yǒu jǐ kǒu rén ？",
+      "pronunciation": "我家有爸爸、妈妈、姐姐和我。我们家有几口人？",
+      "audio": "m0817",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 我家有爸爸、妈妈、姐姐和我。我们家有几口人？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "Count the speaker too. 口 counts people in a household.\n我家有爸爸、妈妈、姐姐和我。我们家有几口人？ · wǒ jiā yǒu bà ba 、 mā ma 、 jiě jie hé wǒ 。 wǒ men jiā yǒu jǐ kǒu rén ？ · My family consists of my father, mother, elder sister and me. How many of us are there?",
+      "type": "reading",
+      "prompt": "我家有爸爸、妈妈、姐姐和我。我们家有几口人？",
+      "options": [
+        "五口人",
+        "三口人",
+        "四口人"
+      ],
+      "answer": [
+        "四口人"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read7",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "他不是老师，是学生。他是做什么的？",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "他不是老师，是学生。他是做什么的？",
+      "english": "He is a student, not a teacher. What does he do?",
+      "pinyin": "tā bú shì lǎo shī ， shì xué shēng 。 tā shì zuò shén me de ？",
+      "pronunciation": "他不是老师，是学生。他是做什么的？",
+      "audio": "m0818",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 他不是老师，是学生。他是做什么的？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "不是 rejects the first description. The second one applies.\n他不是老师，是学生。他是做什么的？ · tā bú shì lǎo shī ， shì xué shēng 。 tā shì zuò shén me de ？ · He is a student, not a teacher. What does he do?",
+      "type": "reading",
+      "prompt": "他不是老师，是学生。他是做什么的？",
+      "options": [
+        "医生",
+        "学生",
+        "老师"
+      ],
+      "answer": [
+        "学生"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read8",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "妈妈在家看电视，爸爸在医院工作。谁在家？",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "妈妈在家看电视，爸爸在医院工作。谁在家？",
+      "english": "Mum watches TV at home while Dad works at the hospital. Who is home?",
+      "pinyin": "mā ma zài jiā kàn diàn shì ， bà ba zài yī yuàn gōng zuò 。 shuí zài jiā ？",
+      "pronunciation": "妈妈在家看电视，爸爸在医院工作。谁在家？",
+      "audio": "m0819",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 妈妈在家看电视，爸爸在医院工作。谁在家？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "在家 describes the location of the first person.\n妈妈在家看电视，爸爸在医院工作。谁在家？ · mā ma zài jiā kàn diàn shì ， bà ba zài yī yuàn gōng zuò 。 shuí zài jiā ？ · Mum watches TV at home while Dad works at the hospital. Who is home?",
+      "type": "reading",
+      "prompt": "妈妈在家看电视，爸爸在医院工作。谁在家？",
+      "options": [
+        "爸爸",
+        "老师",
+        "妈妈"
+      ],
+      "answer": [
+        "妈妈"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read9",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "一杯茶三块钱，两杯茶多少钱？",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "一杯茶三块钱，两杯茶多少钱？",
+      "english": "Tea is three yuan a cup. How much for two?",
+      "pinyin": "yì bēi chá sān kuài qián ， liǎng bēi chá duō shao qián ？",
+      "pronunciation": "一杯茶三块钱，两杯茶多少钱？",
+      "audio": "m0820",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 一杯茶三块钱，两杯茶多少钱？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "两杯 means two cups. Multiply three by two.\n一杯茶三块钱，两杯茶多少钱？ · yì bēi chá sān kuài qián ， liǎng bēi chá duō shao qián ？ · Tea is three yuan a cup. How much for two?",
+      "type": "reading",
+      "prompt": "一杯茶三块钱，两杯茶多少钱？",
+      "options": [
+        "三块",
+        "五块",
+        "六块"
+      ],
+      "answer": [
+        "六块"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read10",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "你什么时候来？今天下午。",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你什么时候来？今天下午。",
+      "english": "When are you coming? This afternoon.",
+      "pinyin": "nǐ shén me shí hou lái ？ jīn tiān xià wǔ 。",
+      "pronunciation": "你什么时候来？今天下午。",
+      "audio": "m0821",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 你什么时候来？今天下午。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "什么时候 asks for a time, not a person or place.\n你什么时候来？今天下午。 · nǐ shén me shí hou lái ？ jīn tiān xià wǔ 。 · When are you coming? This afternoon.",
+      "type": "reading",
+      "prompt": "甲：你什么时候来？乙：___",
+      "options": [
+        "我朋友。",
+        "商店里。",
+        "今天下午。"
+      ],
+      "answer": [
+        "今天下午。"
+      ]
+    },
+    {
+      "id": "zh.v2.1.read11",
+      "subject": "zh",
+      "topic": "HSK 1 · Reading & dialogue",
+      "subtopic": "小王的电脑在桌子上，书在桌子下。什么在桌子下？",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "小王的电脑在桌子上，书在桌子下。什么在桌子下？",
+      "english": "Wang's computer is on the desk and the book underneath. What is under the desk?",
+      "pinyin": "xiǎo wáng de diàn nǎo zài zhuō zi shàng ， shū zài zhuō zi xià 。 shén me zài zhuō zi xià ？",
+      "pronunciation": "小王的电脑在桌子上，书在桌子下。什么在桌子下？",
+      "audio": "m0822",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 1",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Reading & dialogue · 小王的电脑在桌子上，书在桌子下。什么在桌子下？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "Follow 下 for the lower location. 上 gives the opposite position.\n小王的电脑在桌子上，书在桌子下。什么在桌子下？ · xiǎo wáng de diàn nǎo zài zhuō zi shàng ， shū zài zhuō zi xià 。 shén me zài zhuō zi xià ？ · Wang's computer is on the desk and the book underneath. What is under the desk?",
+      "type": "reading",
+      "prompt": "小王的电脑在桌子上，书在桌子下。什么在桌子下？",
+      "options": [
+        "杯子",
+        "书",
+        "电脑"
+      ],
+      "answer": [
+        "书"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Reading & dialogue",
+      "concept": "Find the question word first. 谁 calls for a person, 哪儿 for a place and 什么时候 for a time.",
+      "example": "明天会下雨吗 · míng tiān huì xià yǔ ma · Will it rain tomorrow?"
+    },
+    {
+      "title": "你女儿多大了？七岁了。",
+      "concept": "nǐ nǚ ér duō dà le ？ qī suì le 。",
+      "example": "How old is your daughter? She is seven."
+    },
+    {
+      "title": "对不起！没关系。",
+      "concept": "duì bu qǐ ！ méi guān xì 。",
+      "example": "Sorry! That's all right."
+    },
+    {
+      "title": "这是谁的书？是我的。",
+      "concept": "zhè shì shuí de shū ？ shì wǒ de 。",
+      "example": "Whose book is this? Mine."
+    },
+    {
+      "title": "我想买三本书。",
+      "concept": "wǒ xiǎng mǎi sān běn shū 。",
+      "example": "I want to buy three books."
+    }
+  ]
+}

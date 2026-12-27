@@ -1,0 +1,3234 @@
+[
+  {
+    "id": "mock.3.1",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🏫",
+      "🏦",
+      "🏥"
+    ],
+    "answer": [
+      "🏦"
+    ],
+    "english": "Where are you going? To the bank to exchange money.",
+    "simplified": "你去哪儿？去银行换钱。",
+    "pinyin": "nǐ qù nǎr ？ qù yín háng huàn qián 。",
+    "pronunciation": "你去哪儿？去银行换钱。",
+    "audio": "m0771",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你去哪儿？去银行换钱。 · nǐ qù nǎr ？ qù yín háng huàn qián 。\nWhere are you going? To the bank to exchange money.\nMatch — 🏦",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.2",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🐎",
+      "🐕",
+      "🐼"
+    ],
+    "answer": [
+      "🐼"
+    ],
+    "english": "Which animal do you like? Pandas.",
+    "simplified": "你喜欢什么动物？熊猫。",
+    "pinyin": "nǐ xǐ huan shén me dòng wù ？ xióng māo 。",
+    "pronunciation": "你喜欢什么动物？熊猫。",
+    "audio": "m0772",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你喜欢什么动物？熊猫。 · nǐ xǐ huan shén me dòng wù ？ xióng māo 。\nWhich animal do you like? Pandas.\nMatch — 🐼",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.3",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "✈️",
+      "🚲",
+      "🚕"
+    ],
+    "answer": [
+      "🚲"
+    ],
+    "english": "How will you go to the park? By bicycle.",
+    "simplified": "你怎么去公园？骑自行车。",
+    "pinyin": "nǐ zěn me qù gōng yuán ？ qí zì xíng chē 。",
+    "pronunciation": "你怎么去公园？骑自行车。",
+    "audio": "m0773",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你怎么去公园？骑自行车。 · nǐ zěn me qù gōng yuán ？ qí zì xíng chē 。\nHow will you go to the park? By bicycle.\nMatch — 🚲",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.4",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "☂️",
+      "📷",
+      "📖"
+    ],
+    "answer": [
+      "☂️"
+    ],
+    "english": "What are you holding? An umbrella.",
+    "simplified": "你拿的是什么？一把伞。",
+    "pinyin": "nǐ ná de shì shén me ？ yì bǎ sǎn 。",
+    "pronunciation": "你拿的是什么？一把伞。",
+    "audio": "m0774",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你拿的是什么？一把伞。 · nǐ ná de shì shén me ？ yì bǎ sǎn 。\nWhat are you holding? An umbrella.\nMatch — ☂️",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.5",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "👞",
+      "👒",
+      "👔"
+    ],
+    "answer": [
+      "👞"
+    ],
+    "english": "What would you like to buy? A pair of leather shoes.",
+    "simplified": "你想买什么？一双皮鞋。",
+    "pinyin": "nǐ xiǎng mǎi shén me ？ yì shuāng pí xié 。",
+    "pronunciation": "你想买什么？一双皮鞋。",
+    "audio": "m0775",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你想买什么？一双皮鞋。 · nǐ xiǎng mǎi shén me ？ yì shuāng pí xié 。\nWhat would you like to buy? A pair of leather shoes.\nMatch — 👞",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.6",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🍽️",
+      "👕",
+      "🚗"
+    ],
+    "answer": [
+      "🍽️"
+    ],
+    "english": "What are you washing? Plates.",
+    "simplified": "你在洗什么？洗盘子。",
+    "pinyin": "nǐ zài xǐ shén me ？ xǐ pán zi 。",
+    "pronunciation": "你在洗什么？洗盘子。",
+    "audio": "m0776",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你在洗什么？洗盘子。 · nǐ zài xǐ shén me ？ xǐ pán zi 。\nWhat are you washing? Plates.\nMatch — 🍽️",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.7",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🚕",
+      "🛗",
+      "🚌"
+    ],
+    "answer": [
+      "🛗"
+    ],
+    "english": "What are you waiting for? The lift.",
+    "simplified": "你在等什么？等电梯。",
+    "pinyin": "nǐ zài děng shén me ？ děng diàn tī 。",
+    "pronunciation": "你在等什么？等电梯。",
+    "audio": "m0777",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你在等什么？等电梯。 · nǐ zài děng shén me ？ děng diàn tī 。\nWhat are you waiting for? The lift.\nMatch — 🛗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.8",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🍌",
+      "🍉",
+      "🍎"
+    ],
+    "answer": [
+      "🍌"
+    ],
+    "english": "What fruit would you like? Bananas.",
+    "simplified": "你要什么水果？香蕉。",
+    "pinyin": "nǐ yào shén me shuǐ guǒ ？ xiāng jiāo 。",
+    "pronunciation": "你要什么水果？香蕉。",
+    "audio": "m0778",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你要什么水果？香蕉。 · nǐ yào shén me shuǐ guǒ ？ xiāng jiāo 。\nWhat fruit would you like? Bananas.\nMatch — 🍌",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.9",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "📷",
+      "💻",
+      "📱"
+    ],
+    "answer": [
+      "📷"
+    ],
+    "english": "What do you want for your birthday? A camera.",
+    "simplified": "你生日想要什么？照相机。",
+    "pinyin": "nǐ shēng rì xiǎng yào shén me ？ zhào xiàng jī 。",
+    "pronunciation": "你生日想要什么？照相机。",
+    "audio": "m0779",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你生日想要什么？照相机。 · nǐ shēng rì xiǎng yào shén me ？ zhào xiàng jī 。\nWhat do you want for your birthday? A camera.\nMatch — 📷",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.10",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 3 · Picture matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🚲",
+      "🚢",
+      "✈️"
+    ],
+    "answer": [
+      "🚢"
+    ],
+    "english": "What did you see? A boat.",
+    "simplified": "你看见什么了？一条船。",
+    "pinyin": "nǐ kàn jiàn shén me le ？ yì tiáo chuán 。",
+    "pronunciation": "你看见什么了？一条船。",
+    "audio": "m0780",
+    "objective": "Picture matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你看见什么了？一条船。 · nǐ kàn jiàn shén me le ？ yì tiáo chuán 。\nWhat did you see? A boat.\nMatch — 🚢",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.11",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "他昨天看电视了。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✗"
+    ],
+    "english": "Yesterday Xiao Wang revised maths instead of watching TV.",
+    "simplified": "小王昨天没看电视，一直在复习数学。",
+    "pinyin": "xiǎo wáng zuó tiān méi kàn diàn shì ， yì zhí zài fù xí shù xué 。",
+    "pronunciation": "小王昨天没看电视，一直在复习数学。",
+    "audio": "m0781",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小王昨天没看电视，一直在复习数学。 · xiǎo wáng zuó tiān méi kàn diàn shì ， yì zhí zài fù xí shù xué 。\nYesterday Xiao Wang revised maths instead of watching TV.\nMatch — ✗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.12",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "他周末去公园运动。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "Xiao Wang exercises in the park every weekend.",
+    "simplified": "小王每个周末都去公园锻炼。",
+    "pinyin": "xiǎo wáng měi gè zhōu mò dōu qù gōng yuán duàn liàn 。",
+    "pronunciation": "小王每个周末都去公园锻炼。",
+    "audio": "m0782",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小王每个周末都去公园锻炼。 · xiǎo wáng měi gè zhōu mò dōu qù gōng yuán duàn liàn 。\nXiao Wang exercises in the park every weekend.\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.13",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "他现在住得离学校很近。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✗"
+    ],
+    "english": "Xiao Wang used to live near school. Now he lives by work, far from school.",
+    "simplified": "小王以前住在学校附近，现在住在公司旁边，离学校很远。",
+    "pinyin": "xiǎo wáng yǐ qián zhù zài xué xiào fù jìn ， xiàn zài zhù zài gōng sī páng biān ， lí xué xiào hěn yuǎn 。",
+    "pronunciation": "小王以前住在学校附近，现在住在公司旁边，离学校很远。",
+    "audio": "m0783",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小王以前住在学校附近，现在住在公司旁边，离学校很远。 · xiǎo wáng yǐ qián zhù zài xué xiào fù jìn ， xiàn zài zhù zài gōng sī páng biān ， lí xué xiào hěn yuǎn 。\nXiao Wang used to live near school. Now he lives by work, far from school.\nMatch — ✗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.14",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "她觉得裙子太长了。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✗"
+    ],
+    "english": "Xiao Li finds the skirt a little short and wants a longer one.",
+    "simplified": "小丽觉得这条裙子有点儿短，想换一条长一点儿的。",
+    "pinyin": "xiǎo lì jué de zhè tiáo qún zi yǒu diǎnr duǎn ， xiǎng huàn yì tiáo cháng yì diǎnr de 。",
+    "pronunciation": "小丽觉得这条裙子有点儿短，想换一条长一点儿的。",
+    "audio": "m0784",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小丽觉得这条裙子有点儿短，想换一条长一点儿的。 · xiǎo lì jué de zhè tiáo qún zi yǒu diǎnr duǎn ， xiǎng huàn yì tiáo cháng yì diǎnr de 。\nXiao Li finds the skirt a little short and wants a longer one.\nMatch — ✗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.15",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "词典是老师的。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "I borrowed this dictionary from the teacher. It is due tomorrow.",
+    "simplified": "这本词典是老师的，明天要还给他。",
+    "pinyin": "zhè běn cí diǎn shì lǎo shī de ， míng tiān yào huán gěi tā 。",
+    "pronunciation": "这本词典是老师的，明天要还给他。",
+    "audio": "m0785",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "这本词典是老师的，明天要还给他。 · zhè běn cí diǎn shì lǎo shī de ， míng tiān yào huán gěi tā 。\nI borrowed this dictionary from the teacher. It is due tomorrow.\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.16",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "外面有风。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "It is windy outside. Remember to close the window.",
+    "simplified": "外面刮风了，别忘了关窗户。",
+    "pinyin": "wài miàn guā fēng le ， bié wàng le guān chuāng hu 。",
+    "pronunciation": "外面刮风了，别忘了关窗户。",
+    "audio": "m0786",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "外面刮风了，别忘了关窗户。 · wài miàn guā fēng le ， bié wàng le guān chuāng hu 。\nIt is windy outside. Remember to close the window.\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.17",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "飞机下午到北京。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✗"
+    ],
+    "english": "My plane leaves at nine in the morning and arrives in Beijing at eleven.",
+    "simplified": "我的飞机上午九点起飞，十一点到北京。",
+    "pinyin": "wǒ de fēi jī shàng wǔ jiǔ diǎn qǐ fēi ， shí yī diǎn dào běi jīng 。",
+    "pronunciation": "我的飞机上午九点起飞，十一点到北京。",
+    "audio": "m0787",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我的飞机上午九点起飞，十一点到北京。 · wǒ de fēi jī shàng wǔ jiǔ diǎn qǐ fēi ， shí yī diǎn dào běi jīng 。\nMy plane leaves at nine in the morning and arrives in Beijing at eleven.\nMatch — ✗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.18",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "他先学的汉语。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "Xiao Wang has studied Chinese for three years and only started drawing last year.",
+    "simplified": "小王学汉语已经三年了，去年才开始学画画。",
+    "pinyin": "xiǎo wáng xué hàn yǔ yǐ jīng sān nián le ， qù nián cái kāi shǐ xué huà huà 。",
+    "pronunciation": "小王学汉语已经三年了，去年才开始学画画。",
+    "audio": "m0788",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小王学汉语已经三年了，去年才开始学画画。 · xiǎo wáng xué hàn yǔ yǐ jīng sān nián le ， qù nián cái kāi shǐ xué huà huà 。\nXiao Wang has studied Chinese for three years and only started drawing last year.\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.19",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "他今天身体不太好。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "Xiao Wang feels unwell and has requested leave from the manager.",
+    "simplified": "小王今天不舒服，已经向经理请假了。",
+    "pinyin": "xiǎo wáng jīn tiān bù shū fu ， yǐ jīng xiàng jīng lǐ qǐng jià le 。",
+    "pronunciation": "小王今天不舒服，已经向经理请假了。",
+    "audio": "m0789",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小王今天不舒服，已经向经理请假了。 · xiǎo wáng jīn tiān bù shū fu ， yǐ jīng xiàng jīng lǐ qǐng jià le 。\nXiao Wang feels unwell and has requested leave from the manager.\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.20",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 3 · Statement matching",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "这家超市的水果更便宜。",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✗"
+    ],
+    "english": "Fruit here is more expensive than at the other supermarket but very fresh.",
+    "simplified": "这家超市的水果比那家的贵，但是很新鲜。",
+    "pinyin": "zhè jiā chāo shì de shuǐ guǒ bǐ nà jiā de guì ， dàn shì hěn xīn xiān 。",
+    "pronunciation": "这家超市的水果比那家的贵，但是很新鲜。",
+    "audio": "m0847",
+    "objective": "Statement matching",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "这家超市的水果比那家的贵，但是很新鲜。 · zhè jiā chāo shì de shuǐ guǒ bǐ nà jiā de guì ， dàn shì hěn xīn xiān 。\nFruit here is more expensive than at the other supermarket but very fresh.\nMatch — ✗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.21",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "车太多",
+      "走错了路",
+      "起晚了"
+    ],
+    "answer": [
+      "车太多"
+    ],
+    "english": "Late again? Too much traffic. Why late?",
+    "simplified": "你怎么又迟到了？路上车太多了。为什么迟到？",
+    "pinyin": "nǐ zěn me yòu chí dào le ？ lù shang chē tài duō le 。 wèi shén me chí dào ？",
+    "pronunciation": "你怎么又迟到了？路上车太多了。为什么迟到？",
+    "audio": "m0791",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你怎么又迟到了？路上车太多了。为什么迟到？ · nǐ zěn me yòu chí dào le ？ lù shang chē tài duō le 。 wèi shén me chí dào ？\nLate again? Too much traffic. Why late?\nMatch — 车太多",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.22",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "牛奶",
+      "水",
+      "茶"
+    ],
+    "answer": [
+      "水"
+    ],
+    "english": "What would you like? I'm thirsty, water please. What drink?",
+    "simplified": "你想喝什么？我渴了，给我一杯水吧。他想喝什么？",
+    "pinyin": "nǐ xiǎng hē shén me ？ wǒ kě le ， gěi wǒ yì bēi shuǐ ba 。 tā xiǎng hē shén me ？",
+    "pronunciation": "你想喝什么？我渴了，给我一杯水吧。他想喝什么？",
+    "audio": "m0792",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你想喝什么？我渴了，给我一杯水吧。他想喝什么？ · nǐ xiǎng hē shén me ？ wǒ kě le ， gěi wǒ yì bēi shuǐ ba 。 tā xiǎng hē shén me ？\nWhat would you like? I'm thirsty, water please. What drink?\nMatch — 水",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.23",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "办公室里",
+      "行李箱里",
+      "桌子上"
+    ],
+    "answer": [
+      "行李箱里"
+    ],
+    "english": "Where's your passport? In my suitcase. Where is it?",
+    "simplified": "你的护照呢？我放在行李箱里了。护照在哪儿？",
+    "pinyin": "nǐ de hù zhào ne ？ wǒ fàng zài xíng li xiāng lǐ le 。 hù zhào zài nǎr ？",
+    "pronunciation": "你的护照呢？我放在行李箱里了。护照在哪儿？",
+    "audio": "m0793",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你的护照呢？我放在行李箱里了。护照在哪儿？ · nǐ de hù zhào ne ？ wǒ fàng zài xíng li xiāng lǐ le 。 hù zhào zài nǎr ？\nWhere's your passport? In my suitcase. Where is it?\nMatch — 行李箱里",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.24",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "头",
+      "腿",
+      "脚"
+    ],
+    "answer": [
+      "脚"
+    ],
+    "english": "Still hurting? My head is better but my foot hurts. Where does it hurt now?",
+    "simplified": "你还疼吗？头不疼了，脚还疼。现在哪儿疼？",
+    "pinyin": "nǐ hái téng ma ？ tóu bù téng le ， jiǎo hái téng 。 xiàn zài nǎr téng ？",
+    "pronunciation": "你还疼吗？头不疼了，脚还疼。现在哪儿疼？",
+    "audio": "m0794",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你还疼吗？头不疼了，脚还疼。现在哪儿疼？ · nǐ hái téng ma ？ tóu bù téng le ， jiǎo hái téng 。 xiàn zài nǎr téng ？\nStill hurting? My head is better but my foot hurts. Where does it hurt now?\nMatch — 脚",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.25",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "三点一刻",
+      "两点半",
+      "三点零五分"
+    ],
+    "answer": [
+      "三点零五分"
+    ],
+    "english": "The match starts at 3:15 in ten minutes. What time is it now?",
+    "simplified": "比赛几点开始？三点一刻，现在还有十分钟。现在几点？",
+    "pinyin": "bǐ sài jǐ diǎn kāi shǐ ？ sān diǎn yí kè ， xiàn zài hái yǒu shí fēn zhōng 。 xiàn zài jǐ diǎn ？",
+    "pronunciation": "比赛几点开始？三点一刻，现在还有十分钟。现在几点？",
+    "audio": "m0795",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "比赛几点开始？三点一刻，现在还有十分钟。现在几点？ · bǐ sài jǐ diǎn kāi shǐ ？ sān diǎn yí kè ， xiàn zài hái yǒu shí fēn zhōng 。 xiàn zài jǐ diǎn ？\nThe match starts at 3:15 in ten minutes. What time is it now?\nMatch — 三点零五分",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.26",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "写",
+      "听",
+      "读"
+    ],
+    "answer": [
+      "写"
+    ],
+    "english": "Is Chinese difficult? Reading isn't, writing is harder. What is harder?",
+    "simplified": "你觉得中文难吗？读不难，写比较难。什么比较难？",
+    "pinyin": "nǐ jué de zhōng wén nán ma ？ dú bù nán ， xiě bǐ jiào nán 。 shén me bǐ jiào nán ？",
+    "pronunciation": "你觉得中文难吗？读不难，写比较难。什么比较难？",
+    "audio": "m0796",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你觉得中文难吗？读不难，写比较难。什么比较难？ · nǐ jué de zhōng wén nán ma ？ dú bù nán ， xiě bǐ jiào nán 。 shén me bǐ jiào nán ？\nIs Chinese difficult? Reading isn't, writing is harder. What is harder?\nMatch — 写",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.27",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "爸爸",
+      "同事",
+      "叔叔"
+    ],
+    "answer": [
+      "叔叔"
+    ],
+    "english": "Who taught you to ride a bike? My uncle. Who did he learn from?",
+    "simplified": "谁教你骑自行车的？我叔叔。他跟谁学的？",
+    "pinyin": "shuí jiāo nǐ qí zì xíng chē de ？ wǒ shū shu 。 tā gēn shuí xué de ？",
+    "pronunciation": "谁教你骑自行车的？我叔叔。他跟谁学的？",
+    "audio": "m0797",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "谁教你骑自行车的？我叔叔。他跟谁学的？ · shuí jiāo nǐ qí zì xíng chē de ？ wǒ shū shu 。 tā gēn shuí xué de ？\nWho taught you to ride a bike? My uncle. Who did he learn from?\nMatch — 叔叔",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.28",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "爬山",
+      "游泳",
+      "跑步"
+    ],
+    "answer": [
+      "跑步"
+    ],
+    "english": "Why have you lost weight? I run daily. What does he do every day?",
+    "simplified": "你最近怎么瘦了？我每天都跑步。他每天做什么？",
+    "pinyin": "nǐ zuì jìn zěn me shòu le ？ wǒ měi tiān dōu pǎo bù 。 tā měi tiān zuò shén me ？",
+    "pronunciation": "你最近怎么瘦了？我每天都跑步。他每天做什么？",
+    "audio": "m0798",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你最近怎么瘦了？我每天都跑步。他每天做什么？ · nǐ zuì jìn zěn me shòu le ？ wǒ měi tiān dōu pǎo bù 。 tā měi tiān zuò shén me ？\nWhy have you lost weight? I run daily. What does he do every day?\nMatch — 跑步",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.29",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "不知道",
+      "不能",
+      "能"
+    ],
+    "answer": [
+      "不能"
+    ],
+    "english": "Can I use a card? Sorry, no. Are cards accepted?",
+    "simplified": "这儿能用信用卡吗？对不起，不能。请问，能用信用卡吗？",
+    "pinyin": "zhèr néng yòng xìn yòng kǎ ma ？ duì bu qǐ ， bù néng 。 qǐng wèn ， néng yòng xìn yòng kǎ ma ？",
+    "pronunciation": "这儿能用信用卡吗？对不起，不能。请问，能用信用卡吗？",
+    "audio": "m0799",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "这儿能用信用卡吗？对不起，不能。请问，能用信用卡吗？ · zhèr néng yòng xìn yòng kǎ ma ？ duì bu qǐ ， bù néng 。 qǐng wèn ， néng yòng xìn yòng kǎ ma ？\nCan I use a card? Sorry, no. Are cards accepted?\nMatch — 不能",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.30",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "夏天",
+      "秋天",
+      "春天"
+    ],
+    "answer": [
+      "秋天"
+    ],
+    "english": "When will you study abroad? Next autumn. Which season?",
+    "simplified": "你什么时候去留学？明年秋天。她什么季节去留学？",
+    "pinyin": "nǐ shén me shí hou qù liú xué ？ míng nián qiū tiān 。 tā shén me jì jié qù liú xué ？",
+    "pronunciation": "你什么时候去留学？明年秋天。她什么季节去留学？",
+    "audio": "m0800",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你什么时候去留学？明年秋天。她什么季节去留学？ · nǐ shén me shí hou qù liú xué ？ míng nián qiū tiān 。 tā shén me jì jié qù liú xué ？\nWhen will you study abroad? Next autumn. Which season?\nMatch — 秋天",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.31",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "地上",
+      "书旁边",
+      "床上"
+    ],
+    "answer": [
+      "床上"
+    ],
+    "english": "Seen my glasses? Those by the book are yours. Mine are on the bed. Where are mine?",
+    "simplified": "你看到我的眼镜了吗？在书旁边吗？那是你的。啊，你的在床上。眼镜在哪儿？",
+    "pinyin": "nǐ kàn dào wǒ de yǎn jìng le ma ？ zài shū páng biān ma ？ nà shì nǐ de 。 a ， nǐ de zài chuáng shàng 。 yǎn jìng zài nǎr ？",
+    "pronunciation": "你看到我的眼镜了吗？在书旁边吗？那是你的。啊，你的在床上。眼镜在哪儿？",
+    "audio": "m0801",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你看到我的眼镜了吗？在书旁边吗？那是你的。啊，你的在床上。眼镜在哪儿？ · nǐ kàn dào wǒ de yǎn jìng le ma ？ zài shū páng biān ma ？ nà shì nǐ de 。 a ， nǐ de zài chuáng shàng 。 yǎn jìng zài nǎr ？\nSeen my glasses? Those by the book are yours. Mine are on the bed. Where are mine?\nMatch — 床上",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.32",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "春天",
+      "冬天",
+      "夏天"
+    ],
+    "answer": [
+      "冬天"
+    ],
+    "english": "Visited this city? Yes, last winter. It was very cold. Which season?",
+    "simplified": "你去过这个城市吗？去过。什么时候？去年冬天。那时候冷吗？很冷。上次去是什么季节？",
+    "pinyin": "nǐ qù guo zhè ge chéng shì ma ？ qù guo 。 shén me shí hou ？ qù nián dōng tiān 。 nà shí hou lěng ma ？ hěn lěng 。 shàng cì qù shì shén me jì jié ？",
+    "pronunciation": "你去过这个城市吗？去过。什么时候？去年冬天。那时候冷吗？很冷。上次去是什么季节？",
+    "audio": "m0802",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你去过这个城市吗？去过。什么时候？去年冬天。那时候冷吗？很冷。上次去是什么季节？ · nǐ qù guo zhè ge chéng shì ma ？ qù guo 。 shén me shí hou ？ qù nián dōng tiān 。 nà shí hou lěng ma ？ hěn lěng 。 shàng cì qù shì shén me jì jié ？\nVisited this city? Yes, last winter. It was very cold. Which season?\nMatch — 冬天",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.33",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "坐公共汽车",
+      "走路",
+      "坐地铁"
+    ],
+    "answer": [
+      "坐地铁"
+    ],
+    "english": "Walking is too far. Bus? Subway is faster. Agreed. What did they decide?",
+    "simplified": "我们走路去吧。太远了。那坐公共汽车呢？坐地铁更快。好，就坐地铁。他们最后决定怎么去？",
+    "pinyin": "wǒ men zǒu lù qù ba 。 tài yuǎn le 。 nà zuò gōng gòng qì chē ne ？ zuò dì tiě gèng kuài 。 hǎo ， jiù zuò dì tiě 。 tā men zuì hòu jué dìng zěn me qù ？",
+    "pronunciation": "我们走路去吧。太远了。那坐公共汽车呢？坐地铁更快。好，就坐地铁。他们最后决定怎么去？",
+    "audio": "m0803",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我们走路去吧。太远了。那坐公共汽车呢？坐地铁更快。好，就坐地铁。他们最后决定怎么去？ · wǒ men zǒu lù qù ba 。 tài yuǎn le 。 nà zuò gōng gòng qì chē ne ？ zuò dì tiě gèng kuài 。 hǎo ， jiù zuò dì tiě 。 tā men zuì hòu jué dìng zěn me qù ？\nWalking is too far. Bus? Subway is faster. Agreed. What did they decide?\nMatch — 坐地铁",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.34",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "九十元",
+      "一百元",
+      "八十元"
+    ],
+    "answer": [
+      "九十元"
+    ],
+    "english": "The shirt was offered at 100, then sold for 90. How much was spent?",
+    "simplified": "这件衬衫多少钱？一百元。能便宜一点儿吗？九十元吧。好，我买了。花了多少钱？",
+    "pinyin": "zhè jiàn chèn shān duō shao qián ？ yì bǎi yuán 。 néng pián yi yì diǎnr ma ？ jiǔ shí yuán ba 。 hǎo ， wǒ mǎi le 。 huā le duō shao qián ？",
+    "pronunciation": "这件衬衫多少钱？一百元。能便宜一点儿吗？九十元吧。好，我买了。花了多少钱？",
+    "audio": "m0804",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "这件衬衫多少钱？一百元。能便宜一点儿吗？九十元吧。好，我买了。花了多少钱？ · zhè jiàn chèn shān duō shao qián ？ yì bǎi yuán 。 néng pián yi yì diǎnr ma ？ jiǔ shí yuán ba 。 hǎo ， wǒ mǎi le 。 huā le duō shao qián ？\nThe shirt was offered at 100, then sold for 90. How much was spent?\nMatch — 九十元",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.35",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "星期天",
+      "星期六",
+      "明天"
+    ],
+    "answer": [
+      "星期六"
+    ],
+    "english": "Hike tomorrow? I have a meeting. Weekend? Saturday works. Which day is agreed?",
+    "simplified": "今天星期一，明天去爬山吧。明天我要开会。那周末呢？星期六可以。他们打算哪天去爬山？",
+    "pinyin": "jīn tiān xīng qī yī ， míng tiān qù pá shān ba 。 míng tiān wǒ yào kāi huì 。 nà zhōu mò ne ？ xīng qī liù kě yǐ 。 tā men dǎ suàn nǎ tiān qù pá shān ？",
+    "pronunciation": "今天星期一，明天去爬山吧。明天我要开会。那周末呢？星期六可以。他们打算哪天去爬山？",
+    "audio": "m0805",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "今天星期一，明天去爬山吧。明天我要开会。那周末呢？星期六可以。他们打算哪天去爬山？ · jīn tiān xīng qī yī ， míng tiān qù pá shān ba 。 míng tiān wǒ yào kāi huì 。 nà zhōu mò ne ？ xīng qī liù kě yǐ 。 tā men dǎ suàn nǎ tiān qù pá shān ？\nHike tomorrow? I have a meeting. Weekend? Saturday works. Which day is agreed?\nMatch — 星期六",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.36",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "面条",
+      "米饭",
+      "鸡蛋"
+    ],
+    "answer": [
+      "面条"
+    ],
+    "english": "Noodles? I had them at noon. Rice and an egg then. What was eaten at noon?",
+    "simplified": "你想吃面条吗？中午吃过了。那吃米饭吧。好，再来一个鸡蛋。中午吃了什么？",
+    "pinyin": "nǐ xiǎng chī miàn tiáo ma ？ zhōng wǔ chī guo le 。 nà chī mǐ fàn ba 。 hǎo ， zài lái yí gè jī dàn 。 zhōng wǔ chī le shén me ？",
+    "pronunciation": "你想吃面条吗？中午吃过了。那吃米饭吧。好，再来一个鸡蛋。中午吃了什么？",
+    "audio": "m0806",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你想吃面条吗？中午吃过了。那吃米饭吧。好，再来一个鸡蛋。中午吃了什么？ · nǐ xiǎng chī miàn tiáo ma ？ zhōng wǔ chī guo le 。 nà chī mǐ fàn ba 。 hǎo ， zài lái yí gè jī dàn 。 zhōng wǔ chī le shén me ？\nNoodles? I had them at noon. Rice and an egg then. What was eaten at noon?\nMatch — 面条",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.37",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "感冒了",
+      "去旅游了",
+      "忘记了"
+    ],
+    "answer": [
+      "感冒了"
+    ],
+    "english": "Why miss class? I had a cold. Better now? Much better. Why the absence?",
+    "simplified": "你怎么没来上课？我感冒了。现在怎么样？好多了，谢谢。为什么没来上课？",
+    "pinyin": "nǐ zěn me méi lái shàng kè ？ wǒ gǎn mào le 。 xiàn zài zěn me yàng ？ hǎo duō le ， xiè xie 。 wèi shén me méi lái shàng kè ？",
+    "pronunciation": "你怎么没来上课？我感冒了。现在怎么样？好多了，谢谢。为什么没来上课？",
+    "audio": "m0807",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你怎么没来上课？我感冒了。现在怎么样？好多了，谢谢。为什么没来上课？ · nǐ zěn me méi lái shàng kè ？ wǒ gǎn mào le 。 xiàn zài zěn me yàng ？ hǎo duō le ， xiè xie 。 wèi shén me méi lái shàng kè ？\nWhy miss class? I had a cold. Better now? Much better. Why the absence?\nMatch — 感冒了",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.38",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "二楼",
+      "一楼",
+      "三楼"
+    ],
+    "answer": [
+      "三楼"
+    ],
+    "english": "I am on floor one. The meeting room is on floor three. I'll come up. Which floor is the meeting room on?",
+    "simplified": "你在哪儿？我在一楼。会议室在三楼。好，我马上上去。会议室在几楼？",
+    "pinyin": "nǐ zài nǎr ？ wǒ zài yì lóu 。 huì yì shì zài sān lóu 。 hǎo ， wǒ mǎ shàng shàng qù 。 huì yì shì zài jǐ lóu ？",
+    "pronunciation": "你在哪儿？我在一楼。会议室在三楼。好，我马上上去。会议室在几楼？",
+    "audio": "m0808",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你在哪儿？我在一楼。会议室在三楼。好，我马上上去。会议室在几楼？ · nǐ zài nǎr ？ wǒ zài yì lóu 。 huì yì shì zài sān lóu 。 hǎo ， wǒ mǎ shàng shàng qù 。 huì yì shì zài jǐ lóu ？\nI am on floor one. The meeting room is on floor three. I'll come up. Which floor is the meeting room on?\nMatch — 三楼",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.39",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "两次",
+      "三次",
+      "一次"
+    ],
+    "answer": [
+      "两次"
+    ],
+    "english": "Have you read this book? Twice. It has an interesting story. How many times?",
+    "simplified": "你看过这本书吗？看过两次。觉得怎么样？故事特别有意思。看过几次？",
+    "pinyin": "nǐ kàn guo zhè běn shū ma ？ kàn guo liǎng cì 。 jué de zěn me yàng ？ gù shi tè bié yǒu yì si 。 kàn guo jǐ cì ？",
+    "pronunciation": "你看过这本书吗？看过两次。觉得怎么样？故事特别有意思。看过几次？",
+    "audio": "m0809",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你看过这本书吗？看过两次。觉得怎么样？故事特别有意思。看过几次？ · nǐ kàn guo zhè běn shū ma ？ kàn guo liǎng cì 。 jué de zěn me yàng ？ gù shi tè bié yǒu yì si 。 kàn guo jǐ cì ？\nHave you read this book? Twice. It has an interesting story. How many times?\nMatch — 两次",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.40",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 3 · Listening for detail",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "词典",
+      "蛋糕",
+      "自行车"
+    ],
+    "answer": [
+      "词典"
+    ],
+    "english": "My birthday is on the fifth next month. I'd like a Chinese dictionary. Which gift?",
+    "simplified": "你的生日是什么时候？下个月五号。你想要什么礼物？我想要一本汉语词典。想要什么礼物？",
+    "pinyin": "nǐ de shēng rì shì shén me shí hou ？ xià gè yuè wǔ hào 。 nǐ xiǎng yào shén me lǐ wù ？ wǒ xiǎng yào yì běn hàn yǔ cí diǎn 。 xiǎng yào shén me lǐ wù ？",
+    "pronunciation": "你的生日是什么时候？下个月五号。你想要什么礼物？我想要一本汉语词典。想要什么礼物？",
+    "audio": "m0810",
+    "objective": "Listening for detail",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你的生日是什么时候？下个月五号。你想要什么礼物？我想要一本汉语词典。想要什么礼物？ · nǐ de shēng rì shì shén me shí hou ？ xià gè yuè wǔ hào 。 nǐ xiǎng yào shén me lǐ wù ？ wǒ xiǎng yào yì běn hàn yǔ cí diǎn 。 xiǎng yào shén me lǐ wù ？\nMy birthday is on the fifth next month. I'd like a Chinese dictionary. Which gift?\nMatch — 词典",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.41",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "外面下雨了，带伞了吗？",
+    "options": [
+      "带了，在包里。",
+      "三斤苹果。",
+      "他姓张。"
+    ],
+    "answer": [
+      "带了，在包里。"
+    ],
+    "english": "It is raining. Did you bring an umbrella?",
+    "simplified": "外面下雨了，带伞了吗？",
+    "pinyin": "wài miàn xià yǔ le ， dài sǎn le ma ？",
+    "pronunciation": "外面下雨了，带伞了吗？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "外面下雨了，带伞了吗？ · wài miàn xià yǔ le ， dài sǎn le ma ？\nIt is raining. Did you bring an umbrella?\nMatch — 带了，在包里。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.42",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你怎么知道这个消息的？",
+    "options": [
+      "同事告诉我的。",
+      "两双鞋。",
+      "坐地铁去。"
+    ],
+    "answer": [
+      "同事告诉我的。"
+    ],
+    "english": "How did you hear this news?",
+    "simplified": "你怎么知道这个消息的？",
+    "pinyin": "nǐ zěn me zhī dào zhè ge xiāo xī de ？",
+    "pronunciation": "你怎么知道这个消息的？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你怎么知道这个消息的？ · nǐ zěn me zhī dào zhè ge xiāo xī de ？\nHow did you hear this news?\nMatch — 同事告诉我的。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.43",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "经理什么时候回来？",
+    "options": [
+      "在三楼。",
+      "明天下午。",
+      "我很高兴。"
+    ],
+    "answer": [
+      "明天下午。"
+    ],
+    "english": "When will the manager return?",
+    "simplified": "经理什么时候回来？",
+    "pinyin": "jīng lǐ shén me shí hou huí lái ？",
+    "pronunciation": "经理什么时候回来？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "经理什么时候回来？ · jīng lǐ shén me shí hou huí lái ？\nWhen will the manager return?\nMatch — 明天下午。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.44",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "这张照片是在哪儿照的？",
+    "options": [
+      "在公园里。",
+      "两张。",
+      "他很忙。"
+    ],
+    "answer": [
+      "在公园里。"
+    ],
+    "english": "Where was this photograph taken?",
+    "simplified": "这张照片是在哪儿照的？",
+    "pinyin": "zhè zhāng zhào piàn shì zài nǎr zhào de ？",
+    "pronunciation": "这张照片是在哪儿照的？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "这张照片是在哪儿照的？ · zhè zhāng zhào piàn shì zài nǎr zhào de ？\nWhere was this photograph taken?\nMatch — 在公园里。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.45",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "您想用什么办法解决这个问题？",
+    "options": [
+      "我二十岁。",
+      "我想先跟大家谈谈。",
+      "今天星期一。"
+    ],
+    "answer": [
+      "我想先跟大家谈谈。"
+    ],
+    "english": "How would you like to solve this problem?",
+    "simplified": "您想用什么办法解决这个问题？",
+    "pinyin": "nín xiǎng yòng shén me bàn fǎ jiě jué zhè ge wèn tí ？",
+    "pronunciation": "您想用什么办法解决这个问题？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "您想用什么办法解决这个问题？ · nín xiǎng yòng shén me bàn fǎ jiě jué zhè ge wèn tí ？\nHow would you like to solve this problem?\nMatch — 我想先跟大家谈谈。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.46",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你最喜欢哪个季节？",
+    "options": [
+      "春天。",
+      "汉语。",
+      "绿色。"
+    ],
+    "answer": [
+      "春天。"
+    ],
+    "english": "Which season do you like best?",
+    "simplified": "你最喜欢哪个季节？",
+    "pinyin": "nǐ zuì xǐ huan nǎ gè jì jié ？",
+    "pronunciation": "你最喜欢哪个季节？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你最喜欢哪个季节？ · nǐ zuì xǐ huan nǎ gè jì jié ？\nWhich season do you like best?\nMatch — 春天。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.47",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你为什么这么着急？",
+    "options": [
+      "他是学生。",
+      "三公斤。",
+      "快迟到了。"
+    ],
+    "answer": [
+      "快迟到了。"
+    ],
+    "english": "Why are you in such a hurry?",
+    "simplified": "你为什么这么着急？",
+    "pinyin": "nǐ wèi shén me zhè me zhāo jí ？",
+    "pronunciation": "你为什么这么着急？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你为什么这么着急？ · nǐ wèi shén me zhè me zhāo jí ？\nWhy are you in such a hurry?\nMatch — 快迟到了。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.48",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你跟谁一起去旅行？",
+    "options": [
+      "坐飞机。",
+      "下个星期。",
+      "跟我姐姐。"
+    ],
+    "answer": [
+      "跟我姐姐。"
+    ],
+    "english": "Who are you travelling with?",
+    "simplified": "你跟谁一起去旅行？",
+    "pinyin": "nǐ gēn shuí yì qǐ qù lǚ xíng ？",
+    "pronunciation": "你跟谁一起去旅行？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你跟谁一起去旅行？ · nǐ gēn shuí yì qǐ qù lǚ xíng ？\nWho are you travelling with?\nMatch — 跟我姐姐。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.49",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "可以帮我拿一下行李吗？",
+    "options": [
+      "我姓李。",
+      "下雨了。",
+      "当然可以。"
+    ],
+    "answer": [
+      "当然可以。"
+    ],
+    "english": "Could you help me with my luggage?",
+    "simplified": "可以帮我拿一下行李吗？",
+    "pinyin": "kě yǐ bāng wǒ ná yí xià xíng li ma ？",
+    "pronunciation": "可以帮我拿一下行李吗？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "可以帮我拿一下行李吗？ · kě yǐ bāng wǒ ná yí xià xíng li ma ？\nCould you help me with my luggage?\nMatch — 当然可以。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.50",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你在这家公司工作多久了？",
+    "options": [
+      "星期五。",
+      "三年了。",
+      "九点。"
+    ],
+    "answer": [
+      "三年了。"
+    ],
+    "english": "How long have you worked here?",
+    "simplified": "你在这家公司工作多久了？",
+    "pinyin": "nǐ zài zhè jiā gōng sī gōng zuò duō jiǔ le ？",
+    "pronunciation": "你在这家公司工作多久了？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你在这家公司工作多久了？ · nǐ zài zhè jiā gōng sī gōng zuò duō jiǔ le ？\nHow long have you worked here?\nMatch — 三年了。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.51",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "请把书放___桌子上。",
+    "options": [
+      "比",
+      "从",
+      "在"
+    ],
+    "answer": [
+      "在"
+    ],
+    "english": "Please put the book on the table.",
+    "simplified": "请把书放在桌子上。",
+    "pinyin": "qǐng bǎ shū fàng zài zhuō zi shàng 。",
+    "pronunciation": "请把书放在桌子上。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "请把书放在桌子上。 · qǐng bǎ shū fàng zài zhuō zi shàng 。\nPlease put the book on the table.\nMatch — 在",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.52",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "他一___听音乐，一边写作业。",
+    "options": [
+      "件",
+      "双",
+      "边"
+    ],
+    "answer": [
+      "边"
+    ],
+    "english": "He listens to music while doing his homework.",
+    "simplified": "他一边听音乐，一边写作业。",
+    "pinyin": "tā yì biān tīng yīn yuè ， yì biān xiě zuò yè 。",
+    "pronunciation": "他一边听音乐，一边写作业。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "他一边听音乐，一边写作业。 · tā yì biān tīng yīn yuè ， yì biān xiě zuò yè 。\nHe listens to music while doing his homework.\nMatch — 边",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.53",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "这儿离银行很___，走两分钟就到。",
+    "options": [
+      "近",
+      "慢",
+      "长"
+    ],
+    "answer": [
+      "近"
+    ],
+    "english": "The bank is only a two-minute walk away.",
+    "simplified": "这儿离银行很近，走两分钟就到。",
+    "pinyin": "zhèr lí yín háng hěn jìn ， zǒu liǎng fēn zhōng jiù dào 。",
+    "pronunciation": "这儿离银行很近，走两分钟就到。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "这儿离银行很近，走两分钟就到。 · zhèr lí yín háng hěn jìn ， zǒu liǎng fēn zhōng jiù dào 。\nThe bank is only a two-minute walk away.\nMatch — 近",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.54",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "我对中国历史很感___。",
+    "options": [
+      "办法",
+      "兴趣",
+      "环境"
+    ],
+    "answer": [
+      "兴趣"
+    ],
+    "english": "I am very interested in Chinese history.",
+    "simplified": "我对中国历史很感兴趣。",
+    "pinyin": "wǒ duì zhōng guó lì shǐ hěn gǎn xìng qù 。",
+    "pronunciation": "我对中国历史很感兴趣。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我对中国历史很感兴趣。 · wǒ duì zhōng guó lì shǐ hěn gǎn xìng qù 。\nI am very interested in Chinese history.\nMatch — 兴趣",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.55",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "她每天都认真___练习汉语。",
+    "options": [
+      "得",
+      "比",
+      "地"
+    ],
+    "answer": [
+      "地"
+    ],
+    "english": "She diligently practises Chinese every day.",
+    "simplified": "她每天都认真地练习汉语。",
+    "pinyin": "tā měi tiān dōu rèn zhēn de liàn xí hàn yǔ 。",
+    "pronunciation": "她每天都认真地练习汉语。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "她每天都认真地练习汉语。 · tā měi tiān dōu rèn zhēn de liàn xí hàn yǔ 。\nShe diligently practises Chinese every day.\nMatch — 地",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.56",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你想喝茶___咖啡？",
+    "options": [
+      "所以",
+      "但是",
+      "还是"
+    ],
+    "answer": [
+      "还是"
+    ],
+    "english": "Would you like tea or coffee?",
+    "simplified": "你想喝茶还是咖啡？",
+    "pinyin": "nǐ xiǎng hē chá hái shì kā fēi ？",
+    "pronunciation": "你想喝茶还是咖啡？",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你想喝茶还是咖啡？ · nǐ xiǎng hē chá hái shì kā fēi ？\nWould you like tea or coffee?\nMatch — 还是",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.57",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "哥哥比我___三岁。",
+    "options": [
+      "重",
+      "大",
+      "高"
+    ],
+    "answer": [
+      "大"
+    ],
+    "english": "My older brother is three years older than me.",
+    "simplified": "哥哥比我大三岁。",
+    "pinyin": "gē ge bǐ wǒ dà sān suì 。",
+    "pronunciation": "哥哥比我大三岁。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "哥哥比我大三岁。 · gē ge bǐ wǒ dà sān suì 。\nMy older brother is three years older than me.\nMatch — 大",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.58",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "天气越来越___了，我想开空调。",
+    "options": [
+      "热",
+      "矮",
+      "甜"
+    ],
+    "answer": [
+      "热"
+    ],
+    "english": "It's getting hotter. I want to turn on the air conditioner.",
+    "simplified": "天气越来越热了，我想开空调。",
+    "pinyin": "tiān qì yuè lái yuè rè le ， wǒ xiǎng kāi kōng tiáo 。",
+    "pronunciation": "天气越来越热了，我想开空调。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "天气越来越热了，我想开空调。 · tiān qì yuè lái yuè rè le ， wǒ xiǎng kāi kōng tiáo 。\nIt's getting hotter. I want to turn on the air conditioner.\nMatch — 热",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.59",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "我已经把作业写___了。",
+    "options": [
+      "很",
+      "更",
+      "完"
+    ],
+    "answer": [
+      "完"
+    ],
+    "english": "I've already finished my homework.",
+    "simplified": "我已经把作业写完了。",
+    "pinyin": "wǒ yǐ jīng bǎ zuò yè xiě wán le 。",
+    "pronunciation": "我已经把作业写完了。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我已经把作业写完了。 · wǒ yǐ jīng bǎ zuò yè xiě wán le 。\nI've already finished my homework.\nMatch — 完",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.60",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 3 · Grammar & completion",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "他不但会唱歌，___会跳舞。",
+    "options": [
+      "虽然",
+      "而且",
+      "如果"
+    ],
+    "answer": [
+      "而且"
+    ],
+    "english": "He can both sing and dance.",
+    "simplified": "他不但会唱歌，而且会跳舞。",
+    "pinyin": "tā bú dàn huì chàng gē ， ér qiě huì tiào wǔ 。",
+    "pronunciation": "他不但会唱歌，而且会跳舞。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "他不但会唱歌，而且会跳舞。 · tā bú dàn huì chàng gē ， ér qiě huì tiào wǔ 。\nHe can both sing and dance.\nMatch — 而且",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.61",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "小林每周一和周三去图书馆，周五去游泳。周三他去哪儿？",
+    "options": [
+      "超市",
+      "银行",
+      "图书馆"
+    ],
+    "answer": [
+      "图书馆"
+    ],
+    "english": "Lin goes to the library on Mondays and Wednesdays and swims on Fridays. Where on Wednesday?",
+    "simplified": "小林每周一和周三去图书馆，周五去游泳。周三他去哪儿？",
+    "pinyin": "xiǎo lín měi zhōu yī hé zhōu sān qù tú shū guǎn ， zhōu wǔ qù yóu yǒng 。 zhōu sān tā qù nǎr ？",
+    "pronunciation": "小林每周一和周三去图书馆，周五去游泳。周三他去哪儿？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小林每周一和周三去图书馆，周五去游泳。周三他去哪儿？ · xiǎo lín měi zhōu yī hé zhōu sān qù tú shū guǎn ， zhōu wǔ qù yóu yǒng 。 zhōu sān tā qù nǎr ？\nLin goes to the library on Mondays and Wednesdays and swims on Fridays. Where on Wednesday?\nMatch — 图书馆",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.62",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "妈妈买了三公斤苹果，送给邻居一公斤。还剩多少？",
+    "options": [
+      "两公斤",
+      "三公斤",
+      "一公斤"
+    ],
+    "answer": [
+      "两公斤"
+    ],
+    "english": "Mum bought three kilos of apples and gave one away. How many kilos remain?",
+    "simplified": "妈妈买了三公斤苹果，送给邻居一公斤。还剩多少？",
+    "pinyin": "mā ma mǎi le sān gōng jīn píng guǒ ， sòng gěi lín jū yì gōng jīn 。 hái shèng duō shao ？",
+    "pronunciation": "妈妈买了三公斤苹果，送给邻居一公斤。还剩多少？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "妈妈买了三公斤苹果，送给邻居一公斤。还剩多少？ · mā ma mǎi le sān gōng jīn píng guǒ ， sòng gěi lín jū yì gōng jīn 。 hái shèng duō shao ？\nMum bought three kilos of apples and gave one away. How many kilos remain?\nMatch — 两公斤",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.63",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "姐姐以前坐公共汽车上班，搬家以后每天走路上班。她现在怎么上班？",
+    "options": [
+      "坐公共汽车",
+      "走路",
+      "开车"
+    ],
+    "answer": [
+      "走路"
+    ],
+    "english": "She used to take the bus and now walks after moving. How does she get to work now?",
+    "simplified": "姐姐以前坐公共汽车上班，搬家以后每天走路上班。她现在怎么上班？",
+    "pinyin": "jiě jie yǐ qián zuò gōng gòng qì chē shàng bān ， bān jiā yǐ hòu měi tiān zǒu lù shàng bān 。 tā xiàn zài zěn me shàng bān ？",
+    "pronunciation": "姐姐以前坐公共汽车上班，搬家以后每天走路上班。她现在怎么上班？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "姐姐以前坐公共汽车上班，搬家以后每天走路上班。她现在怎么上班？ · jiě jie yǐ qián zuò gōng gòng qì chē shàng bān ， bān jiā yǐ hòu měi tiān zǒu lù shàng bān 。 tā xiàn zài zěn me shàng bān ？\nShe used to take the bus and now walks after moving. How does she get to work now?\nMatch — 走路",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.64",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "今天上午有考试，所以小王昨天晚上没看电视。他为什么没看电视？",
+    "options": [
+      "生病了",
+      "要考试",
+      "电视坏了"
+    ],
+    "answer": [
+      "要考试"
+    ],
+    "english": "He skipped TV last night because of an exam this morning. Why?",
+    "simplified": "今天上午有考试，所以小王昨天晚上没看电视。他为什么没看电视？",
+    "pinyin": "jīn tiān shàng wǔ yǒu kǎo shì ， suǒ yǐ xiǎo wáng zuó tiān wǎn shàng méi kàn diàn shì 。 tā wèi shén me méi kàn diàn shì ？",
+    "pronunciation": "今天上午有考试，所以小王昨天晚上没看电视。他为什么没看电视？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "今天上午有考试，所以小王昨天晚上没看电视。他为什么没看电视？ · jīn tiān shàng wǔ yǒu kǎo shì ， suǒ yǐ xiǎo wáng zuó tiān wǎn shàng méi kàn diàn shì 。 tā wèi shén me méi kàn diàn shì ？\nHe skipped TV last night because of an exam this morning. Why?\nMatch — 要考试",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.65",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "飞机本来十点起飞，现在要晚一个小时。几点起飞？",
+    "options": [
+      "十一点",
+      "九点",
+      "十点"
+    ],
+    "answer": [
+      "十一点"
+    ],
+    "english": "The ten o'clock flight is an hour late. When does it leave?",
+    "simplified": "飞机本来十点起飞，现在要晚一个小时。几点起飞？",
+    "pinyin": "fēi jī běn lái shí diǎn qǐ fēi ， xiàn zài yào wǎn yí gè xiǎo shí 。 jǐ diǎn qǐ fēi ？",
+    "pronunciation": "飞机本来十点起飞，现在要晚一个小时。几点起飞？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "飞机本来十点起飞，现在要晚一个小时。几点起飞？ · fēi jī běn lái shí diǎn qǐ fēi ， xiàn zài yào wǎn yí gè xiǎo shí 。 jǐ diǎn qǐ fēi ？\nThe ten o'clock flight is an hour late. When does it leave?\nMatch — 十一点",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.66",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "我想买蓝色的衬衫，可是只有白色的，所以我没买。为什么没买？",
+    "options": [
+      "太贵",
+      "没有蓝色的",
+      "太小"
+    ],
+    "answer": [
+      "没有蓝色的"
+    ],
+    "english": "I wanted blue, but only white was available. Why didn't I buy one?",
+    "simplified": "我想买蓝色的衬衫，可是只有白色的，所以我没买。为什么没买？",
+    "pinyin": "wǒ xiǎng mǎi lán sè de chèn shān ， kě shì zhǐ yǒu bái sè de ， suǒ yǐ wǒ méi mǎi 。 wèi shén me méi mǎi ？",
+    "pronunciation": "我想买蓝色的衬衫，可是只有白色的，所以我没买。为什么没买？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我想买蓝色的衬衫，可是只有白色的，所以我没买。为什么没买？ · wǒ xiǎng mǎi lán sè de chèn shān ， kě shì zhǐ yǒu bái sè de ， suǒ yǐ wǒ méi mǎi 。 wèi shén me méi mǎi ？\nI wanted blue, but only white was available. Why didn't I buy one?\nMatch — 没有蓝色的",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.67",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "爷爷不喝咖啡，每天早上都喝一杯茶。他早上喝什么？",
+    "options": [
+      "茶",
+      "牛奶",
+      "咖啡"
+    ],
+    "answer": [
+      "茶"
+    ],
+    "english": "Grandfather has tea each morning and doesn't drink coffee. What does he drink?",
+    "simplified": "爷爷不喝咖啡，每天早上都喝一杯茶。他早上喝什么？",
+    "pinyin": "yé ye bù hē kā fēi ， měi tiān zǎo shàng dōu hē yì bēi chá 。 tā zǎo shàng hē shén me ？",
+    "pronunciation": "爷爷不喝咖啡，每天早上都喝一杯茶。他早上喝什么？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "爷爷不喝咖啡，每天早上都喝一杯茶。他早上喝什么？ · yé ye bù hē kā fēi ， měi tiān zǎo shàng dōu hē yì bēi chá 。 tā zǎo shàng hē shén me ？\nGrandfather has tea each morning and doesn't drink coffee. What does he drink?\nMatch — 茶",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.68",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "小明比小李高，小李比小张高。谁最矮？",
+    "options": [
+      "小明",
+      "小李",
+      "小张"
+    ],
+    "answer": [
+      "小张"
+    ],
+    "english": "Ming is taller than Li, who is taller than Zhang. Who is shortest?",
+    "simplified": "小明比小李高，小李比小张高。谁最矮？",
+    "pinyin": "xiǎo míng bǐ xiǎo lǐ gāo ， xiǎo lǐ bǐ xiǎo zhāng gāo 。 shuí zuì ǎi ？",
+    "pronunciation": "小明比小李高，小李比小张高。谁最矮？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小明比小李高，小李比小张高。谁最矮？ · xiǎo míng bǐ xiǎo lǐ gāo ， xiǎo lǐ bǐ xiǎo zhāng gāo 。 shuí zuì ǎi ？\nMing is taller than Li, who is taller than Zhang. Who is shortest?\nMatch — 小张",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.69",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "我们先去超市买水果，然后去医院看朋友。我们先去哪儿？",
+    "options": [
+      "医院",
+      "学校",
+      "超市"
+    ],
+    "answer": [
+      "超市"
+    ],
+    "english": "We'll buy fruit before visiting a friend in hospital. Where first?",
+    "simplified": "我们先去超市买水果，然后去医院看朋友。我们先去哪儿？",
+    "pinyin": "wǒ men xiān qù chāo shì mǎi shuǐ guǒ ， rán hòu qù yī yuàn kàn péng you 。 wǒ men xiān qù nǎr ？",
+    "pronunciation": "我们先去超市买水果，然后去医院看朋友。我们先去哪儿？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我们先去超市买水果，然后去医院看朋友。我们先去哪儿？ · wǒ men xiān qù chāo shì mǎi shuǐ guǒ ， rán hòu qù yī yuàn kàn péng you 。 wǒ men xiān qù nǎr ？\nWe'll buy fruit before visiting a friend in hospital. Where first?\nMatch — 超市",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.70",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 3 · Questions & replies",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "我昨天给老师发了一封电子邮件，今天才收到回答。什么时候收到回答的？",
+    "options": [
+      "明天",
+      "昨天",
+      "今天"
+    ],
+    "answer": [
+      "今天"
+    ],
+    "english": "I emailed the teacher yesterday and only got a reply today. When did it arrive?",
+    "simplified": "我昨天给老师发了一封电子邮件，今天才收到回答。什么时候收到回答的？",
+    "pinyin": "wǒ zuó tiān gěi lǎo shī fā le yì fēng diàn zǐ yóu jiàn ， jīn tiān cái shōu dào huí dá 。 shén me shí hou shōu dào huí dá de ？",
+    "pronunciation": "我昨天给老师发了一封电子邮件，今天才收到回答。什么时候收到回答的？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我昨天给老师发了一封电子邮件，今天才收到回答。什么时候收到回答的？ · wǒ zuó tiān gěi lǎo shī fā le yì fēng diàn zǐ yóu jiàn ， jīn tiān cái shōu dào huí dá 。 shén me shí hou shōu dào huí dá de ？\nI emailed the teacher yesterday and only got a reply today. When did it arrive?\nMatch — 今天",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.71",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Word order",
+    "subtopic": "HSK 3 · Word order",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "arrange",
+    "prompt": "Arrange the tiles into a sentence.",
+    "options": [
+      "了",
+      "把",
+      "我",
+      "关",
+      "门"
+    ],
+    "answer": [
+      "我",
+      "把",
+      "门",
+      "关",
+      "了"
+    ],
+    "english": "I closed the door.",
+    "simplified": "我把门关了",
+    "pinyin": "wǒ bǎ mén guān le",
+    "pronunciation": "我把门关了",
+    "objective": "Word order",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Word order"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我把门关了 · wǒ bǎ mén guān le\nI closed the door.\nStandard order — 我 · 把 · 门 · 关 · 了",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.72",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Word order",
+    "subtopic": "HSK 3 · Word order",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "arrange",
+    "prompt": "Arrange the tiles into a sentence.",
+    "options": [
+      "多了",
+      "我",
+      "他",
+      "高",
+      "比"
+    ],
+    "answer": [
+      "他",
+      "比",
+      "我",
+      "高",
+      "多了"
+    ],
+    "english": "He is much taller than me.",
+    "simplified": "他比我高多了",
+    "accepted": [
+      "我比他高多了"
+    ],
+    "pinyin": "tā bǐ wǒ gāo duō le",
+    "pronunciation": "他比我高多了",
+    "objective": "Word order",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Word order"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "他比我高多了 · tā bǐ wǒ gāo duō le\nHe is much taller than me.\nStandard order — 他 · 比 · 我 · 高 · 多了\n比 introduces the person you compare against. 我比他高多了 means “I am much taller than him.” Either order is grammatical here.",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.73",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Word order",
+    "subtopic": "HSK 3 · Word order",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "arrange",
+    "prompt": "Arrange the tiles into a sentence.",
+    "options": [
+      "运动",
+      "你",
+      "什么",
+      "喜欢"
+    ],
+    "answer": [
+      "你",
+      "喜欢",
+      "什么",
+      "运动"
+    ],
+    "english": "What sport do you like?",
+    "simplified": "你喜欢什么运动",
+    "pinyin": "nǐ xǐ huan shén me yùn dòng",
+    "pronunciation": "你喜欢什么运动",
+    "objective": "Word order",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Word order"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你喜欢什么运动 · nǐ xǐ huan shén me yùn dòng\nWhat sport do you like?\nStandard order — 你 · 喜欢 · 什么 · 运动",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.74",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Word order",
+    "subtopic": "HSK 3 · Word order",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "arrange",
+    "prompt": "Arrange the tiles into a sentence.",
+    "options": [
+      "妈妈",
+      "做饭",
+      "正在"
+    ],
+    "answer": [
+      "妈妈",
+      "正在",
+      "做饭"
+    ],
+    "english": "Mum is cooking.",
+    "simplified": "妈妈正在做饭",
+    "pinyin": "mā ma zhèng zài zuò fàn",
+    "pronunciation": "妈妈正在做饭",
+    "objective": "Word order",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Word order"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "妈妈正在做饭 · mā ma zhèng zài zuò fàn\nMum is cooking.\nStandard order — 妈妈 · 正在 · 做饭",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.75",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Word order",
+    "subtopic": "HSK 3 · Word order",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "arrange",
+    "prompt": "Arrange the tiles into a sentence.",
+    "options": [
+      "我",
+      "请",
+      "给",
+      "水",
+      "一杯"
+    ],
+    "answer": [
+      "请",
+      "给",
+      "我",
+      "一杯",
+      "水"
+    ],
+    "english": "Please give me a glass of water.",
+    "simplified": "请给我一杯水",
+    "pinyin": "qǐng gěi wǒ yì bēi shuǐ",
+    "pronunciation": "请给我一杯水",
+    "objective": "Word order",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Word order"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "请给我一杯水 · qǐng gěi wǒ yì bēi shuǐ\nPlease give me a glass of water.\nStandard order — 请 · 给 · 我 · 一杯 · 水",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.76",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Character recall",
+    "subtopic": "HSK 3 · Character recall",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "blank",
+    "prompt": "我想去图书___（guǎn）。",
+    "answer": [
+      "馆"
+    ],
+    "english": "I want to go to the library.",
+    "simplified": "我想去图书馆。",
+    "pinyin": "wǒ xiǎng qù tú shū guǎn 。",
+    "pronunciation": "我想去图书馆。",
+    "objective": "Character recall",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Character recall"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我想去图书馆。 · wǒ xiǎng qù tú shū guǎn 。\nI want to go to the library.\nMatch — 馆",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.77",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Character recall",
+    "subtopic": "HSK 3 · Character recall",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "blank",
+    "prompt": "今天的天___（qì）很好。",
+    "answer": [
+      "气"
+    ],
+    "english": "The weather is good today.",
+    "simplified": "今天的天气很好。",
+    "pinyin": "jīn tiān de tiān qì hěn hǎo 。",
+    "pronunciation": "今天的天气很好。",
+    "objective": "Character recall",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Character recall"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "今天的天气很好。 · jīn tiān de tiān qì hěn hǎo 。\nThe weather is good today.\nMatch — 气",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.78",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Character recall",
+    "subtopic": "HSK 3 · Character recall",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "blank",
+    "prompt": "她喜欢吃香___（jiāo）。",
+    "answer": [
+      "蕉"
+    ],
+    "english": "She likes bananas.",
+    "simplified": "她喜欢吃香蕉。",
+    "pinyin": "tā xǐ huan chī xiāng jiāo 。",
+    "pronunciation": "她喜欢吃香蕉。",
+    "objective": "Character recall",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Character recall"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "她喜欢吃香蕉。 · tā xǐ huan chī xiāng jiāo 。\nShe likes bananas.\nMatch — 蕉",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.79",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Character recall",
+    "subtopic": "HSK 3 · Character recall",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "blank",
+    "prompt": "我的电___（nǎo）坏了。",
+    "answer": [
+      "脑"
+    ],
+    "english": "My computer is broken.",
+    "simplified": "我的电脑坏了。",
+    "pinyin": "wǒ de diàn nǎo huài le 。",
+    "pronunciation": "我的电脑坏了。",
+    "objective": "Character recall",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Character recall"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我的电脑坏了。 · wǒ de diàn nǎo huài le 。\nMy computer is broken.\nMatch — 脑",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  },
+  {
+    "id": "mock.3.80",
+    "paper": 1,
+    "subject": "zh",
+    "hsk": 3,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Writing",
+    "topic": "Character recall",
+    "subtopic": "HSK 3 · Character recall",
+    "difficulty": 2,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "blank",
+    "prompt": "我们明天再见___（miàn）吧。",
+    "answer": [
+      "面"
+    ],
+    "english": "Let's meet again tomorrow.",
+    "simplified": "我们明天再见面吧。",
+    "pinyin": "wǒ men míng tiān zài jiàn miàn ba 。",
+    "pronunciation": "我们明天再见面吧。",
+    "objective": "Character recall",
+    "relevance": "HSK 3 original mock",
+    "tags": [
+      "Writing",
+      "Character recall"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我们明天再见面吧。 · wǒ men míng tiān zài jiàn miàn ba 。\nLet's meet again tomorrow.\nMatch — 面",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 3 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/model/HSK3_yj.pdf"
+    }
+  }
+]

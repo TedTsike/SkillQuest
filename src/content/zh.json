@@ -1,0 +1,198 @@
+{
+  "id": "zh",
+  "name": "Mandarin Chinese",
+  "title": "Mandarin Chinese",
+  "lessons": [
+    {
+      "topic": "HSK 1 · Introductions",
+      "questions": [
+        {
+          "id": "zh-1-1",
+          "type": "flash",
+          "prompt": "你好",
+          "answer": [
+            "nǐ hǎo · Hello"
+          ],
+          "why": "你 means “you” and 好 means “good.” Together they form a common greeting."
+        },
+        {
+          "id": "zh-1-2",
+          "type": "choice",
+          "prompt": "What does 谢谢 (xièxie) mean?",
+          "options": [
+            "Goodbye",
+            "Thank you",
+            "Sorry",
+            "Please"
+          ],
+          "answer": [
+            "Thank you"
+          ],
+          "why": "谢谢 expresses thanks. A common reply is 不客气 (bú kèqi), “you’re welcome.”"
+        },
+        {
+          "id": "zh-1-3",
+          "type": "arrange",
+          "prompt": "I am a student.",
+          "options": [
+            "学生",
+            "我",
+            "是"
+          ],
+          "answer": [
+            "我",
+            "是",
+            "学生"
+          ],
+          "why": "Wǒ shì xuésheng. 我 is the subject, 是 links it to the noun 学生."
+        },
+        {
+          "id": "zh-1-4",
+          "type": "blank",
+          "prompt": "Complete the yes-or-no question with one Chinese character.",
+          "code": "你好___？",
+          "answer": [
+            "吗"
+          ],
+          "why": "你好吗？(Nǐ hǎo ma?) means “How are you?” The particle 吗 turns a statement into a question."
+        }
+      ]
+    },
+    {
+      "topic": "HSK 2 · Daily Life",
+      "questions": [
+        {
+          "id": "zh-2-1",
+          "type": "arrange",
+          "prompt": "He is playing basketball.",
+          "options": [
+            "打",
+            "他",
+            "篮球",
+            "在"
+          ],
+          "answer": [
+            "他",
+            "在",
+            "打",
+            "篮球"
+          ],
+          "why": "Tā zài dǎ lánqiú. 在 before the verb marks an action in progress."
+        },
+        {
+          "id": "zh-2-2",
+          "type": "choice",
+          "prompt": "What does 比 express in 她比我高？",
+          "options": [
+            "Possession",
+            "A past action",
+            "Comparison",
+            "A request"
+          ],
+          "answer": [
+            "Comparison"
+          ],
+          "why": "Tā bǐ wǒ gāo means “She is taller than me.” 比 introduces the comparison."
+        },
+        {
+          "id": "zh-2-3",
+          "type": "flash",
+          "prompt": "我正在看书。",
+          "answer": [
+            "Wǒ zhèngzài kàn shū. · I’m reading."
+          ],
+          "why": "正在 emphasizes that an activity is happening right now."
+        },
+        {
+          "id": "zh-2-4",
+          "type": "arrange",
+          "prompt": "I want to buy a cup of coffee.",
+          "options": [
+            "咖啡",
+            "一杯",
+            "想",
+            "我",
+            "买"
+          ],
+          "answer": [
+            "我",
+            "想",
+            "买",
+            "一杯",
+            "咖啡"
+          ],
+          "why": "Wǒ xiǎng mǎi yì bēi kāfēi. 想 precedes the action 买. 一杯 tells us how much coffee."
+        }
+      ]
+    },
+    {
+      "topic": "HSK 3 · Making Plans",
+      "questions": [
+        {
+          "id": "zh-3-1",
+          "type": "choice",
+          "prompt": "What does 如果 mean?",
+          "options": [
+            "Because",
+            "Although",
+            "Already",
+            "If"
+          ],
+          "answer": [
+            "If"
+          ],
+          "why": "如果 (rúguǒ) introduces a condition, often paired with 就 in the result."
+        },
+        {
+          "id": "zh-3-2",
+          "type": "arrange",
+          "prompt": "I plan to study Chinese.",
+          "options": [
+            "学习",
+            "汉语",
+            "我",
+            "打算"
+          ],
+          "answer": [
+            "我",
+            "打算",
+            "学习",
+            "汉语"
+          ],
+          "why": "Wǒ dǎsuàn xuéxí Hànyǔ. 打算 introduces the planned action."
+        },
+        {
+          "id": "zh-3-3",
+          "type": "flash",
+          "prompt": "越来越好",
+          "answer": [
+            "yuè lái yuè hǎo · better and better"
+          ],
+          "why": "越来越 followed by an adjective describes a change that continues over time."
+        },
+        {
+          "id": "zh-3-4",
+          "type": "arrange",
+          "prompt": "Although it’s raining, I still want to go.",
+          "options": [
+            "但是",
+            "还",
+            "下雨",
+            "我",
+            "想去",
+            "虽然"
+          ],
+          "answer": [
+            "虽然",
+            "下雨",
+            "但是",
+            "我",
+            "还",
+            "想去"
+          ],
+          "why": "Suīrán xiàyǔ, dànshì wǒ hái xiǎng qù. 虽然 and 但是 connect two contrasting clauses."
+        }
+      ]
+    }
+  ]
+}

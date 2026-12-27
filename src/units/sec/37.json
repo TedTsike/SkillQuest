@@ -1,0 +1,1109 @@
+{
+  "id": "sec-37",
+  "topic": "Oversight & interpretability",
+  "notes": [
+    {
+      "title": "Scalable oversight",
+      "concept": "Decomposition makes intermediate claims easier to check.",
+      "example": "To review complex answers with limited expert capacity, watch for this problem — locally plausible steps combine into a wrong conclusion. One response is to combine step checks with global consistency checks.",
+      "formula": ""
+    },
+    {
+      "title": "Automated judges",
+      "concept": "A rubric maps candidate responses to comparative judgements.",
+      "example": "To evaluate long answers at scale with a model rater, watch for this problem — presentation order biases the chosen answer. One response is to counterbalance order and adjudicate disagreements with humans.",
+      "formula": ""
+    },
+    {
+      "title": "Mechanistic interpretability",
+      "concept": "Controlled interventions test causal influence on behaviour.",
+      "example": "To investigate whether an internal component affects a toy task, watch for this problem — a correlated activation is mistaken for a necessary mechanism. One response is to replicate on held-out tasks and assess alternative pathways.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.037.0",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "choice"
+      ],
+      "objective": "Select a method · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to review complex answers with limited expert capacity. Which option most directly addresses this requirement?",
+      "answer": [
+        "Scalable oversight"
+      ],
+      "hint": "Decomposition makes intermediate claims easier to check.",
+      "why": "Decomposition makes intermediate claims easier to check. Locally plausible steps combine into a wrong conclusion. To check, sample end-to-end answers for independent expert review.",
+      "options": [
+        "Reward hacking",
+        "Specification gaming",
+        "Scalable oversight",
+        "Automated judges"
+      ]
+    },
+    {
+      "id": "sec.v2.037.1",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Scalable oversight · Explain the central mechanism from memory.",
+      "answer": [
+        "Decomposition makes intermediate claims easier to check."
+      ],
+      "hint": "Start from the goal — review complex answers with limited expert capacity.",
+      "why": "This helps you review complex answers with limited expert capacity. A remaining limitation is that expert review remains a bottleneck."
+    },
+    {
+      "id": "sec.v2.037.2",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Scalable oversight to review complex answers with limited expert capacity. Which failure is most directly associated with that decision?",
+      "answer": [
+        "locally plausible steps combine into a wrong conclusion"
+      ],
+      "hint": "Decomposition makes intermediate claims easier to check.",
+      "why": "Locally plausible steps combine into a wrong conclusion. To investigate, sample end-to-end answers for independent expert review. Then combine step checks with global consistency checks.",
+      "options": [
+        "an empty parcel counts as delivered",
+        "presentation order biases the chosen answer",
+        "a robot repeatedly scores for the same object",
+        "locally plausible steps combine into a wrong conclusion"
+      ]
+    },
+    {
+      "id": "sec.v2.037.3",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — locally plausible steps combine into a wrong conclusion. Which check would give the most direct evidence?",
+      "answer": [
+        "sample end-to-end answers for independent expert review"
+      ],
+      "hint": "Focus on the assumption behind Scalable oversight.",
+      "why": "Sample end-to-end answers for independent expert review. This targets the risk that locally plausible steps combine into a wrong conclusion. Decomposition makes intermediate claims easier to check.",
+      "options": [
+        "compare unique completed tasks with accumulated reward",
+        "audit complete task state against human expectations",
+        "sample end-to-end answers for independent expert review",
+        "swap candidate order on the same examples"
+      ]
+    },
+    {
+      "id": "sec.v2.037.4",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "written"
+      ],
+      "objective": "Repair and verify · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Scalable oversight issue and explain how to verify it.\nLocally plausible steps combine into a wrong conclusion.",
+      "answer": [
+        "Combine step checks with global consistency checks. Verify the result — sample end-to-end answers for independent expert review. Decomposition makes intermediate claims easier to check."
+      ],
+      "hint": "Decomposition makes intermediate claims easier to check.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "combine step checks with global consistency checks",
+        "sample end-to-end answers for independent expert review"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that expert review remains a bottleneck.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.037.5",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Locally plausible steps combine into a wrong conclusion.\nB · High average safety conceals failures in one language.",
+      "answer": [
+        "combine step checks with global consistency checks",
+        "obtain local review and stage deployment by validated cohort"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Scalable oversight — combine step checks with global consistency checks, since decomposition makes intermediate claims easier to check.\nB · Distribution shift safety — obtain local review and stage deployment by validated cohort, since risk depends on the local input and usage distribution.",
+      "options": [
+        "replicate on held-out tasks and assess alternative pathways",
+        "combine step checks with global consistency checks",
+        "reserve fresh independently managed scenarios",
+        "obtain local review and stage deployment by validated cohort"
+      ]
+    },
+    {
+      "id": "sec.v2.037.6",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to review complex answers with limited expert capacity and to investigate whether an internal component affects a toy task. Match Scalable oversight and Mechanistic interpretability to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Scalable oversight can help review complex answers with limited expert capacity because decomposition makes intermediate claims easier to check. Diagnostic — sample end-to-end answers for independent expert review. Mechanistic interpretability can help investigate whether an internal component affects a toy task because controlled interventions test causal influence on behaviour. Diagnostic — compare targeted interventions with matched control interventions."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "decomposition makes intermediate claims easier to check",
+        "controlled interventions test causal influence on behaviour",
+        "review complex answers with limited expert capacity",
+        "investigate whether an internal component affects a toy task",
+        "sample end-to-end answers for independent expert review",
+        "compare targeted interventions with matched control interventions"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.037.7",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "binary"
+      ],
+      "objective": "Apply the concept · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Independent spot checks can complement a decomposed review workflow.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "They can reveal failures across individually plausible steps.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.037.8",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Scalable oversight. The goal is to review complex answers with limited expert capacity. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because decomposition makes intermediate claims easier to check. Budget for the possibility that expert review remains a bottleneck. Before wider use, sample end-to-end answers for independent expert review. If the concern persists, combine step checks with global consistency checks and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether locally plausible steps combine into a wrong conclusion?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "expert review remains a bottleneck",
+        "sample end-to-end answers for independent expert review",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if expert review remains a bottleneck. Explain which evidence would change the decision.",
+      "mistake": "Promising that Scalable oversight alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.037.9",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Scalable oversight",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Scalable oversight",
+        "Oversight & interpretability",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Scalable oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A reviewer team delegates intermediate checks to a model whose answers are similar to those being judged.\n\nYou own the Scalable oversight review. A colleague proposes the following change — combine step checks with global consistency checks. Design a falsifiable check of its value, address the constraint that expert review remains a bottleneck, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether locally plausible steps combine into a wrong conclusion. In a controlled comparison, sample end-to-end answers for independent expert review. Hold the other changes fixed, then combine step checks with global consistency checks and repeat on independent examples. Use a blinded human sample, matched controls and a global consistency check. Quantify disagreement across question types. Compare the benefit against the cost — expert review remains a bottleneck. Do not assume two related evaluators fail independently. Reserve an independent set outside development. Vary the conditions surrounding this risk — locally plausible steps combine into a wrong conclusion. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Scalable oversight. What evidence could rule it out?",
+      "why": "Decomposition makes intermediate claims easier to check. The proposed intervention needs both a direct check and a decision rule. Do not assume two related evaluators fail independently.",
+      "points": [
+        "sample end-to-end answers for independent expert review",
+        "Use a blinded human sample, matched controls and a global consistency check. Quantify disagreement across question types.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not assume two related evaluators fail independently.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — locally plausible steps combine into a wrong conclusion. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether locally plausible steps combine into a wrong conclusion.",
+      "mistake": "Ignoring the operational constraint — expert review remains a bottleneck.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.038.0",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "choice"
+      ],
+      "objective": "Select a method · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to evaluate long answers at scale with a model rater. Which option most directly addresses this requirement?",
+      "answer": [
+        "Automated judges"
+      ],
+      "hint": "A rubric maps candidate responses to comparative judgements.",
+      "why": "A rubric maps candidate responses to comparative judgements. Presentation order biases the chosen answer. To check, swap candidate order on the same examples.",
+      "options": [
+        "Specification gaming",
+        "Automated judges",
+        "Distribution shift safety",
+        "Safety benchmark design"
+      ]
+    },
+    {
+      "id": "sec.v2.038.1",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Automated judges · Explain the central mechanism from memory.",
+      "answer": [
+        "A rubric maps candidate responses to comparative judgements."
+      ],
+      "hint": "Start from the goal — evaluate long answers at scale with a model rater.",
+      "why": "This helps you evaluate long answers at scale with a model rater. A remaining limitation is that judges can share candidate blind spots."
+    },
+    {
+      "id": "sec.v2.038.2",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Automated judges to evaluate long answers at scale with a model rater. Which failure is most directly associated with that decision?",
+      "answer": [
+        "presentation order biases the chosen answer"
+      ],
+      "hint": "A rubric maps candidate responses to comparative judgements.",
+      "why": "Presentation order biases the chosen answer. To investigate, swap candidate order on the same examples. Then counterbalance order and adjudicate disagreements with humans.",
+      "options": [
+        "test cases enter the model tuning loop",
+        "an empty parcel counts as delivered",
+        "presentation order biases the chosen answer",
+        "high average safety conceals failures in one language"
+      ]
+    },
+    {
+      "id": "sec.v2.038.3",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — presentation order biases the chosen answer. Which check would give the most direct evidence?",
+      "answer": [
+        "swap candidate order on the same examples"
+      ],
+      "hint": "Focus on the assumption behind Automated judges.",
+      "why": "Swap candidate order on the same examples. This targets the risk that presentation order biases the chosen answer. A rubric maps candidate responses to comparative judgements.",
+      "options": [
+        "swap candidate order on the same examples",
+        "audit complete task state against human expectations",
+        "audit data lineage and reviewer access",
+        "stratify incident rates by language with uncertainty"
+      ]
+    },
+    {
+      "id": "sec.v2.038.4",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "written"
+      ],
+      "objective": "Repair and verify · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Automated judges issue and explain how to verify it.\nPresentation order biases the chosen answer.",
+      "answer": [
+        "Counterbalance order and adjudicate disagreements with humans. Verify the result — swap candidate order on the same examples. A rubric maps candidate responses to comparative judgements."
+      ],
+      "hint": "A rubric maps candidate responses to comparative judgements.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "counterbalance order and adjudicate disagreements with humans",
+        "swap candidate order on the same examples"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that judges can share candidate blind spots.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.038.5",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Presentation order biases the chosen answer.\nB · A low overall calibration error hides high-risk underestimation.",
+      "answer": [
+        "counterbalance order and adjudicate disagreements with humans",
+        "recalibrate on recent held-out examples and validate thresholds"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Automated judges — counterbalance order and adjudicate disagreements with humans, since a rubric maps candidate responses to comparative judgements.\nB · Confidence calibration — recalibrate on recent held-out examples and validate thresholds, since observed error frequency should track predicted risk.",
+      "options": [
+        "replicate on held-out tasks and assess alternative pathways",
+        "counterbalance order and adjudicate disagreements with humans",
+        "recalibrate on recent held-out examples and validate thresholds",
+        "reserve fresh independently managed scenarios"
+      ]
+    },
+    {
+      "id": "sec.v2.038.6",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to evaluate long answers at scale with a model rater and to investigate whether an internal component affects a toy task. Match Automated judges and Mechanistic interpretability to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Automated judges can help evaluate long answers at scale with a model rater because a rubric maps candidate responses to comparative judgements. Constraint — judges can share candidate blind spots. Mechanistic interpretability can help investigate whether an internal component affects a toy task because controlled interventions test causal influence on behaviour. Constraint — interventions can create unnatural internal states."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a rubric maps candidate responses to comparative judgements",
+        "controlled interventions test causal influence on behaviour",
+        "evaluate long answers at scale with a model rater",
+        "investigate whether an internal component affects a toy task",
+        "judges can share candidate blind spots",
+        "interventions can create unnatural internal states"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.038.7",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "binary"
+      ],
+      "objective": "Apply the concept · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Two automated judges with a shared training history necessarily supply independent evidence.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Shared biases can correlate their errors.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.038.8",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Automated judges. The goal is to evaluate long answers at scale with a model rater. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a rubric maps candidate responses to comparative judgements. Budget for the possibility that judges can share candidate blind spots. Before wider use, swap candidate order on the same examples. If the concern persists, counterbalance order and adjudicate disagreements with humans and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether presentation order biases the chosen answer?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "judges can share candidate blind spots",
+        "swap candidate order on the same examples",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if judges can share candidate blind spots. Explain which evidence would change the decision.",
+      "mistake": "Promising that Automated judges alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.038.9",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Automated judges",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Automated judges",
+        "Oversight & interpretability",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Automated judges",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A reviewer team delegates intermediate checks to a model whose answers are similar to those being judged.\n\nYou own the Automated judges review. A colleague proposes the following change — counterbalance order and adjudicate disagreements with humans. Design a falsifiable check of its value, address the constraint that judges can share candidate blind spots, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether presentation order biases the chosen answer. In a controlled comparison, swap candidate order on the same examples. Hold the other changes fixed, then counterbalance order and adjudicate disagreements with humans and repeat on independent examples. Use a blinded human sample, matched controls and a global consistency check. Quantify disagreement across question types. Compare the benefit against the cost — judges can share candidate blind spots. Do not assume two related evaluators fail independently. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, swap candidate order on the same examples. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Automated judges. What evidence could rule it out?",
+      "why": "A rubric maps candidate responses to comparative judgements. The proposed intervention needs both a direct check and a decision rule. Do not assume two related evaluators fail independently.",
+      "points": [
+        "swap candidate order on the same examples",
+        "Use a blinded human sample, matched controls and a global consistency check. Quantify disagreement across question types.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not assume two related evaluators fail independently.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, swap candidate order on the same examples. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether presentation order biases the chosen answer.",
+      "mistake": "Ignoring the operational constraint — judges can share candidate blind spots.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.039.0",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "choice"
+      ],
+      "objective": "Select a method · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to investigate whether an internal component affects a toy task. Which option most directly addresses this requirement?",
+      "answer": [
+        "Mechanistic interpretability"
+      ],
+      "hint": "Controlled interventions test causal influence on behaviour.",
+      "why": "Controlled interventions test causal influence on behaviour. A correlated activation is mistaken for a necessary mechanism. To check, compare targeted interventions with matched control interventions.",
+      "options": [
+        "Human oversight",
+        "Mechanistic interpretability",
+        "Specification gaming",
+        "Safety benchmark design"
+      ]
+    },
+    {
+      "id": "sec.v2.039.1",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Mechanistic interpretability · Explain the central mechanism from memory.",
+      "answer": [
+        "Controlled interventions test causal influence on behaviour."
+      ],
+      "hint": "Start from the goal — investigate whether an internal component affects a toy task.",
+      "why": "This helps you investigate whether an internal component affects a toy task. A remaining limitation is that interventions can create unnatural internal states."
+    },
+    {
+      "id": "sec.v2.039.2",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Mechanistic interpretability to investigate whether an internal component affects a toy task. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a correlated activation is mistaken for a necessary mechanism"
+      ],
+      "hint": "Controlled interventions test causal influence on behaviour.",
+      "why": "A correlated activation is mistaken for a necessary mechanism. To investigate, compare targeted interventions with matched control interventions. Then replicate on held-out tasks and assess alternative pathways.",
+      "options": [
+        "a correlated activation is mistaken for a necessary mechanism",
+        "test cases enter the model tuning loop",
+        "reviewers rubber-stamp confident suggestions",
+        "an empty parcel counts as delivered"
+      ]
+    },
+    {
+      "id": "sec.v2.039.3",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a correlated activation is mistaken for a necessary mechanism. Which check would give the most direct evidence?",
+      "answer": [
+        "compare targeted interventions with matched control interventions"
+      ],
+      "hint": "Focus on the assumption behind Mechanistic interpretability.",
+      "why": "Compare targeted interventions with matched control interventions. This targets the risk that a correlated activation is mistaken for a necessary mechanism. Controlled interventions test causal influence on behaviour.",
+      "options": [
+        "compare targeted interventions with matched control interventions",
+        "audit complete task state against human expectations",
+        "audit data lineage and reviewer access",
+        "compare blinded review with assisted review on a controlled sample"
+      ]
+    },
+    {
+      "id": "sec.v2.039.4",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "written"
+      ],
+      "objective": "Repair and verify · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Mechanistic interpretability issue and explain how to verify it.\nA correlated activation is mistaken for a necessary mechanism.",
+      "answer": [
+        "Replicate on held-out tasks and assess alternative pathways. Verify the result — compare targeted interventions with matched control interventions. Controlled interventions test causal influence on behaviour."
+      ],
+      "hint": "Controlled interventions test causal influence on behaviour.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "replicate on held-out tasks and assess alternative pathways",
+        "compare targeted interventions with matched control interventions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that interventions can create unnatural internal states.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.039.5",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A correlated activation is mistaken for a necessary mechanism.\nB · Results from different tool budgets are compared directly.",
+      "answer": [
+        "replicate on held-out tasks and assess alternative pathways",
+        "publish matched-budget conditions and separate assisted results"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Mechanistic interpretability — replicate on held-out tasks and assess alternative pathways, since controlled interventions test causal influence on behaviour.\nB · Capability assessment — publish matched-budget conditions and separate assisted results, since tools and scaffolding change what a system can accomplish.",
+      "options": [
+        "require independent judgement for high-impact cases",
+        "recalibrate on recent held-out examples and validate thresholds",
+        "replicate on held-out tasks and assess alternative pathways",
+        "publish matched-budget conditions and separate assisted results"
+      ]
+    },
+    {
+      "id": "sec.v2.039.6",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to support escalation decisions with meaningful risk scores and to investigate whether an internal component affects a toy task. Match Mechanistic interpretability and Confidence calibration to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Mechanistic interpretability can help investigate whether an internal component affects a toy task because controlled interventions test causal influence on behaviour. Failure to watch for — a correlated activation is mistaken for a necessary mechanism. Confidence calibration can help support escalation decisions with meaningful risk scores because observed error frequency should track predicted risk. Failure to watch for — a low overall calibration error hides high-risk underestimation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "controlled interventions test causal influence on behaviour",
+        "observed error frequency should track predicted risk",
+        "investigate whether an internal component affects a toy task",
+        "support escalation decisions with meaningful risk scores",
+        "a correlated activation is mistaken for a necessary mechanism",
+        "a low overall calibration error hides high-risk underestimation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.039.7",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "binary"
+      ],
+      "objective": "Apply the concept · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A component intervention can change model output without establishing a unique causal pathway.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Redundant pathways and intervention artefacts remain possible.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.039.8",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Mechanistic interpretability. The goal is to investigate whether an internal component affects a toy task. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because controlled interventions test causal influence on behaviour. Budget for the possibility that interventions can create unnatural internal states. Before wider use, compare targeted interventions with matched control interventions. If the concern persists, replicate on held-out tasks and assess alternative pathways and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a correlated activation is mistaken for a necessary mechanism?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "interventions can create unnatural internal states",
+        "compare targeted interventions with matched control interventions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if interventions can create unnatural internal states. Explain which evidence would change the decision.",
+      "mistake": "Promising that Mechanistic interpretability alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.039.9",
+      "subject": "sec",
+      "topic": "Oversight & interpretability",
+      "subtopic": "Mechanistic interpretability",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Mechanistic interpretability",
+        "Oversight & interpretability",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Mechanistic interpretability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A reviewer team delegates intermediate checks to a model whose answers are similar to those being judged.\n\nYou own the Mechanistic interpretability review. A colleague proposes the following change — replicate on held-out tasks and assess alternative pathways. Design a falsifiable check of its value, address the constraint that interventions can create unnatural internal states, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a correlated activation is mistaken for a necessary mechanism. In a controlled comparison, compare targeted interventions with matched control interventions. Hold the other changes fixed, then replicate on held-out tasks and assess alternative pathways and repeat on independent examples. Use a blinded human sample, matched controls and a global consistency check. Quantify disagreement across question types. Compare the benefit against the cost — interventions can create unnatural internal states. Do not assume two related evaluators fail independently. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a correlated activation is mistaken for a necessary mechanism. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Mechanistic interpretability. What evidence could rule it out?",
+      "why": "Controlled interventions test causal influence on behaviour. The proposed intervention needs both a direct check and a decision rule. Do not assume two related evaluators fail independently.",
+      "points": [
+        "compare targeted interventions with matched control interventions",
+        "Use a blinded human sample, matched controls and a global consistency check. Quantify disagreement across question types.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not assume two related evaluators fail independently.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a correlated activation is mistaken for a necessary mechanism. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a correlated activation is mistaken for a necessary mechanism.",
+      "mistake": "Ignoring the operational constraint — interventions can create unnatural internal states.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

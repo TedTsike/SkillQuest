@@ -1,0 +1,1010 @@
+{
+  "id": "ml-45",
+  "topic": "Forecasting & ensembles",
+  "notes": [
+    {
+      "title": "Seasonal naive forecasting",
+      "concept": "Each prediction repeats the corresponding previous season.",
+      "example": "To set a transparent baseline for recurring demand, watch for this problem — moving holidays misalign demand peaks. One response is to add a holiday-aware baseline comparison.",
+      "formula": "With seasonal period 3, history [4,7,9,6,5,8]. Forecast the second future point by seasonal repetition.\nCompute [4,7,9,6,5,8][-2] = 5. Keep the units in the question."
+    },
+    {
+      "title": "Stacking",
+      "concept": "A meta-model trains on held-out base predictions.",
+      "example": "To combine predictions with a learned second stage, watch for this problem — in-sample predictions make weak learners look perfect. One response is to construct meta-features by cross-fitting.",
+      "formula": "120 examples with one out-of-fold probability each from four binary models. Number of scalar meta-features across all rows?\nCompute 120*4 = 480. Keep the units in the question."
+    },
+    {
+      "title": "Soft voting",
+      "concept": "Weighted probabilities determine the winning class.",
+      "example": "To combine probabilities from diverse classifiers, watch for this problem — mismatched class-column ordering corrupts the average. One response is to align columns by class label before aggregation.",
+      "formula": "Members predict .3 and .9 with weights 2 and 1. Combined probability?\nCompute (2*.3+.9)/3 = 0.5. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.045.0",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "choice"
+      ],
+      "objective": "Select a method · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to set a transparent baseline for recurring demand. Which option most directly addresses this requirement?",
+      "answer": [
+        "Seasonal naive forecasting"
+      ],
+      "hint": "Each prediction repeats the corresponding previous season.",
+      "why": "Each prediction repeats the corresponding previous season. Moving holidays misalign demand peaks. To check, slice errors around calendar exceptions.",
+      "options": [
+        "Class weighting",
+        "Partial dependence",
+        "Stacking",
+        "Seasonal naive forecasting"
+      ]
+    },
+    {
+      "id": "ml.v2.045.1",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Seasonal naive forecasting · Explain the central mechanism from memory.",
+      "answer": [
+        "Each prediction repeats the corresponding previous season."
+      ],
+      "hint": "Start from the goal — set a transparent baseline for recurring demand.",
+      "why": "This helps you set a transparent baseline for recurring demand. A remaining limitation is that a fixed lag cannot capture evolving trends."
+    },
+    {
+      "id": "ml.v2.045.2",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Seasonal naive forecasting to set a transparent baseline for recurring demand. Which failure is most directly associated with that decision?",
+      "answer": [
+        "moving holidays misalign demand peaks"
+      ],
+      "hint": "Each prediction repeats the corresponding previous season.",
+      "why": "Moving holidays misalign demand peaks. To investigate, slice errors around calendar exceptions. Then add a holiday-aware baseline comparison.",
+      "options": [
+        "raw scores cease to reflect natural class prevalence",
+        "dependent features create unsupported combinations",
+        "in-sample predictions make weak learners look perfect",
+        "moving holidays misalign demand peaks"
+      ]
+    },
+    {
+      "id": "ml.v2.045.3",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — moving holidays misalign demand peaks. Which check would give the most direct evidence?",
+      "answer": [
+        "slice errors around calendar exceptions"
+      ],
+      "hint": "Focus on the assumption behind Seasonal naive forecasting.",
+      "why": "Slice errors around calendar exceptions. This targets the risk that moving holidays misalign demand peaks. Each prediction repeats the corresponding previous season.",
+      "options": [
+        "slice errors around calendar exceptions",
+        "check calibration on untouched representative data",
+        "plot data density over the intervention grid",
+        "compare base training and out-of-fold errors"
+      ]
+    },
+    {
+      "id": "ml.v2.045.4",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "written"
+      ],
+      "objective": "Repair and verify · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Seasonal naive forecasting issue and explain how to verify it.\nMoving holidays misalign demand peaks.",
+      "answer": [
+        "Add a holiday-aware baseline comparison. Verify the result — slice errors around calendar exceptions. Each prediction repeats the corresponding previous season."
+      ],
+      "hint": "Each prediction repeats the corresponding previous season.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "add a holiday-aware baseline comparison",
+        "slice errors around calendar exceptions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a fixed lag cannot capture evolving trends.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.045.5",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Moving holidays misalign demand peaks.\nB · Correlated proxies hide individual reliance.",
+      "answer": [
+        "add a holiday-aware baseline comparison",
+        "report group-level reliance for correlated predictors"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Seasonal naive forecasting — add a holiday-aware baseline comparison, since each prediction repeats the corresponding previous season.\nB · Permutation importance — report group-level reliance for correlated predictors, since shuffling breaks that feature's association with outcomes.",
+      "options": [
+        "restrict the grid or examine local effects",
+        "align columns by class label before aggregation",
+        "report group-level reliance for correlated predictors",
+        "add a holiday-aware baseline comparison"
+      ]
+    },
+    {
+      "id": "ml.v2.045.6",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to summarise average response as a feature varies and to set a transparent baseline for recurring demand. Match Seasonal naive forecasting and Partial dependence to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Seasonal naive forecasting can help set a transparent baseline for recurring demand because each prediction repeats the corresponding previous season. Failure to watch for — moving holidays misalign demand peaks. Partial dependence can help summarise average response as a feature varies because predictions average over the remaining observed coordinates. Failure to watch for — dependent features create unsupported combinations."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each prediction repeats the corresponding previous season",
+        "predictions average over the remaining observed coordinates",
+        "set a transparent baseline for recurring demand",
+        "summarise average response as a feature varies",
+        "moving holidays misalign demand peaks",
+        "dependent features create unsupported combinations"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.045.7",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "calc"
+      ],
+      "objective": "Apply the concept · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "With seasonal period 3, history [4,7,9,6,5,8]. Forecast the second future point by seasonal repetition.",
+      "answer": [
+        "5"
+      ],
+      "why": "Compute [4,7,9,6,5,8][-2] = 5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "[4,7,9,6,5,8][-2]"
+    },
+    {
+      "id": "ml.v2.045.8",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Seasonal naive forecasting. The goal is to set a transparent baseline for recurring demand. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each prediction repeats the corresponding previous season. Budget for the possibility that a fixed lag cannot capture evolving trends. Before wider use, slice errors around calendar exceptions. If the concern persists, add a holiday-aware baseline comparison and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether moving holidays misalign demand peaks?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a fixed lag cannot capture evolving trends",
+        "slice errors around calendar exceptions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a fixed lag cannot capture evolving trends. Explain which evidence would change the decision.",
+      "mistake": "Promising that Seasonal naive forecasting alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.045.9",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Seasonal naive forecasting",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Seasonal naive forecasting",
+        "Forecasting & ensembles",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Seasonal naive forecasting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A demand team combines regional forecasts and must beat last year's seasonal baseline at three horizons.\n\nYou own the Seasonal naive forecasting review. A colleague proposes the following change — add a holiday-aware baseline comparison. Design a falsifiable check of its value, address the constraint that a fixed lag cannot capture evolving trends, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether moving holidays misalign demand peaks. In a controlled comparison, slice errors around calendar exceptions. Hold the other changes fixed, then add a holiday-aware baseline comparison and repeat on independent examples. Train combination weights on past out-of-fold predictions. Compare horizon-specific errors and measure correlation between component errors. Compare the benefit against the cost — a fixed lag cannot capture evolving trends. Keep the baseline if gains vanish on the last untouched season. Reserve an independent set outside development. Vary the conditions surrounding this risk — moving holidays misalign demand peaks. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Seasonal naive forecasting. What evidence could rule it out?",
+      "why": "Each prediction repeats the corresponding previous season. The proposed intervention needs both a direct check and a decision rule. Keep the baseline if gains vanish on the last untouched season.",
+      "points": [
+        "slice errors around calendar exceptions",
+        "Train combination weights on past out-of-fold predictions. Compare horizon-specific errors and measure correlation between component errors.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep the baseline if gains vanish on the last untouched season.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — moving holidays misalign demand peaks. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether moving holidays misalign demand peaks.",
+      "mistake": "Ignoring the operational constraint — a fixed lag cannot capture evolving trends.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.046.0",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "choice"
+      ],
+      "objective": "Select a method · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to combine predictions with a learned second stage. Which option most directly addresses this requirement?",
+      "answer": [
+        "Stacking"
+      ],
+      "hint": "A meta-model trains on held-out base predictions.",
+      "why": "A meta-model trains on held-out base predictions. In-sample predictions make weak learners look perfect. To check, compare base training and out-of-fold errors.",
+      "options": [
+        "Platt scaling",
+        "Stacking",
+        "Permutation importance",
+        "RMSE"
+      ]
+    },
+    {
+      "id": "ml.v2.046.1",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Stacking · Explain the central mechanism from memory.",
+      "answer": [
+        "A meta-model trains on held-out base predictions."
+      ],
+      "hint": "Start from the goal — combine predictions with a learned second stage.",
+      "why": "This helps you combine predictions with a learned second stage. A remaining limitation is that base models must be refitted for serving."
+    },
+    {
+      "id": "ml.v2.046.2",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Stacking to combine predictions with a learned second stage. Which failure is most directly associated with that decision?",
+      "answer": [
+        "in-sample predictions make weak learners look perfect"
+      ],
+      "hint": "A meta-model trains on held-out base predictions.",
+      "why": "In-sample predictions make weak learners look perfect. To investigate, compare base training and out-of-fold errors. Then construct meta-features by cross-fitting.",
+      "options": [
+        "one corrupted record dominates model selection",
+        "correlated proxies hide individual reliance",
+        "using training scores yields overconfident calibration",
+        "in-sample predictions make weak learners look perfect"
+      ]
+    },
+    {
+      "id": "ml.v2.046.3",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — in-sample predictions make weak learners look perfect. Which check would give the most direct evidence?",
+      "answer": [
+        "compare base training and out-of-fold errors"
+      ],
+      "hint": "Focus on the assumption behind Stacking.",
+      "why": "Compare base training and out-of-fold errors. This targets the risk that in-sample predictions make weak learners look perfect. A meta-model trains on held-out base predictions.",
+      "options": [
+        "compare reliability diagrams on fresh samples",
+        "compare single-column and joint permutations",
+        "measure the share of squared error from the largest residuals",
+        "compare base training and out-of-fold errors"
+      ]
+    },
+    {
+      "id": "ml.v2.046.4",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "written"
+      ],
+      "objective": "Repair and verify · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Stacking issue and explain how to verify it.\nIn-sample predictions make weak learners look perfect.",
+      "answer": [
+        "Construct meta-features by cross-fitting. Verify the result — compare base training and out-of-fold errors. A meta-model trains on held-out base predictions."
+      ],
+      "hint": "A meta-model trains on held-out base predictions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "construct meta-features by cross-fitting",
+        "compare base training and out-of-fold errors"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that base models must be refitted for serving.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.046.5",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · In-sample predictions make weak learners look perfect.\nB · Using training scores yields overconfident calibration.",
+      "answer": [
+        "construct meta-features by cross-fitting",
+        "fit the calibrator to independent predictions"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Stacking — construct meta-features by cross-fitting, since a meta-model trains on held-out base predictions.\nB · Platt scaling — fit the calibrator to independent predictions, since a sigmoid is fitted to held-out scores.",
+      "options": [
+        "construct meta-features by cross-fitting",
+        "align columns by class label before aggregation",
+        "fit the calibrator to independent predictions",
+        "restrict the grid or examine local effects"
+      ]
+    },
+    {
+      "id": "ml.v2.046.6",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to summarise average response as a feature varies and to combine predictions with a learned second stage. Match Stacking and Partial dependence to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Stacking can help combine predictions with a learned second stage because a meta-model trains on held-out base predictions. Diagnostic — compare base training and out-of-fold errors. Partial dependence can help summarise average response as a feature varies because predictions average over the remaining observed coordinates. Diagnostic — plot data density over the intervention grid."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a meta-model trains on held-out base predictions",
+        "predictions average over the remaining observed coordinates",
+        "combine predictions with a learned second stage",
+        "summarise average response as a feature varies",
+        "compare base training and out-of-fold errors",
+        "plot data density over the intervention grid"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.046.7",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "calc"
+      ],
+      "objective": "Apply the concept · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "120 examples with one out-of-fold probability each from four binary models. Number of scalar meta-features across all rows?",
+      "answer": [
+        "480"
+      ],
+      "why": "Compute 120*4 = 480. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "120*4"
+    },
+    {
+      "id": "ml.v2.046.8",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Stacking. The goal is to combine predictions with a learned second stage. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a meta-model trains on held-out base predictions. Budget for the possibility that base models must be refitted for serving. Before wider use, compare base training and out-of-fold errors. If the concern persists, construct meta-features by cross-fitting and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether in-sample predictions make weak learners look perfect?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "base models must be refitted for serving",
+        "compare base training and out-of-fold errors",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if base models must be refitted for serving. Explain which evidence would change the decision.",
+      "mistake": "Promising that Stacking alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.046.9",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Stacking",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Stacking",
+        "Forecasting & ensembles",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Stacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A demand team combines regional forecasts and must beat last year's seasonal baseline at three horizons.\n\nYou own the Stacking review. A colleague proposes the following change — construct meta-features by cross-fitting. Design a falsifiable check of its value, address the constraint that base models must be refitted for serving, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether in-sample predictions make weak learners look perfect. In a controlled comparison, compare base training and out-of-fold errors. Hold the other changes fixed, then construct meta-features by cross-fitting and repeat on independent examples. Train combination weights on past out-of-fold predictions. Compare horizon-specific errors and measure correlation between component errors. Compare the benefit against the cost — base models must be refitted for serving. Keep the baseline if gains vanish on the last untouched season. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare base training and out-of-fold errors. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Stacking. What evidence could rule it out?",
+      "why": "A meta-model trains on held-out base predictions. The proposed intervention needs both a direct check and a decision rule. Keep the baseline if gains vanish on the last untouched season.",
+      "points": [
+        "compare base training and out-of-fold errors",
+        "Train combination weights on past out-of-fold predictions. Compare horizon-specific errors and measure correlation between component errors.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep the baseline if gains vanish on the last untouched season.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare base training and out-of-fold errors. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether in-sample predictions make weak learners look perfect.",
+      "mistake": "Ignoring the operational constraint — base models must be refitted for serving.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.047.0",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "choice"
+      ],
+      "objective": "Select a method · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to combine probabilities from diverse classifiers. Which option most directly addresses this requirement?",
+      "answer": [
+        "Soft voting"
+      ],
+      "hint": "Weighted probabilities determine the winning class.",
+      "why": "Weighted probabilities determine the winning class. Mismatched class-column ordering corrupts the average. To check, inspect label order on a common fixture.",
+      "options": [
+        "Soft voting",
+        "Permutation importance",
+        "Platt scaling",
+        "Seasonal naive forecasting"
+      ]
+    },
+    {
+      "id": "ml.v2.047.1",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Soft voting · Explain the central mechanism from memory.",
+      "answer": [
+        "Weighted probabilities determine the winning class."
+      ],
+      "hint": "Start from the goal — combine probabilities from diverse classifiers.",
+      "why": "This helps you combine probabilities from diverse classifiers. A remaining limitation is that poorly calibrated members distort the vote."
+    },
+    {
+      "id": "ml.v2.047.2",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Soft voting to combine probabilities from diverse classifiers. Which failure is most directly associated with that decision?",
+      "answer": [
+        "mismatched class-column ordering corrupts the average"
+      ],
+      "hint": "Weighted probabilities determine the winning class.",
+      "why": "Mismatched class-column ordering corrupts the average. To investigate, inspect label order on a common fixture. Then align columns by class label before aggregation.",
+      "options": [
+        "using training scores yields overconfident calibration",
+        "mismatched class-column ordering corrupts the average",
+        "correlated proxies hide individual reliance",
+        "moving holidays misalign demand peaks"
+      ]
+    },
+    {
+      "id": "ml.v2.047.3",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — mismatched class-column ordering corrupts the average. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect label order on a common fixture"
+      ],
+      "hint": "Focus on the assumption behind Soft voting.",
+      "why": "Inspect label order on a common fixture. This targets the risk that mismatched class-column ordering corrupts the average. Weighted probabilities determine the winning class.",
+      "options": [
+        "compare reliability diagrams on fresh samples",
+        "slice errors around calendar exceptions",
+        "compare single-column and joint permutations",
+        "inspect label order on a common fixture"
+      ]
+    },
+    {
+      "id": "ml.v2.047.4",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "written"
+      ],
+      "objective": "Repair and verify · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Soft voting issue and explain how to verify it.\nMismatched class-column ordering corrupts the average.",
+      "answer": [
+        "Align columns by class label before aggregation. Verify the result — inspect label order on a common fixture. Weighted probabilities determine the winning class."
+      ],
+      "hint": "Weighted probabilities determine the winning class.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "align columns by class label before aggregation",
+        "inspect label order on a common fixture"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that poorly calibrated members distort the vote.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.047.5",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Mismatched class-column ordering corrupts the average.\nB · Small calibration sets produce brittle steps.",
+      "answer": [
+        "align columns by class label before aggregation",
+        "collect more calibration labels or use a parametric baseline"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Soft voting — align columns by class label before aggregation, since weighted probabilities determine the winning class.\nB · Isotonic calibration — collect more calibration labels or use a parametric baseline, since ordered blocks pool adjacent violations.",
+      "options": [
+        "align columns by class label before aggregation",
+        "restrict the grid or examine local effects",
+        "document background and output scale",
+        "collect more calibration labels or use a parametric baseline"
+      ]
+    },
+    {
+      "id": "ml.v2.047.6",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to summarise average response as a feature varies and to combine probabilities from diverse classifiers. Match Soft voting and Partial dependence to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Soft voting can help combine probabilities from diverse classifiers because weighted probabilities determine the winning class. Constraint — poorly calibrated members distort the vote. Partial dependence can help summarise average response as a feature varies because predictions average over the remaining observed coordinates. Constraint — averages hide opposing subgroup trends."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "weighted probabilities determine the winning class",
+        "predictions average over the remaining observed coordinates",
+        "combine probabilities from diverse classifiers",
+        "summarise average response as a feature varies",
+        "poorly calibrated members distort the vote",
+        "averages hide opposing subgroup trends"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.047.7",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "calc"
+      ],
+      "objective": "Apply the concept · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Members predict .3 and .9 with weights 2 and 1. Combined probability?",
+      "answer": [
+        "0.5"
+      ],
+      "why": "Compute (2*.3+.9)/3 = 0.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(2*.3+.9)/3"
+    },
+    {
+      "id": "ml.v2.047.8",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Soft voting. The goal is to combine probabilities from diverse classifiers. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because weighted probabilities determine the winning class. Budget for the possibility that poorly calibrated members distort the vote. Before wider use, inspect label order on a common fixture. If the concern persists, align columns by class label before aggregation and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether mismatched class-column ordering corrupts the average?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "poorly calibrated members distort the vote",
+        "inspect label order on a common fixture",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if poorly calibrated members distort the vote. Explain which evidence would change the decision.",
+      "mistake": "Promising that Soft voting alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.047.9",
+      "subject": "ml",
+      "topic": "Forecasting & ensembles",
+      "subtopic": "Soft voting",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Soft voting",
+        "Forecasting & ensembles",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Soft voting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A demand team combines regional forecasts and must beat last year's seasonal baseline at three horizons.\n\nYou own the Soft voting review. A colleague proposes the following change — align columns by class label before aggregation. Design a falsifiable check of its value, address the constraint that poorly calibrated members distort the vote, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether mismatched class-column ordering corrupts the average. In a controlled comparison, inspect label order on a common fixture. Hold the other changes fixed, then align columns by class label before aggregation and repeat on independent examples. Train combination weights on past out-of-fold predictions. Compare horizon-specific errors and measure correlation between component errors. Compare the benefit against the cost — poorly calibrated members distort the vote. Keep the baseline if gains vanish on the last untouched season. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — mismatched class-column ordering corrupts the average. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Soft voting. What evidence could rule it out?",
+      "why": "Weighted probabilities determine the winning class. The proposed intervention needs both a direct check and a decision rule. Keep the baseline if gains vanish on the last untouched season.",
+      "points": [
+        "inspect label order on a common fixture",
+        "Train combination weights on past out-of-fold predictions. Compare horizon-specific errors and measure correlation between component errors.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep the baseline if gains vanish on the last untouched season.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — mismatched class-column ordering corrupts the average. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether mismatched class-column ordering corrupts the average.",
+      "mistake": "Ignoring the operational constraint — poorly calibrated members distort the vote.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

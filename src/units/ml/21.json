@@ -1,0 +1,1344 @@
+{
+  "id": "ml-21",
+  "topic": "Reduction & label efficiency",
+  "notes": [
+    {
+      "title": "PCA",
+      "concept": "Centred variance is maximised along successive eigenvectors.",
+      "example": "To compress correlated features into orthogonal axes, watch for this problem — large-unit variables dominate component loadings. One response is to choose a scaling convention tied to measurement meaning.",
+      "formula": "Eigenvalues 9,4,2,1. Fraction of variance retained by two components?\nCompute (9+4)/16 = 0.8125. Keep the units in the question."
+    },
+    {
+      "title": "Truncated SVD",
+      "concept": "Low-rank factors approximate the input matrix.",
+      "example": "To compress sparse document counts without centring, watch for this problem — document length dominates the first direction. One response is to consider row weighting or normalisation.",
+      "formula": "Singular values 6,4,3. Frobenius norm of the best rank-one approximation error?\nCompute sqrt(4**2+3**2) = 5. Keep the units in the question."
+    },
+    {
+      "title": "Semi-supervised pseudo-labelling",
+      "concept": "Confident predictions become provisional training targets.",
+      "example": "To exploit a large unlabelled image pool, watch for this problem — early majority errors reinforce themselves. One response is to use class-aware confidence thresholds and clean supervision.",
+      "formula": "Accepted pseudo-labels have verified error 8% in a random audit. Expected wrong labels among 750 accepted under that rate?\nCompute 750*.08 = 60. Keep the units in the question."
+    },
+    {
+      "title": "Active learning",
+      "concept": "Selection prioritises informative examples.",
+      "example": "To spend a small annotation budget efficiently, watch for this problem — uncertainty alone repeatedly chooses near duplicates. One response is to combine uncertainty with diversity sampling.",
+      "formula": "Binary least-confidence acquisition. What is the largest uncertainty 1−max(p,1−p) among p=.15,.62,.91?\nCompute max(min(p,1-p) for p in [.15,.62,.91]) = 0.38. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.021.0",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "choice"
+      ],
+      "objective": "Select a method · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compress correlated features into orthogonal axes. Which option most directly addresses this requirement?",
+      "answer": [
+        "PCA"
+      ],
+      "hint": "Centred variance is maximised along successive eigenvectors.",
+      "why": "Centred variance is maximised along successive eigenvectors. Large-unit variables dominate component loadings. To check, compare loadings before and after standardisation.",
+      "options": [
+        "Active learning",
+        "Semi-supervised pseudo-labelling",
+        "PCA",
+        "Hierarchical clustering"
+      ]
+    },
+    {
+      "id": "ml.v2.021.1",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "PCA · Explain the central mechanism from memory.",
+      "answer": [
+        "Centred variance is maximised along successive eigenvectors."
+      ],
+      "hint": "Start from the goal — compress correlated features into orthogonal axes.",
+      "why": "This helps you compress correlated features into orthogonal axes. A remaining limitation is that high variance need not predict the target."
+    },
+    {
+      "id": "ml.v2.021.2",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses PCA to compress correlated features into orthogonal axes. Which failure is most directly associated with that decision?",
+      "answer": [
+        "large-unit variables dominate component loadings"
+      ],
+      "hint": "Centred variance is maximised along successive eigenvectors.",
+      "why": "Large-unit variables dominate component loadings. To investigate, compare loadings before and after standardisation. Then choose a scaling convention tied to measurement meaning.",
+      "options": [
+        "early majority errors reinforce themselves",
+        "uncertainty alone repeatedly chooses near duplicates",
+        "single linkage chains groups through bridges",
+        "large-unit variables dominate component loadings"
+      ]
+    },
+    {
+      "id": "ml.v2.021.3",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — large-unit variables dominate component loadings. Which check would give the most direct evidence?",
+      "answer": [
+        "compare loadings before and after standardisation"
+      ],
+      "hint": "Focus on the assumption behind PCA.",
+      "why": "Compare loadings before and after standardisation. This targets the risk that large-unit variables dominate component loadings. Centred variance is maximised along successive eigenvectors.",
+      "options": [
+        "inspect distances within each queried batch",
+        "audit a labelled subset by predicted class",
+        "inspect the dendrogram under alternate linkages",
+        "compare loadings before and after standardisation"
+      ]
+    },
+    {
+      "id": "ml.v2.021.4",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "written"
+      ],
+      "objective": "Repair and verify · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this PCA issue and explain how to verify it.\nLarge-unit variables dominate component loadings.",
+      "answer": [
+        "Choose a scaling convention tied to measurement meaning. Verify the result — compare loadings before and after standardisation. Centred variance is maximised along successive eigenvectors."
+      ],
+      "hint": "Centred variance is maximised along successive eigenvectors.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "choose a scaling convention tied to measurement meaning",
+        "compare loadings before and after standardisation"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that high variance need not predict the target.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.021.5",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Large-unit variables dominate component loadings.\nB · Uncertainty alone repeatedly chooses near duplicates.",
+      "answer": [
+        "choose a scaling convention tied to measurement meaning",
+        "combine uncertainty with diversity sampling"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · PCA — choose a scaling convention tied to measurement meaning, since centred variance is maximised along successive eigenvectors.\nB · Active learning — combine uncertainty with diversity sampling, since selection prioritises informative examples.",
+      "options": [
+        "specify an unknown-category policy",
+        "choose a scaling convention tied to measurement meaning",
+        "combine uncertainty with diversity sampling",
+        "cross-fit encodings and shrink rare groups"
+      ]
+    },
+    {
+      "id": "ml.v2.021.6",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to summarise sparse seller IDs with historical outcomes and to compress correlated features into orthogonal axes. Match PCA and Target encoding to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "PCA can help compress correlated features into orthogonal axes because centred variance is maximised along successive eigenvectors. Failure to watch for — large-unit variables dominate component loadings. Target encoding can help summarise sparse seller IDs with historical outcomes because a smoothed category mean borrows global evidence. Failure to watch for — singletons reveal their own labels."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "centred variance is maximised along successive eigenvectors",
+        "a smoothed category mean borrows global evidence",
+        "compress correlated features into orthogonal axes",
+        "summarise sparse seller IDs with historical outcomes",
+        "large-unit variables dominate component loadings",
+        "singletons reveal their own labels"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.021.7",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "calc"
+      ],
+      "objective": "Apply the concept · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Eigenvalues 9,4,2,1. Fraction of variance retained by two components?",
+      "answer": [
+        "0.8125"
+      ],
+      "why": "Compute (9+4)/16 = 0.8125. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(9+4)/16"
+    },
+    {
+      "id": "ml.v2.021.8",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering PCA. The goal is to compress correlated features into orthogonal axes. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because centred variance is maximised along successive eigenvectors. Budget for the possibility that high variance need not predict the target. Before wider use, compare loadings before and after standardisation. If the concern persists, choose a scaling convention tied to measurement meaning and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether large-unit variables dominate component loadings?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "high variance need not predict the target",
+        "compare loadings before and after standardisation",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if high variance need not predict the target. Explain which evidence would change the decision.",
+      "mistake": "Promising that PCA alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.021.9",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "PCA",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "PCA",
+        "Reduction & label efficiency",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · PCA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Only 2% of a collection of roadside images are labelled. Frames from the same drive are strongly dependent.\n\nYou own the PCA review. A colleague proposes the following change — choose a scaling convention tied to measurement meaning. Design a falsifiable check of its value, address the constraint that high variance need not predict the target, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether large-unit variables dominate component loadings. In a controlled comparison, compare loadings before and after standardisation. Hold the other changes fixed, then choose a scaling convention tied to measurement meaning and repeat on independent examples. Lock out whole drives before learning transforms. Compare at equal annotation cost and audit performance on night-time scenes. Compare the benefit against the cost — high variance need not predict the target. Report whether unlabelled target images were used during fitting. Reserve an independent set outside development. Vary the conditions surrounding this risk — large-unit variables dominate component loadings. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about PCA. What evidence could rule it out?",
+      "why": "Centred variance is maximised along successive eigenvectors. The proposed intervention needs both a direct check and a decision rule. Report whether unlabelled target images were used during fitting.",
+      "points": [
+        "compare loadings before and after standardisation",
+        "Lock out whole drives before learning transforms. Compare at equal annotation cost and audit performance on night-time scenes.",
+        "Compare the intervention against the unchanged baseline",
+        "Report whether unlabelled target images were used during fitting.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — large-unit variables dominate component loadings. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether large-unit variables dominate component loadings.",
+      "mistake": "Ignoring the operational constraint — high variance need not predict the target.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.022.0",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "choice"
+      ],
+      "objective": "Select a method · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compress sparse document counts without centring. Which option most directly addresses this requirement?",
+      "answer": [
+        "Truncated SVD"
+      ],
+      "hint": "Low-rank factors approximate the input matrix.",
+      "why": "Low-rank factors approximate the input matrix. Document length dominates the first direction. To check, correlate component scores with token counts.",
+      "options": [
+        "One-hot encoding",
+        "Semi-supervised pseudo-labelling",
+        "Gaussian mixtures",
+        "Truncated SVD"
+      ]
+    },
+    {
+      "id": "ml.v2.022.1",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Truncated SVD · Explain the central mechanism from memory.",
+      "answer": [
+        "Low-rank factors approximate the input matrix."
+      ],
+      "hint": "Start from the goal — compress sparse document counts without centring.",
+      "why": "This helps you compress sparse document counts without centring. A remaining limitation is that latent dimensions can be hard to name."
+    },
+    {
+      "id": "ml.v2.022.2",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Truncated SVD to compress sparse document counts without centring. Which failure is most directly associated with that decision?",
+      "answer": [
+        "document length dominates the first direction"
+      ],
+      "hint": "Low-rank factors approximate the input matrix.",
+      "why": "Document length dominates the first direction. To investigate, correlate component scores with token counts. Then consider row weighting or normalisation.",
+      "options": [
+        "document length dominates the first direction",
+        "novel regions cause transform failures",
+        "early majority errors reinforce themselves",
+        "a covariance collapses around one observation"
+      ]
+    },
+    {
+      "id": "ml.v2.022.3",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — document length dominates the first direction. Which check would give the most direct evidence?",
+      "answer": [
+        "correlate component scores with token counts"
+      ],
+      "hint": "Focus on the assumption behind Truncated SVD.",
+      "why": "Correlate component scores with token counts. This targets the risk that document length dominates the first direction. Low-rank factors approximate the input matrix.",
+      "options": [
+        "transform a held-out unseen category",
+        "correlate component scores with token counts",
+        "inspect minimum covariance eigenvalues",
+        "audit a labelled subset by predicted class"
+      ]
+    },
+    {
+      "id": "ml.v2.022.4",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "written"
+      ],
+      "objective": "Repair and verify · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Truncated SVD issue and explain how to verify it.\nDocument length dominates the first direction.",
+      "answer": [
+        "Consider row weighting or normalisation. Verify the result — correlate component scores with token counts. Low-rank factors approximate the input matrix."
+      ],
+      "hint": "Low-rank factors approximate the input matrix.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "consider row weighting or normalisation",
+        "correlate component scores with token counts"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that latent dimensions can be hard to name.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.022.5",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Document length dominates the first direction.\nB · Novel regions cause transform failures.",
+      "answer": [
+        "consider row weighting or normalisation",
+        "specify an unknown-category policy"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Truncated SVD — consider row weighting or normalisation, since low-rank factors approximate the input matrix.\nB · One-hot encoding — specify an unknown-category policy, since separate indicators avoid invented ordering.",
+      "options": [
+        "consider row weighting or normalisation",
+        "cross-fit encodings and shrink rare groups",
+        "use class-aware confidence thresholds and clean supervision",
+        "specify an unknown-category policy"
+      ]
+    },
+    {
+      "id": "ml.v2.022.6",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to exploit a large unlabelled image pool and to compress sparse document counts without centring. Match Truncated SVD and Semi-supervised pseudo-labelling to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Truncated SVD can help compress sparse document counts without centring because low-rank factors approximate the input matrix. Diagnostic — correlate component scores with token counts. Semi-supervised pseudo-labelling can help exploit a large unlabelled image pool because confident predictions become provisional training targets. Diagnostic — audit a labelled subset by predicted class."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "low-rank factors approximate the input matrix",
+        "confident predictions become provisional training targets",
+        "compress sparse document counts without centring",
+        "exploit a large unlabelled image pool",
+        "correlate component scores with token counts",
+        "audit a labelled subset by predicted class"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.022.7",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "calc"
+      ],
+      "objective": "Apply the concept · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Singular values 6,4,3. Frobenius norm of the best rank-one approximation error?",
+      "answer": [
+        "5"
+      ],
+      "why": "Compute sqrt(4**2+3**2) = 5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "sqrt(4**2+3**2)"
+    },
+    {
+      "id": "ml.v2.022.8",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Truncated SVD. The goal is to compress sparse document counts without centring. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because low-rank factors approximate the input matrix. Budget for the possibility that latent dimensions can be hard to name. Before wider use, correlate component scores with token counts. If the concern persists, consider row weighting or normalisation and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether document length dominates the first direction?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "latent dimensions can be hard to name",
+        "correlate component scores with token counts",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if latent dimensions can be hard to name. Explain which evidence would change the decision.",
+      "mistake": "Promising that Truncated SVD alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.022.9",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Truncated SVD",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Truncated SVD",
+        "Reduction & label efficiency",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Truncated SVD",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Only 2% of a collection of roadside images are labelled. Frames from the same drive are strongly dependent.\n\nYou own the Truncated SVD review. A colleague proposes the following change — consider row weighting or normalisation. Design a falsifiable check of its value, address the constraint that latent dimensions can be hard to name, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether document length dominates the first direction. In a controlled comparison, correlate component scores with token counts. Hold the other changes fixed, then consider row weighting or normalisation and repeat on independent examples. Lock out whole drives before learning transforms. Compare at equal annotation cost and audit performance on night-time scenes. Compare the benefit against the cost — latent dimensions can be hard to name. Report whether unlabelled target images were used during fitting. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, correlate component scores with token counts. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Truncated SVD. What evidence could rule it out?",
+      "why": "Low-rank factors approximate the input matrix. The proposed intervention needs both a direct check and a decision rule. Report whether unlabelled target images were used during fitting.",
+      "points": [
+        "correlate component scores with token counts",
+        "Lock out whole drives before learning transforms. Compare at equal annotation cost and audit performance on night-time scenes.",
+        "Compare the intervention against the unchanged baseline",
+        "Report whether unlabelled target images were used during fitting.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, correlate component scores with token counts. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether document length dominates the first direction.",
+      "mistake": "Ignoring the operational constraint — latent dimensions can be hard to name.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.023.0",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "choice"
+      ],
+      "objective": "Select a method · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "A classifier assigns high-confidence targets to unlabelled images and retrains on those targets. Which approach is this?",
+      "answer": [
+        "Semi-supervised pseudo-labelling"
+      ],
+      "hint": "Confident predictions become provisional training targets.",
+      "why": "Confident predictions become provisional training targets. Early majority errors reinforce themselves. To check, audit a labelled subset by predicted class.",
+      "options": [
+        "Unsupervised clustering alone",
+        "Semi-supervised pseudo-labelling",
+        "Supervised fine-tuning on reviewed labels only",
+        "Active learning with human annotation"
+      ]
+    },
+    {
+      "id": "ml.v2.023.1",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Semi-supervised pseudo-labelling · Explain the central mechanism from memory.",
+      "answer": [
+        "Confident predictions become provisional training targets."
+      ],
+      "hint": "Start from the goal — exploit a large unlabelled image pool.",
+      "why": "This helps you exploit a large unlabelled image pool. A remaining limitation is that strict thresholds discard hard examples."
+    },
+    {
+      "id": "ml.v2.023.2",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Semi-supervised pseudo-labelling to exploit a large unlabelled image pool. Which failure is most directly associated with that decision?",
+      "answer": [
+        "early majority errors reinforce themselves"
+      ],
+      "hint": "Confident predictions become provisional training targets.",
+      "why": "Early majority errors reinforce themselves. To investigate, audit a labelled subset by predicted class. Then use class-aware confidence thresholds and clean supervision.",
+      "options": [
+        "early majority errors reinforce themselves",
+        "a covariance collapses around one observation",
+        "single linkage chains groups through bridges",
+        "novel regions cause transform failures"
+      ]
+    },
+    {
+      "id": "ml.v2.023.3",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — early majority errors reinforce themselves. Which check would give the most direct evidence?",
+      "answer": [
+        "audit a labelled subset by predicted class"
+      ],
+      "hint": "Focus on the assumption behind Semi-supervised pseudo-labelling.",
+      "why": "Audit a labelled subset by predicted class. This targets the risk that early majority errors reinforce themselves. Confident predictions become provisional training targets.",
+      "options": [
+        "audit a labelled subset by predicted class",
+        "inspect the dendrogram under alternate linkages",
+        "inspect minimum covariance eigenvalues",
+        "transform a held-out unseen category"
+      ]
+    },
+    {
+      "id": "ml.v2.023.4",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "written"
+      ],
+      "objective": "Repair and verify · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Semi-supervised pseudo-labelling issue and explain how to verify it.\nEarly majority errors reinforce themselves.",
+      "answer": [
+        "Use class-aware confidence thresholds and clean supervision. Verify the result — audit a labelled subset by predicted class. Confident predictions become provisional training targets."
+      ],
+      "hint": "Confident predictions become provisional training targets.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use class-aware confidence thresholds and clean supervision",
+        "audit a labelled subset by predicted class"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that strict thresholds discard hard examples.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.023.5",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Early majority errors reinforce themselves.\nB · Singletons reveal their own labels.",
+      "answer": [
+        "use class-aware confidence thresholds and clean supervision",
+        "cross-fit encodings and shrink rare groups"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Semi-supervised pseudo-labelling — use class-aware confidence thresholds and clean supervision, since confident predictions become provisional training targets.\nB · Target encoding — cross-fit encodings and shrink rare groups, since a smoothed category mean borrows global evidence.",
+      "options": [
+        "specify an unknown-category policy",
+        "run elimination within training folds",
+        "cross-fit encodings and shrink rare groups",
+        "use class-aware confidence thresholds and clean supervision"
+      ]
+    },
+    {
+      "id": "ml.v2.023.6",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to represent unordered regions in a linear predictor and to exploit a large unlabelled image pool. Match Semi-supervised pseudo-labelling and One-hot encoding to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Semi-supervised pseudo-labelling can help exploit a large unlabelled image pool because confident predictions become provisional training targets. Constraint — strict thresholds discard hard examples. One-hot encoding can help represent unordered regions in a linear predictor because separate indicators avoid invented ordering. Constraint — wide indicator matrices increase dimensionality."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "confident predictions become provisional training targets",
+        "separate indicators avoid invented ordering",
+        "exploit a large unlabelled image pool",
+        "represent unordered regions in a linear predictor",
+        "strict thresholds discard hard examples",
+        "wide indicator matrices increase dimensionality"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.023.7",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "calc"
+      ],
+      "objective": "Apply the concept · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Accepted pseudo-labels have verified error 8% in a random audit. Expected wrong labels among 750 accepted under that rate?",
+      "answer": [
+        "60"
+      ],
+      "why": "Compute 750*.08 = 60. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "750*.08"
+    },
+    {
+      "id": "ml.v2.023.8",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Semi-supervised pseudo-labelling. The goal is to exploit a large unlabelled image pool. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because confident predictions become provisional training targets. Budget for the possibility that strict thresholds discard hard examples. Before wider use, audit a labelled subset by predicted class. If the concern persists, use class-aware confidence thresholds and clean supervision and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether early majority errors reinforce themselves?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "strict thresholds discard hard examples",
+        "audit a labelled subset by predicted class",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if strict thresholds discard hard examples. Explain which evidence would change the decision.",
+      "mistake": "Promising that Semi-supervised pseudo-labelling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.023.9",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Semi-supervised pseudo-labelling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Semi-supervised pseudo-labelling",
+        "Reduction & label efficiency",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Semi-supervised pseudo-labelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Only 2% of a collection of roadside images are labelled. Frames from the same drive are strongly dependent.\n\nYou own the Semi-supervised pseudo-labelling review. A colleague proposes the following change — use class-aware confidence thresholds and clean supervision. Design a falsifiable check of its value, address the constraint that strict thresholds discard hard examples, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether early majority errors reinforce themselves. In a controlled comparison, audit a labelled subset by predicted class. Hold the other changes fixed, then use class-aware confidence thresholds and clean supervision and repeat on independent examples. Lock out whole drives before learning transforms. Compare at equal annotation cost and audit performance on night-time scenes. Compare the benefit against the cost — strict thresholds discard hard examples. Report whether unlabelled target images were used during fitting. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — early majority errors reinforce themselves. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Semi-supervised pseudo-labelling. What evidence could rule it out?",
+      "why": "Confident predictions become provisional training targets. The proposed intervention needs both a direct check and a decision rule. Report whether unlabelled target images were used during fitting.",
+      "points": [
+        "audit a labelled subset by predicted class",
+        "Lock out whole drives before learning transforms. Compare at equal annotation cost and audit performance on night-time scenes.",
+        "Compare the intervention against the unchanged baseline",
+        "Report whether unlabelled target images were used during fitting.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — early majority errors reinforce themselves. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether early majority errors reinforce themselves.",
+      "mistake": "Ignoring the operational constraint — strict thresholds discard hard examples.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.024.0",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "choice"
+      ],
+      "objective": "Select a method · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to spend a small annotation budget efficiently. Which option most directly addresses this requirement?",
+      "answer": [
+        "Active learning"
+      ],
+      "hint": "Selection prioritises informative examples.",
+      "why": "Selection prioritises informative examples. Uncertainty alone repeatedly chooses near duplicates. To check, inspect distances within each queried batch.",
+      "options": [
+        "Recursive feature elimination",
+        "Huber loss",
+        "One-hot encoding",
+        "Active learning"
+      ]
+    },
+    {
+      "id": "ml.v2.024.1",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Active learning · Explain the central mechanism from memory.",
+      "answer": [
+        "Selection prioritises informative examples."
+      ],
+      "hint": "Start from the goal — spend a small annotation budget efficiently.",
+      "why": "This helps you spend a small annotation budget efficiently. A remaining limitation is that selected labels distort population estimates."
+    },
+    {
+      "id": "ml.v2.024.2",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Active learning to spend a small annotation budget efficiently. Which failure is most directly associated with that decision?",
+      "answer": [
+        "uncertainty alone repeatedly chooses near duplicates"
+      ],
+      "hint": "Selection prioritises informative examples.",
+      "why": "Uncertainty alone repeatedly chooses near duplicates. To investigate, inspect distances within each queried batch. Then combine uncertainty with diversity sampling.",
+      "options": [
+        "uncertainty alone repeatedly chooses near duplicates",
+        "novel regions cause transform failures",
+        "a threshold in the wrong units clips ordinary observations",
+        "selection outside validation biases the estimate"
+      ]
+    },
+    {
+      "id": "ml.v2.024.3",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — uncertainty alone repeatedly chooses near duplicates. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect distances within each queried batch"
+      ],
+      "hint": "Focus on the assumption behind Active learning.",
+      "why": "Inspect distances within each queried batch. This targets the risk that uncertainty alone repeatedly chooses near duplicates. Selection prioritises informative examples.",
+      "options": [
+        "inspect residual quantiles against the cutoff",
+        "contrast nested and preselected evaluations",
+        "inspect distances within each queried batch",
+        "transform a held-out unseen category"
+      ]
+    },
+    {
+      "id": "ml.v2.024.4",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "written"
+      ],
+      "objective": "Repair and verify · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Active learning issue and explain how to verify it.\nUncertainty alone repeatedly chooses near duplicates.",
+      "answer": [
+        "Combine uncertainty with diversity sampling. Verify the result — inspect distances within each queried batch. Selection prioritises informative examples."
+      ],
+      "hint": "Selection prioritises informative examples.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "combine uncertainty with diversity sampling",
+        "inspect distances within each queried batch"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that selected labels distort population estimates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.024.5",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Uncertainty alone repeatedly chooses near duplicates.\nB · A threshold in the wrong units clips ordinary observations.",
+      "answer": [
+        "combine uncertainty with diversity sampling",
+        "scale the cutoff with robust residual spread"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Active learning — combine uncertainty with diversity sampling, since selection prioritises informative examples.\nB · Huber loss — scale the cutoff with robust residual spread, since quadratic loss switches to linear growth beyond a cutoff.",
+      "options": [
+        "scale the cutoff with robust residual spread",
+        "cross-fit encodings and shrink rare groups",
+        "run elimination within training folds",
+        "combine uncertainty with diversity sampling"
+      ]
+    },
+    {
+      "id": "ml.v2.024.6",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to reduce predictors using repeated fitted importance and to spend a small annotation budget efficiently. Match Active learning and Recursive feature elimination to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Active learning can help spend a small annotation budget efficiently because selection prioritises informative examples. Failure to watch for — uncertainty alone repeatedly chooses near duplicates. Recursive feature elimination can help reduce predictors using repeated fitted importance because weak features are pruned before refitting. Failure to watch for — selection outside validation biases the estimate."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "selection prioritises informative examples",
+        "weak features are pruned before refitting",
+        "spend a small annotation budget efficiently",
+        "reduce predictors using repeated fitted importance",
+        "uncertainty alone repeatedly chooses near duplicates",
+        "selection outside validation biases the estimate"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.024.7",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "calc"
+      ],
+      "objective": "Apply the concept · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Binary least-confidence acquisition. What is the largest uncertainty 1−max(p,1−p) among p=.15,.62,.91?",
+      "answer": [
+        "0.38"
+      ],
+      "why": "Compute max(min(p,1-p) for p in [.15,.62,.91]) = 0.38. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "max(min(p,1-p) for p in [.15,.62,.91])"
+    },
+    {
+      "id": "ml.v2.024.8",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Active learning. The goal is to spend a small annotation budget efficiently. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because selection prioritises informative examples. Budget for the possibility that selected labels distort population estimates. Before wider use, inspect distances within each queried batch. If the concern persists, combine uncertainty with diversity sampling and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether uncertainty alone repeatedly chooses near duplicates?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "selected labels distort population estimates",
+        "inspect distances within each queried batch",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if selected labels distort population estimates. Explain which evidence would change the decision.",
+      "mistake": "Promising that Active learning alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.024.9",
+      "subject": "ml",
+      "topic": "Reduction & label efficiency",
+      "subtopic": "Active learning",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Active learning",
+        "Reduction & label efficiency",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Active learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Only 2% of a collection of roadside images are labelled. Frames from the same drive are strongly dependent.\n\nYou own the Active learning review. A colleague proposes the following change — combine uncertainty with diversity sampling. Design a falsifiable check of its value, address the constraint that selected labels distort population estimates, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether uncertainty alone repeatedly chooses near duplicates. In a controlled comparison, inspect distances within each queried batch. Hold the other changes fixed, then combine uncertainty with diversity sampling and repeat on independent examples. Lock out whole drives before learning transforms. Compare at equal annotation cost and audit performance on night-time scenes. Compare the benefit against the cost — selected labels distort population estimates. Report whether unlabelled target images were used during fitting. Freeze a paired test set for both versions. Include a targeted check (inspect distances within each queried batch) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Active learning. What evidence could rule it out?",
+      "why": "Selection prioritises informative examples. The proposed intervention needs both a direct check and a decision rule. Report whether unlabelled target images were used during fitting.",
+      "points": [
+        "inspect distances within each queried batch",
+        "Lock out whole drives before learning transforms. Compare at equal annotation cost and audit performance on night-time scenes.",
+        "Compare the intervention against the unchanged baseline",
+        "Report whether unlabelled target images were used during fitting.",
+        "Freeze a paired test set for both versions. Include a targeted check (inspect distances within each queried batch) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether uncertainty alone repeatedly chooses near duplicates.",
+      "mistake": "Ignoring the operational constraint — selected labels distort population estimates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

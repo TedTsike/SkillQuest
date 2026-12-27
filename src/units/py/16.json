@@ -1,0 +1,1042 @@
+{
+  "id": "py-16",
+  "topic": "Object-oriented design",
+  "notes": [
+    {
+      "title": "Property descriptors",
+      "concept": "A setter intercepts writes through the public name.",
+      "example": "To validate assignments while preserving attribute syntax, watch for this problem — assigning that name in the setter recurses. One response is to write to a distinct backing field.",
+      "formula": "Clamp a percentage to 0 through 100. Implement solve(r) and justify its cost.\nsolve(-2) → 0"
+    },
+    {
+      "title": "Cooperative inheritance",
+      "concept": "Super follows the method resolution order.",
+      "example": "To initialise a diamond hierarchy once per class, watch for this problem — direct parent calls can initialise a base twice. One response is to use compatible signatures and cooperative super calls.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nReturn method resolution class names.\nsolve(False) → ['bool', 'int', 'object']"
+    },
+    {
+      "title": "Dataclass factories",
+      "concept": "Default_factory calls a constructor per instance.",
+      "example": "To give each record its own mutable tags, watch for this problem — sharing an external list defeats isolation. One response is to pass list itself as the factory.",
+      "formula": "Construct independent empty lists per key. Implement solve(r) and justify its cost.\nsolve(['A','B']) → {'A': [], 'B': []}"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.016.0",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "choice"
+      ],
+      "objective": "Select a method · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to validate assignments while preserving attribute syntax. Which option most directly addresses this requirement?",
+      "answer": [
+        "Property descriptors"
+      ],
+      "hint": "A setter intercepts writes through the public name.",
+      "why": "A setter intercepts writes through the public name. Assigning that name in the setter recurses. To check, set the value once and inspect the traceback.",
+      "options": [
+        "Property descriptors",
+        "Dataclass factories",
+        "Generator expressions",
+        "Iterator protocol"
+      ]
+    },
+    {
+      "id": "py.v2.016.1",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Property descriptors · Explain the central mechanism from memory.",
+      "answer": [
+        "A setter intercepts writes through the public name."
+      ],
+      "hint": "Start from the goal — validate assignments while preserving attribute syntax.",
+      "why": "This helps you validate assignments while preserving attribute syntax. A remaining limitation is that property access can hide computation."
+    },
+    {
+      "id": "py.v2.016.2",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Property descriptors to validate assignments while preserving attribute syntax. Which failure is most directly associated with that decision?",
+      "answer": [
+        "assigning that name in the setter recurses"
+      ],
+      "hint": "A setter intercepts writes through the public name.",
+      "why": "Assigning that name in the setter recurses. To investigate, set the value once and inspect the traceback. Then write to a distinct backing field.",
+      "options": [
+        "assigning that name in the setter recurses",
+        "a consumed iterator produces no second pass",
+        "sharing an external list defeats isolation",
+        "a closed source fails during later iteration"
+      ]
+    },
+    {
+      "id": "py.v2.016.3",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Property descriptors · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "RecursionError"
+      ],
+      "hint": "A setter intercepts writes through the public name.",
+      "why": "Assigning the property inside its own setter calls the same setter again. Store the value in self._x.",
+      "options": [
+        "RecursionError",
+        "ValueError",
+        "NameError",
+        "KeyError"
+      ],
+      "code": "class Gauge:\n    @property\n    def x(self): return self._x\n    @x.setter\n    def x(self,v): self.x=v\nGauge().x=2",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.016.4",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "written"
+      ],
+      "objective": "Repair and verify · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Property descriptors issue and explain how to verify it.\nAssigning that name in the setter recurses.",
+      "answer": [
+        "Write to a distinct backing field. Verify the result — set the value once and inspect the traceback. A setter intercepts writes through the public name."
+      ],
+      "hint": "A setter intercepts writes through the public name.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "write to a distinct backing field",
+        "set the value once and inspect the traceback"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that property access can hide computation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.016.5",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Assigning that name in the setter recurses.\nB · Yield alone emits the iterable as one object.",
+      "answer": [
+        "write to a distinct backing field",
+        "delegate each nested stream with yield from"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Property descriptors — write to a distinct backing field, since a setter intercepts writes through the public name.\nB · Generator delegation — delegate each nested stream with yield from, since yield from delegates iteration to a subiterator.",
+      "options": [
+        "write to a distinct backing field",
+        "delegate each nested stream with yield from",
+        "use compatible signatures and cooperative super calls",
+        "finish reduction inside the context"
+      ]
+    },
+    {
+      "id": "py.v2.016.6",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to validate assignments while preserving attribute syntax and to sum transformed rows under a memory cap. Match Property descriptors and Generator expressions to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Property descriptors can help validate assignments while preserving attribute syntax because a setter intercepts writes through the public name. Diagnostic — set the value once and inspect the traceback. Generator expressions can help sum transformed rows under a memory cap because values are computed on demand. Diagnostic — consume after leaving the file context."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a setter intercepts writes through the public name",
+        "values are computed on demand",
+        "validate assignments while preserving attribute syntax",
+        "sum transformed rows under a memory cap",
+        "set the value once and inspect the traceback",
+        "consume after leaving the file context"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.016.7",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "coding"
+      ],
+      "objective": "Apply the concept · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Apply both bounds.",
+      "hint": "Apply both bounds",
+      "tests": "solve(-2) → 0\nsolve(31) → 31\nsolve(115) → 100",
+      "type": "coding",
+      "prompt": "Clamp a percentage to 0 through 100. Implement solve(r) and justify its cost.",
+      "code": "solve(-2) → 0\nsolve(31) → 31\nsolve(115) → 100",
+      "answer": [
+        "def solve(r):\n    return min(100,max(0,r))"
+      ],
+      "points": [
+        "Apply both bounds",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.016.8",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Property descriptors. The goal is to validate assignments while preserving attribute syntax. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a setter intercepts writes through the public name. Budget for the possibility that property access can hide computation. Before wider use, set the value once and inspect the traceback. If the concern persists, write to a distinct backing field and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether assigning that name in the setter recurses?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "property access can hide computation",
+        "set the value once and inspect the traceback",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if property access can hide computation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Property descriptors alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.016.9",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Property descriptors",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Property descriptors",
+        "Object-oriented design",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Property descriptors",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A plugin framework must keep third-party implementations compatible while validating new configuration fields.\n\nYou own the Property descriptors review. A colleague proposes the following change — write to a distinct backing field. Design a falsifiable check of its value, address the constraint that property access can hide computation, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether assigning that name in the setter recurses. In a controlled comparison, set the value once and inspect the traceback. Hold the other changes fixed, then write to a distinct backing field and repeat on independent examples. Exercise a minimal extension, a subclass with multiple bases and two separate objects. Inspect the public contract rather than private fields. Compare the benefit against the cost — property access can hide computation. Reject a change that silently changes a supported constructor or shares state. Freeze a paired test set for both versions. Include a targeted check (set the value once and inspect the traceback) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Property descriptors. What evidence could rule it out?",
+      "why": "A setter intercepts writes through the public name. The proposed intervention needs both a direct check and a decision rule. Reject a change that silently changes a supported constructor or shares state.",
+      "points": [
+        "set the value once and inspect the traceback",
+        "Exercise a minimal extension, a subclass with multiple bases and two separate objects. Inspect the public contract rather than private fields.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a change that silently changes a supported constructor or shares state.",
+        "Freeze a paired test set for both versions. Include a targeted check (set the value once and inspect the traceback) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether assigning that name in the setter recurses.",
+      "mistake": "Ignoring the operational constraint — property access can hide computation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.017.0",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "choice"
+      ],
+      "objective": "Select a method · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to initialise a diamond hierarchy once per class. Which option most directly addresses this requirement?",
+      "answer": [
+        "Cooperative inheritance"
+      ],
+      "hint": "Super follows the method resolution order.",
+      "why": "Super follows the method resolution order. Direct parent calls can initialise a base twice. To check, trace constructor names against the MRO.",
+      "options": [
+        "Generator expressions",
+        "Cooperative inheritance",
+        "Nonlocal assignment",
+        "Function decorators"
+      ]
+    },
+    {
+      "id": "py.v2.017.1",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Cooperative inheritance · Explain the central mechanism from memory.",
+      "answer": [
+        "Super follows the method resolution order."
+      ],
+      "hint": "Start from the goal — initialise a diamond hierarchy once per class.",
+      "why": "This helps you initialise a diamond hierarchy once per class. A remaining limitation is that every participating class must cooperate."
+    },
+    {
+      "id": "py.v2.017.2",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Cooperative inheritance to initialise a diamond hierarchy once per class. Which failure is most directly associated with that decision?",
+      "answer": [
+        "direct parent calls can initialise a base twice"
+      ],
+      "hint": "Super follows the method resolution order.",
+      "why": "Direct parent calls can initialise a base twice. To investigate, trace constructor names against the MRO. Then use compatible signatures and cooperative super calls.",
+      "options": [
+        "introspection shows the wrapper name",
+        "direct parent calls can initialise a base twice",
+        "a closed source fails during later iteration",
+        "plain assignment creates an uninitialised local read"
+      ]
+    },
+    {
+      "id": "py.v2.017.3",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — direct parent calls can initialise a base twice. Which check would give the most direct evidence?",
+      "answer": [
+        "trace constructor names against the MRO"
+      ],
+      "hint": "Focus on the assumption behind Cooperative inheritance.",
+      "why": "Trace constructor names against the MRO. This targets the risk that direct parent calls can initialise a base twice. Super follows the method resolution order.",
+      "options": [
+        "invoke an increment closure twice",
+        "compare __name__ before and after decoration",
+        "consume after leaving the file context",
+        "trace constructor names against the MRO"
+      ]
+    },
+    {
+      "id": "py.v2.017.4",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "written"
+      ],
+      "objective": "Repair and verify · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Cooperative inheritance issue and explain how to verify it.\nDirect parent calls can initialise a base twice.",
+      "answer": [
+        "Use compatible signatures and cooperative super calls. Verify the result — trace constructor names against the MRO. Super follows the method resolution order."
+      ],
+      "hint": "Super follows the method resolution order.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use compatible signatures and cooperative super calls",
+        "trace constructor names against the MRO"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that every participating class must cooperate.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.017.5",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Direct parent calls can initialise a base twice.\nB · Introspection shows the wrapper name.",
+      "answer": [
+        "use compatible signatures and cooperative super calls",
+        "apply functools.wraps"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Cooperative inheritance — use compatible signatures and cooperative super calls, since super follows the method resolution order.\nB · Function decorators — apply functools.wraps, since decoration replaces the name with a wrapper.",
+      "options": [
+        "pass list itself as the factory",
+        "apply functools.wraps",
+        "delegate each nested stream with yield from",
+        "use compatible signatures and cooperative super calls"
+      ]
+    },
+    {
+      "id": "py.v2.017.6",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to initialise a diamond hierarchy once per class and to give each record its own mutable tags. Match Cooperative inheritance and Dataclass factories to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Cooperative inheritance can help initialise a diamond hierarchy once per class because super follows the method resolution order. Constraint — every participating class must cooperate. Dataclass factories can help give each record its own mutable tags because default_factory calls a constructor per instance. Constraint — each instance owns an allocation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "super follows the method resolution order",
+        "default_factory calls a constructor per instance",
+        "initialise a diamond hierarchy once per class",
+        "give each record its own mutable tags",
+        "every participating class must cooperate",
+        "each instance owns an allocation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.017.7",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "output"
+      ],
+      "objective": "Apply the concept · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Boolean inherits from integer.",
+      "hint": "Boolean inherits from integer",
+      "tests": "solve(False) → ['bool', 'int', 'object']\nsolve(7) → ['int', 'object']",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nReturn method resolution class names.",
+      "code": "def solve(r):\n    return [t.__name__ for t in type(r).__mro__]\nprint(repr(solve(False)))",
+      "answer": [
+        "['bool', 'int', 'object']"
+      ]
+    },
+    {
+      "id": "py.v2.017.8",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Cooperative inheritance. The goal is to initialise a diamond hierarchy once per class. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because super follows the method resolution order. Budget for the possibility that every participating class must cooperate. Before wider use, trace constructor names against the MRO. If the concern persists, use compatible signatures and cooperative super calls and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether direct parent calls can initialise a base twice?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "every participating class must cooperate",
+        "trace constructor names against the MRO",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if every participating class must cooperate. Explain which evidence would change the decision.",
+      "mistake": "Promising that Cooperative inheritance alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.017.9",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Cooperative inheritance",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Cooperative inheritance",
+        "Object-oriented design",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Cooperative inheritance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A plugin framework must keep third-party implementations compatible while validating new configuration fields.\n\nYou own the Cooperative inheritance review. A colleague proposes the following change — use compatible signatures and cooperative super calls. Design a falsifiable check of its value, address the constraint that every participating class must cooperate, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether direct parent calls can initialise a base twice. In a controlled comparison, trace constructor names against the MRO. Hold the other changes fixed, then use compatible signatures and cooperative super calls and repeat on independent examples. Exercise a minimal extension, a subclass with multiple bases and two separate objects. Inspect the public contract rather than private fields. Compare the benefit against the cost — every participating class must cooperate. Reject a change that silently changes a supported constructor or shares state. Reserve an independent set outside development. Vary the conditions surrounding this risk — direct parent calls can initialise a base twice. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Cooperative inheritance. What evidence could rule it out?",
+      "why": "Super follows the method resolution order. The proposed intervention needs both a direct check and a decision rule. Reject a change that silently changes a supported constructor or shares state.",
+      "points": [
+        "trace constructor names against the MRO",
+        "Exercise a minimal extension, a subclass with multiple bases and two separate objects. Inspect the public contract rather than private fields.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a change that silently changes a supported constructor or shares state.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — direct parent calls can initialise a base twice. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether direct parent calls can initialise a base twice.",
+      "mistake": "Ignoring the operational constraint — every participating class must cooperate.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.018.0",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "choice"
+      ],
+      "objective": "Select a method · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to give each record its own mutable tags. Which option most directly addresses this requirement?",
+      "answer": [
+        "Dataclass factories"
+      ],
+      "hint": "Default_factory calls a constructor per instance.",
+      "why": "Default_factory calls a constructor per instance. Sharing an external list defeats isolation. To check, mutate the tags on one of two records.",
+      "options": [
+        "Dataclass factories",
+        "Lexical closures",
+        "Iterator protocol",
+        "Default arguments"
+      ]
+    },
+    {
+      "id": "py.v2.018.1",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Dataclass factories · Explain the central mechanism from memory.",
+      "answer": [
+        "Default_factory calls a constructor per instance."
+      ],
+      "hint": "Start from the goal — give each record its own mutable tags.",
+      "why": "This helps you give each record its own mutable tags. A remaining limitation is that each instance owns an allocation."
+    },
+    {
+      "id": "py.v2.018.2",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Dataclass factories to give each record its own mutable tags. Which failure is most directly associated with that decision?",
+      "answer": [
+        "sharing an external list defeats isolation"
+      ],
+      "hint": "Default_factory calls a constructor per instance.",
+      "why": "Sharing an external list defeats isolation. To investigate, mutate the tags on one of two records. Then pass list itself as the factory.",
+      "options": [
+        "callbacks created in a loop share its final binding",
+        "sharing an external list defeats isolation",
+        "a default list carries entries between calls",
+        "a consumed iterator produces no second pass"
+      ]
+    },
+    {
+      "id": "py.v2.018.3",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — sharing an external list defeats isolation. Which check would give the most direct evidence?",
+      "answer": [
+        "mutate the tags on one of two records"
+      ],
+      "hint": "Focus on the assumption behind Dataclass factories.",
+      "why": "Mutate the tags on one of two records. This targets the risk that sharing an external list defeats isolation. Default_factory calls a constructor per instance.",
+      "options": [
+        "mutate the tags on one of two records",
+        "call twice without passing a list",
+        "invoke callbacks after the loop ends",
+        "iterate twice over the same object"
+      ]
+    },
+    {
+      "id": "py.v2.018.4",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "written"
+      ],
+      "objective": "Repair and verify · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Dataclass factories issue and explain how to verify it.\nSharing an external list defeats isolation.",
+      "answer": [
+        "Pass list itself as the factory. Verify the result — mutate the tags on one of two records. Default_factory calls a constructor per instance."
+      ],
+      "hint": "Default_factory calls a constructor per instance.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "pass list itself as the factory",
+        "mutate the tags on one of two records"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that each instance owns an allocation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.018.5",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Sharing an external list defeats isolation.\nB · Yield alone emits the iterable as one object.",
+      "answer": [
+        "pass list itself as the factory",
+        "delegate each nested stream with yield from"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Dataclass factories — pass list itself as the factory, since default_factory calls a constructor per instance.\nB · Generator delegation — delegate each nested stream with yield from, since yield from delegates iteration to a subiterator.",
+      "options": [
+        "finish reduction inside the context",
+        "pass list itself as the factory",
+        "delegate each nested stream with yield from",
+        "apply functools.wraps"
+      ]
+    },
+    {
+      "id": "py.v2.018.6",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to sum transformed rows under a memory cap and to give each record its own mutable tags. Match Dataclass factories and Generator expressions to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Dataclass factories can help give each record its own mutable tags because default_factory calls a constructor per instance. Failure to watch for — sharing an external list defeats isolation. Generator expressions can help sum transformed rows under a memory cap because values are computed on demand. Failure to watch for — a closed source fails during later iteration."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "default_factory calls a constructor per instance",
+        "values are computed on demand",
+        "give each record its own mutable tags",
+        "sum transformed rows under a memory cap",
+        "sharing an external list defeats isolation",
+        "a closed source fails during later iteration"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.018.7",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "coding"
+      ],
+      "objective": "Apply the concept · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "A fresh list is allocated on each iteration.",
+      "hint": "A fresh list is allocated on each iteration",
+      "tests": "solve(['A','B']) → {'A': [], 'B': []}\nsolve([]) → {}",
+      "type": "coding",
+      "prompt": "Construct independent empty lists per key. Implement solve(r) and justify its cost.",
+      "code": "solve(['A','B']) → {'A': [], 'B': []}\nsolve([]) → {}",
+      "answer": [
+        "def solve(r):\n    return {k:[] for k in r}"
+      ],
+      "points": [
+        "A fresh list is allocated on each iteration",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.018.8",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Dataclass factories. The goal is to give each record its own mutable tags. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because default_factory calls a constructor per instance. Budget for the possibility that each instance owns an allocation. Before wider use, mutate the tags on one of two records. If the concern persists, pass list itself as the factory and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether sharing an external list defeats isolation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "each instance owns an allocation",
+        "mutate the tags on one of two records",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if each instance owns an allocation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Dataclass factories alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.018.9",
+      "subject": "py",
+      "topic": "Object-oriented design",
+      "subtopic": "Dataclass factories",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Dataclass factories",
+        "Object-oriented design",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Dataclass factories",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A plugin framework must keep third-party implementations compatible while validating new configuration fields.\n\nYou own the Dataclass factories review. A colleague proposes the following change — pass list itself as the factory. Design a falsifiable check of its value, address the constraint that each instance owns an allocation, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether sharing an external list defeats isolation. In a controlled comparison, mutate the tags on one of two records. Hold the other changes fixed, then pass list itself as the factory and repeat on independent examples. Exercise a minimal extension, a subclass with multiple bases and two separate objects. Inspect the public contract rather than private fields. Compare the benefit against the cost — each instance owns an allocation. Reject a change that silently changes a supported constructor or shares state. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, mutate the tags on one of two records. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Dataclass factories. What evidence could rule it out?",
+      "why": "Default_factory calls a constructor per instance. The proposed intervention needs both a direct check and a decision rule. Reject a change that silently changes a supported constructor or shares state.",
+      "points": [
+        "mutate the tags on one of two records",
+        "Exercise a minimal extension, a subclass with multiple bases and two separate objects. Inspect the public contract rather than private fields.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a change that silently changes a supported constructor or shares state.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, mutate the tags on one of two records. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether sharing an external list defeats isolation.",
+      "mistake": "Ignoring the operational constraint — each instance owns an allocation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

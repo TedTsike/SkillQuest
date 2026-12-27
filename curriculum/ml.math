@@ -1,0 +1,70 @@
+Errors −3, 1, 2. Mean absolute error?| (3+1+2)/3|2
+Log odds are ln(3). What probability is implied?|3/(1+3)|0.75
+For a through-origin fit with x=[1,2] and y=[4,3], find the least-squares slope from the normal equation.|(1*4+2*3)/(1+4)|2
+Minimise (w−6)²+2w². Find w by setting the derivative to zero.|6/(1+2)|2
+Minimise 0.5(w−4)²+1.5 abs(w). Apply soft thresholding.|max(4-1.5,0)|2.5
+Minimise 0.5(w−7)²+abs(w)+w². What positive stationary point solves the subgradient condition?|(7-1)/(1+2)|2
+A node has class probabilities 0.2 and 0.8. Gini impurity?|1-.2**2-.8**2|0.32
+Four tree predictions have common variance 4 and pairwise correlation 0.25. Variance of their mean?|4*(.25+.75/4)|1.75
+Prediction 5 receives successive corrections +4 and −1 with shrinkage 0.2. Final prediction?|5+.2*(4-1)|5.6
+A leaf has gradient sum −9, Hessian sum 4, L2 penalty 2, no L1. Optimal Newton leaf weight before shrinkage?|9/(4+2)|1.5
+A binary leaf-wise tree has 13 leaves. Maximum root-to-leaf edges if fully unbalanced?|13-1|12
+An ordered category has 3 earlier successes in 5 trials. Add 2 pseudo-observations at mean 0.25. Smoothed rate?|(3+2*.25)/(5+2)|0.5
+For y=−1 and raw margin score f=0.6, compute hinge loss.|max(0,1-(-1)*.6)|1.6
+Squared distance 8 and RBF gamma ln(2)/4. Kernel value?|exp(-log(2)/4*8)|0.25
+Positive neighbours at distances 1 and 2, negative at 1. Inverse-distance positive vote share?|(1+.5)/(1+.5+1)|0.6
+A token appears 4 times among 20 class tokens. Vocabulary size 5. Estimate its probability with add-one smoothing.|(4+1)/(20+5)|0.2
+One cluster contains scalar values 1,3,8. Compute within-cluster sum of squares around its mean.|(1-4)**2+(3-4)**2+(8-4)**2|26
+For radius 1.1 and min samples 3 including self, how many core points are in [0,1,2,6]?|sum(sum(abs(i-j)<=1.1 for j in [0,1,2,6])>=3 for i in [0,1,2,6])|1
+Two mixture components have prior weights .4 and .6 and densities .3 and .1 at x. First responsibility?|.4*.3/(.4*.3+.6*.1)|0.6667
+Complete linkage between {0,2} and {5,9} on a line?|max(abs(i-j) for i in [0,2] for j in [5,9])|9
+Eigenvalues 9,4,2,1. Fraction of variance retained by two components?|(9+4)/16|0.8125
+Singular values 6,4,3. Frobenius norm of the best rank-one approximation error?|sqrt(4**2+3**2)|5
+Accepted pseudo-labels have verified error 8% in a random audit. Expected wrong labels among 750 accepted under that rate?|750*.08|60
+Binary least-confidence acquisition. What is the largest uncertainty 1−max(p,1−p) among p=.15,.62,.91?|max(min(p,1-p) for p in [.15,.62,.91])|0.38
+With 4 region levels and 3 device levels, drop one dummy per field. How many dummy columns without interactions?|4-1+3-1|5
+Outcomes [1,0,1,1] in one group. Leave out the first row and compute its unsmoothed encoding.|(0+1+1)/3|0.6667
+Start with 18 predictors. Drop three after each fit until 6 remain. Count fits including the final fit.|(18-6)/3+1|5
+Independent fit noise variance 3, bias −2 and irreducible noise variance 1. Expected squared error?|3+(-2)**2+1|8
+Huber cutoff 2, residual −5, quadratic branch 0.5r². Loss?|2*(5-.5*2)|8
+Observed demand 13, prediction 18, quantile .9. Pinball loss?|(1-.9)*(18-13)|0.5
+A positive example gets p=.2. Binary log loss in nats?|-log(.2)|1.6094
+For f(w)=3w², w=4 and step size .1, give the next iterate.|4-.1*6*4|1.6
+Independent per-example gradient variance 25. Variance of a mean batch gradient for 5 samples?|25/5|5
+5 outer folds, 3 inner folds, 6 candidates, one winner refit per outer fold. Total fits excluding final production fit?|5*(3*6+1)|95
+Group sizes 9,6,5,4,2. What fraction is held out when selecting the largest and smallest groups?|(9+2)/(9+6+5+4+2)|0.4231
+24 months, initial history 12, horizon 3, stride 3. Count complete expanding-window validation blocks.|(24-12)/3|4
+Four independent draws each have .2 probability of reaching a good region. Probability of at least one success?|1-.8**4|0.5904
+Sensitivity .8, false positive rate .1, prevalence .2. Precision?|.8*.2/(.8*.2+.1*.8)|0.6667
+Positives score .7,.5 and negatives .5,.3. Pairwise AUC giving half credit to ties?|(1+1+.5+1)/4|0.875
+Class A has precision .5 and recall 1. Class B F1=.8. Macro F1?|(2*.5/(.5+1)+.8)/2|0.7333
+Residuals [0,3,4,0]. Root mean squared error?|sqrt((9+16)/4)|2.5
+80 negatives each weight 1 and 20 positives. Which positive weight balances total class weight?|80/20|4
+Interpolate 30% of the way from x=−2 to x=8. Synthetic coordinate?|-2+.3*(8+2)|1
+Feature event days 1,3,4 have availability days 2,6,5 respectively. How many features are known by end of day 4?|sum(x<=4 for x in [2,6,5])|1
+With seasonal period 3, history [4,7,9,6,5,8]. Forecast the second future point by seasonal repetition.|[4,7,9,6,5,8][-2]|5
+120 examples with one out-of-fold probability each from four binary models. Number of scalar meta-features across all rows?|120*4|480
+Members predict .3 and .9 with weights 2 and 1. Combined probability?|(2*.3+.9)/3|0.5
+Original accuracy .86, shuffled accuracies .72 and .76. Mean importance as absolute accuracy loss?|.86-(.72+.76)/2|0.12
+Baseline logit −.4 and local logit contributions 1.1,−.5. Reconstruct the probability.|1/(1+exp(-(-.4+1.1-.5)))|0.5498
+Predictions after setting price to 9 for three records are 4,6,11. Empirical partial dependence?|(4+6+11)/3|7
+Calibration sigmoid uses logit 2s−1. Which s gives probability .5?|1/2|0.5
+Ordered bins have rates .8 then .2 with counts 10 then 30. Pooled monotone estimate?|(.8*10+.2*30)/40|0.35
+For 24 calibration residuals and 90% split conformal coverage, find the corrected one-based rank.|ceil(25*.9)|23
+Importance weights [1,1,4]. Effective sample size using squared sum divided by sum of squares?|(1+1+4)**2/(1+1+16)|2
+Training positive prior .5, deployment prior .2. Training posterior .8. Under pure label shift compute corrected posterior.|(.8*.2/.5)/(.8*.2/.5+.2*.8/.5)|0.5
+External accuracies .90 and .60 on 900 and 100 images. Difference between pooled and equal-domain accuracy?|(.9*900+.6*100)/1000-(.9+.6)/2|0.12
+Clean accuracy 80%, blurred accuracy 60%. Relative accuracy lost as a fraction?|(.8-.6)/.8|0.25
+Four runs give baseline .6, A .7, B .68, both .85. Additive interaction on accuracy scale?|.85-.7-.68+.6|0.07
+Variance of model estimates A and B are 4 and 9 with covariance 3. Variance of paired difference?|4+9-2*3|7
+Reproducibility grid has 3 seeds, 4 datasets, 2 resolutions and 2 optimisers. Runs if one resolution is forbidden on one dataset?|3*(4*2-1)*2|42
+Production consumes 40 GPU hours. A 15% shadow sample costs twice as much per record. Total GPU hours?|40*(1+.15*2)|52
+Canary exposes 5% of 20000 users. Error increases from 1% to 3% there. Expected excess errors?|20000*.05*(.03-.01)|20
+Feature category proportions change from [.3,.2,.5] to [.1,.6,.3]. Total variation distance?|(.2+.4+.2)/2|0.4
+With labels available after 7 days, what is the most recent fully mature event day at end of day 30?|30-7|23
+Of 1000 replay pairs, 7 differ in rounding and 4 in category with 2 overlapping. Mismatch fraction?|(7+4-2)/1000|0.009
+An exploration bucket has 150 impressions for 25 new items allocated uniformly. Expected impressions per item?|150/25|6
+False alarms cost 2, misses cost 8. Correct actions cost zero. At what calibrated positive probability are actions tied?|2/(8+2)|0.2
+100 cases include 12 errors. Review defers 20 cases including 8 errors. Risk among retained cases?|(12-8)/(100-20)|0.05
+Two scalar task gradients +6 and −2. What weight on the first, with weights summing to one, cancels the update?|2/(6+2)|0.25
+Domain errors .10,.16,.31. How much does worst-domain error exceed mean domain error?|.31-(.1+.16+.31)/3|0.12

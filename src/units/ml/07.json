@@ -1,0 +1,2012 @@
+{
+  "id": "ml-07",
+  "topic": "Trees, forests & boosting",
+  "notes": [
+    {
+      "title": "Classification trees",
+      "concept": "Splits greedily reduce weighted child impurity.",
+      "example": "To explain a decision through threshold rules, watch for this problem — tiny leaves memorise rare events. One response is to increase minimum leaf size.",
+      "formula": "A node has class probabilities 0.2 and 0.8. Gini impurity?\nCompute 1-.2**2-.8**2 = 0.32. Round only at the end."
+    },
+    {
+      "title": "Random forests",
+      "concept": "Bootstrap samples and feature subsampling decorrelate votes.",
+      "example": "To reduce variance of unstable trees, watch for this problem — a dominant variable makes trees highly correlated. One response is to tune features per split on validation folds.",
+      "formula": "Four tree predictions have common variance 4 and pairwise correlation 0.25. Variance of their mean?\nCompute 4*(.25+.75/4) = 1.75. Keep the units in the question."
+    },
+    {
+      "title": "Gradient boosting",
+      "concept": "New learners approximate negative loss gradients.",
+      "example": "To fit corrections to a weak additive predictor, watch for this problem — too many stages fit residual noise. One response is to use validation-based early stopping.",
+      "formula": "Prediction 5 receives successive corrections +4 and −1 with shrinkage 0.2. Final prediction?\nCompute 5+.2*(4-1) = 5.6. Keep the units in the question."
+    },
+    {
+      "title": "XGBoost",
+      "concept": "Second-order gain uses gradient and Hessian sums.",
+      "example": "To score regularised tree splits using curvature, watch for this problem — small curvature can create extreme leaf updates. One response is to raise minimum child weight or L2 penalty.",
+      "formula": "A leaf has gradient sum −9, Hessian sum 4, L2 penalty 2, no L1. Optimal Newton leaf weight before shrinkage?\nCompute 9/(4+2) = 1.5. Keep the units in the question."
+    },
+    {
+      "title": "LightGBM",
+      "concept": "Leaf-wise expansion can create asymmetric deep paths.",
+      "example": "To grow a tree by prioritising the best available leaf, watch for this problem — small data produce overly specific leaves. One response is to limit leaf count and require sufficient records.",
+      "formula": "A binary leaf-wise tree has 13 leaves. Maximum root-to-leaf edges if fully unbalanced?\nCompute 13-1 = 12. Keep the units in the question."
+    },
+    {
+      "title": "CatBoost",
+      "concept": "Ordered statistics restrict target information to earlier examples in a permutation.",
+      "example": "To learn from high-cardinality categories without naive target averages, watch for this problem — external full-data encoding reintroduces leakage. One response is to keep raw categories and isolate validation folds.",
+      "formula": "An ordered category has 3 earlier successes in 5 trials. Add 2 pseudo-observations at mean 0.25. Smoothed rate?\nCompute (3+2*.25)/(5+2) = 0.5. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.007.0",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "choice"
+      ],
+      "objective": "Select a method · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to explain a decision through threshold rules. Which option most directly addresses this requirement?",
+      "answer": [
+        "Classification trees"
+      ],
+      "hint": "Splits greedily reduce weighted child impurity.",
+      "why": "Splits greedily reduce weighted child impurity. Tiny leaves memorise rare events. To check, compare train and held-out leaf frequencies.",
+      "options": [
+        "Ridge regression",
+        "Classification trees",
+        "Logistic regression",
+        "LightGBM"
+      ]
+    },
+    {
+      "id": "ml.v2.007.1",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Classification trees · Explain the central mechanism from memory.",
+      "answer": [
+        "Splits greedily reduce weighted child impurity."
+      ],
+      "hint": "Start from the goal — explain a decision through threshold rules.",
+      "why": "This helps you explain a decision through threshold rules. A remaining limitation is that piecewise constants extrapolate poorly."
+    },
+    {
+      "id": "ml.v2.007.2",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Classification trees to explain a decision through threshold rules. Which failure is most directly associated with that decision?",
+      "answer": [
+        "tiny leaves memorise rare events"
+      ],
+      "hint": "Splits greedily reduce weighted child impurity.",
+      "why": "Tiny leaves memorise rare events. To investigate, compare train and held-out leaf frequencies. Then increase minimum leaf size.",
+      "options": [
+        "a curved boundary causes systematic residuals",
+        "small data produce overly specific leaves",
+        "large-scale inputs receive less effective shrinkage",
+        "tiny leaves memorise rare events"
+      ]
+    },
+    {
+      "id": "ml.v2.007.3",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — tiny leaves memorise rare events. Which check would give the most direct evidence?",
+      "answer": [
+        "compare train and held-out leaf frequencies"
+      ],
+      "hint": "Focus on the assumption behind Classification trees.",
+      "why": "Compare train and held-out leaf frequencies. This targets the risk that tiny leaves memorise rare events. Splits greedily reduce weighted child impurity.",
+      "options": [
+        "rescale one input and compare coefficient paths",
+        "compare train and held-out leaf frequencies",
+        "inspect leaf depths and validation gaps",
+        "plot residuals against continuous features"
+      ]
+    },
+    {
+      "id": "ml.v2.007.4",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "written"
+      ],
+      "objective": "Repair and verify · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Classification trees issue and explain how to verify it.\nTiny leaves memorise rare events.",
+      "answer": [
+        "Increase minimum leaf size. Verify the result — compare train and held-out leaf frequencies. Splits greedily reduce weighted child impurity."
+      ],
+      "hint": "Splits greedily reduce weighted child impurity.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "increase minimum leaf size",
+        "compare train and held-out leaf frequencies"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that piecewise constants extrapolate poorly.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.007.5",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Tiny leaves memorise rare events.\nB · A dominant variable makes trees highly correlated.",
+      "answer": [
+        "increase minimum leaf size",
+        "tune features per split on validation folds"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Classification trees — increase minimum leaf size, since splits greedily reduce weighted child impurity.\nB · Random forests — tune features per split on validation folds, since bootstrap samples and feature subsampling decorrelate votes.",
+      "options": [
+        "increase minimum leaf size",
+        "raise minimum child weight or L2 penalty",
+        "use validation-based early stopping",
+        "tune features per split on validation folds"
+      ]
+    },
+    {
+      "id": "ml.v2.007.6",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to fit corrections to a weak additive predictor and to explain a decision through threshold rules. Match Classification trees and Gradient boosting to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Classification trees can help explain a decision through threshold rules because splits greedily reduce weighted child impurity. Diagnostic — compare train and held-out leaf frequencies. Gradient boosting can help fit corrections to a weak additive predictor because new learners approximate negative loss gradients. Diagnostic — plot holdout loss by stage."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "splits greedily reduce weighted child impurity",
+        "new learners approximate negative loss gradients",
+        "explain a decision through threshold rules",
+        "fit corrections to a weak additive predictor",
+        "compare train and held-out leaf frequencies",
+        "plot holdout loss by stage"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.007.7",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "calc"
+      ],
+      "objective": "Apply the concept · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A node has class probabilities 0.2 and 0.8. Gini impurity?",
+      "answer": [
+        "0.32"
+      ],
+      "why": "Compute 1-.2**2-.8**2 = 0.32. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1-.2**2-.8**2"
+    },
+    {
+      "id": "ml.v2.007.8",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Classification trees. The goal is to explain a decision through threshold rules. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because splits greedily reduce weighted child impurity. Budget for the possibility that piecewise constants extrapolate poorly. Before wider use, compare train and held-out leaf frequencies. If the concern persists, increase minimum leaf size and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether tiny leaves memorise rare events?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "piecewise constants extrapolate poorly",
+        "compare train and held-out leaf frequencies",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if piecewise constants extrapolate poorly. Explain which evidence would change the decision.",
+      "mistake": "Promising that Classification trees alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.007.9",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Classification trees",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Classification trees",
+        "Trees, forests & boosting",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Classification trees",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Two tree systems tie on random validation but a new seller cohort has twice the error.\n\nYou own the Classification trees review. A colleague proposes the following change — increase minimum leaf size. Design a falsifiable check of its value, address the constraint that piecewise constants extrapolate poorly, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether tiny leaves memorise rare events. In a controlled comparison, compare train and held-out leaf frequencies. Hold the other changes fixed, then increase minimum leaf size and repeat on independent examples. Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds. Compare the benefit against the cost — piecewise constants extrapolate poorly. Do not trade away cold-start quality for a small global improvement. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — tiny leaves memorise rare events. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Classification trees. What evidence could rule it out?",
+      "why": "Splits greedily reduce weighted child impurity. The proposed intervention needs both a direct check and a decision rule. Do not trade away cold-start quality for a small global improvement.",
+      "points": [
+        "compare train and held-out leaf frequencies",
+        "Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not trade away cold-start quality for a small global improvement.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — tiny leaves memorise rare events. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether tiny leaves memorise rare events.",
+      "mistake": "Ignoring the operational constraint — piecewise constants extrapolate poorly.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.008.0",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "choice"
+      ],
+      "objective": "Select a method · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to reduce variance of unstable trees. Which option most directly addresses this requirement?",
+      "answer": [
+        "Random forests"
+      ],
+      "hint": "Bootstrap samples and feature subsampling decorrelate votes.",
+      "why": "Bootstrap samples and feature subsampling decorrelate votes. A dominant variable makes trees highly correlated. To check, measure pairwise prediction correlation across trees.",
+      "options": [
+        "LightGBM",
+        "Random forests",
+        "Lasso",
+        "Classification trees"
+      ]
+    },
+    {
+      "id": "ml.v2.008.1",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Random forests · Explain the central mechanism from memory.",
+      "answer": [
+        "Bootstrap samples and feature subsampling decorrelate votes."
+      ],
+      "hint": "Start from the goal — reduce variance of unstable trees.",
+      "why": "This helps you reduce variance of unstable trees. A remaining limitation is that more trees increase inference cost."
+    },
+    {
+      "id": "ml.v2.008.2",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Random forests to reduce variance of unstable trees. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a dominant variable makes trees highly correlated"
+      ],
+      "hint": "Bootstrap samples and feature subsampling decorrelate votes.",
+      "why": "A dominant variable makes trees highly correlated. To investigate, measure pairwise prediction correlation across trees. Then tune features per split on validation folds.",
+      "options": [
+        "a dominant variable makes trees highly correlated",
+        "correlated predictors swap across samples",
+        "tiny leaves memorise rare events",
+        "small data produce overly specific leaves"
+      ]
+    },
+    {
+      "id": "ml.v2.008.3",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a dominant variable makes trees highly correlated. Which check would give the most direct evidence?",
+      "answer": [
+        "measure pairwise prediction correlation across trees"
+      ],
+      "hint": "Focus on the assumption behind Random forests.",
+      "why": "Measure pairwise prediction correlation across trees. This targets the risk that a dominant variable makes trees highly correlated. Bootstrap samples and feature subsampling decorrelate votes.",
+      "options": [
+        "measure selection frequency across bootstrap fits",
+        "compare train and held-out leaf frequencies",
+        "inspect leaf depths and validation gaps",
+        "measure pairwise prediction correlation across trees"
+      ]
+    },
+    {
+      "id": "ml.v2.008.4",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "written"
+      ],
+      "objective": "Repair and verify · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Random forests issue and explain how to verify it.\nA dominant variable makes trees highly correlated.",
+      "answer": [
+        "Tune features per split on validation folds. Verify the result — measure pairwise prediction correlation across trees. Bootstrap samples and feature subsampling decorrelate votes."
+      ],
+      "hint": "Bootstrap samples and feature subsampling decorrelate votes.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "tune features per split on validation folds",
+        "measure pairwise prediction correlation across trees"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that more trees increase inference cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.008.5",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A dominant variable makes trees highly correlated.\nB · Too many stages fit residual noise.",
+      "answer": [
+        "tune features per split on validation folds",
+        "use validation-based early stopping"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Random forests — tune features per split on validation folds, since bootstrap samples and feature subsampling decorrelate votes.\nB · Gradient boosting — use validation-based early stopping, since new learners approximate negative loss gradients.",
+      "options": [
+        "validate a smaller C",
+        "keep raw categories and isolate validation folds",
+        "tune features per split on validation folds",
+        "use validation-based early stopping"
+      ]
+    },
+    {
+      "id": "ml.v2.008.6",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to separate sparse document classes with a margin and to reduce variance of unstable trees. Match Random forests and Linear SVM to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Random forests can help reduce variance of unstable trees because bootstrap samples and feature subsampling decorrelate votes. Constraint — more trees increase inference cost. Linear SVM can help separate sparse document classes with a margin because hinge loss penalises points inside the margin. Constraint — decision scores need separate calibration."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "bootstrap samples and feature subsampling decorrelate votes",
+        "hinge loss penalises points inside the margin",
+        "reduce variance of unstable trees",
+        "separate sparse document classes with a margin",
+        "more trees increase inference cost",
+        "decision scores need separate calibration"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.008.7",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "calc"
+      ],
+      "objective": "Apply the concept · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Four tree predictions have common variance 4 and pairwise correlation 0.25. Variance of their mean?",
+      "answer": [
+        "1.75"
+      ],
+      "why": "Compute 4*(.25+.75/4) = 1.75. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "4*(.25+.75/4)"
+    },
+    {
+      "id": "ml.v2.008.8",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Random forests. The goal is to reduce variance of unstable trees. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because bootstrap samples and feature subsampling decorrelate votes. Budget for the possibility that more trees increase inference cost. Before wider use, measure pairwise prediction correlation across trees. If the concern persists, tune features per split on validation folds and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a dominant variable makes trees highly correlated?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "more trees increase inference cost",
+        "measure pairwise prediction correlation across trees",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if more trees increase inference cost. Explain which evidence would change the decision.",
+      "mistake": "Promising that Random forests alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.008.9",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Random forests",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Random forests",
+        "Trees, forests & boosting",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Random forests",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Two tree systems tie on random validation but a new seller cohort has twice the error.\n\nYou own the Random forests review. A colleague proposes the following change — tune features per split on validation folds. Design a falsifiable check of its value, address the constraint that more trees increase inference cost, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a dominant variable makes trees highly correlated. In a controlled comparison, measure pairwise prediction correlation across trees. Hold the other changes fixed, then tune features per split on validation folds and repeat on independent examples. Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds. Compare the benefit against the cost — more trees increase inference cost. Do not trade away cold-start quality for a small global improvement. Freeze a paired test set for both versions. Include a targeted check (measure pairwise prediction correlation across trees) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Random forests. What evidence could rule it out?",
+      "why": "Bootstrap samples and feature subsampling decorrelate votes. The proposed intervention needs both a direct check and a decision rule. Do not trade away cold-start quality for a small global improvement.",
+      "points": [
+        "measure pairwise prediction correlation across trees",
+        "Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not trade away cold-start quality for a small global improvement.",
+        "Freeze a paired test set for both versions. Include a targeted check (measure pairwise prediction correlation across trees) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a dominant variable makes trees highly correlated.",
+      "mistake": "Ignoring the operational constraint — more trees increase inference cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.009.0",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "choice"
+      ],
+      "objective": "Select a method · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "Which general ensemble principle adds a weak learner to approximate a negative loss gradient at each stage?",
+      "answer": [
+        "Gradient boosting"
+      ],
+      "hint": "New learners approximate negative loss gradients.",
+      "why": "New learners approximate negative loss gradients. Too many stages fit residual noise. To check, plot holdout loss by stage.",
+      "options": [
+        "Hard voting",
+        "Stacking",
+        "Bagging",
+        "Gradient boosting"
+      ]
+    },
+    {
+      "id": "ml.v2.009.1",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Gradient boosting · Explain the central mechanism from memory.",
+      "answer": [
+        "New learners approximate negative loss gradients."
+      ],
+      "hint": "Start from the goal — fit corrections to a weak additive predictor.",
+      "why": "This helps you fit corrections to a weak additive predictor. A remaining limitation is that sequential stages limit parallel training."
+    },
+    {
+      "id": "ml.v2.009.2",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Gradient boosting to fit corrections to a weak additive predictor. Which failure is most directly associated with that decision?",
+      "answer": [
+        "too many stages fit residual noise"
+      ],
+      "hint": "New learners approximate negative loss gradients.",
+      "why": "Too many stages fit residual noise. To investigate, plot holdout loss by stage. Then use validation-based early stopping.",
+      "options": [
+        "a dominant variable makes trees highly correlated",
+        "large-scale inputs receive less effective shrinkage",
+        "too many stages fit residual noise",
+        "small data produce overly specific leaves"
+      ]
+    },
+    {
+      "id": "ml.v2.009.3",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — too many stages fit residual noise. Which check would give the most direct evidence?",
+      "answer": [
+        "plot holdout loss by stage"
+      ],
+      "hint": "Focus on the assumption behind Gradient boosting.",
+      "why": "Plot holdout loss by stage. This targets the risk that too many stages fit residual noise. New learners approximate negative loss gradients.",
+      "options": [
+        "rescale one input and compare coefficient paths",
+        "inspect leaf depths and validation gaps",
+        "plot holdout loss by stage",
+        "measure pairwise prediction correlation across trees"
+      ]
+    },
+    {
+      "id": "ml.v2.009.4",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "written"
+      ],
+      "objective": "Repair and verify · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Gradient boosting issue and explain how to verify it.\nToo many stages fit residual noise.",
+      "answer": [
+        "Use validation-based early stopping. Verify the result — plot holdout loss by stage. New learners approximate negative loss gradients."
+      ],
+      "hint": "New learners approximate negative loss gradients.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use validation-based early stopping",
+        "plot holdout loss by stage"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that sequential stages limit parallel training.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.009.5",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Too many stages fit residual noise.\nB · Small data produce overly specific leaves.",
+      "answer": [
+        "use validation-based early stopping",
+        "limit leaf count and require sufficient records"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Gradient boosting — use validation-based early stopping, since new learners approximate negative loss gradients.\nB · LightGBM — limit leaf count and require sufficient records, since leaf-wise expansion can create asymmetric deep paths.",
+      "options": [
+        "scale inputs and tune gamma with C",
+        "use validation-based early stopping",
+        "limit leaf count and require sufficient records",
+        "raise minimum child weight or L2 penalty"
+      ]
+    },
+    {
+      "id": "ml.v2.009.6",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to score regularised tree splits using curvature and to fit corrections to a weak additive predictor. Match Gradient boosting and XGBoost to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Gradient boosting can help fit corrections to a weak additive predictor because new learners approximate negative loss gradients. Failure to watch for — too many stages fit residual noise. XGBoost can help score regularised tree splits using curvature because second-order gain uses gradient and Hessian sums. Failure to watch for — small curvature can create extreme leaf updates."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "new learners approximate negative loss gradients",
+        "second-order gain uses gradient and Hessian sums",
+        "fit corrections to a weak additive predictor",
+        "score regularised tree splits using curvature",
+        "too many stages fit residual noise",
+        "small curvature can create extreme leaf updates"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.009.7",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "calc"
+      ],
+      "objective": "Apply the concept · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Prediction 5 receives successive corrections +4 and −1 with shrinkage 0.2. Final prediction?",
+      "answer": [
+        "5.6"
+      ],
+      "why": "Compute 5+.2*(4-1) = 5.6. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "5+.2*(4-1)"
+    },
+    {
+      "id": "ml.v2.009.8",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Gradient boosting. The goal is to fit corrections to a weak additive predictor. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because new learners approximate negative loss gradients. Budget for the possibility that sequential stages limit parallel training. Before wider use, plot holdout loss by stage. If the concern persists, use validation-based early stopping and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether too many stages fit residual noise?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "sequential stages limit parallel training",
+        "plot holdout loss by stage",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if sequential stages limit parallel training. Explain which evidence would change the decision.",
+      "mistake": "Promising that Gradient boosting alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.009.9",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "Gradient boosting",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Gradient boosting",
+        "Trees, forests & boosting",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Gradient boosting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Two tree systems tie on random validation but a new seller cohort has twice the error.\n\nYou own the Gradient boosting review. A colleague proposes the following change — use validation-based early stopping. Design a falsifiable check of its value, address the constraint that sequential stages limit parallel training, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether too many stages fit residual noise. In a controlled comparison, plot holdout loss by stage. Hold the other changes fixed, then use validation-based early stopping and repeat on independent examples. Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds. Compare the benefit against the cost — sequential stages limit parallel training. Do not trade away cold-start quality for a small global improvement. Reserve an independent set outside development. Vary the conditions surrounding this risk — too many stages fit residual noise. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Gradient boosting. What evidence could rule it out?",
+      "why": "New learners approximate negative loss gradients. The proposed intervention needs both a direct check and a decision rule. Do not trade away cold-start quality for a small global improvement.",
+      "points": [
+        "plot holdout loss by stage",
+        "Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not trade away cold-start quality for a small global improvement.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — too many stages fit residual noise. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether too many stages fit residual noise.",
+      "mistake": "Ignoring the operational constraint — sequential stages limit parallel training.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.010.0",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "choice"
+      ],
+      "objective": "Select a method · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "Which named boosting library introduced a regularised second-order tree objective and a sparsity-aware split algorithm in its original paper?",
+      "answer": [
+        "XGBoost"
+      ],
+      "hint": "Second-order gain uses gradient and Hessian sums.",
+      "why": "Second-order gain uses gradient and Hessian sums. Small curvature can create extreme leaf updates. To check, inspect leaf cover and update sizes.",
+      "options": [
+        "Random forests",
+        "Extra Trees",
+        "XGBoost",
+        "AdaBoost"
+      ]
+    },
+    {
+      "id": "ml.v2.010.1",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "XGBoost · Explain the central mechanism from memory.",
+      "answer": [
+        "Second-order gain uses gradient and Hessian sums."
+      ],
+      "hint": "Start from the goal — score regularised tree splits using curvature.",
+      "why": "This helps you score regularised tree splits using curvature. A remaining limitation is that constraints can suppress small rare regions."
+    },
+    {
+      "id": "ml.v2.010.2",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses XGBoost to score regularised tree splits using curvature. Which failure is most directly associated with that decision?",
+      "answer": [
+        "small curvature can create extreme leaf updates"
+      ],
+      "hint": "Second-order gain uses gradient and Hessian sums.",
+      "why": "Small curvature can create extreme leaf updates. To investigate, inspect leaf cover and update sizes. Then raise minimum child weight or L2 penalty.",
+      "options": [
+        "a dominant variable makes trees highly correlated",
+        "small curvature can create extreme leaf updates",
+        "a badly chosen mixing ratio removes useful groups",
+        "too many stages fit residual noise"
+      ]
+    },
+    {
+      "id": "ml.v2.010.3",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — small curvature can create extreme leaf updates. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect leaf cover and update sizes"
+      ],
+      "hint": "Focus on the assumption behind XGBoost.",
+      "why": "Inspect leaf cover and update sizes. This targets the risk that small curvature can create extreme leaf updates. Second-order gain uses gradient and Hessian sums.",
+      "options": [
+        "inspect leaf cover and update sizes",
+        "measure pairwise prediction correlation across trees",
+        "plot holdout loss by stage",
+        "trace validation error across both penalty parameters"
+      ]
+    },
+    {
+      "id": "ml.v2.010.4",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "written"
+      ],
+      "objective": "Repair and verify · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this XGBoost issue and explain how to verify it.\nSmall curvature can create extreme leaf updates.",
+      "answer": [
+        "Raise minimum child weight or L2 penalty. Verify the result — inspect leaf cover and update sizes. Second-order gain uses gradient and Hessian sums."
+      ],
+      "hint": "Second-order gain uses gradient and Hessian sums.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "raise minimum child weight or L2 penalty",
+        "inspect leaf cover and update sizes"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that constraints can suppress small rare regions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.010.5",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Small curvature can create extreme leaf updates.\nB · Large gamma isolates individual examples.",
+      "answer": [
+        "raise minimum child weight or L2 penalty",
+        "scale inputs and tune gamma with C"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · XGBoost — raise minimum child weight or L2 penalty, since second-order gain uses gradient and Hessian sums.\nB · RBF kernel — scale inputs and tune gamma with C, since similarity decays exponentially with squared distance.",
+      "options": [
+        "raise minimum child weight or L2 penalty",
+        "standardise distance features using training statistics",
+        "scale inputs and tune gamma with C",
+        "validate a smaller C"
+      ]
+    },
+    {
+      "id": "ml.v2.010.6",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to predict from similar labelled items without fitting a global boundary and to score regularised tree splits using curvature. Match XGBoost and K-nearest neighbours to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "XGBoost can help score regularised tree splits using curvature because second-order gain uses gradient and Hessian sums. Diagnostic — inspect leaf cover and update sizes. K-nearest neighbours can help predict from similar labelled items without fitting a global boundary because neighbour votes depend on the chosen distance. Diagnostic — inspect neighbours before and after unit conversion."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "second-order gain uses gradient and Hessian sums",
+        "neighbour votes depend on the chosen distance",
+        "score regularised tree splits using curvature",
+        "predict from similar labelled items without fitting a global boundary",
+        "inspect leaf cover and update sizes",
+        "inspect neighbours before and after unit conversion"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.010.7",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "calc"
+      ],
+      "objective": "Apply the concept · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A leaf has gradient sum −9, Hessian sum 4, L2 penalty 2, no L1. Optimal Newton leaf weight before shrinkage?",
+      "answer": [
+        "1.5"
+      ],
+      "why": "Compute 9/(4+2) = 1.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "9/(4+2)"
+    },
+    {
+      "id": "ml.v2.010.8",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering XGBoost. The goal is to score regularised tree splits using curvature. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because second-order gain uses gradient and Hessian sums. Budget for the possibility that constraints can suppress small rare regions. Before wider use, inspect leaf cover and update sizes. If the concern persists, raise minimum child weight or L2 penalty and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether small curvature can create extreme leaf updates?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "constraints can suppress small rare regions",
+        "inspect leaf cover and update sizes",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if constraints can suppress small rare regions. Explain which evidence would change the decision.",
+      "mistake": "Promising that XGBoost alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.010.9",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "XGBoost",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "XGBoost",
+        "Trees, forests & boosting",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · XGBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Two tree systems tie on random validation but a new seller cohort has twice the error.\n\nYou own the XGBoost review. A colleague proposes the following change — raise minimum child weight or L2 penalty. Design a falsifiable check of its value, address the constraint that constraints can suppress small rare regions, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether small curvature can create extreme leaf updates. In a controlled comparison, inspect leaf cover and update sizes. Hold the other changes fixed, then raise minimum child weight or L2 penalty and repeat on independent examples. Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds. Compare the benefit against the cost — constraints can suppress small rare regions. Do not trade away cold-start quality for a small global improvement. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect leaf cover and update sizes. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about XGBoost. What evidence could rule it out?",
+      "why": "Second-order gain uses gradient and Hessian sums. The proposed intervention needs both a direct check and a decision rule. Do not trade away cold-start quality for a small global improvement.",
+      "points": [
+        "inspect leaf cover and update sizes",
+        "Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not trade away cold-start quality for a small global improvement.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect leaf cover and update sizes. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether small curvature can create extreme leaf updates.",
+      "mistake": "Ignoring the operational constraint — constraints can suppress small rare regions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.011.0",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "choice"
+      ],
+      "objective": "Select a method · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to grow a tree by prioritising the best available leaf. Which option most directly addresses this requirement?",
+      "answer": [
+        "LightGBM"
+      ],
+      "hint": "Leaf-wise expansion can create asymmetric deep paths.",
+      "why": "Leaf-wise expansion can create asymmetric deep paths. Small data produce overly specific leaves. To check, inspect leaf depths and validation gaps.",
+      "options": [
+        "Elastic Net",
+        "Classification trees",
+        "LightGBM",
+        "Linear SVM"
+      ]
+    },
+    {
+      "id": "ml.v2.011.1",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "LightGBM · Explain the central mechanism from memory.",
+      "answer": [
+        "Leaf-wise expansion can create asymmetric deep paths."
+      ],
+      "hint": "Start from the goal — grow a tree by prioritising the best available leaf.",
+      "why": "This helps you grow a tree by prioritising the best available leaf. A remaining limitation is that growth limits can miss local structure."
+    },
+    {
+      "id": "ml.v2.011.2",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses LightGBM to grow a tree by prioritising the best available leaf. Which failure is most directly associated with that decision?",
+      "answer": [
+        "small data produce overly specific leaves"
+      ],
+      "hint": "Leaf-wise expansion can create asymmetric deep paths.",
+      "why": "Small data produce overly specific leaves. To investigate, inspect leaf depths and validation gaps. Then limit leaf count and require sufficient records.",
+      "options": [
+        "a large C overreacts to noisy labels",
+        "small data produce overly specific leaves",
+        "a badly chosen mixing ratio removes useful groups",
+        "tiny leaves memorise rare events"
+      ]
+    },
+    {
+      "id": "ml.v2.011.3",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — small data produce overly specific leaves. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect leaf depths and validation gaps"
+      ],
+      "hint": "Focus on the assumption behind LightGBM.",
+      "why": "Inspect leaf depths and validation gaps. This targets the risk that small data produce overly specific leaves. Leaf-wise expansion can create asymmetric deep paths.",
+      "options": [
+        "inspect leaf depths and validation gaps",
+        "compare train and held-out leaf frequencies",
+        "inspect support vectors at disputed labels",
+        "trace validation error across both penalty parameters"
+      ]
+    },
+    {
+      "id": "ml.v2.011.4",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "written"
+      ],
+      "objective": "Repair and verify · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this LightGBM issue and explain how to verify it.\nSmall data produce overly specific leaves.",
+      "answer": [
+        "Limit leaf count and require sufficient records. Verify the result — inspect leaf depths and validation gaps. Leaf-wise expansion can create asymmetric deep paths."
+      ],
+      "hint": "Leaf-wise expansion can create asymmetric deep paths.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "limit leaf count and require sufficient records",
+        "inspect leaf depths and validation gaps"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that growth limits can miss local structure.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.011.5",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Small data produce overly specific leaves.\nB · Large gamma isolates individual examples.",
+      "answer": [
+        "limit leaf count and require sufficient records",
+        "scale inputs and tune gamma with C"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · LightGBM — limit leaf count and require sufficient records, since leaf-wise expansion can create asymmetric deep paths.\nB · RBF kernel — scale inputs and tune gamma with C, since similarity decays exponentially with squared distance.",
+      "options": [
+        "scale inputs and tune gamma with C",
+        "apply additive smoothing",
+        "limit leaf count and require sufficient records",
+        "validate a smaller C"
+      ]
+    },
+    {
+      "id": "ml.v2.011.6",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to separate sparse document classes with a margin and to grow a tree by prioritising the best available leaf. Match LightGBM and Linear SVM to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "LightGBM can help grow a tree by prioritising the best available leaf because leaf-wise expansion can create asymmetric deep paths. Constraint — growth limits can miss local structure. Linear SVM can help separate sparse document classes with a margin because hinge loss penalises points inside the margin. Constraint — decision scores need separate calibration."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "leaf-wise expansion can create asymmetric deep paths",
+        "hinge loss penalises points inside the margin",
+        "grow a tree by prioritising the best available leaf",
+        "separate sparse document classes with a margin",
+        "growth limits can miss local structure",
+        "decision scores need separate calibration"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.011.7",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "calc"
+      ],
+      "objective": "Apply the concept · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A binary leaf-wise tree has 13 leaves. Maximum root-to-leaf edges if fully unbalanced?",
+      "answer": [
+        "12"
+      ],
+      "why": "Compute 13-1 = 12. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "13-1"
+    },
+    {
+      "id": "ml.v2.011.8",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering LightGBM. The goal is to grow a tree by prioritising the best available leaf. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because leaf-wise expansion can create asymmetric deep paths. Budget for the possibility that growth limits can miss local structure. Before wider use, inspect leaf depths and validation gaps. If the concern persists, limit leaf count and require sufficient records and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether small data produce overly specific leaves?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "growth limits can miss local structure",
+        "inspect leaf depths and validation gaps",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if growth limits can miss local structure. Explain which evidence would change the decision.",
+      "mistake": "Promising that LightGBM alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.011.9",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "LightGBM",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "LightGBM",
+        "Trees, forests & boosting",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · LightGBM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Two tree systems tie on random validation but a new seller cohort has twice the error.\n\nYou own the LightGBM review. A colleague proposes the following change — limit leaf count and require sufficient records. Design a falsifiable check of its value, address the constraint that growth limits can miss local structure, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether small data produce overly specific leaves. In a controlled comparison, inspect leaf depths and validation gaps. Hold the other changes fixed, then limit leaf count and require sufficient records and repeat on independent examples. Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds. Compare the benefit against the cost — growth limits can miss local structure. Do not trade away cold-start quality for a small global improvement. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — small data produce overly specific leaves. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about LightGBM. What evidence could rule it out?",
+      "why": "Leaf-wise expansion can create asymmetric deep paths. The proposed intervention needs both a direct check and a decision rule. Do not trade away cold-start quality for a small global improvement.",
+      "points": [
+        "inspect leaf depths and validation gaps",
+        "Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not trade away cold-start quality for a small global improvement.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — small data produce overly specific leaves. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether small data produce overly specific leaves.",
+      "mistake": "Ignoring the operational constraint — growth limits can miss local structure.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.012.0",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "choice"
+      ],
+      "objective": "Select a method · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to learn from high-cardinality categories without naive target averages. Which option most directly addresses this requirement?",
+      "answer": [
+        "CatBoost"
+      ],
+      "hint": "Ordered statistics restrict target information to earlier examples in a permutation.",
+      "why": "Ordered statistics restrict target information to earlier examples in a permutation. External full-data encoding reintroduces leakage. To check, compare raw categorical input with globally encoded input.",
+      "options": [
+        "K-means",
+        "Random forests",
+        "CatBoost",
+        "K-nearest neighbours"
+      ]
+    },
+    {
+      "id": "ml.v2.012.1",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "CatBoost · Explain the central mechanism from memory.",
+      "answer": [
+        "Ordered statistics restrict target information to earlier examples in a permutation."
+      ],
+      "hint": "Start from the goal — learn from high-cardinality categories without naive target averages.",
+      "why": "This helps you learn from high-cardinality categories without naive target averages. A remaining limitation is that category processing adds training complexity."
+    },
+    {
+      "id": "ml.v2.012.2",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses CatBoost to learn from high-cardinality categories without naive target averages. Which failure is most directly associated with that decision?",
+      "answer": [
+        "external full-data encoding reintroduces leakage"
+      ],
+      "hint": "Ordered statistics restrict target information to earlier examples in a permutation.",
+      "why": "External full-data encoding reintroduces leakage. To investigate, compare raw categorical input with globally encoded input. Then keep raw categories and isolate validation folds.",
+      "options": [
+        "external full-data encoding reintroduces leakage",
+        "a dominant variable makes trees highly correlated",
+        "a high-range feature dominates proximity",
+        "initial centroids trap a poor local solution"
+      ]
+    },
+    {
+      "id": "ml.v2.012.3",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — external full-data encoding reintroduces leakage. Which check would give the most direct evidence?",
+      "answer": [
+        "compare raw categorical input with globally encoded input"
+      ],
+      "hint": "Focus on the assumption behind CatBoost.",
+      "why": "Compare raw categorical input with globally encoded input. This targets the risk that external full-data encoding reintroduces leakage. Ordered statistics restrict target information to earlier examples in a permutation.",
+      "options": [
+        "compare raw categorical input with globally encoded input",
+        "compare inertia and assignments across seeds",
+        "measure pairwise prediction correlation across trees",
+        "inspect neighbours before and after unit conversion"
+      ]
+    },
+    {
+      "id": "ml.v2.012.4",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "written"
+      ],
+      "objective": "Repair and verify · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this CatBoost issue and explain how to verify it.\nExternal full-data encoding reintroduces leakage.",
+      "answer": [
+        "Keep raw categories and isolate validation folds. Verify the result — compare raw categorical input with globally encoded input. Ordered statistics restrict target information to earlier examples in a permutation."
+      ],
+      "hint": "Ordered statistics restrict target information to earlier examples in a permutation.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "keep raw categories and isolate validation folds",
+        "compare raw categorical input with globally encoded input"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that category processing adds training complexity.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.012.5",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · External full-data encoding reintroduces leakage.\nB · Large gamma isolates individual examples.",
+      "answer": [
+        "keep raw categories and isolate validation folds",
+        "scale inputs and tune gamma with C"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · CatBoost — keep raw categories and isolate validation folds, since ordered statistics restrict target information to earlier examples in a permutation.\nB · RBF kernel — scale inputs and tune gamma with C, since similarity decays exponentially with squared distance.",
+      "options": [
+        "scale inputs and tune gamma with C",
+        "keep raw categories and isolate validation folds",
+        "apply additive smoothing",
+        "run multiple initialisations"
+      ]
+    },
+    {
+      "id": "ml.v2.012.6",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to divide customers into compact Euclidean clusters and to learn from high-cardinality categories without naive target averages. Match CatBoost and K-means to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "CatBoost can help learn from high-cardinality categories without naive target averages because ordered statistics restrict target information to earlier examples in a permutation. Failure to watch for — external full-data encoding reintroduces leakage. K-means can help divide customers into compact Euclidean clusters because alternating assignments and means reduce within-cluster squared distances. Failure to watch for — initial centroids trap a poor local solution."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "ordered statistics restrict target information to earlier examples in a permutation",
+        "alternating assignments and means reduce within-cluster squared distances",
+        "learn from high-cardinality categories without naive target averages",
+        "divide customers into compact Euclidean clusters",
+        "external full-data encoding reintroduces leakage",
+        "initial centroids trap a poor local solution"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.012.7",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "calc"
+      ],
+      "objective": "Apply the concept · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "An ordered category has 3 earlier successes in 5 trials. Add 2 pseudo-observations at mean 0.25. Smoothed rate?",
+      "answer": [
+        "0.5"
+      ],
+      "why": "Compute (3+2*.25)/(5+2) = 0.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(3+2*.25)/(5+2)"
+    },
+    {
+      "id": "ml.v2.012.8",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering CatBoost. The goal is to learn from high-cardinality categories without naive target averages. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because ordered statistics restrict target information to earlier examples in a permutation. Budget for the possibility that category processing adds training complexity. Before wider use, compare raw categorical input with globally encoded input. If the concern persists, keep raw categories and isolate validation folds and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether external full-data encoding reintroduces leakage?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "category processing adds training complexity",
+        "compare raw categorical input with globally encoded input",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if category processing adds training complexity. Explain which evidence would change the decision.",
+      "mistake": "Promising that CatBoost alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.012.9",
+      "subject": "ml",
+      "topic": "Trees, forests & boosting",
+      "subtopic": "CatBoost",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "CatBoost",
+        "Trees, forests & boosting",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · CatBoost",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Two tree systems tie on random validation but a new seller cohort has twice the error.\n\nYou own the CatBoost review. A colleague proposes the following change — keep raw categories and isolate validation folds. Design a falsifiable check of its value, address the constraint that category processing adds training complexity, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether external full-data encoding reintroduces leakage. In a controlled comparison, compare raw categorical input with globally encoded input. Hold the other changes fixed, then keep raw categories and isolate validation folds and repeat on independent examples. Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds. Compare the benefit against the cost — category processing adds training complexity. Do not trade away cold-start quality for a small global improvement. Freeze a paired test set for both versions. Include a targeted check (compare raw categorical input with globally encoded input) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about CatBoost. What evidence could rule it out?",
+      "why": "Ordered statistics restrict target information to earlier examples in a permutation. The proposed intervention needs both a direct check and a decision rule. Do not trade away cold-start quality for a small global improvement.",
+      "points": [
+        "compare raw categorical input with globally encoded input",
+        "Use a seller-disjoint time split and match the inference budget. Compare leaf support, error by seller age and latency across seeds.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not trade away cold-start quality for a small global improvement.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare raw categorical input with globally encoded input) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether external full-data encoding reintroduces leakage.",
+      "mistake": "Ignoring the operational constraint — category processing adds training complexity.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

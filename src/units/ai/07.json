@@ -1,0 +1,1344 @@
+{
+  "id": "ai-07",
+  "topic": "Backpropagation & initialisation",
+  "notes": [
+    {
+      "title": "Backpropagation",
+      "concept": "The chain rule sums contributions along all uses.",
+      "example": "To compute gradients through a shared neural layer, watch for this problem — an accidental detach cuts a gradient path. One response is to keep differentiable operations inside the graph.",
+      "formula": "Loss is (2w)²+(3w)². What gradient reaches shared w at w=2?\nCompute 2*(4+9)*2 = 52. Keep the units in the question."
+    },
+    {
+      "title": "ReLU",
+      "concept": "Negative inputs map to zero.",
+      "example": "To introduce nonlinearity with cheap positive activation, watch for this problem — a unit with consistently negative inputs stops learning. One response is to adjust initialisation or use a leaky variant.",
+      "formula": "Inputs −2,0,3 receive unit upstream gradients. With zero derivative at the kink, sum input gradients.\nCompute sum(x>0 for x in [-2,0,3]) = 1. Keep the units in the question."
+    },
+    {
+      "title": "Xavier initialisation",
+      "concept": "Weight scale depends on both incoming and outgoing widths.",
+      "example": "To control variance in a tanh network, watch for this problem — excess variance saturates hidden units. One response is to initialise with fan-average scaling.",
+      "formula": "Fan in 8, fan out 24. Xavier normal variance with unit gain?\nCompute 2/(8+24) = 0.0625. Keep the units in the question."
+    },
+    {
+      "title": "He initialisation",
+      "concept": "Fan-in variance near two divided by width compensates for gating.",
+      "example": "To preserve activation scale through deep rectified layers, watch for this problem — incorrect weight orientation swaps fan conventions. One response is to compute fan-in from actual data flow.",
+      "formula": "He normal standard deviation for 32 inputs and ReLU?\nCompute sqrt(2/32) = 0.25. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.007.0",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "choice"
+      ],
+      "objective": "Select a method · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compute gradients through a shared neural layer. Which option most directly addresses this requirement?",
+      "answer": [
+        "Backpropagation"
+      ],
+      "hint": "The chain rule sums contributions along all uses.",
+      "why": "The chain rule sums contributions along all uses. An accidental detach cuts a gradient path. To check, compare analytic gradients with central differences on a tiny network.",
+      "options": [
+        "A-star search",
+        "Uniform-cost search",
+        "Layer normalisation",
+        "Backpropagation"
+      ]
+    },
+    {
+      "id": "ai.v2.007.1",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Backpropagation · Explain the central mechanism from memory.",
+      "answer": [
+        "The chain rule sums contributions along all uses."
+      ],
+      "hint": "Start from the goal — compute gradients through a shared neural layer.",
+      "why": "This helps you compute gradients through a shared neural layer. A remaining limitation is that saved activations cost memory."
+    },
+    {
+      "id": "ai.v2.007.2",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Backpropagation to compute gradients through a shared neural layer. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an accidental detach cuts a gradient path"
+      ],
+      "hint": "The chain rule sums contributions along all uses.",
+      "why": "An accidental detach cuts a gradient path. To investigate, compare analytic gradients with central differences on a tiny network. Then keep differentiable operations inside the graph.",
+      "options": [
+        "stopping on goal discovery returns an expensive path",
+        "normalising across time exposes future positions",
+        "overestimating remaining cost can lose optimality",
+        "an accidental detach cuts a gradient path"
+      ]
+    },
+    {
+      "id": "ai.v2.007.3",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — an accidental detach cuts a gradient path. Which check would give the most direct evidence?",
+      "answer": [
+        "compare analytic gradients with central differences on a tiny network"
+      ],
+      "hint": "Focus on the assumption behind Backpropagation.",
+      "why": "Compare analytic gradients with central differences on a tiny network. This targets the risk that an accidental detach cuts a gradient path. The chain rule sums contributions along all uses.",
+      "options": [
+        "compare heuristic values with exact small-graph distances",
+        "compare a direct edge with a cheaper detour",
+        "compare analytic gradients with central differences on a tiny network",
+        "change a future token and compare earlier outputs"
+      ]
+    },
+    {
+      "id": "ai.v2.007.4",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "written"
+      ],
+      "objective": "Repair and verify · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Backpropagation issue and explain how to verify it.\nAn accidental detach cuts a gradient path.",
+      "answer": [
+        "Keep differentiable operations inside the graph. Verify the result — compare analytic gradients with central differences on a tiny network. The chain rule sums contributions along all uses."
+      ],
+      "hint": "The chain rule sums contributions along all uses.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "keep differentiable operations inside the graph",
+        "compare analytic gradients with central differences on a tiny network"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that saved activations cost memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.007.5",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An accidental detach cuts a gradient path.\nB · Evaluation in training mode makes predictions batch-dependent.",
+      "answer": [
+        "keep differentiable operations inside the graph",
+        "switch to evaluation mode and verify stored statistics"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Backpropagation — keep differentiable operations inside the graph, since the chain rule sums contributions along all uses.\nB · Batch normalisation — switch to evaluation mode and verify stored statistics, since training estimates channel statistics and inference commonly uses running estimates.",
+      "options": [
+        "switch to evaluation mode and verify stored statistics",
+        "keep differentiable operations inside the graph",
+        "adjust initialisation or use a leaky variant",
+        "compute fan-in from actual data flow"
+      ]
+    },
+    {
+      "id": "ai.v2.007.6",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compute gradients through a shared neural layer and to preserve activation scale through deep rectified layers. Match Backpropagation and He initialisation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Backpropagation can help compute gradients through a shared neural layer because the chain rule sums contributions along all uses. Diagnostic — compare analytic gradients with central differences on a tiny network. He initialisation can help preserve activation scale through deep rectified layers because fan-in variance near two divided by width compensates for gating. Diagnostic — measure layerwise second moments on random inputs."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the chain rule sums contributions along all uses",
+        "fan-in variance near two divided by width compensates for gating",
+        "compute gradients through a shared neural layer",
+        "preserve activation scale through deep rectified layers",
+        "compare analytic gradients with central differences on a tiny network",
+        "measure layerwise second moments on random inputs"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.007.7",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Loss is (2w)²+(3w)². What gradient reaches shared w at w=2?",
+      "answer": [
+        "52"
+      ],
+      "why": "Compute 2*(4+9)*2 = 52. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2*(4+9)*2"
+    },
+    {
+      "id": "ai.v2.007.8",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Backpropagation. The goal is to compute gradients through a shared neural layer. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the chain rule sums contributions along all uses. Budget for the possibility that saved activations cost memory. Before wider use, compare analytic gradients with central differences on a tiny network. If the concern persists, keep differentiable operations inside the graph and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an accidental detach cuts a gradient path?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "saved activations cost memory",
+        "compare analytic gradients with central differences on a tiny network",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if saved activations cost memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that Backpropagation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.007.9",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Backpropagation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Backpropagation",
+        "Backpropagation & initialisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Backpropagation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "After a depth increase a classifier has finite loss but the first layers barely update.\n\nYou own the Backpropagation review. A colleague proposes the following change — keep differentiable operations inside the graph. Design a falsifiable check of its value, address the constraint that saved activations cost memory, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether an accidental detach cuts a gradient path. In a controlled comparison, compare analytic gradients with central differences on a tiny network. Hold the other changes fixed, then keep differentiable operations inside the graph and repeat on independent examples. Check activation and gradient distributions across layers on a tiny deterministic batch. Compare a numerical directional derivative before longer training. Compare the benefit against the cost — saved activations cost memory. Verify the computation before attributing failure to data quality. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — an accidental detach cuts a gradient path. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Backpropagation. What evidence could rule it out?",
+      "why": "The chain rule sums contributions along all uses. The proposed intervention needs both a direct check and a decision rule. Verify the computation before attributing failure to data quality.",
+      "points": [
+        "compare analytic gradients with central differences on a tiny network",
+        "Check activation and gradient distributions across layers on a tiny deterministic batch. Compare a numerical directional derivative before longer training.",
+        "Compare the intervention against the unchanged baseline",
+        "Verify the computation before attributing failure to data quality.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — an accidental detach cuts a gradient path. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an accidental detach cuts a gradient path.",
+      "mistake": "Ignoring the operational constraint — saved activations cost memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.008.0",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "choice"
+      ],
+      "objective": "Select a method · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to introduce nonlinearity with cheap positive activation. Which option most directly addresses this requirement?",
+      "answer": [
+        "ReLU"
+      ],
+      "hint": "Negative inputs map to zero.",
+      "why": "Negative inputs map to zero. A unit with consistently negative inputs stops learning. To check, measure the fraction of active outputs per unit.",
+      "options": [
+        "Backpropagation",
+        "ReLU",
+        "Batch normalisation",
+        "Alpha-beta pruning"
+      ]
+    },
+    {
+      "id": "ai.v2.008.1",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "ReLU · Explain the central mechanism from memory.",
+      "answer": [
+        "Negative inputs map to zero."
+      ],
+      "hint": "Start from the goal — introduce nonlinearity with cheap positive activation.",
+      "why": "This helps you introduce nonlinearity with cheap positive activation. A remaining limitation is that a zero kink complicates finite differences."
+    },
+    {
+      "id": "ai.v2.008.2",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses ReLU to introduce nonlinearity with cheap positive activation. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a unit with consistently negative inputs stops learning"
+      ],
+      "hint": "Negative inputs map to zero.",
+      "why": "A unit with consistently negative inputs stops learning. To investigate, measure the fraction of active outputs per unit. Then adjust initialisation or use a leaky variant.",
+      "options": [
+        "evaluation in training mode makes predictions batch-dependent",
+        "a unit with consistently negative inputs stops learning",
+        "an accidental detach cuts a gradient path",
+        "poor move ordering erases most savings"
+      ]
+    },
+    {
+      "id": "ai.v2.008.3",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a unit with consistently negative inputs stops learning. Which check would give the most direct evidence?",
+      "answer": [
+        "measure the fraction of active outputs per unit"
+      ],
+      "hint": "Focus on the assumption behind ReLU.",
+      "why": "Measure the fraction of active outputs per unit. This targets the risk that a unit with consistently negative inputs stops learning. Negative inputs map to zero.",
+      "options": [
+        "measure the fraction of active outputs per unit",
+        "compare analytic gradients with central differences on a tiny network",
+        "predict the same sample with different neighbours",
+        "count expanded nodes for two move orders"
+      ]
+    },
+    {
+      "id": "ai.v2.008.4",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "written"
+      ],
+      "objective": "Repair and verify · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this ReLU issue and explain how to verify it.\nA unit with consistently negative inputs stops learning.",
+      "answer": [
+        "Adjust initialisation or use a leaky variant. Verify the result — measure the fraction of active outputs per unit. Negative inputs map to zero."
+      ],
+      "hint": "Negative inputs map to zero.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "adjust initialisation or use a leaky variant",
+        "measure the fraction of active outputs per unit"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a zero kink complicates finite differences.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.008.5",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A unit with consistently negative inputs stops learning.\nB · Adding an L2 term as well double-counts shrinkage.",
+      "answer": [
+        "adjust initialisation or use a leaky variant",
+        "use one documented decay policy"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · ReLU — adjust initialisation or use a leaky variant, since negative inputs map to zero.\nB · AdamW — use one documented decay policy, since weights shrink separately from moment-normalised gradients.",
+      "options": [
+        "switch to evaluation mode and verify stored statistics",
+        "use one documented decay policy",
+        "adjust initialisation or use a leaky variant",
+        "initialise with fan-average scaling"
+      ]
+    },
+    {
+      "id": "ai.v2.008.6",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to control variance in a tanh network and to introduce nonlinearity with cheap positive activation. Match ReLU and Xavier initialisation to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "ReLU can help introduce nonlinearity with cheap positive activation because negative inputs map to zero. Constraint — a zero kink complicates finite differences. Xavier initialisation can help control variance in a tanh network because weight scale depends on both incoming and outgoing widths. Constraint — variance assumptions weaken in correlated layers."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "negative inputs map to zero",
+        "weight scale depends on both incoming and outgoing widths",
+        "introduce nonlinearity with cheap positive activation",
+        "control variance in a tanh network",
+        "a zero kink complicates finite differences",
+        "variance assumptions weaken in correlated layers"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.008.7",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Inputs −2,0,3 receive unit upstream gradients. With zero derivative at the kink, sum input gradients.",
+      "answer": [
+        "1"
+      ],
+      "why": "Compute sum(x>0 for x in [-2,0,3]) = 1. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "sum(x>0 for x in [-2,0,3])"
+    },
+    {
+      "id": "ai.v2.008.8",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering ReLU. The goal is to introduce nonlinearity with cheap positive activation. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because negative inputs map to zero. Budget for the possibility that a zero kink complicates finite differences. Before wider use, measure the fraction of active outputs per unit. If the concern persists, adjust initialisation or use a leaky variant and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a unit with consistently negative inputs stops learning?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a zero kink complicates finite differences",
+        "measure the fraction of active outputs per unit",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a zero kink complicates finite differences. Explain which evidence would change the decision.",
+      "mistake": "Promising that ReLU alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.008.9",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "ReLU",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "ReLU",
+        "Backpropagation & initialisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · ReLU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "After a depth increase a classifier has finite loss but the first layers barely update.\n\nYou own the ReLU review. A colleague proposes the following change — adjust initialisation or use a leaky variant. Design a falsifiable check of its value, address the constraint that a zero kink complicates finite differences, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a unit with consistently negative inputs stops learning. In a controlled comparison, measure the fraction of active outputs per unit. Hold the other changes fixed, then adjust initialisation or use a leaky variant and repeat on independent examples. Check activation and gradient distributions across layers on a tiny deterministic batch. Compare a numerical directional derivative before longer training. Compare the benefit against the cost — a zero kink complicates finite differences. Verify the computation before attributing failure to data quality. Freeze a paired test set for both versions. Include a targeted check (measure the fraction of active outputs per unit) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about ReLU. What evidence could rule it out?",
+      "why": "Negative inputs map to zero. The proposed intervention needs both a direct check and a decision rule. Verify the computation before attributing failure to data quality.",
+      "points": [
+        "measure the fraction of active outputs per unit",
+        "Check activation and gradient distributions across layers on a tiny deterministic batch. Compare a numerical directional derivative before longer training.",
+        "Compare the intervention against the unchanged baseline",
+        "Verify the computation before attributing failure to data quality.",
+        "Freeze a paired test set for both versions. Include a targeted check (measure the fraction of active outputs per unit) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a unit with consistently negative inputs stops learning.",
+      "mistake": "Ignoring the operational constraint — a zero kink complicates finite differences.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.009.0",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "choice"
+      ],
+      "objective": "Select a method · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to control variance in a tanh network. Which option most directly addresses this requirement?",
+      "answer": [
+        "Xavier initialisation"
+      ],
+      "hint": "Weight scale depends on both incoming and outgoing widths.",
+      "why": "Weight scale depends on both incoming and outgoing widths. Excess variance saturates hidden units. To check, plot tanh activations near the endpoints.",
+      "options": [
+        "Xavier initialisation",
+        "Batch normalisation",
+        "He initialisation",
+        "Simulated annealing"
+      ]
+    },
+    {
+      "id": "ai.v2.009.1",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Xavier initialisation · Explain the central mechanism from memory.",
+      "answer": [
+        "Weight scale depends on both incoming and outgoing widths."
+      ],
+      "hint": "Start from the goal — control variance in a tanh network.",
+      "why": "This helps you control variance in a tanh network. A remaining limitation is that variance assumptions weaken in correlated layers."
+    },
+    {
+      "id": "ai.v2.009.2",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Xavier initialisation to control variance in a tanh network. Which failure is most directly associated with that decision?",
+      "answer": [
+        "excess variance saturates hidden units"
+      ],
+      "hint": "Weight scale depends on both incoming and outgoing widths.",
+      "why": "Excess variance saturates hidden units. To investigate, plot tanh activations near the endpoints. Then initialise with fan-average scaling.",
+      "options": [
+        "evaluation in training mode makes predictions batch-dependent",
+        "rapid cooling freezes a poor configuration",
+        "incorrect weight orientation swaps fan conventions",
+        "excess variance saturates hidden units"
+      ]
+    },
+    {
+      "id": "ai.v2.009.3",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — excess variance saturates hidden units. Which check would give the most direct evidence?",
+      "answer": [
+        "plot tanh activations near the endpoints"
+      ],
+      "hint": "Focus on the assumption behind Xavier initialisation.",
+      "why": "Plot tanh activations near the endpoints. This targets the risk that excess variance saturates hidden units. Weight scale depends on both incoming and outgoing widths.",
+      "options": [
+        "predict the same sample with different neighbours",
+        "measure layerwise second moments on random inputs",
+        "plot accepted uphill moves over time",
+        "plot tanh activations near the endpoints"
+      ]
+    },
+    {
+      "id": "ai.v2.009.4",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "written"
+      ],
+      "objective": "Repair and verify · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Xavier initialisation issue and explain how to verify it.\nExcess variance saturates hidden units.",
+      "answer": [
+        "Initialise with fan-average scaling. Verify the result — plot tanh activations near the endpoints. Weight scale depends on both incoming and outgoing widths."
+      ],
+      "hint": "Weight scale depends on both incoming and outgoing widths.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "initialise with fan-average scaling",
+        "plot tanh activations near the endpoints"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that variance assumptions weaken in correlated layers.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.009.5",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Excess variance saturates hidden units.\nB · Counting microbatches shortens warmup under accumulation.",
+      "answer": [
+        "initialise with fan-average scaling",
+        "advance the schedule on actual parameter updates"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Xavier initialisation — initialise with fan-average scaling, since weight scale depends on both incoming and outgoing widths.\nB · Learning-rate warmup — advance the schedule on actual parameter updates, since the step size rises gradually toward a peak.",
+      "options": [
+        "advance the schedule on actual parameter updates",
+        "normalise only the intended hidden dimensions",
+        "switch to evaluation mode and verify stored statistics",
+        "initialise with fan-average scaling"
+      ]
+    },
+    {
+      "id": "ai.v2.009.6",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to control variance in a tanh network and to normalise each token independently of other batch members. Match Xavier initialisation and Layer normalisation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Xavier initialisation can help control variance in a tanh network because weight scale depends on both incoming and outgoing widths. Failure to watch for — excess variance saturates hidden units. Layer normalisation can help normalise each token independently of other batch members because statistics span selected feature dimensions within an example. Failure to watch for — normalising across time exposes future positions."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "weight scale depends on both incoming and outgoing widths",
+        "statistics span selected feature dimensions within an example",
+        "control variance in a tanh network",
+        "normalise each token independently of other batch members",
+        "excess variance saturates hidden units",
+        "normalising across time exposes future positions"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.009.7",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Fan in 8, fan out 24. Xavier normal variance with unit gain?",
+      "answer": [
+        "0.0625"
+      ],
+      "why": "Compute 2/(8+24) = 0.0625. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2/(8+24)"
+    },
+    {
+      "id": "ai.v2.009.8",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Xavier initialisation. The goal is to control variance in a tanh network. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because weight scale depends on both incoming and outgoing widths. Budget for the possibility that variance assumptions weaken in correlated layers. Before wider use, plot tanh activations near the endpoints. If the concern persists, initialise with fan-average scaling and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether excess variance saturates hidden units?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "variance assumptions weaken in correlated layers",
+        "plot tanh activations near the endpoints",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if variance assumptions weaken in correlated layers. Explain which evidence would change the decision.",
+      "mistake": "Promising that Xavier initialisation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.009.9",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "Xavier initialisation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Xavier initialisation",
+        "Backpropagation & initialisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Xavier initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "After a depth increase a classifier has finite loss but the first layers barely update.\n\nYou own the Xavier initialisation review. A colleague proposes the following change — initialise with fan-average scaling. Design a falsifiable check of its value, address the constraint that variance assumptions weaken in correlated layers, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether excess variance saturates hidden units. In a controlled comparison, plot tanh activations near the endpoints. Hold the other changes fixed, then initialise with fan-average scaling and repeat on independent examples. Check activation and gradient distributions across layers on a tiny deterministic batch. Compare a numerical directional derivative before longer training. Compare the benefit against the cost — variance assumptions weaken in correlated layers. Verify the computation before attributing failure to data quality. Reserve an independent set outside development. Vary the conditions surrounding this risk — excess variance saturates hidden units. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Xavier initialisation. What evidence could rule it out?",
+      "why": "Weight scale depends on both incoming and outgoing widths. The proposed intervention needs both a direct check and a decision rule. Verify the computation before attributing failure to data quality.",
+      "points": [
+        "plot tanh activations near the endpoints",
+        "Check activation and gradient distributions across layers on a tiny deterministic batch. Compare a numerical directional derivative before longer training.",
+        "Compare the intervention against the unchanged baseline",
+        "Verify the computation before attributing failure to data quality.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — excess variance saturates hidden units. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether excess variance saturates hidden units.",
+      "mistake": "Ignoring the operational constraint — variance assumptions weaken in correlated layers.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.010.0",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "choice"
+      ],
+      "objective": "Select a method · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to preserve activation scale through deep rectified layers. Which option most directly addresses this requirement?",
+      "answer": [
+        "He initialisation"
+      ],
+      "hint": "Fan-in variance near two divided by width compensates for gating.",
+      "why": "Fan-in variance near two divided by width compensates for gating. Incorrect weight orientation swaps fan conventions. To check, measure layerwise second moments on random inputs.",
+      "options": [
+        "AdamW",
+        "Batch normalisation",
+        "He initialisation",
+        "ReLU"
+      ]
+    },
+    {
+      "id": "ai.v2.010.1",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "He initialisation · Explain the central mechanism from memory.",
+      "answer": [
+        "Fan-in variance near two divided by width compensates for gating."
+      ],
+      "hint": "Start from the goal — preserve activation scale through deep rectified layers.",
+      "why": "This helps you preserve activation scale through deep rectified layers. A remaining limitation is that the ideal gain depends on activation choice."
+    },
+    {
+      "id": "ai.v2.010.2",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses He initialisation to preserve activation scale through deep rectified layers. Which failure is most directly associated with that decision?",
+      "answer": [
+        "incorrect weight orientation swaps fan conventions"
+      ],
+      "hint": "Fan-in variance near two divided by width compensates for gating.",
+      "why": "Incorrect weight orientation swaps fan conventions. To investigate, measure layerwise second moments on random inputs. Then compute fan-in from actual data flow.",
+      "options": [
+        "evaluation in training mode makes predictions batch-dependent",
+        "a unit with consistently negative inputs stops learning",
+        "incorrect weight orientation swaps fan conventions",
+        "adding an L2 term as well double-counts shrinkage"
+      ]
+    },
+    {
+      "id": "ai.v2.010.3",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — incorrect weight orientation swaps fan conventions. Which check would give the most direct evidence?",
+      "answer": [
+        "measure layerwise second moments on random inputs"
+      ],
+      "hint": "Focus on the assumption behind He initialisation.",
+      "why": "Measure layerwise second moments on random inputs. This targets the risk that incorrect weight orientation swaps fan conventions. Fan-in variance near two divided by width compensates for gating.",
+      "options": [
+        "inspect optimizer groups and the loss definition",
+        "measure layerwise second moments on random inputs",
+        "measure the fraction of active outputs per unit",
+        "predict the same sample with different neighbours"
+      ]
+    },
+    {
+      "id": "ai.v2.010.4",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "written"
+      ],
+      "objective": "Repair and verify · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this He initialisation issue and explain how to verify it.\nIncorrect weight orientation swaps fan conventions.",
+      "answer": [
+        "Compute fan-in from actual data flow. Verify the result — measure layerwise second moments on random inputs. Fan-in variance near two divided by width compensates for gating."
+      ],
+      "hint": "Fan-in variance near two divided by width compensates for gating.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "compute fan-in from actual data flow",
+        "measure layerwise second moments on random inputs"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that the ideal gain depends on activation choice.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.010.5",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Incorrect weight orientation swaps fan conventions.\nB · Changing channel count breaks shape compatibility.",
+      "answer": [
+        "compute fan-in from actual data flow",
+        "project the shortcut when dimensions change"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · He initialisation — compute fan-in from actual data flow, since fan-in variance near two divided by width compensates for gating.\nB · Residual connections — project the shortcut when dimensions change, since a block adds a learned residual to its input.",
+      "options": [
+        "project the shortcut when dimensions change",
+        "use one documented decay policy",
+        "compute fan-in from actual data flow",
+        "normalise only the intended hidden dimensions"
+      ]
+    },
+    {
+      "id": "ai.v2.010.6",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to combine adaptive updates with decoupled weight decay and to preserve activation scale through deep rectified layers. Match He initialisation and AdamW to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "He initialisation can help preserve activation scale through deep rectified layers because fan-in variance near two divided by width compensates for gating. Diagnostic — measure layerwise second moments on random inputs. AdamW can help combine adaptive updates with decoupled weight decay because weights shrink separately from moment-normalised gradients. Diagnostic — inspect optimizer groups and the loss definition."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "fan-in variance near two divided by width compensates for gating",
+        "weights shrink separately from moment-normalised gradients",
+        "preserve activation scale through deep rectified layers",
+        "combine adaptive updates with decoupled weight decay",
+        "measure layerwise second moments on random inputs",
+        "inspect optimizer groups and the loss definition"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.010.7",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "He normal standard deviation for 32 inputs and ReLU?",
+      "answer": [
+        "0.25"
+      ],
+      "why": "Compute sqrt(2/32) = 0.25. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "sqrt(2/32)"
+    },
+    {
+      "id": "ai.v2.010.8",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering He initialisation. The goal is to preserve activation scale through deep rectified layers. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because fan-in variance near two divided by width compensates for gating. Budget for the possibility that the ideal gain depends on activation choice. Before wider use, measure layerwise second moments on random inputs. If the concern persists, compute fan-in from actual data flow and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether incorrect weight orientation swaps fan conventions?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "the ideal gain depends on activation choice",
+        "measure layerwise second moments on random inputs",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if the ideal gain depends on activation choice. Explain which evidence would change the decision.",
+      "mistake": "Promising that He initialisation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.010.9",
+      "subject": "ai",
+      "topic": "Backpropagation & initialisation",
+      "subtopic": "He initialisation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "He initialisation",
+        "Backpropagation & initialisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · He initialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "After a depth increase a classifier has finite loss but the first layers barely update.\n\nYou own the He initialisation review. A colleague proposes the following change — compute fan-in from actual data flow. Design a falsifiable check of its value, address the constraint that the ideal gain depends on activation choice, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether incorrect weight orientation swaps fan conventions. In a controlled comparison, measure layerwise second moments on random inputs. Hold the other changes fixed, then compute fan-in from actual data flow and repeat on independent examples. Check activation and gradient distributions across layers on a tiny deterministic batch. Compare a numerical directional derivative before longer training. Compare the benefit against the cost — the ideal gain depends on activation choice. Verify the computation before attributing failure to data quality. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure layerwise second moments on random inputs. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about He initialisation. What evidence could rule it out?",
+      "why": "Fan-in variance near two divided by width compensates for gating. The proposed intervention needs both a direct check and a decision rule. Verify the computation before attributing failure to data quality.",
+      "points": [
+        "measure layerwise second moments on random inputs",
+        "Check activation and gradient distributions across layers on a tiny deterministic batch. Compare a numerical directional derivative before longer training.",
+        "Compare the intervention against the unchanged baseline",
+        "Verify the computation before attributing failure to data quality.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure layerwise second moments on random inputs. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether incorrect weight orientation swaps fan conventions.",
+      "mistake": "Ignoring the operational constraint — the ideal gain depends on activation choice.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

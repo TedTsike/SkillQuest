@@ -1,0 +1,1344 @@
+{
+  "id": "ml-57",
+  "topic": "Vision research & ablations",
+  "notes": [
+    {
+      "title": "Corruption robustness",
+      "concept": "Performance is measured at multiple controlled severities.",
+      "example": "To compare vision models across blur noise and lighting, watch for this problem — one aggregate conceals catastrophic blur failures. One response is to publish severity curves and clean baselines.",
+      "formula": "Clean accuracy 80%, blurred accuracy 60%. Relative accuracy lost as a fraction?\nCompute (.8-.6)/.8 = 0.25. Round only at the end."
+    },
+    {
+      "title": "Ablation studies",
+      "concept": "Paired runs differ only in the component under study.",
+      "example": "To isolate the value of an augmentation branch, watch for this problem — changed training budgets confound the result. One response is to predefine a budget and report paired deltas.",
+      "formula": "Four runs give baseline .6, A .7, B .68, both .85. Additive interaction on accuracy scale?\nCompute .85-.7-.68+.6 = 0.07. Round only at the end."
+    },
+    {
+      "title": "Paired bootstrap",
+      "concept": "Both models use identical resampled evaluation indices.",
+      "example": "To quantify uncertainty in a model difference on shared images, watch for this problem — independent image draws understate cluster dependence. One response is to resample independent capture groups jointly.",
+      "formula": "Variance of model estimates A and B are 4 and 9 with covariance 3. Variance of paired difference?\nCompute 4+9-2*3 = 7. Keep the units in the question."
+    },
+    {
+      "title": "Benchmark reproducibility",
+      "concept": "Data versions code settings and seeds define the experiment.",
+      "example": "To make a vision benchmark rerunnable by another lab, watch for this problem — a mutable dataset silently changes the leaderboard. One response is to archive split IDs and environment metadata.",
+      "formula": "Reproducibility grid has 3 seeds, 4 datasets, 2 resolutions and 2 optimisers. Runs if one resolution is forbidden on one dataset?\nCompute 3*(4*2-1)*2 = 42. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.057.0",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "choice"
+      ],
+      "objective": "Select a method · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compare vision models across blur noise and lighting. Which option most directly addresses this requirement?",
+      "answer": [
+        "Corruption robustness"
+      ],
+      "hint": "Performance is measured at multiple controlled severities.",
+      "why": "Performance is measured at multiple controlled severities. One aggregate conceals catastrophic blur failures. To check, plot per-corruption degradation from clean accuracy.",
+      "options": [
+        "Shadow deployment",
+        "Ablation studies",
+        "Label shift correction",
+        "Corruption robustness"
+      ]
+    },
+    {
+      "id": "ml.v2.057.1",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Corruption robustness · Explain the central mechanism from memory.",
+      "answer": [
+        "Performance is measured at multiple controlled severities."
+      ],
+      "hint": "Start from the goal — compare vision models across blur noise and lighting.",
+      "why": "This helps you compare vision models across blur noise and lighting. A remaining limitation is that synthetic distortions may miss real camera artefacts."
+    },
+    {
+      "id": "ml.v2.057.2",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Corruption robustness to compare vision models across blur noise and lighting. Which failure is most directly associated with that decision?",
+      "answer": [
+        "one aggregate conceals catastrophic blur failures"
+      ],
+      "hint": "Performance is measured at multiple controlled severities.",
+      "why": "One aggregate conceals catastrophic blur failures. To investigate, plot per-corruption degradation from clean accuracy. Then publish severity curves and clean baselines.",
+      "options": [
+        "changes within classes violate the correction assumption",
+        "changed training budgets confound the result",
+        "a shadow job adds contention to live serving",
+        "one aggregate conceals catastrophic blur failures"
+      ]
+    },
+    {
+      "id": "ml.v2.057.3",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — one aggregate conceals catastrophic blur failures. Which check would give the most direct evidence?",
+      "answer": [
+        "plot per-corruption degradation from clean accuracy"
+      ],
+      "hint": "Focus on the assumption behind Corruption robustness.",
+      "why": "Plot per-corruption degradation from clean accuracy. This targets the risk that one aggregate conceals catastrophic blur failures. Performance is measured at multiple controlled severities.",
+      "options": [
+        "plot per-corruption degradation from clean accuracy",
+        "compare latency with mirroring on and off",
+        "compare class-conditional score histograms on labelled target data",
+        "match update counts and seeds across conditions"
+      ]
+    },
+    {
+      "id": "ml.v2.057.4",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "written"
+      ],
+      "objective": "Repair and verify · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Corruption robustness issue and explain how to verify it.\nOne aggregate conceals catastrophic blur failures.",
+      "answer": [
+        "Publish severity curves and clean baselines. Verify the result — plot per-corruption degradation from clean accuracy. Performance is measured at multiple controlled severities."
+      ],
+      "hint": "Performance is measured at multiple controlled severities.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "publish severity curves and clean baselines",
+        "plot per-corruption degradation from clean accuracy"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that synthetic distortions may miss real camera artefacts.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.057.5",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · One aggregate conceals catastrophic blur failures.\nB · A shadow job adds contention to live serving.",
+      "answer": [
+        "publish severity curves and clean baselines",
+        "isolate resources and bound shadow traffic"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Corruption robustness — publish severity curves and clean baselines, since performance is measured at multiple controlled severities.\nB · Shadow deployment — isolate resources and bound shadow traffic, since the candidate processes mirrored inputs off the decision path.",
+      "options": [
+        "predefine a budget and report paired deltas",
+        "publish severity curves and clean baselines",
+        "resample independent capture groups jointly",
+        "isolate resources and bound shadow traffic"
+      ]
+    },
+    {
+      "id": "ml.v2.057.6",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to isolate the value of an augmentation branch and to compare vision models across blur noise and lighting. Match Corruption robustness and Ablation studies to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Corruption robustness can help compare vision models across blur noise and lighting because performance is measured at multiple controlled severities. Failure to watch for — one aggregate conceals catastrophic blur failures. Ablation studies can help isolate the value of an augmentation branch because paired runs differ only in the component under study. Failure to watch for — changed training budgets confound the result."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "performance is measured at multiple controlled severities",
+        "paired runs differ only in the component under study",
+        "compare vision models across blur noise and lighting",
+        "isolate the value of an augmentation branch",
+        "one aggregate conceals catastrophic blur failures",
+        "changed training budgets confound the result"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.057.7",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "calc"
+      ],
+      "objective": "Apply the concept · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Clean accuracy 80%, blurred accuracy 60%. Relative accuracy lost as a fraction?",
+      "answer": [
+        "0.25"
+      ],
+      "why": "Compute (.8-.6)/.8 = 0.25. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(.8-.6)/.8"
+    },
+    {
+      "id": "ml.v2.057.8",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Corruption robustness. The goal is to compare vision models across blur noise and lighting. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because performance is measured at multiple controlled severities. Budget for the possibility that synthetic distortions may miss real camera artefacts. Before wider use, plot per-corruption degradation from clean accuracy. If the concern persists, publish severity curves and clean baselines and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether one aggregate conceals catastrophic blur failures?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "synthetic distortions may miss real camera artefacts",
+        "plot per-corruption degradation from clean accuracy",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if synthetic distortions may miss real camera artefacts. Explain which evidence would change the decision.",
+      "mistake": "Promising that Corruption robustness alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.057.9",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Corruption robustness",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Corruption robustness",
+        "Vision research & ablations",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Corruption robustness",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A paper claims a new augmentation improves fog robustness by 3 points, but splits share neighbouring video frames.\n\nYou own the Corruption robustness review. A colleague proposes the following change — publish severity curves and clean baselines. Design a falsifiable check of its value, address the constraint that synthetic distortions may miss real camera artefacts, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether one aggregate conceals catastrophic blur failures. In a controlled comparison, plot per-corruption degradation from clean accuracy. Hold the other changes fixed, then publish severity curves and clean baselines and repeat on independent examples. Lock test drives and sources, match training budgets and seeds, then compare clean and severity-specific deltas using a paired drive-level bootstrap. Compare the benefit against the cost — synthetic distortions may miss real camera artefacts. Treat the original headline as exploratory until group-disjoint replication. Reserve an independent set outside development. Vary the conditions surrounding this risk — one aggregate conceals catastrophic blur failures. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Corruption robustness. What evidence could rule it out?",
+      "why": "Performance is measured at multiple controlled severities. The proposed intervention needs both a direct check and a decision rule. Treat the original headline as exploratory until group-disjoint replication.",
+      "points": [
+        "plot per-corruption degradation from clean accuracy",
+        "Lock test drives and sources, match training budgets and seeds, then compare clean and severity-specific deltas using a paired drive-level bootstrap.",
+        "Compare the intervention against the unchanged baseline",
+        "Treat the original headline as exploratory until group-disjoint replication.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — one aggregate conceals catastrophic blur failures. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether one aggregate conceals catastrophic blur failures.",
+      "mistake": "Ignoring the operational constraint — synthetic distortions may miss real camera artefacts.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.058.0",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "choice"
+      ],
+      "objective": "Select a method · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to isolate the value of an augmentation branch. Which option most directly addresses this requirement?",
+      "answer": [
+        "Ablation studies"
+      ],
+      "hint": "Paired runs differ only in the component under study.",
+      "why": "Paired runs differ only in the component under study. Changed training budgets confound the result. To check, match update counts and seeds across conditions.",
+      "options": [
+        "Canary rollout",
+        "Split conformal prediction",
+        "Ablation studies",
+        "Corruption robustness"
+      ]
+    },
+    {
+      "id": "ml.v2.058.1",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Ablation studies · Explain the central mechanism from memory.",
+      "answer": [
+        "Paired runs differ only in the component under study."
+      ],
+      "hint": "Start from the goal — isolate the value of an augmentation branch.",
+      "why": "This helps you isolate the value of an augmentation branch. A remaining limitation is that single removals miss component interactions."
+    },
+    {
+      "id": "ml.v2.058.2",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Ablation studies to isolate the value of an augmentation branch. Which failure is most directly associated with that decision?",
+      "answer": [
+        "changed training budgets confound the result"
+      ],
+      "hint": "Paired runs differ only in the component under study.",
+      "why": "Changed training budgets confound the result. To investigate, match update counts and seeds across conditions. Then predefine a budget and report paired deltas.",
+      "options": [
+        "a biased cohort hides regressions elsewhere",
+        "a shifted test population breaks exchangeability",
+        "changed training budgets confound the result",
+        "one aggregate conceals catastrophic blur failures"
+      ]
+    },
+    {
+      "id": "ml.v2.058.3",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — changed training budgets confound the result. Which check would give the most direct evidence?",
+      "answer": [
+        "match update counts and seeds across conditions"
+      ],
+      "hint": "Focus on the assumption behind Ablation studies.",
+      "why": "Match update counts and seeds across conditions. This targets the risk that changed training budgets confound the result. Paired runs differ only in the component under study.",
+      "options": [
+        "plot per-corruption degradation from clean accuracy",
+        "compare canary traffic composition with target traffic",
+        "measure rolling empirical coverage by cohort",
+        "match update counts and seeds across conditions"
+      ]
+    },
+    {
+      "id": "ml.v2.058.4",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "written"
+      ],
+      "objective": "Repair and verify · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Ablation studies issue and explain how to verify it.\nChanged training budgets confound the result.",
+      "answer": [
+        "Predefine a budget and report paired deltas. Verify the result — match update counts and seeds across conditions. Paired runs differ only in the component under study."
+      ],
+      "hint": "Paired runs differ only in the component under study.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "predefine a budget and report paired deltas",
+        "match update counts and seeds across conditions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that single removals miss component interactions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.058.5",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Changed training budgets confound the result.\nB · Independent image draws understate cluster dependence.",
+      "answer": [
+        "predefine a budget and report paired deltas",
+        "resample independent capture groups jointly"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Ablation studies — predefine a budget and report paired deltas, since paired runs differ only in the component under study.\nB · Paired bootstrap — resample independent capture groups jointly, since both models use identical resampled evaluation indices.",
+      "options": [
+        "use seasonal baselines and persistence rules",
+        "randomise allocation and define rollback thresholds",
+        "resample independent capture groups jointly",
+        "predefine a budget and report paired deltas"
+      ]
+    },
+    {
+      "id": "ml.v2.058.6",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to detect changing input distributions before labels arrive and to isolate the value of an augmentation branch. Match Ablation studies and Feature drift monitoring to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Ablation studies can help isolate the value of an augmentation branch because paired runs differ only in the component under study. Diagnostic — match update counts and seeds across conditions. Feature drift monitoring can help detect changing input distributions before labels arrive because a current feature window is compared with a reference. Diagnostic — compare matched weekdays over prior weeks."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "paired runs differ only in the component under study",
+        "a current feature window is compared with a reference",
+        "isolate the value of an augmentation branch",
+        "detect changing input distributions before labels arrive",
+        "match update counts and seeds across conditions",
+        "compare matched weekdays over prior weeks"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.058.7",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "calc"
+      ],
+      "objective": "Apply the concept · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Four runs give baseline .6, A .7, B .68, both .85. Additive interaction on accuracy scale?",
+      "answer": [
+        "0.07"
+      ],
+      "why": "Compute .85-.7-.68+.6 = 0.07. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".85-.7-.68+.6"
+    },
+    {
+      "id": "ml.v2.058.8",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Ablation studies. The goal is to isolate the value of an augmentation branch. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because paired runs differ only in the component under study. Budget for the possibility that single removals miss component interactions. Before wider use, match update counts and seeds across conditions. If the concern persists, predefine a budget and report paired deltas and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether changed training budgets confound the result?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "single removals miss component interactions",
+        "match update counts and seeds across conditions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if single removals miss component interactions. Explain which evidence would change the decision.",
+      "mistake": "Promising that Ablation studies alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.058.9",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Ablation studies",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Ablation studies",
+        "Vision research & ablations",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Ablation studies",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A paper claims a new augmentation improves fog robustness by 3 points, but splits share neighbouring video frames.\n\nYou own the Ablation studies review. A colleague proposes the following change — predefine a budget and report paired deltas. Design a falsifiable check of its value, address the constraint that single removals miss component interactions, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether changed training budgets confound the result. In a controlled comparison, match update counts and seeds across conditions. Hold the other changes fixed, then predefine a budget and report paired deltas and repeat on independent examples. Lock test drives and sources, match training budgets and seeds, then compare clean and severity-specific deltas using a paired drive-level bootstrap. Compare the benefit against the cost — single removals miss component interactions. Treat the original headline as exploratory until group-disjoint replication. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, match update counts and seeds across conditions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Ablation studies. What evidence could rule it out?",
+      "why": "Paired runs differ only in the component under study. The proposed intervention needs both a direct check and a decision rule. Treat the original headline as exploratory until group-disjoint replication.",
+      "points": [
+        "match update counts and seeds across conditions",
+        "Lock test drives and sources, match training budgets and seeds, then compare clean and severity-specific deltas using a paired drive-level bootstrap.",
+        "Compare the intervention against the unchanged baseline",
+        "Treat the original headline as exploratory until group-disjoint replication.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, match update counts and seeds across conditions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether changed training budgets confound the result.",
+      "mistake": "Ignoring the operational constraint — single removals miss component interactions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.059.0",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "choice"
+      ],
+      "objective": "Select a method · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to quantify uncertainty in a model difference on shared images. Which option most directly addresses this requirement?",
+      "answer": [
+        "Paired bootstrap"
+      ],
+      "hint": "Both models use identical resampled evaluation indices.",
+      "why": "Both models use identical resampled evaluation indices. Independent image draws understate cluster dependence. To check, check whether frames share a capture session.",
+      "options": [
+        "Covariate shift weighting",
+        "Shadow deployment",
+        "Paired bootstrap",
+        "Ablation studies"
+      ]
+    },
+    {
+      "id": "ml.v2.059.1",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Paired bootstrap · Explain the central mechanism from memory.",
+      "answer": [
+        "Both models use identical resampled evaluation indices."
+      ],
+      "hint": "Start from the goal — quantify uncertainty in a model difference on shared images.",
+      "why": "This helps you quantify uncertainty in a model difference on shared images. A remaining limitation is that few groups make intervals unstable."
+    },
+    {
+      "id": "ml.v2.059.2",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Paired bootstrap to quantify uncertainty in a model difference on shared images. Which failure is most directly associated with that decision?",
+      "answer": [
+        "independent image draws understate cluster dependence"
+      ],
+      "hint": "Both models use identical resampled evaluation indices.",
+      "why": "Independent image draws understate cluster dependence. To investigate, check whether frames share a capture session. Then resample independent capture groups jointly.",
+      "options": [
+        "a shadow job adds contention to live serving",
+        "changed training budgets confound the result",
+        "independent image draws understate cluster dependence",
+        "near-zero source support creates huge weights"
+      ]
+    },
+    {
+      "id": "ml.v2.059.3",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — independent image draws understate cluster dependence. Which check would give the most direct evidence?",
+      "answer": [
+        "check whether frames share a capture session"
+      ],
+      "hint": "Focus on the assumption behind Paired bootstrap.",
+      "why": "Check whether frames share a capture session. This targets the risk that independent image draws understate cluster dependence. Both models use identical resampled evaluation indices.",
+      "options": [
+        "check whether frames share a capture session",
+        "match update counts and seeds across conditions",
+        "inspect effective sample size from weights",
+        "compare latency with mirroring on and off"
+      ]
+    },
+    {
+      "id": "ml.v2.059.4",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "written"
+      ],
+      "objective": "Repair and verify · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Paired bootstrap issue and explain how to verify it.\nIndependent image draws understate cluster dependence.",
+      "answer": [
+        "Resample independent capture groups jointly. Verify the result — check whether frames share a capture session. Both models use identical resampled evaluation indices."
+      ],
+      "hint": "Both models use identical resampled evaluation indices.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "resample independent capture groups jointly",
+        "check whether frames share a capture session"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that few groups make intervals unstable.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.059.5",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Independent image draws understate cluster dependence.\nB · A biased cohort hides regressions elsewhere.",
+      "answer": [
+        "resample independent capture groups jointly",
+        "randomise allocation and define rollback thresholds"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Paired bootstrap — resample independent capture groups jointly, since both models use identical resampled evaluation indices.\nB · Canary rollout — randomise allocation and define rollback thresholds, since a small eligible cohort receives the candidate first.",
+      "options": [
+        "randomise allocation and define rollback thresholds",
+        "archive split IDs and environment metadata",
+        "isolate resources and bound shadow traffic",
+        "resample independent capture groups jointly"
+      ]
+    },
+    {
+      "id": "ml.v2.059.6",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to quantify uncertainty in a model difference on shared images and to measure a candidate online without changing user decisions. Match Paired bootstrap and Shadow deployment to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Paired bootstrap can help quantify uncertainty in a model difference on shared images because both models use identical resampled evaluation indices. Constraint — few groups make intervals unstable. Shadow deployment can help measure a candidate online without changing user decisions because the candidate processes mirrored inputs off the decision path. Constraint — counterfactual user outcomes remain unobserved."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "both models use identical resampled evaluation indices",
+        "the candidate processes mirrored inputs off the decision path",
+        "quantify uncertainty in a model difference on shared images",
+        "measure a candidate online without changing user decisions",
+        "few groups make intervals unstable",
+        "counterfactual user outcomes remain unobserved"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.059.7",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "calc"
+      ],
+      "objective": "Apply the concept · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Variance of model estimates A and B are 4 and 9 with covariance 3. Variance of paired difference?",
+      "answer": [
+        "7"
+      ],
+      "why": "Compute 4+9-2*3 = 7. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "4+9-2*3"
+    },
+    {
+      "id": "ml.v2.059.8",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Paired bootstrap. The goal is to quantify uncertainty in a model difference on shared images. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because both models use identical resampled evaluation indices. Budget for the possibility that few groups make intervals unstable. Before wider use, check whether frames share a capture session. If the concern persists, resample independent capture groups jointly and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether independent image draws understate cluster dependence?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "few groups make intervals unstable",
+        "check whether frames share a capture session",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if few groups make intervals unstable. Explain which evidence would change the decision.",
+      "mistake": "Promising that Paired bootstrap alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.059.9",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Paired bootstrap",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Paired bootstrap",
+        "Vision research & ablations",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Paired bootstrap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A paper claims a new augmentation improves fog robustness by 3 points, but splits share neighbouring video frames.\n\nYou own the Paired bootstrap review. A colleague proposes the following change — resample independent capture groups jointly. Design a falsifiable check of its value, address the constraint that few groups make intervals unstable, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether independent image draws understate cluster dependence. In a controlled comparison, check whether frames share a capture session. Hold the other changes fixed, then resample independent capture groups jointly and repeat on independent examples. Lock test drives and sources, match training budgets and seeds, then compare clean and severity-specific deltas using a paired drive-level bootstrap. Compare the benefit against the cost — few groups make intervals unstable. Treat the original headline as exploratory until group-disjoint replication. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — independent image draws understate cluster dependence. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Paired bootstrap. What evidence could rule it out?",
+      "why": "Both models use identical resampled evaluation indices. The proposed intervention needs both a direct check and a decision rule. Treat the original headline as exploratory until group-disjoint replication.",
+      "points": [
+        "check whether frames share a capture session",
+        "Lock test drives and sources, match training budgets and seeds, then compare clean and severity-specific deltas using a paired drive-level bootstrap.",
+        "Compare the intervention against the unchanged baseline",
+        "Treat the original headline as exploratory until group-disjoint replication.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — independent image draws understate cluster dependence. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether independent image draws understate cluster dependence.",
+      "mistake": "Ignoring the operational constraint — few groups make intervals unstable.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.060.0",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "choice"
+      ],
+      "objective": "Select a method · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to make a vision benchmark rerunnable by another lab. Which option most directly addresses this requirement?",
+      "answer": [
+        "Benchmark reproducibility"
+      ],
+      "hint": "Data versions code settings and seeds define the experiment.",
+      "why": "Data versions code settings and seeds define the experiment. A mutable dataset silently changes the leaderboard. To check, compare frozen file manifests and split assignments.",
+      "options": [
+        "Benchmark reproducibility",
+        "Training-serving parity",
+        "Feature drift monitoring",
+        "Ablation studies"
+      ]
+    },
+    {
+      "id": "ml.v2.060.1",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Benchmark reproducibility · Explain the central mechanism from memory.",
+      "answer": [
+        "Data versions code settings and seeds define the experiment."
+      ],
+      "hint": "Start from the goal — make a vision benchmark rerunnable by another lab.",
+      "why": "This helps you make a vision benchmark rerunnable by another lab. A remaining limitation is that hardware kernels can still differ."
+    },
+    {
+      "id": "ml.v2.060.2",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Benchmark reproducibility to make a vision benchmark rerunnable by another lab. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a mutable dataset silently changes the leaderboard"
+      ],
+      "hint": "Data versions code settings and seeds define the experiment.",
+      "why": "A mutable dataset silently changes the leaderboard. To investigate, compare frozen file manifests and split assignments. Then archive split IDs and environment metadata.",
+      "options": [
+        "a mutable dataset silently changes the leaderboard",
+        "different time-zone handling shifts daily features",
+        "changed training budgets confound the result",
+        "weekly cycles trigger spurious alerts"
+      ]
+    },
+    {
+      "id": "ml.v2.060.3",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a mutable dataset silently changes the leaderboard. Which check would give the most direct evidence?",
+      "answer": [
+        "compare frozen file manifests and split assignments"
+      ],
+      "hint": "Focus on the assumption behind Benchmark reproducibility.",
+      "why": "Compare frozen file manifests and split assignments. This targets the risk that a mutable dataset silently changes the leaderboard. Data versions code settings and seeds define the experiment.",
+      "options": [
+        "match update counts and seeds across conditions",
+        "compare frozen file manifests and split assignments",
+        "compare matched weekdays over prior weeks",
+        "replay a midnight event through both pipelines"
+      ]
+    },
+    {
+      "id": "ml.v2.060.4",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "written"
+      ],
+      "objective": "Repair and verify · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Benchmark reproducibility issue and explain how to verify it.\nA mutable dataset silently changes the leaderboard.",
+      "answer": [
+        "Archive split IDs and environment metadata. Verify the result — compare frozen file manifests and split assignments. Data versions code settings and seeds define the experiment."
+      ],
+      "hint": "Data versions code settings and seeds define the experiment.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "archive split IDs and environment metadata",
+        "compare frozen file manifests and split assignments"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that hardware kernels can still differ.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.060.5",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A mutable dataset silently changes the leaderboard.\nB · A biased cohort hides regressions elsewhere.",
+      "answer": [
+        "archive split IDs and environment metadata",
+        "randomise allocation and define rollback thresholds"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Benchmark reproducibility — archive split IDs and environment metadata, since data versions code settings and seeds define the experiment.\nB · Canary rollout — randomise allocation and define rollback thresholds, since a small eligible cohort receives the candidate first.",
+      "options": [
+        "share transform code and golden fixtures",
+        "archive split IDs and environment metadata",
+        "randomise allocation and define rollback thresholds",
+        "backfill outcomes and evaluate fixed maturity windows"
+      ]
+    },
+    {
+      "id": "ml.v2.060.6",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to detect changing relationships between inputs and labels and to make a vision benchmark rerunnable by another lab. Match Benchmark reproducibility and Concept drift to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Benchmark reproducibility can help make a vision benchmark rerunnable by another lab because data versions code settings and seeds define the experiment. Failure to watch for — a mutable dataset silently changes the leaderboard. Concept drift can help detect changing relationships between inputs and labels because conditional predictive errors are tracked as labels arrive. Failure to watch for — delayed outcomes make recent cohorts look artificially good."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "data versions code settings and seeds define the experiment",
+        "conditional predictive errors are tracked as labels arrive",
+        "make a vision benchmark rerunnable by another lab",
+        "detect changing relationships between inputs and labels",
+        "a mutable dataset silently changes the leaderboard",
+        "delayed outcomes make recent cohorts look artificially good"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.060.7",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "calc"
+      ],
+      "objective": "Apply the concept · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Reproducibility grid has 3 seeds, 4 datasets, 2 resolutions and 2 optimisers. Runs if one resolution is forbidden on one dataset?",
+      "answer": [
+        "42"
+      ],
+      "why": "Compute 3*(4*2-1)*2 = 42. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "3*(4*2-1)*2"
+    },
+    {
+      "id": "ml.v2.060.8",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Benchmark reproducibility. The goal is to make a vision benchmark rerunnable by another lab. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because data versions code settings and seeds define the experiment. Budget for the possibility that hardware kernels can still differ. Before wider use, compare frozen file manifests and split assignments. If the concern persists, archive split IDs and environment metadata and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a mutable dataset silently changes the leaderboard?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "hardware kernels can still differ",
+        "compare frozen file manifests and split assignments",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if hardware kernels can still differ. Explain which evidence would change the decision.",
+      "mistake": "Promising that Benchmark reproducibility alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.060.9",
+      "subject": "ml",
+      "topic": "Vision research & ablations",
+      "subtopic": "Benchmark reproducibility",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Benchmark reproducibility",
+        "Vision research & ablations",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Benchmark reproducibility",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A paper claims a new augmentation improves fog robustness by 3 points, but splits share neighbouring video frames.\n\nYou own the Benchmark reproducibility review. A colleague proposes the following change — archive split IDs and environment metadata. Design a falsifiable check of its value, address the constraint that hardware kernels can still differ, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a mutable dataset silently changes the leaderboard. In a controlled comparison, compare frozen file manifests and split assignments. Hold the other changes fixed, then archive split IDs and environment metadata and repeat on independent examples. Lock test drives and sources, match training budgets and seeds, then compare clean and severity-specific deltas using a paired drive-level bootstrap. Compare the benefit against the cost — hardware kernels can still differ. Treat the original headline as exploratory until group-disjoint replication. Freeze a paired test set for both versions. Include a targeted check (compare frozen file manifests and split assignments) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Benchmark reproducibility. What evidence could rule it out?",
+      "why": "Data versions code settings and seeds define the experiment. The proposed intervention needs both a direct check and a decision rule. Treat the original headline as exploratory until group-disjoint replication.",
+      "points": [
+        "compare frozen file manifests and split assignments",
+        "Lock test drives and sources, match training budgets and seeds, then compare clean and severity-specific deltas using a paired drive-level bootstrap.",
+        "Compare the intervention against the unchanged baseline",
+        "Treat the original headline as exploratory until group-disjoint replication.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare frozen file manifests and split assignments) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a mutable dataset silently changes the leaderboard.",
+      "mistake": "Ignoring the operational constraint — hardware kernels can still differ.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

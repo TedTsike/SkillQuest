@@ -1,0 +1,1767 @@
+[
+  {
+    "id": "mock.1.1",
+    "paper": 1,
+    "print": {},
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "🍎",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "An apple",
+    "simplified": "一个苹果",
+    "pinyin": "yí gè píng guǒ",
+    "pronunciation": "一个苹果",
+    "audio": "m0180",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "一个苹果 · yí gè píng guǒ\nAn apple\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.2",
+    "paper": 1,
+    "print": {},
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "📖📖",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✗"
+    ],
+    "english": "Three books",
+    "simplified": "三本书",
+    "pinyin": "sān běn shū",
+    "pronunciation": "三本书",
+    "audio": "m0181",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "三本书 · sān běn shū\nThree books\nMatch — ✗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.3",
+    "paper": 1,
+    "print": {},
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "🐈",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✗"
+    ],
+    "english": "A puppy",
+    "simplified": "小狗",
+    "pinyin": "xiǎo gǒu",
+    "pronunciation": "小狗",
+    "audio": "m0182",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小狗 · xiǎo gǒu\nA puppy\nMatch — ✗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.4",
+    "paper": 1,
+    "print": {},
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "🍵",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "A cup of tea",
+    "simplified": "一杯茶",
+    "pinyin": "yì bēi chá",
+    "pronunciation": "一杯茶",
+    "audio": "m0183",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "一杯茶 · yì bēi chá\nA cup of tea\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.5",
+    "paper": 1,
+    "print": {},
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "🌧️",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "It is raining",
+    "simplified": "下雨了",
+    "pinyin": "xià yǔ le",
+    "pronunciation": "下雨了",
+    "audio": "m0184",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "下雨了 · xià yǔ le\nIt is raining\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.6",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "📖",
+      "💻",
+      "📺"
+    ],
+    "answer": [
+      "📺"
+    ],
+    "english": "She is watching TV.",
+    "simplified": "她在看电视。",
+    "pinyin": "tā zài kàn diàn shì 。",
+    "pronunciation": "她在看电视。",
+    "audio": "m0185",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "她在看电视。 · tā zài kàn diàn shì 。\nShe is watching TV.\nMatch — 📺",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.7",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🪑",
+      "🍎",
+      "👕"
+    ],
+    "answer": [
+      "🍎"
+    ],
+    "english": "I want to buy fruit.",
+    "simplified": "我想买水果。",
+    "pinyin": "wǒ xiǎng mǎi shuǐ guǒ 。",
+    "pronunciation": "我想买水果。",
+    "audio": "m0186",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我想买水果。 · wǒ xiǎng mǎi shuǐ guǒ 。\nI want to buy fruit.\nMatch — 🍎",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.8",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "✈️",
+      "🚲",
+      "🚕"
+    ],
+    "answer": [
+      "✈️"
+    ],
+    "english": "He is going to China by plane.",
+    "simplified": "他坐飞机去中国。",
+    "pinyin": "tā zuò fēi jī qù zhōng guó 。",
+    "pronunciation": "他坐飞机去中国。",
+    "audio": "m0187",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "他坐飞机去中国。 · tā zuò fēi jī qù zhōng guó 。\nHe is going to China by plane.\nMatch — ✈️",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.9",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "💧",
+      "🍎",
+      "🍚"
+    ],
+    "answer": [
+      "💧"
+    ],
+    "english": "There is water on the table.",
+    "simplified": "桌子上有水。",
+    "pinyin": "zhuō zi shàng yǒu shuǐ 。",
+    "pronunciation": "桌子上有水。",
+    "audio": "m0188",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "桌子上有水。 · zhuō zi shàng yǒu shuǐ 。\nThere is water on the table.\nMatch — 💧",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.10",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "👩‍🏫",
+      "👩‍🍳",
+      "👩‍⚕️"
+    ],
+    "answer": [
+      "👩‍⚕️"
+    ],
+    "english": "My mother is a doctor.",
+    "simplified": "我妈妈是医生。",
+    "pinyin": "wǒ mā ma shì yī shēng 。",
+    "pronunciation": "我妈妈是医生。",
+    "audio": "m0189",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我妈妈是医生。 · wǒ mā ma shì yī shēng 。\nMy mother is a doctor.\nMatch — 👩‍⚕️",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.11",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "😴",
+      "👂",
+      "✍️"
+    ],
+    "answer": [
+      "✍️"
+    ],
+    "english": "What are you doing? Writing characters.",
+    "simplified": "你在做什么？我在写字。",
+    "pinyin": "nǐ zài zuò shén me ？ wǒ zài xiě zì 。",
+    "pronunciation": "你在做什么？我在写字。",
+    "audio": "m0190",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你在做什么？我在写字。 · nǐ zài zuò shén me ？ wǒ zài xiě zì 。\nWhat are you doing? Writing characters.\nMatch — ✍️",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.12",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🐕",
+      "🐈",
+      "🐟"
+    ],
+    "answer": [
+      "🐈"
+    ],
+    "english": "Do you like cats? Yes.",
+    "simplified": "你喜欢猫吗？喜欢。",
+    "pinyin": "nǐ xǐ huan māo ma ？ xǐ huan 。",
+    "pronunciation": "你喜欢猫吗？喜欢。",
+    "audio": "m0191",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你喜欢猫吗？喜欢。 · nǐ xǐ huan māo ma ？ xǐ huan 。\nDo you like cats? Yes.\nMatch — 🐈",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.13",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🍞",
+      "🍚",
+      "🍎"
+    ],
+    "answer": [
+      "🍚"
+    ],
+    "english": "What are you eating? Rice.",
+    "simplified": "你吃什么？我吃米饭。",
+    "pinyin": "nǐ chī shén me ？ wǒ chī mǐ fàn 。",
+    "pronunciation": "你吃什么？我吃米饭。",
+    "audio": "m0192",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你吃什么？我吃米饭。 · nǐ chī shén me ？ wǒ chī mǐ fàn 。\nWhat are you eating? Rice.\nMatch — 🍚",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.14",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🕕",
+      "🕓",
+      "🕙"
+    ],
+    "answer": [
+      "🕕"
+    ],
+    "english": "What time is it? Six.",
+    "simplified": "现在几点？现在六点。",
+    "pinyin": "xiàn zài jǐ diǎn ？ xiàn zài liù diǎn 。",
+    "pronunciation": "现在几点？现在六点。",
+    "audio": "m0193",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "现在几点？现在六点。 · xiàn zài jǐ diǎn ？ xiàn zài liù diǎn 。\nWhat time is it? Six.\nMatch — 🕕",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.15",
+    "paper": 1,
+    "print": {
+      "选图": "xuǎn tú"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Picture matching",
+    "subtopic": "HSK 1 · Picture matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选图",
+    "options": [
+      "🏠",
+      "🏫",
+      "🏥"
+    ],
+    "answer": [
+      "🏫"
+    ],
+    "english": "Where do you want to go? To school.",
+    "simplified": "你想去哪儿？我想去学校。",
+    "pinyin": "nǐ xiǎng qù nǎr ？ wǒ xiǎng qù xué xiào 。",
+    "pronunciation": "你想去哪儿？我想去学校。",
+    "audio": "m0194",
+    "objective": "Picture matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Picture matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你想去哪儿？我想去学校。 · nǐ xiǎng qù nǎr ？ wǒ xiǎng qù xué xiào 。\nWhere do you want to go? To school.\nMatch — 🏫",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.16",
+    "paper": 1,
+    "print": {
+      "选答案": "xuǎn dá àn",
+      "三个": "sān gè",
+      "四个": "sì gè",
+      "五个": "wǔ gè"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 1 · Listening for detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "五个",
+      "四个",
+      "三个"
+    ],
+    "answer": [
+      "四个"
+    ],
+    "english": "I have four friends. How many friends do I have?",
+    "simplified": "我有四个朋友。我有几个朋友？",
+    "pinyin": "wǒ yǒu sì gè péng you 。 wǒ yǒu jǐ gè péng you ？",
+    "pronunciation": "我有四个朋友。我有几个朋友？",
+    "audio": "m0195",
+    "objective": "Listening for detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我有四个朋友。我有几个朋友？ · wǒ yǒu sì gè péng you 。 wǒ yǒu jǐ gè péng you ？\nI have four friends. How many friends do I have?\nMatch — 四个",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.17",
+    "paper": 1,
+    "print": {
+      "选答案": "xuǎn dá àn",
+      "今天": "jīn tiān",
+      "昨天": "zuó tiān",
+      "明天": "míng tiān"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 1 · Listening for detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "明天",
+      "昨天",
+      "今天"
+    ],
+    "answer": [
+      "明天"
+    ],
+    "english": "She is going to Beijing tomorrow instead of today. When is she going?",
+    "simplified": "她今天不去北京，明天去。她什么时候去北京？",
+    "pinyin": "tā jīn tiān bú qù běi jīng ， míng tiān qù 。 tā shén me shí hou qù běi jīng ？",
+    "pronunciation": "她今天不去北京，明天去。她什么时候去北京？",
+    "audio": "m0196",
+    "objective": "Listening for detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "她今天不去北京，明天去。她什么时候去北京？ · tā jīn tiān bú qù běi jīng ， míng tiān qù 。 tā shén me shí hou qù běi jīng ？\nShe is going to Beijing tomorrow instead of today. When is she going?\nMatch — 明天",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.18",
+    "paper": 1,
+    "print": {
+      "选答案": "xuǎn dá àn",
+      "椅子上": "yǐ zi shàng",
+      "学校里": "xué xiào lǐ",
+      "桌子下": "zhuō zi xià"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 1 · Listening for detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "椅子上",
+      "学校里",
+      "桌子下"
+    ],
+    "answer": [
+      "椅子上"
+    ],
+    "english": "My book is on the chair. Where is it?",
+    "simplified": "我的书在椅子上。书在哪儿？",
+    "pinyin": "wǒ de shū zài yǐ zi shàng 。 shū zài nǎr ？",
+    "pronunciation": "我的书在椅子上。书在哪儿？",
+    "audio": "m0197",
+    "objective": "Listening for detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我的书在椅子上。书在哪儿？ · wǒ de shū zài yǐ zi shàng 。 shū zài nǎr ？\nMy book is on the chair. Where is it?\nMatch — 椅子上",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.19",
+    "paper": 1,
+    "print": {
+      "选答案": "xuǎn dá àn",
+      "爸爸": "bà ba",
+      "老师": "lǎo shī",
+      "妈妈": "mā ma"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 1 · Listening for detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "妈妈",
+      "老师",
+      "爸爸"
+    ],
+    "answer": [
+      "爸爸"
+    ],
+    "english": "Dad is drinking water. Who is drinking water?",
+    "simplified": "爸爸在喝水。谁在喝水？",
+    "pinyin": "bà ba zài hē shuǐ 。 shuí zài hē shuǐ ？",
+    "pronunciation": "爸爸在喝水。谁在喝水？",
+    "audio": "m0198",
+    "objective": "Listening for detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "爸爸在喝水。谁在喝水？ · bà ba zài hē shuǐ 。 shuí zài hē shuǐ ？\nDad is drinking water. Who is drinking water?\nMatch — 爸爸",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.20",
+    "paper": 1,
+    "print": {
+      "选答案": "xuǎn dá àn",
+      "八块": "bā kuài",
+      "十八块": "shí bā kuài",
+      "八十块": "bā shí kuài"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Listening",
+    "topic": "Listening for detail",
+    "subtopic": "HSK 1 · Listening for detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "listening",
+    "prompt": "选答案",
+    "options": [
+      "八块",
+      "十八块",
+      "八十块"
+    ],
+    "answer": [
+      "八十块"
+    ],
+    "english": "This garment costs eighty yuan. How much is it?",
+    "simplified": "这件衣服八十块。衣服多少钱？",
+    "pinyin": "zhè jiàn yī fu bā shí kuài 。 yī fu duō shao qián ？",
+    "pronunciation": "这件衣服八十块。衣服多少钱？",
+    "audio": "m0199",
+    "objective": "Listening for detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Listening",
+      "Listening for detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "这件衣服八十块。衣服多少钱？ · zhè jiàn yī fu bā shí kuài 。 yī fu duō shao qián ？\nThis garment costs eighty yuan. How much is it?\nMatch — 八十块",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.21",
+    "paper": 1,
+    "print": {
+      "电脑 💻": "diàn nǎo"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "电脑 💻",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "computer",
+    "simplified": "电脑",
+    "pinyin": "diàn nǎo",
+    "pronunciation": "电脑",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "电脑 · diàn nǎo\ncomputer\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.22",
+    "paper": 1,
+    "print": {
+      "飞机 🚕": "fēi jī"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "飞机 🚕",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✗"
+    ],
+    "english": "airplane",
+    "simplified": "飞机",
+    "pinyin": "fēi jī",
+    "pronunciation": "飞机",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "飞机 · fēi jī\nairplane\nMatch — ✗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.23",
+    "paper": 1,
+    "print": {
+      "杯子 🪑": "bēi zi"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "杯子 🪑",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✗"
+    ],
+    "english": "cup",
+    "simplified": "杯子",
+    "pinyin": "bēi zi",
+    "pronunciation": "杯子",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "杯子 · bēi zi\ncup\nMatch — ✗",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.24",
+    "paper": 1,
+    "print": {
+      "医生 👨‍⚕️": "yī shēng"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "医生 👨‍⚕️",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "doctor",
+    "simplified": "医生",
+    "pinyin": "yī shēng",
+    "pronunciation": "医生",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "医生 · yī shēng\ndoctor\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.25",
+    "paper": 1,
+    "print": {
+      "书 📖": "shū"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Statement matching",
+    "subtopic": "HSK 1 · Statement matching",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "书 📖",
+    "options": [
+      "✓",
+      "✗"
+    ],
+    "answer": [
+      "✓"
+    ],
+    "english": "book",
+    "simplified": "书",
+    "pinyin": "shū",
+    "pronunciation": "书",
+    "objective": "Statement matching",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Statement matching"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "书 · shū\nbook\nMatch — ✓",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.26",
+    "paper": 1,
+    "print": {
+      "他在睡觉。": "tā zài shuì jiào 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Reading detail",
+    "subtopic": "HSK 1 · Reading detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "他在睡觉。",
+    "options": [
+      "🍚",
+      "✍️",
+      "😴"
+    ],
+    "answer": [
+      "😴"
+    ],
+    "english": "He is sleeping.",
+    "simplified": "他在睡觉。",
+    "pinyin": "tā zài shuì jiào 。",
+    "pronunciation": "他在睡觉。",
+    "objective": "Reading detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Reading detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "他在睡觉。 · tā zài shuì jiào 。\nHe is sleeping.\nMatch — 😴",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.27",
+    "paper": 1,
+    "print": {
+      "今天天气很热。": "jīn tiān tiān qì hěn rè 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Reading detail",
+    "subtopic": "HSK 1 · Reading detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "今天天气很热。",
+    "options": [
+      "🥵",
+      "🥶",
+      "🌧️"
+    ],
+    "answer": [
+      "🥵"
+    ],
+    "english": "It's hot today.",
+    "simplified": "今天天气很热。",
+    "pinyin": "jīn tiān tiān qì hěn rè 。",
+    "pronunciation": "今天天气很热。",
+    "objective": "Reading detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Reading detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "今天天气很热。 · jīn tiān tiān qì hěn rè 。\nIt's hot today.\nMatch — 🥵",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.28",
+    "paper": 1,
+    "print": {
+      "她在打电话。": "tā zài dǎ diàn huà 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Reading detail",
+    "subtopic": "HSK 1 · Reading detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "她在打电话。",
+    "options": [
+      "✈️",
+      "🍵",
+      "📞"
+    ],
+    "answer": [
+      "📞"
+    ],
+    "english": "She is making a call.",
+    "simplified": "她在打电话。",
+    "pinyin": "tā zài dǎ diàn huà 。",
+    "pronunciation": "她在打电话。",
+    "objective": "Reading detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Reading detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "她在打电话。 · tā zài dǎ diàn huà 。\nShe is making a call.\nMatch — 📞",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.29",
+    "paper": 1,
+    "print": {
+      "我想看电影。": "wǒ xiǎng kàn diàn yǐng 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Reading detail",
+    "subtopic": "HSK 1 · Reading detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "我想看电影。",
+    "options": [
+      "🎬",
+      "🍚",
+      "📘"
+    ],
+    "answer": [
+      "🎬"
+    ],
+    "english": "I want to watch a film.",
+    "simplified": "我想看电影。",
+    "pinyin": "wǒ xiǎng kàn diàn yǐng 。",
+    "pronunciation": "我想看电影。",
+    "objective": "Reading detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Reading detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我想看电影。 · wǒ xiǎng kàn diàn yǐng 。\nI want to watch a film.\nMatch — 🎬",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.30",
+    "paper": 1,
+    "print": {
+      "他想买椅子。": "tā xiǎng mǎi yǐ zi 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Reading detail",
+    "subtopic": "HSK 1 · Reading detail",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "他想买椅子。",
+    "options": [
+      "👕",
+      "🪑",
+      "🍎"
+    ],
+    "answer": [
+      "🪑"
+    ],
+    "english": "He wants to buy chairs.",
+    "simplified": "他想买椅子。",
+    "pinyin": "tā xiǎng mǎi yǐ zi 。",
+    "pronunciation": "他想买椅子。",
+    "objective": "Reading detail",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Reading detail"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "他想买椅子。 · tā xiǎng mǎi yǐ zi 。\nHe wants to buy chairs.\nMatch — 🪑",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.31",
+    "paper": 1,
+    "print": {
+      "你叫什么名字？": "nǐ jiào shén me míng zi ？",
+      "我叫小王。": "wǒ jiào xiǎo wáng 。",
+      "我在家。": "wǒ zài jiā 。",
+      "我十八岁。": "wǒ shí bā suì 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 1 · Questions & replies",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你叫什么名字？",
+    "options": [
+      "我叫小王。",
+      "我十八岁。",
+      "我在家。"
+    ],
+    "answer": [
+      "我叫小王。"
+    ],
+    "english": "What is your name?",
+    "simplified": "你叫什么名字？",
+    "pinyin": "nǐ jiào shén me míng zi ？",
+    "pronunciation": "你叫什么名字？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你叫什么名字？ · nǐ jiào shén me míng zi ？\nWhat is your name?\nMatch — 我叫小王。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.32",
+    "paper": 1,
+    "print": {
+      "你在哪儿工作？": "nǐ zài nǎr gōng zuò ？",
+      "一个人。": "yí gè rén 。",
+      "五点。": "wǔ diǎn 。",
+      "在医院。": "zài yī yuàn 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 1 · Questions & replies",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你在哪儿工作？",
+    "options": [
+      "在医院。",
+      "一个人。",
+      "五点。"
+    ],
+    "answer": [
+      "在医院。"
+    ],
+    "english": "Where do you work?",
+    "simplified": "你在哪儿工作？",
+    "pinyin": "nǐ zài nǎr gōng zuò ？",
+    "pronunciation": "你在哪儿工作？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你在哪儿工作？ · nǐ zài nǎr gōng zuò ？\nWhere do you work?\nMatch — 在医院。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.33",
+    "paper": 1,
+    "print": {
+      "她是谁？": "tā shì shuí ？",
+      "我的老师。": "wǒ de lǎo shī 。",
+      "六块。": "liù kuài 。",
+      "明天。": "míng tiān 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 1 · Questions & replies",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "她是谁？",
+    "options": [
+      "明天。",
+      "我的老师。",
+      "六块。"
+    ],
+    "answer": [
+      "我的老师。"
+    ],
+    "english": "Who is she?",
+    "simplified": "她是谁？",
+    "pinyin": "tā shì shuí ？",
+    "pronunciation": "她是谁？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "她是谁？ · tā shì shuí ？\nWho is she?\nMatch — 我的老师。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.34",
+    "paper": 1,
+    "print": {
+      "你会说汉语吗？": "nǐ huì shuō hàn yǔ ma ？",
+      "在北京。": "zài běi jīng 。",
+      "会一点儿。": "huì yì diǎnr 。",
+      "三本。": "sān běn 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 1 · Questions & replies",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你会说汉语吗？",
+    "options": [
+      "三本。",
+      "在北京。",
+      "会一点儿。"
+    ],
+    "answer": [
+      "会一点儿。"
+    ],
+    "english": "Can you speak Chinese?",
+    "simplified": "你会说汉语吗？",
+    "pinyin": "nǐ huì shuō hàn yǔ ma ？",
+    "pronunciation": "你会说汉语吗？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你会说汉语吗？ · nǐ huì shuō hàn yǔ ma ？\nCan you speak Chinese?\nMatch — 会一点儿。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.35",
+    "paper": 1,
+    "print": {
+      "今天几月几号？": "jīn tiān jǐ yuè jǐ hào ？",
+      "九点。": "jiǔ diǎn 。",
+      "八岁。": "bā suì 。",
+      "五月八号。": "wǔ yuè bā hào 。"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Questions & replies",
+    "subtopic": "HSK 1 · Questions & replies",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "今天几月几号？",
+    "options": [
+      "五月八号。",
+      "九点。",
+      "八岁。"
+    ],
+    "answer": [
+      "五月八号。"
+    ],
+    "english": "What is today's date?",
+    "simplified": "今天几月几号？",
+    "pinyin": "jīn tiān jǐ yuè jǐ hào ？",
+    "pronunciation": "今天几月几号？",
+    "objective": "Questions & replies",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Questions & replies"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "今天几月几号？ · jīn tiān jǐ yuè jǐ hào ？\nWhat is today's date?\nMatch — 五月八号。",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.36",
+    "paper": 1,
+    "print": {
+      "这___书是我买的。": "zhè ___ shū shì wǒ mǎi de 。",
+      "岁": "suì",
+      "本": "běn",
+      "杯": "bēi"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 1 · Grammar & completion",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "这___书是我买的。",
+    "options": [
+      "本",
+      "杯",
+      "岁"
+    ],
+    "answer": [
+      "本"
+    ],
+    "english": "I bought this book.",
+    "simplified": "这本书是我买的。",
+    "pinyin": "zhè běn shū shì wǒ mǎi de 。",
+    "pronunciation": "这本书是我买的。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "这本书是我买的。 · zhè běn shū shì wǒ mǎi de 。\nI bought this book.\nMatch — 本",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.37",
+    "paper": 1,
+    "print": {
+      "我想___水。": "wǒ xiǎng ___ shuǐ 。",
+      "读": "dú",
+      "喝": "hē",
+      "坐": "zuò"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 1 · Grammar & completion",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "我想___水。",
+    "options": [
+      "坐",
+      "喝",
+      "读"
+    ],
+    "answer": [
+      "喝"
+    ],
+    "english": "I want to drink water.",
+    "simplified": "我想喝水。",
+    "pinyin": "wǒ xiǎng hē shuǐ 。",
+    "pronunciation": "我想喝水。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我想喝水。 · wǒ xiǎng hē shuǐ 。\nI want to drink water.\nMatch — 喝",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.38",
+    "paper": 1,
+    "print": {
+      "小王___我的同学。": "xiǎo wáng ___ wǒ de tóng xué 。",
+      "听": "tīng",
+      "吃": "chī",
+      "是": "shì"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 1 · Grammar & completion",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "小王___我的同学。",
+    "options": [
+      "听",
+      "吃",
+      "是"
+    ],
+    "answer": [
+      "是"
+    ],
+    "english": "Xiao Wang is my classmate.",
+    "simplified": "小王是我的同学。",
+    "pinyin": "xiǎo wáng shì wǒ de tóng xué 。",
+    "pronunciation": "小王是我的同学。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "小王是我的同学。 · xiǎo wáng shì wǒ de tóng xué 。\nXiao Wang is my classmate.\nMatch — 是",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.39",
+    "paper": 1,
+    "print": {
+      "你家有___人？": "nǐ jiā yǒu ___ rén ？",
+      "多少": "duō shao",
+      "怎么": "zěn me",
+      "几点": "jǐ diǎn"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 1 · Grammar & completion",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "你家有___人？",
+    "options": [
+      "几点",
+      "多少",
+      "怎么"
+    ],
+    "answer": [
+      "多少"
+    ],
+    "english": "How many people are in your family?",
+    "simplified": "你家有多少人？",
+    "pinyin": "nǐ jiā yǒu duō shao rén ？",
+    "pronunciation": "你家有多少人？",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "你家有多少人？ · nǐ jiā yǒu duō shao rén ？\nHow many people are in your family?\nMatch — 多少",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  },
+  {
+    "id": "mock.1.40",
+    "paper": 1,
+    "print": {
+      "我们明天___学校。": "wǒ men míng tiān ___ xué xiào 。",
+      "去": "qù",
+      "喝": "hē",
+      "写": "xiě"
+    },
+    "subject": "zh",
+    "hsk": 1,
+    "version": "HSK 2.0 · traditional six-level",
+    "section": "Reading",
+    "topic": "Grammar & completion",
+    "subtopic": "HSK 1 · Grammar & completion",
+    "difficulty": 0,
+    "seconds": 60,
+    "origin": "Original",
+    "type": "reading",
+    "prompt": "我们明天___学校。",
+    "options": [
+      "去",
+      "写",
+      "喝"
+    ],
+    "answer": [
+      "去"
+    ],
+    "english": "We are going to school tomorrow.",
+    "simplified": "我们明天去学校。",
+    "pinyin": "wǒ men míng tiān qù xué xiào 。",
+    "pronunciation": "我们明天去学校。",
+    "objective": "Grammar & completion",
+    "relevance": "HSK 1 original mock",
+    "tags": [
+      "Reading",
+      "Grammar & completion"
+    ],
+    "hint": "Identify the key detail before answering.",
+    "why": "我们明天去学校。 · wǒ men míng tiān qù xué xiào 。\nWe are going to school tomorrow.\nMatch — 去",
+    "validation": "Reasoning-reviewed",
+    "reference": {
+      "title": "HSK 1 · paper structure",
+      "url": "https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf"
+    }
+  }
+]

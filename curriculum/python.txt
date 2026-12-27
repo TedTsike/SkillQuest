@@ -1,0 +1,60 @@
+Split header and remainder as a pair|r[0],r[1:]|[3,8,2];['a',4,9]|Slice past the first field
+Take every second entry from the right|r[::-2]|[1,2,3,4,5];'abcd'|Negative stride reverses direction
+Count distinct integer coordinate lists|len(set(map(tuple,r)))|[[1,2],[1,2],[2,1]];[]|Tuples of numbers are hashable
+Find sorted distinct common values|sorted(set(r[0])&set(r[1]))|[[1,2,2],[2,3]];[[4,1],[1,4]]|Intersection removes duplicates
+Read mode with fallback auto only for absent keys|r.get('mode','auto')|{};{'mode':None}|Explicit None is a stored value
+Square positive multiples of three|[x*x for x in r if x>0 and x%3==0]|[-3,0,3,5,6];[]|Both predicates apply before squaring
+Reverse a mapping with last key winning|{v:k for k,v in r.items()}|{'a':1,'b':1};{}|Later keys replace earlier ones
+Take text after the first colon or empty if absent|r.partition(':')[2]|'a:b:c';'plain'|Partition always returns three fields
+Assign minute offsets to zero-based quarter-hour bins|[m//15 for m in r]|[-1,0,14,15];[-16,45]|Floor division handles negative offsets
+Filter only None|[v for v in r if v is not None]|[0,None,False,''];[None]|Identity preserves other falsy values
+Format the success ratio with one decimal percent|f'{r[0]/r[1]:.1%}'|[1,8];[1,3]|Percent format scales fractions
+Call a keyword-only multiplier| (lambda x,*,k:x*k)(r[0],k=r[1])|[3,4];['ab',2]|k must bind by name
+Capture each multiplier and apply all functions to 2|[f(2) for f in [lambda x,i=i:x*i for i in r]]|[1,3,5];[0,7]|Defaults capture values during definition
+Compute running totals|list(itertools.accumulate(r))|[2,-1,5];[]|Each step adds to the last total
+Append to a fresh copy of an optional list|[*(r[0] if r[0] is not None else []),r[1]]|[None,9];[[1],3]|A fresh list prevents aliasing
+Clamp a percentage to 0 through 100|min(100,max(0,r))|-2;31;115|Apply both bounds
+Return method resolution class names|[t.__name__ for t in type(r).__mro__]|False;7|Boolean inherits from integer
+Construct independent empty lists per key|{k:[] for k in r}|['A','B'];[]|A fresh list is allocated on each iteration
+Return the first odd value or None|next((i for i in r if i%2),None)|[2,6,7,3];[2]|The default handles exhaustion
+Sum nonempty string lengths without a temporary list|sum(len(v) for v in r if v)|['ab','','c'];[]|A generator streams values
+Flatten one layer of nested lists|list(itertools.chain.from_iterable(r))|[[2],[],[4,5]];[]|chain consumes iterables in order
+Inspect a wrapped function name|functools.wraps(len)(lambda x:len(x)).__name__|'a';[]|wraps copies metadata
+Extract exception class names|[type(x).__name__ for x in r]|[ValueError(),TypeError()];[KeyError()]|Read the type directly
+Read just the first line without its trailing newline|io.StringIO(r).readline().rstrip('\n')|' a \nb';''|readline includes the line ending
+Return UTF-8 byte length|len(r.encode('utf-8'))|'café';'你好'|Code points can occupy multiple bytes
+Accept exactly two uppercase ASCII letters and three ASCII digits|bool(re.fullmatch('[A-Z]{2}[0-9]{3}',r))|'AB123';'AB123x';'ab123'|fullmatch enforces both ends
+Convert stripped decimal strings to integers|list(map(int,map(str.strip,r)))|[' 2','-3 '];[]|The inner map removes whitespace
+Sort pairs by descending second field with stable ties|sorted(r,key=lambda x:-x[1])|[['b',2],['a',2],['c',4]];[]|Negating only the score preserves ties
+Find first insertion index for 5 in sorted data|bisect.bisect_left(r,5)|[1,5,5,8];[1,2]|Left boundary precedes equals
+Retain the last three events in order|list(collections.deque(r,maxlen=3))|[1,2,3,4,5];[8]|Bounded queues discard oldest entries
+Return the two largest values descending with duplicates|heapq.nlargest(2,r)|[2,5,1,5];[1]|A bounded heap avoids a full sort for small k
+Find sorted vertices at shortest distance two from vertex 0|sorted({v for u in r.get(0,[]) for v in r.get(u,[])}-set(r.get(0,[]))-{0})|{0:[1],1:[0,2]};{0:[1,2],1:[2]}|Exclude direct neighbours and origin
+Return preorder of a tree encoded as value followed by child trees|[r[0]]+[v for child in r[1:] for v in solve(child)]|[1,[2,[4]],[3]];[8]|Visit each root before descendants
+Count unordered pairs of distinct indices among r items recursively|0 if r<2 else r-1+solve(r-1)|5;1;3|Each new element pairs with earlier elements
+Count right-and-down corner-to-corner paths in an open m by n grid|math.comb(sum(r)-2,r[0]-1)|[3,3];[1,4]|Choose positions of downward moves
+Check whether two distinct positions sum to ten|any(x+y==10 for x,y in itertools.combinations(r,2))|[5];[5,5];[1,3,4]|Combinations use distinct indices
+Find the longest nonrepeating substring length by brute force|max((j-i for i in range(len(r)) for j in range(i+1,len(r)+1) if len(set(r[i:j]))==j-i),default=0)|'abba';'abcabc';''|Distinct count must equal window size
+Test sharing after copying a nested list|copy.copy(r)[0] is r[0]|[[1]];[[]]|Shallow copies share children
+Count aliases of the first child after list repetition|(lambda a:sum(x is a[0] for x in a))([[]]*r)|3;1|Repetition copies references
+Reconcile signed counter updates against an initial balance|r[0]+sum(r[1])|[10,[2,-5,3]];[0,[]]|Serial addition provides a concurrency oracle
+Partition work into batches of three retaining short tails|[r[i:i+3] for i in range(0,len(r),3)]|[1,2,3,4];[]|Range gives batch starts
+Calculate completion time of simultaneous ideal waits|max(r,default=0)|[3,9,2];[]|Waits overlap completely
+Collect successful tagged task results in original order|[x for ok,x in r if ok]|[[False,1],[True,0]];[]|Use status instead of value truth
+Centre NumPy columns and return nested lists|(np.array(r)-np.mean(r,axis=0)).tolist()|[[1,4],[3,6]];[[1,2,3]]|The feature axis survives reduction
+Check whether a reversed NumPy slice shares storage|(lambda x:bool(np.shares_memory(x,x[::-1])))(np.array(r))|[1,2];[8]|Negative strides can reference original storage
+Add labelled series with zero for absent labels and return values in sorted key order|pd.Series(r[0]).add(pd.Series(r[1]),fill_value=0).sort_index().tolist()|[{'a':3},{'b':4}];[{'a':2},{'a':6}]|Addition aligns the label union
+Return per-row group means given labels and values|pd.Series(r[1]).groupby(pd.Series(r[0])).transform('mean').tolist()|[['a','b','a'],[1,7,3]];[['x'],[5]]|Transform restores row alignment
+Enumerate ordered boundary pairs with repetition|list(itertools.product(r,repeat=2))|[0,1];['x']|A Cartesian product includes equal pairs
+Extract positional tuples from call records of args and kwargs|[c[0] for c in r]|[[[1],{}],[[2,3],{}]];[]|The first field holds positional arguments
+Return sorted keys after a JSON round trip|sorted(json.loads(json.dumps(r)))|{2:'x',10:'y'};{1:'z'}|Keys become strings
+Detect a repeated cursor|len(set(r))!=len(r)|['a','b','a'];['a','b']|Repetition reduces set cardinality
+Identify the slowest stage by exclusive duration with earliest tie winner|max(r,key=r.get)|{'read':2,'fit':7};{'a':3,'b':3}|max preserves the first winner
+Join nonempty strings with one dash|'-'.join(x for x in r if x)|['x','','y'];['']|Filter before joining
+Count distinct values under Python hashing and equality|len(set(r))|[1,True,1.0,2];['1',1]|Numerically equal values share membership
+Return unique keys from least to most recently accessed|list(dict.fromkeys(reversed(r)))[::-1]|['a','b','a','c'];[]|Reverse before deduplicating to keep last occurrences
+Test each object for a callable append attribute|[callable(getattr(x,'append',None)) for x in r]|[[],{},'x'];[()]|Attribute existence does not establish callability
+Compute nonnegative remaining time from injected now and deadline|max(0,r[1]-r[0])|[3,10];[9,5]|Subtract before clamping
+Extract IDs from nonblank JSON lines|[json.loads(x)['id'] for x in r.splitlines() if x.strip()]|'{"id":2}\n\n{"id":1}';''|Each line represents one value
+Find sorted initially ready tasks from prerequisites|sorted(k for k,v in r.items() if not v)|{'a':[],'b':['a']};{'a':['b'],'b':['a']}|Empty prerequisites imply immediate readiness
+Return cumulative totals including an initial zero|list(itertools.accumulate(r,initial=0))|[2,-3,5];[]|Prefix differences yield interval totals

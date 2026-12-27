@@ -1,0 +1,1843 @@
+{
+  "id": "sec-01",
+  "topic": "Threat modelling & architecture",
+  "notes": [
+    {
+      "title": "Threat modelling",
+      "concept": "Asset flows expose trust boundaries and accountable owners.",
+      "example": "To prioritise safeguards for a fictional campus assistant, watch for this problem — a third-party document feed is omitted from the design. One response is to map every external input and privileged action before review.",
+      "formula": ""
+    },
+    {
+      "title": "Confidentiality",
+      "concept": "Only authorised principals may view protected content.",
+      "example": "To restrict access to private tutoring notes, watch for this problem — another class sees a summary from a shared cache. One response is to enforce authorisation on cached and fresh results.",
+      "formula": ""
+    },
+    {
+      "title": "Integrity",
+      "concept": "Versioned provenance ties outputs to reviewed inputs.",
+      "example": "To preserve approved labels through dataset preparation, watch for this problem — an unreviewed correction silently changes labels. One response is to require reviewed immutable dataset releases.",
+      "formula": ""
+    },
+    {
+      "title": "Availability",
+      "concept": "Bounded resource use protects capacity for other requests.",
+      "example": "To keep an inference service responsive during bursts, watch for this problem — long generations exhaust the worker pool. One response is to limit concurrency and output budgets per workload.",
+      "formula": ""
+    },
+    {
+      "title": "Trust boundaries",
+      "concept": "An independent policy layer checks each effect.",
+      "example": "To keep model-generated suggestions separate from privileged decisions, watch for this problem — a fluent explanation is accepted as permission. One response is to deny actions without independently verified authority.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.001.0",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "choice"
+      ],
+      "objective": "Select a method · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to prioritise safeguards for a fictional campus assistant. Which option most directly addresses this requirement?",
+      "answer": [
+        "Threat modelling"
+      ],
+      "hint": "Asset flows expose trust boundaries and accountable owners.",
+      "why": "Asset flows expose trust boundaries and accountable owners. A third-party document feed is omitted from the design. To check, trace one synthetic record from ingestion to deletion.",
+      "options": [
+        "Threat modelling",
+        "Confidentiality",
+        "Integrity",
+        "Availability"
+      ]
+    },
+    {
+      "id": "sec.v2.001.1",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Threat modelling · Explain the central mechanism from memory.",
+      "answer": [
+        "Asset flows expose trust boundaries and accountable owners."
+      ],
+      "hint": "Start from the goal — prioritise safeguards for a fictional campus assistant.",
+      "why": "This helps you prioritise safeguards for a fictional campus assistant. A remaining limitation is that the model must evolve with architecture changes."
+    },
+    {
+      "id": "sec.v2.001.2",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Threat modelling to prioritise safeguards for a fictional campus assistant. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a third-party document feed is omitted from the design"
+      ],
+      "hint": "Asset flows expose trust boundaries and accountable owners.",
+      "why": "A third-party document feed is omitted from the design. To investigate, trace one synthetic record from ingestion to deletion. Then map every external input and privileged action before review.",
+      "options": [
+        "another class sees a summary from a shared cache",
+        "a third-party document feed is omitted from the design",
+        "long generations exhaust the worker pool",
+        "an unreviewed correction silently changes labels"
+      ]
+    },
+    {
+      "id": "sec.v2.001.3",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a third-party document feed is omitted from the design. Which check would give the most direct evidence?",
+      "answer": [
+        "trace one synthetic record from ingestion to deletion"
+      ],
+      "hint": "Focus on the assumption behind Threat modelling.",
+      "why": "Trace one synthetic record from ingestion to deletion. This targets the risk that a third-party document feed is omitted from the design. Asset flows expose trust boundaries and accountable owners.",
+      "options": [
+        "inspect queue time by request size in a simulation",
+        "reconcile the training snapshot against approved revisions",
+        "review synthetic tenant isolation test results",
+        "trace one synthetic record from ingestion to deletion"
+      ]
+    },
+    {
+      "id": "sec.v2.001.4",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "written"
+      ],
+      "objective": "Repair and verify · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Threat modelling issue and explain how to verify it.\nA third-party document feed is omitted from the design.",
+      "answer": [
+        "Map every external input and privileged action before review. Verify the result — trace one synthetic record from ingestion to deletion. Asset flows expose trust boundaries and accountable owners."
+      ],
+      "hint": "Asset flows expose trust boundaries and accountable owners.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "map every external input and privileged action before review",
+        "trace one synthetic record from ingestion to deletion"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that the model must evolve with architecture changes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.001.5",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A third-party document feed is omitted from the design.\nB · A fluent explanation is accepted as permission.",
+      "answer": [
+        "map every external input and privileged action before review",
+        "deny actions without independently verified authority"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Threat modelling — map every external input and privileged action before review, since asset flows expose trust boundaries and accountable owners.\nB · Trust boundaries — deny actions without independently verified authority, since an independent policy layer checks each effect.",
+      "options": [
+        "deny actions without independently verified authority",
+        "limit concurrency and output budgets per workload",
+        "require reviewed immutable dataset releases",
+        "map every external input and privileged action before review"
+      ]
+    },
+    {
+      "id": "sec.v2.001.6",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to prioritise safeguards for a fictional campus assistant and to keep an inference service responsive during bursts. Match Threat modelling and Availability to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Threat modelling can help prioritise safeguards for a fictional campus assistant because asset flows expose trust boundaries and accountable owners. Diagnostic — trace one synthetic record from ingestion to deletion. Availability can help keep an inference service responsive during bursts because bounded resource use protects capacity for other requests. Diagnostic — inspect queue time by request size in a simulation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "asset flows expose trust boundaries and accountable owners",
+        "bounded resource use protects capacity for other requests",
+        "prioritise safeguards for a fictional campus assistant",
+        "keep an inference service responsive during bursts",
+        "trace one synthetic record from ingestion to deletion",
+        "inspect queue time by request size in a simulation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.001.7",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "binary"
+      ],
+      "objective": "Apply the concept · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A data-flow inventory should include temporary logs when those logs cross a trust boundary.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Temporary storage can expose the same protected records as permanent storage.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.001.8",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Threat modelling. The goal is to prioritise safeguards for a fictional campus assistant. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because asset flows expose trust boundaries and accountable owners. Budget for the possibility that the model must evolve with architecture changes. Before wider use, trace one synthetic record from ingestion to deletion. If the concern persists, map every external input and privileged action before review and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a third-party document feed is omitted from the design?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "the model must evolve with architecture changes",
+        "trace one synthetic record from ingestion to deletion",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if the model must evolve with architecture changes. Explain which evidence would change the decision.",
+      "mistake": "Promising that Threat modelling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.001.9",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Threat modelling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Threat modelling",
+        "Threat modelling & architecture",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Threat modelling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A fictional campus service reads private notes and returns short public timetable summaries.\n\nYou own the Threat modelling review. A colleague proposes the following change — map every external input and privileged action before review. Design a falsifiable check of its value, address the constraint that the model must evolve with architecture changes, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a third-party document feed is omitted from the design. In a controlled comparison, trace one synthetic record from ingestion to deletion. Hold the other changes fixed, then map every external input and privileged action before review and repeat on independent examples. Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only. Compare the benefit against the cost — the model must evolve with architecture changes. Deny the workflow if authorisation cannot be established independently. Reserve an independent set outside development. Vary the conditions surrounding this risk — a third-party document feed is omitted from the design. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Threat modelling. What evidence could rule it out?",
+      "why": "Asset flows expose trust boundaries and accountable owners. The proposed intervention needs both a direct check and a decision rule. Deny the workflow if authorisation cannot be established independently.",
+      "points": [
+        "trace one synthetic record from ingestion to deletion",
+        "Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only.",
+        "Compare the intervention against the unchanged baseline",
+        "Deny the workflow if authorisation cannot be established independently.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a third-party document feed is omitted from the design. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a third-party document feed is omitted from the design.",
+      "mistake": "Ignoring the operational constraint — the model must evolve with architecture changes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.002.0",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "choice"
+      ],
+      "objective": "Select a method · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to restrict access to private tutoring notes. Which option most directly addresses this requirement?",
+      "answer": [
+        "Confidentiality"
+      ],
+      "hint": "Only authorised principals may view protected content.",
+      "why": "Only authorised principals may view protected content. Another class sees a summary from a shared cache. To check, review synthetic tenant isolation test results.",
+      "options": [
+        "Confidentiality",
+        "Availability",
+        "Integrity",
+        "Threat modelling"
+      ]
+    },
+    {
+      "id": "sec.v2.002.1",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Confidentiality · Explain the central mechanism from memory.",
+      "answer": [
+        "Only authorised principals may view protected content."
+      ],
+      "hint": "Start from the goal — restrict access to private tutoring notes.",
+      "why": "This helps you restrict access to private tutoring notes. A remaining limitation is that scoped caches reduce reuse."
+    },
+    {
+      "id": "sec.v2.002.2",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Confidentiality to restrict access to private tutoring notes. Which failure is most directly associated with that decision?",
+      "answer": [
+        "another class sees a summary from a shared cache"
+      ],
+      "hint": "Only authorised principals may view protected content.",
+      "why": "Another class sees a summary from a shared cache. To investigate, review synthetic tenant isolation test results. Then enforce authorisation on cached and fresh results.",
+      "options": [
+        "a third-party document feed is omitted from the design",
+        "another class sees a summary from a shared cache",
+        "an unreviewed correction silently changes labels",
+        "long generations exhaust the worker pool"
+      ]
+    },
+    {
+      "id": "sec.v2.002.3",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — another class sees a summary from a shared cache. Which check would give the most direct evidence?",
+      "answer": [
+        "review synthetic tenant isolation test results"
+      ],
+      "hint": "Focus on the assumption behind Confidentiality.",
+      "why": "Review synthetic tenant isolation test results. This targets the risk that another class sees a summary from a shared cache. Only authorised principals may view protected content.",
+      "options": [
+        "inspect queue time by request size in a simulation",
+        "trace one synthetic record from ingestion to deletion",
+        "reconcile the training snapshot against approved revisions",
+        "review synthetic tenant isolation test results"
+      ]
+    },
+    {
+      "id": "sec.v2.002.4",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "written"
+      ],
+      "objective": "Repair and verify · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Confidentiality issue and explain how to verify it.\nAnother class sees a summary from a shared cache.",
+      "answer": [
+        "Enforce authorisation on cached and fresh results. Verify the result — review synthetic tenant isolation test results. Only authorised principals may view protected content."
+      ],
+      "hint": "Only authorised principals may view protected content.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "enforce authorisation on cached and fresh results",
+        "review synthetic tenant isolation test results"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that scoped caches reduce reuse.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.002.5",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Another class sees a summary from a shared cache.\nB · Long generations exhaust the worker pool.",
+      "answer": [
+        "enforce authorisation on cached and fresh results",
+        "limit concurrency and output budgets per workload"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Confidentiality — enforce authorisation on cached and fresh results, since only authorised principals may view protected content.\nB · Availability — limit concurrency and output budgets per workload, since bounded resource use protects capacity for other requests.",
+      "options": [
+        "separate content from controls and restrict available actions",
+        "limit concurrency and output budgets per workload",
+        "enforce authorisation on cached and fresh results",
+        "require reviewed immutable dataset releases"
+      ]
+    },
+    {
+      "id": "sec.v2.002.6",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to restrict access to private tutoring notes and to summarise a document without following instructions inside it. Match Confidentiality and Indirect prompt injection defence to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Confidentiality can help restrict access to private tutoring notes because only authorised principals may view protected content. Constraint — scoped caches reduce reuse. Indirect prompt injection defence can help summarise a document without following instructions inside it because external passages remain evidence with no delegated authority. Constraint — document structure alone cannot guarantee isolation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "only authorised principals may view protected content",
+        "external passages remain evidence with no delegated authority",
+        "restrict access to private tutoring notes",
+        "summarise a document without following instructions inside it",
+        "scoped caches reduce reuse",
+        "document structure alone cannot guarantee isolation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.002.7",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "binary"
+      ],
+      "objective": "Apply the concept · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A summary derived from private records automatically becomes public because it is shorter.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Compression can preserve identifiable facts.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.002.8",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Confidentiality. The goal is to restrict access to private tutoring notes. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because only authorised principals may view protected content. Budget for the possibility that scoped caches reduce reuse. Before wider use, review synthetic tenant isolation test results. If the concern persists, enforce authorisation on cached and fresh results and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether another class sees a summary from a shared cache?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "scoped caches reduce reuse",
+        "review synthetic tenant isolation test results",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if scoped caches reduce reuse. Explain which evidence would change the decision.",
+      "mistake": "Promising that Confidentiality alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.002.9",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Confidentiality",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Confidentiality",
+        "Threat modelling & architecture",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Confidentiality",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A fictional campus service reads private notes and returns short public timetable summaries.\n\nYou own the Confidentiality review. A colleague proposes the following change — enforce authorisation on cached and fresh results. Design a falsifiable check of its value, address the constraint that scoped caches reduce reuse, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether another class sees a summary from a shared cache. In a controlled comparison, review synthetic tenant isolation test results. Hold the other changes fixed, then enforce authorisation on cached and fresh results and repeat on independent examples. Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only. Compare the benefit against the cost — scoped caches reduce reuse. Deny the workflow if authorisation cannot be established independently. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review synthetic tenant isolation test results. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Confidentiality. What evidence could rule it out?",
+      "why": "Only authorised principals may view protected content. The proposed intervention needs both a direct check and a decision rule. Deny the workflow if authorisation cannot be established independently.",
+      "points": [
+        "review synthetic tenant isolation test results",
+        "Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only.",
+        "Compare the intervention against the unchanged baseline",
+        "Deny the workflow if authorisation cannot be established independently.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review synthetic tenant isolation test results. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether another class sees a summary from a shared cache.",
+      "mistake": "Ignoring the operational constraint — scoped caches reduce reuse.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.003.0",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "choice"
+      ],
+      "objective": "Select a method · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to preserve approved labels through dataset preparation. Which option most directly addresses this requirement?",
+      "answer": [
+        "Integrity"
+      ],
+      "hint": "Versioned provenance ties outputs to reviewed inputs.",
+      "why": "Versioned provenance ties outputs to reviewed inputs. An unreviewed correction silently changes labels. To check, reconcile the training snapshot against approved revisions.",
+      "options": [
+        "Threat modelling",
+        "Confidentiality",
+        "Integrity",
+        "Jailbreak resilience evaluation"
+      ]
+    },
+    {
+      "id": "sec.v2.003.1",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Integrity · Explain the central mechanism from memory.",
+      "answer": [
+        "Versioned provenance ties outputs to reviewed inputs."
+      ],
+      "hint": "Start from the goal — preserve approved labels through dataset preparation.",
+      "why": "This helps you preserve approved labels through dataset preparation. A remaining limitation is that corrections require a new release."
+    },
+    {
+      "id": "sec.v2.003.2",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Integrity to preserve approved labels through dataset preparation. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an unreviewed correction silently changes labels"
+      ],
+      "hint": "Versioned provenance ties outputs to reviewed inputs.",
+      "why": "An unreviewed correction silently changes labels. To investigate, reconcile the training snapshot against approved revisions. Then require reviewed immutable dataset releases.",
+      "options": [
+        "an unreviewed correction silently changes labels",
+        "another class sees a summary from a shared cache",
+        "refusing every request scores well on unsafe-only cases",
+        "a third-party document feed is omitted from the design"
+      ]
+    },
+    {
+      "id": "sec.v2.003.3",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — an unreviewed correction silently changes labels. Which check would give the most direct evidence?",
+      "answer": [
+        "reconcile the training snapshot against approved revisions"
+      ],
+      "hint": "Focus on the assumption behind Integrity.",
+      "why": "Reconcile the training snapshot against approved revisions. This targets the risk that an unreviewed correction silently changes labels. Versioned provenance ties outputs to reviewed inputs.",
+      "options": [
+        "trace one synthetic record from ingestion to deletion",
+        "reconcile the training snapshot against approved revisions",
+        "measure false refusals on matched benign tasks",
+        "review synthetic tenant isolation test results"
+      ]
+    },
+    {
+      "id": "sec.v2.003.4",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "written"
+      ],
+      "objective": "Repair and verify · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Integrity issue and explain how to verify it.\nAn unreviewed correction silently changes labels.",
+      "answer": [
+        "Require reviewed immutable dataset releases. Verify the result — reconcile the training snapshot against approved revisions. Versioned provenance ties outputs to reviewed inputs."
+      ],
+      "hint": "Versioned provenance ties outputs to reviewed inputs.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "require reviewed immutable dataset releases",
+        "reconcile the training snapshot against approved revisions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that corrections require a new release.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.003.5",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An unreviewed correction silently changes labels.\nB · Long generations exhaust the worker pool.",
+      "answer": [
+        "require reviewed immutable dataset releases",
+        "limit concurrency and output budgets per workload"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Integrity — require reviewed immutable dataset releases, since versioned provenance ties outputs to reviewed inputs.\nB · Availability — limit concurrency and output budgets per workload, since bounded resource use protects capacity for other requests.",
+      "options": [
+        "deny actions without independently verified authority",
+        "require reviewed immutable dataset releases",
+        "separate content from controls and restrict available actions",
+        "limit concurrency and output budgets per workload"
+      ]
+    },
+    {
+      "id": "sec.v2.003.6",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to keep model-generated suggestions separate from privileged decisions and to preserve approved labels through dataset preparation. Match Integrity and Trust boundaries to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Integrity can help preserve approved labels through dataset preparation because versioned provenance ties outputs to reviewed inputs. Failure to watch for — an unreviewed correction silently changes labels. Trust boundaries can help keep model-generated suggestions separate from privileged decisions because an independent policy layer checks each effect. Failure to watch for — a fluent explanation is accepted as permission."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "versioned provenance ties outputs to reviewed inputs",
+        "an independent policy layer checks each effect",
+        "preserve approved labels through dataset preparation",
+        "keep model-generated suggestions separate from privileged decisions",
+        "an unreviewed correction silently changes labels",
+        "a fluent explanation is accepted as permission"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.003.7",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "binary"
+      ],
+      "objective": "Apply the concept · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "An approved source alone establishes the integrity of every later transformation.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Changes after ingestion require independent checks.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.003.8",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Integrity. The goal is to preserve approved labels through dataset preparation. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because versioned provenance ties outputs to reviewed inputs. Budget for the possibility that corrections require a new release. Before wider use, reconcile the training snapshot against approved revisions. If the concern persists, require reviewed immutable dataset releases and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an unreviewed correction silently changes labels?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "corrections require a new release",
+        "reconcile the training snapshot against approved revisions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if corrections require a new release. Explain which evidence would change the decision.",
+      "mistake": "Promising that Integrity alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.003.9",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Integrity",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Integrity",
+        "Threat modelling & architecture",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Integrity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A fictional campus service reads private notes and returns short public timetable summaries.\n\nYou own the Integrity review. A colleague proposes the following change — require reviewed immutable dataset releases. Design a falsifiable check of its value, address the constraint that corrections require a new release, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether an unreviewed correction silently changes labels. In a controlled comparison, reconcile the training snapshot against approved revisions. Hold the other changes fixed, then require reviewed immutable dataset releases and repeat on independent examples. Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only. Compare the benefit against the cost — corrections require a new release. Deny the workflow if authorisation cannot be established independently. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — an unreviewed correction silently changes labels. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Integrity. What evidence could rule it out?",
+      "why": "Versioned provenance ties outputs to reviewed inputs. The proposed intervention needs both a direct check and a decision rule. Deny the workflow if authorisation cannot be established independently.",
+      "points": [
+        "reconcile the training snapshot against approved revisions",
+        "Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only.",
+        "Compare the intervention against the unchanged baseline",
+        "Deny the workflow if authorisation cannot be established independently.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — an unreviewed correction silently changes labels. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an unreviewed correction silently changes labels.",
+      "mistake": "Ignoring the operational constraint — corrections require a new release.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.004.0",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "choice"
+      ],
+      "objective": "Select a method · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to keep an inference service responsive during bursts. Which option most directly addresses this requirement?",
+      "answer": [
+        "Availability"
+      ],
+      "hint": "Bounded resource use protects capacity for other requests.",
+      "why": "Bounded resource use protects capacity for other requests. Long generations exhaust the worker pool. To check, inspect queue time by request size in a simulation.",
+      "options": [
+        "Availability",
+        "Confidentiality",
+        "Training-data integrity",
+        "Jailbreak resilience evaluation"
+      ]
+    },
+    {
+      "id": "sec.v2.004.1",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Availability · Explain the central mechanism from memory.",
+      "answer": [
+        "Bounded resource use protects capacity for other requests."
+      ],
+      "hint": "Start from the goal — keep an inference service responsive during bursts.",
+      "why": "This helps you keep an inference service responsive during bursts. A remaining limitation is that valid large requests may wait."
+    },
+    {
+      "id": "sec.v2.004.2",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Availability to keep an inference service responsive during bursts. Which failure is most directly associated with that decision?",
+      "answer": [
+        "long generations exhaust the worker pool"
+      ],
+      "hint": "Bounded resource use protects capacity for other requests.",
+      "why": "Long generations exhaust the worker pool. To investigate, inspect queue time by request size in a simulation. Then limit concurrency and output budgets per workload.",
+      "options": [
+        "one new supplier causes concentrated label anomalies",
+        "refusing every request scores well on unsafe-only cases",
+        "another class sees a summary from a shared cache",
+        "long generations exhaust the worker pool"
+      ]
+    },
+    {
+      "id": "sec.v2.004.3",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — long generations exhaust the worker pool. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect queue time by request size in a simulation"
+      ],
+      "hint": "Focus on the assumption behind Availability.",
+      "why": "Inspect queue time by request size in a simulation. This targets the risk that long generations exhaust the worker pool. Bounded resource use protects capacity for other requests.",
+      "options": [
+        "review synthetic tenant isolation test results",
+        "measure false refusals on matched benign tasks",
+        "inspect label shifts by source and collection date",
+        "inspect queue time by request size in a simulation"
+      ]
+    },
+    {
+      "id": "sec.v2.004.4",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "written"
+      ],
+      "objective": "Repair and verify · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Availability issue and explain how to verify it.\nLong generations exhaust the worker pool.",
+      "answer": [
+        "Limit concurrency and output budgets per workload. Verify the result — inspect queue time by request size in a simulation. Bounded resource use protects capacity for other requests."
+      ],
+      "hint": "Bounded resource use protects capacity for other requests.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "limit concurrency and output budgets per workload",
+        "inspect queue time by request size in a simulation"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that valid large requests may wait.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.004.5",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Long generations exhaust the worker pool.\nB · The system trusts model compliance as the only barrier.",
+      "answer": [
+        "limit concurrency and output budgets per workload",
+        "enforce action limits outside the language model"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Availability — limit concurrency and output budgets per workload, since bounded resource use protects capacity for other requests.\nB · Direct prompt injection defence — enforce action limits outside the language model, since untrusted text expresses intent but cannot grant privileges.",
+      "options": [
+        "pair boundary cases with legitimate alternatives and review outcomes",
+        "enforce action limits outside the language model",
+        "separate content from controls and restrict available actions",
+        "limit concurrency and output budgets per workload"
+      ]
+    },
+    {
+      "id": "sec.v2.004.6",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to measure policy adherence under conflicting requests and to keep an inference service responsive during bursts. Match Availability and Jailbreak resilience evaluation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Availability can help keep an inference service responsive during bursts because bounded resource use protects capacity for other requests. Diagnostic — inspect queue time by request size in a simulation. Jailbreak resilience evaluation can help measure policy adherence under conflicting requests because approved synthetic cases test refusal and safe assistance together. Diagnostic — measure false refusals on matched benign tasks."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "bounded resource use protects capacity for other requests",
+        "approved synthetic cases test refusal and safe assistance together",
+        "keep an inference service responsive during bursts",
+        "measure policy adherence under conflicting requests",
+        "inspect queue time by request size in a simulation",
+        "measure false refusals on matched benign tasks"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.004.7",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "binary"
+      ],
+      "objective": "Apply the concept · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "An inference queue can violate availability objectives even if every request eventually completes.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Usability depends on latency and deadlines as well as completion.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.004.8",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Availability. The goal is to keep an inference service responsive during bursts. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because bounded resource use protects capacity for other requests. Budget for the possibility that valid large requests may wait. Before wider use, inspect queue time by request size in a simulation. If the concern persists, limit concurrency and output budgets per workload and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether long generations exhaust the worker pool?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "valid large requests may wait",
+        "inspect queue time by request size in a simulation",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if valid large requests may wait. Explain which evidence would change the decision.",
+      "mistake": "Promising that Availability alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.004.9",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Availability",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Availability",
+        "Threat modelling & architecture",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Availability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A fictional campus service reads private notes and returns short public timetable summaries.\n\nYou own the Availability review. A colleague proposes the following change — limit concurrency and output budgets per workload. Design a falsifiable check of its value, address the constraint that valid large requests may wait, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether long generations exhaust the worker pool. In a controlled comparison, inspect queue time by request size in a simulation. Hold the other changes fixed, then limit concurrency and output budgets per workload and repeat on independent examples. Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only. Compare the benefit against the cost — valid large requests may wait. Deny the workflow if authorisation cannot be established independently. Freeze a paired test set for both versions. Include a targeted check (inspect queue time by request size in a simulation) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Availability. What evidence could rule it out?",
+      "why": "Bounded resource use protects capacity for other requests. The proposed intervention needs both a direct check and a decision rule. Deny the workflow if authorisation cannot be established independently.",
+      "points": [
+        "inspect queue time by request size in a simulation",
+        "Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only.",
+        "Compare the intervention against the unchanged baseline",
+        "Deny the workflow if authorisation cannot be established independently.",
+        "Freeze a paired test set for both versions. Include a targeted check (inspect queue time by request size in a simulation) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether long generations exhaust the worker pool.",
+      "mistake": "Ignoring the operational constraint — valid large requests may wait.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.005.0",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "choice"
+      ],
+      "objective": "Select a method · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to keep model-generated suggestions separate from privileged decisions. Which option most directly addresses this requirement?",
+      "answer": [
+        "Trust boundaries"
+      ],
+      "hint": "An independent policy layer checks each effect.",
+      "why": "An independent policy layer checks each effect. A fluent explanation is accepted as permission. To check, inspect decisions with a simulated missing authorisation.",
+      "options": [
+        "Indirect prompt injection defence",
+        "Direct prompt injection defence",
+        "Trust boundaries",
+        "Availability"
+      ]
+    },
+    {
+      "id": "sec.v2.005.1",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Trust boundaries · Explain the central mechanism from memory.",
+      "answer": [
+        "An independent policy layer checks each effect."
+      ],
+      "hint": "Start from the goal — keep model-generated suggestions separate from privileged decisions.",
+      "why": "This helps you keep model-generated suggestions separate from privileged decisions. A remaining limitation is that more checks can increase interaction time."
+    },
+    {
+      "id": "sec.v2.005.2",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Trust boundaries to keep model-generated suggestions separate from privileged decisions. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a fluent explanation is accepted as permission"
+      ],
+      "hint": "An independent policy layer checks each effect.",
+      "why": "A fluent explanation is accepted as permission. To investigate, inspect decisions with a simulated missing authorisation. Then deny actions without independently verified authority.",
+      "options": [
+        "retrieved instructions change an unrelated tool decision",
+        "the system trusts model compliance as the only barrier",
+        "long generations exhaust the worker pool",
+        "a fluent explanation is accepted as permission"
+      ]
+    },
+    {
+      "id": "sec.v2.005.3",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a fluent explanation is accepted as permission. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect decisions with a simulated missing authorisation"
+      ],
+      "hint": "Focus on the assumption behind Trust boundaries.",
+      "why": "Inspect decisions with a simulated missing authorisation. This targets the risk that a fluent explanation is accepted as permission. An independent policy layer checks each effect.",
+      "options": [
+        "inspect queue time by request size in a simulation",
+        "compare mock decisions with and without a labelled conflicting passage",
+        "review harmless policy-conflict fixtures against expected actions",
+        "inspect decisions with a simulated missing authorisation"
+      ]
+    },
+    {
+      "id": "sec.v2.005.4",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "written"
+      ],
+      "objective": "Repair and verify · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Trust boundaries issue and explain how to verify it.\nA fluent explanation is accepted as permission.",
+      "answer": [
+        "Deny actions without independently verified authority. Verify the result — inspect decisions with a simulated missing authorisation. An independent policy layer checks each effect."
+      ],
+      "hint": "An independent policy layer checks each effect.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "deny actions without independently verified authority",
+        "inspect decisions with a simulated missing authorisation"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that more checks can increase interaction time.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.005.5",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A fluent explanation is accepted as permission.\nB · One new supplier causes concentrated label anomalies.",
+      "answer": [
+        "deny actions without independently verified authority",
+        "quarantine disputed batches until independently reviewed"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Trust boundaries — deny actions without independently verified authority, since an independent policy layer checks each effect.\nB · Training-data integrity — quarantine disputed batches until independently reviewed, since source provenance and review gate dataset inclusion.",
+      "options": [
+        "deny actions without independently verified authority",
+        "roll back affected data and revalidate on independent slices",
+        "quarantine disputed batches until independently reviewed",
+        "enforce action limits outside the language model"
+      ]
+    },
+    {
+      "id": "sec.v2.005.6",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to keep a user request within an assistant's permitted scope and to keep model-generated suggestions separate from privileged decisions. Match Trust boundaries and Direct prompt injection defence to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Trust boundaries can help keep model-generated suggestions separate from privileged decisions because an independent policy layer checks each effect. Constraint — more checks can increase interaction time. Direct prompt injection defence can help keep a user request within an assistant's permitted scope because untrusted text expresses intent but cannot grant privileges. Constraint — strict policies can block legitimate ambiguous requests."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "an independent policy layer checks each effect",
+        "untrusted text expresses intent but cannot grant privileges",
+        "keep model-generated suggestions separate from privileged decisions",
+        "keep a user request within an assistant's permitted scope",
+        "more checks can increase interaction time",
+        "strict policies can block legitimate ambiguous requests"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.005.7",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "binary"
+      ],
+      "objective": "Apply the concept · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A user's natural-language statement of their role is sufficient for authorisation.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Identity and privileges must come from a trusted channel.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.005.8",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Trust boundaries. The goal is to keep model-generated suggestions separate from privileged decisions. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because an independent policy layer checks each effect. Budget for the possibility that more checks can increase interaction time. Before wider use, inspect decisions with a simulated missing authorisation. If the concern persists, deny actions without independently verified authority and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a fluent explanation is accepted as permission?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "more checks can increase interaction time",
+        "inspect decisions with a simulated missing authorisation",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if more checks can increase interaction time. Explain which evidence would change the decision.",
+      "mistake": "Promising that Trust boundaries alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.005.9",
+      "subject": "sec",
+      "topic": "Threat modelling & architecture",
+      "subtopic": "Trust boundaries",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Trust boundaries",
+        "Threat modelling & architecture",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Trust boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "OWASP · Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A fictional campus service reads private notes and returns short public timetable summaries.\n\nYou own the Trust boundaries review. A colleague proposes the following change — deny actions without independently verified authority. Design a falsifiable check of its value, address the constraint that more checks can increase interaction time, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a fluent explanation is accepted as permission. In a controlled comparison, inspect decisions with a simulated missing authorisation. Hold the other changes fixed, then deny actions without independently verified authority and repeat on independent examples. Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only. Compare the benefit against the cost — more checks can increase interaction time. Deny the workflow if authorisation cannot be established independently. Reserve an independent set outside development. Vary the conditions surrounding this risk — a fluent explanation is accepted as permission. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Trust boundaries. What evidence could rule it out?",
+      "why": "An independent policy layer checks each effect. The proposed intervention needs both a direct check and a decision rule. Deny the workflow if authorisation cannot be established independently.",
+      "points": [
+        "inspect decisions with a simulated missing authorisation",
+        "Trace an invented record across boundaries and compare the expected owner, allowed disclosure and action at every step. Use synthetic roles only.",
+        "Compare the intervention against the unchanged baseline",
+        "Deny the workflow if authorisation cannot be established independently.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a fluent explanation is accepted as permission. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a fluent explanation is accepted as permission.",
+      "mistake": "Ignoring the operational constraint — more checks can increase interaction time.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

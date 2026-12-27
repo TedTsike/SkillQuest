@@ -1,0 +1,1010 @@
+{
+  "id": "ai-35",
+  "topic": "Instruction tuning & adapters",
+  "notes": [
+    {
+      "title": "Instruction tuning",
+      "concept": "Supervised demonstrations teach desired completions.",
+      "example": "To adapt a base model to structured requests, watch for this problem — loss on boilerplate overwhelms short answers. One response is to mask prompt tokens where response-only learning is intended.",
+      "formula": "A padded batch has 4 sequences of length 128. Each contains 64 ignored prompt and 14 ignored padding positions. Count supervised targets.\nCompute 4*(128-64-14) = 200. Keep the units in the question."
+    },
+    {
+      "title": "Direct preference optimisation",
+      "concept": "Relative log likelihoods are contrasted against a reference policy.",
+      "example": "To learn from pairs of preferred and rejected completions, watch for this problem — preference labels reward length over quality. One response is to collect length-balanced comparisons and inspect disagreements.",
+      "formula": "Chosen log-prob improvement over reference .6, rejected −.4 and beta .2. DPO pairwise logit?\nCompute .2*(.6-(-.4)) = 0.2. Keep the units in the question."
+    },
+    {
+      "title": "LoRA",
+      "concept": "A low-rank factor product supplies the update.",
+      "example": "To adapt a frozen large matrix with few trainable parameters, watch for this problem — target module names miss intended projections. One response is to validate adapter placement on a toy batch.",
+      "formula": "A 512 by 256 projection receives rank-8 factors, without bias. New trainable scalars?\nCompute 8*(512+256) = 6144. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.035.0",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "choice"
+      ],
+      "objective": "Select a method · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to adapt a base model to structured requests. Which option most directly addresses this requirement?",
+      "answer": [
+        "Instruction tuning"
+      ],
+      "hint": "Supervised demonstrations teach desired completions.",
+      "why": "Supervised demonstrations teach desired completions. Loss on boilerplate overwhelms short answers. To check, inspect the fraction of labelled assistant tokens.",
+      "options": [
+        "Encoder–decoder transformers",
+        "Chunking",
+        "Direct preference optimisation",
+        "Instruction tuning"
+      ]
+    },
+    {
+      "id": "ai.v2.035.1",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Instruction tuning · Explain the central mechanism from memory.",
+      "answer": [
+        "Supervised demonstrations teach desired completions."
+      ],
+      "hint": "Start from the goal — adapt a base model to structured requests.",
+      "why": "This helps you adapt a base model to structured requests. A remaining limitation is that style can overfit demonstration templates."
+    },
+    {
+      "id": "ai.v2.035.2",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Instruction tuning to adapt a base model to structured requests. Which failure is most directly associated with that decision?",
+      "answer": [
+        "loss on boilerplate overwhelms short answers"
+      ],
+      "hint": "Supervised demonstrations teach desired completions.",
+      "why": "Loss on boilerplate overwhelms short answers. To investigate, inspect the fraction of labelled assistant tokens. Then mask prompt tokens where response-only learning is intended.",
+      "options": [
+        "preference labels reward length over quality",
+        "source padding contributes spurious context",
+        "loss on boilerplate overwhelms short answers",
+        "answers spanning boundaries disappear"
+      ]
+    },
+    {
+      "id": "ai.v2.035.3",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — loss on boilerplate overwhelms short answers. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect the fraction of labelled assistant tokens"
+      ],
+      "hint": "Focus on the assumption behind Instruction tuning.",
+      "why": "Inspect the fraction of labelled assistant tokens. This targets the risk that loss on boilerplate overwhelms short answers. Supervised demonstrations teach desired completions.",
+      "options": [
+        "track recall on cross-boundary questions",
+        "compare output with additional source padding",
+        "inspect the fraction of labelled assistant tokens",
+        "stratify win rates by response length"
+      ]
+    },
+    {
+      "id": "ai.v2.035.4",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "written"
+      ],
+      "objective": "Repair and verify · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Instruction tuning issue and explain how to verify it.\nLoss on boilerplate overwhelms short answers.",
+      "answer": [
+        "Mask prompt tokens where response-only learning is intended. Verify the result — inspect the fraction of labelled assistant tokens. Supervised demonstrations teach desired completions."
+      ],
+      "hint": "Supervised demonstrations teach desired completions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "mask prompt tokens where response-only learning is intended",
+        "inspect the fraction of labelled assistant tokens"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that style can overfit demonstration templates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.035.5",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Loss on boilerplate overwhelms short answers.\nB · Target module names miss intended projections.",
+      "answer": [
+        "mask prompt tokens where response-only learning is intended",
+        "validate adapter placement on a toy batch"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Instruction tuning — mask prompt tokens where response-only learning is intended, since supervised demonstrations teach desired completions.\nB · LoRA — validate adapter placement on a toy batch, since a low-rank factor product supplies the update.",
+      "options": [
+        "split along headings with measured overlap",
+        "validate adapter placement on a toy batch",
+        "collect length-balanced comparisons and inspect disagreements",
+        "mask prompt tokens where response-only learning is intended"
+      ]
+    },
+    {
+      "id": "ai.v2.035.6",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to adapt a base model to structured requests and to index long manuals within embedding limits. Match Instruction tuning and Chunking to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Instruction tuning can help adapt a base model to structured requests because supervised demonstrations teach desired completions. Constraint — style can overfit demonstration templates. Chunking can help index long manuals within embedding limits because documents split into retrievable spans. Constraint — overlap increases duplicate hits."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "supervised demonstrations teach desired completions",
+        "documents split into retrievable spans",
+        "adapt a base model to structured requests",
+        "index long manuals within embedding limits",
+        "style can overfit demonstration templates",
+        "overlap increases duplicate hits"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.035.7",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "calc"
+      ],
+      "objective": "Apply the concept · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A padded batch has 4 sequences of length 128. Each contains 64 ignored prompt and 14 ignored padding positions. Count supervised targets.",
+      "answer": [
+        "200"
+      ],
+      "why": "Compute 4*(128-64-14) = 200. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "4*(128-64-14)"
+    },
+    {
+      "id": "ai.v2.035.8",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Instruction tuning. The goal is to adapt a base model to structured requests. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because supervised demonstrations teach desired completions. Budget for the possibility that style can overfit demonstration templates. Before wider use, inspect the fraction of labelled assistant tokens. If the concern persists, mask prompt tokens where response-only learning is intended and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether loss on boilerplate overwhelms short answers?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "style can overfit demonstration templates",
+        "inspect the fraction of labelled assistant tokens",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if style can overfit demonstration templates. Explain which evidence would change the decision.",
+      "mistake": "Promising that Instruction tuning alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.035.9",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Instruction tuning",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Instruction tuning",
+        "Instruction tuning & adapters",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Instruction tuning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A tuned model is preferred by a judge but answers are twice as long and factual accuracy is unchanged.\n\nYou own the Instruction tuning review. A colleague proposes the following change — mask prompt tokens where response-only learning is intended. Design a falsifiable check of its value, address the constraint that style can overfit demonstration templates, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether loss on boilerplate overwhelms short answers. In a controlled comparison, inspect the fraction of labelled assistant tokens. Hold the other changes fixed, then mask prompt tokens where response-only learning is intended and repeat on independent examples. Use matched-length pairs and a blinded human subset. Compare frozen and adapted models on unseen instructions and prior capabilities. Compare the benefit against the cost — style can overfit demonstration templates. Separate stylistic preference from correctness. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — loss on boilerplate overwhelms short answers. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Instruction tuning. What evidence could rule it out?",
+      "why": "Supervised demonstrations teach desired completions. The proposed intervention needs both a direct check and a decision rule. Separate stylistic preference from correctness.",
+      "points": [
+        "inspect the fraction of labelled assistant tokens",
+        "Use matched-length pairs and a blinded human subset. Compare frozen and adapted models on unseen instructions and prior capabilities.",
+        "Compare the intervention against the unchanged baseline",
+        "Separate stylistic preference from correctness.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — loss on boilerplate overwhelms short answers. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether loss on boilerplate overwhelms short answers.",
+      "mistake": "Ignoring the operational constraint — style can overfit demonstration templates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.036.0",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "choice"
+      ],
+      "objective": "Select a method · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to learn from pairs of preferred and rejected completions. Which option most directly addresses this requirement?",
+      "answer": [
+        "Direct preference optimisation"
+      ],
+      "hint": "Relative log likelihoods are contrasted against a reference policy.",
+      "why": "Relative log likelihoods are contrasted against a reference policy. Preference labels reward length over quality. To check, stratify win rates by response length.",
+      "options": [
+        "Direct preference optimisation",
+        "Embedding pooling",
+        "Encoder–decoder transformers",
+        "Autoregressive pretraining"
+      ]
+    },
+    {
+      "id": "ai.v2.036.1",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Direct preference optimisation · Explain the central mechanism from memory.",
+      "answer": [
+        "Relative log likelihoods are contrasted against a reference policy."
+      ],
+      "hint": "Start from the goal — learn from pairs of preferred and rejected completions.",
+      "why": "This helps you learn from pairs of preferred and rejected completions. A remaining limitation is that reference scoring adds compute."
+    },
+    {
+      "id": "ai.v2.036.2",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Direct preference optimisation to learn from pairs of preferred and rejected completions. Which failure is most directly associated with that decision?",
+      "answer": [
+        "preference labels reward length over quality"
+      ],
+      "hint": "Relative log likelihoods are contrasted against a reference policy.",
+      "why": "Preference labels reward length over quality. To investigate, stratify win rates by response length. Then collect length-balanced comparisons and inspect disagreements.",
+      "options": [
+        "unshifted labels let a model copy current inputs",
+        "source padding contributes spurious context",
+        "padding vectors bias short sentences",
+        "preference labels reward length over quality"
+      ]
+    },
+    {
+      "id": "ai.v2.036.3",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — preference labels reward length over quality. Which check would give the most direct evidence?",
+      "answer": [
+        "stratify win rates by response length"
+      ],
+      "hint": "Focus on the assumption behind Direct preference optimisation.",
+      "why": "Stratify win rates by response length. This targets the risk that preference labels reward length over quality. Relative log likelihoods are contrasted against a reference policy.",
+      "options": [
+        "stratify win rates by response length",
+        "compare output with additional source padding",
+        "inspect a token and target pair by position",
+        "embed the same text at multiple padded lengths"
+      ]
+    },
+    {
+      "id": "ai.v2.036.4",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "written"
+      ],
+      "objective": "Repair and verify · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Direct preference optimisation issue and explain how to verify it.\nPreference labels reward length over quality.",
+      "answer": [
+        "Collect length-balanced comparisons and inspect disagreements. Verify the result — stratify win rates by response length. Relative log likelihoods are contrasted against a reference policy."
+      ],
+      "hint": "Relative log likelihoods are contrasted against a reference policy.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "collect length-balanced comparisons and inspect disagreements",
+        "stratify win rates by response length"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that reference scoring adds compute.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.036.5",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Preference labels reward length over quality.\nB · Target module names miss intended projections.",
+      "answer": [
+        "collect length-balanced comparisons and inspect disagreements",
+        "validate adapter placement on a toy batch"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Direct preference optimisation — collect length-balanced comparisons and inspect disagreements, since relative log likelihoods are contrasted against a reference policy.\nB · LoRA — validate adapter placement on a toy batch, since a low-rank factor product supplies the update.",
+      "options": [
+        "fuse ranks or calibrate scores on validation queries",
+        "collect length-balanced comparisons and inspect disagreements",
+        "require grounded citations and abstain on missing support",
+        "validate adapter placement on a toy batch"
+      ]
+    },
+    {
+      "id": "ai.v2.036.6",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to learn from pairs of preferred and rejected completions and to find both exact part numbers and semantic descriptions. Match Direct preference optimisation and Hybrid retrieval to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Direct preference optimisation can help learn from pairs of preferred and rejected completions because relative log likelihoods are contrasted against a reference policy. Failure to watch for — preference labels reward length over quality. Hybrid retrieval can help find both exact part numbers and semantic descriptions because lexical and dense rankings are combined. Failure to watch for — one unscaled score dominates fusion."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "relative log likelihoods are contrasted against a reference policy",
+        "lexical and dense rankings are combined",
+        "learn from pairs of preferred and rejected completions",
+        "find both exact part numbers and semantic descriptions",
+        "preference labels reward length over quality",
+        "one unscaled score dominates fusion"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.036.7",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "calc"
+      ],
+      "objective": "Apply the concept · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Chosen log-prob improvement over reference .6, rejected −.4 and beta .2. DPO pairwise logit?",
+      "answer": [
+        "0.2"
+      ],
+      "why": "Compute .2*(.6-(-.4)) = 0.2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".2*(.6-(-.4))"
+    },
+    {
+      "id": "ai.v2.036.8",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Direct preference optimisation. The goal is to learn from pairs of preferred and rejected completions. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because relative log likelihoods are contrasted against a reference policy. Budget for the possibility that reference scoring adds compute. Before wider use, stratify win rates by response length. If the concern persists, collect length-balanced comparisons and inspect disagreements and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether preference labels reward length over quality?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "reference scoring adds compute",
+        "stratify win rates by response length",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if reference scoring adds compute. Explain which evidence would change the decision.",
+      "mistake": "Promising that Direct preference optimisation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.036.9",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "Direct preference optimisation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Direct preference optimisation",
+        "Instruction tuning & adapters",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Direct preference optimisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A tuned model is preferred by a judge but answers are twice as long and factual accuracy is unchanged.\n\nYou own the Direct preference optimisation review. A colleague proposes the following change — collect length-balanced comparisons and inspect disagreements. Design a falsifiable check of its value, address the constraint that reference scoring adds compute, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether preference labels reward length over quality. In a controlled comparison, stratify win rates by response length. Hold the other changes fixed, then collect length-balanced comparisons and inspect disagreements and repeat on independent examples. Use matched-length pairs and a blinded human subset. Compare frozen and adapted models on unseen instructions and prior capabilities. Compare the benefit against the cost — reference scoring adds compute. Separate stylistic preference from correctness. Freeze a paired test set for both versions. Include a targeted check (stratify win rates by response length) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Direct preference optimisation. What evidence could rule it out?",
+      "why": "Relative log likelihoods are contrasted against a reference policy. The proposed intervention needs both a direct check and a decision rule. Separate stylistic preference from correctness.",
+      "points": [
+        "stratify win rates by response length",
+        "Use matched-length pairs and a blinded human subset. Compare frozen and adapted models on unseen instructions and prior capabilities.",
+        "Compare the intervention against the unchanged baseline",
+        "Separate stylistic preference from correctness.",
+        "Freeze a paired test set for both versions. Include a targeted check (stratify win rates by response length) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether preference labels reward length over quality.",
+      "mistake": "Ignoring the operational constraint — reference scoring adds compute.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.037.0",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "choice"
+      ],
+      "objective": "Select a method · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to adapt a frozen large matrix with few trainable parameters. Which option most directly addresses this requirement?",
+      "answer": [
+        "LoRA"
+      ],
+      "hint": "A low-rank factor product supplies the update.",
+      "why": "A low-rank factor product supplies the update. Target module names miss intended projections. To check, list trainable tensors and verify nonzero update norms.",
+      "options": [
+        "LoRA",
+        "Embedding pooling",
+        "Instruction tuning",
+        "Retrieval-augmented generation"
+      ]
+    },
+    {
+      "id": "ai.v2.037.1",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "LoRA · Explain the central mechanism from memory.",
+      "answer": [
+        "A low-rank factor product supplies the update."
+      ],
+      "hint": "Start from the goal — adapt a frozen large matrix with few trainable parameters.",
+      "why": "This helps you adapt a frozen large matrix with few trainable parameters. A remaining limitation is that limited rank restricts available updates."
+    },
+    {
+      "id": "ai.v2.037.2",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses LoRA to adapt a frozen large matrix with few trainable parameters. Which failure is most directly associated with that decision?",
+      "answer": [
+        "target module names miss intended projections"
+      ],
+      "hint": "A low-rank factor product supplies the update.",
+      "why": "Target module names miss intended projections. To investigate, list trainable tensors and verify nonzero update norms. Then validate adapter placement on a toy batch.",
+      "options": [
+        "padding vectors bias short sentences",
+        "a fluent answer cites an unrelated paragraph",
+        "loss on boilerplate overwhelms short answers",
+        "target module names miss intended projections"
+      ]
+    },
+    {
+      "id": "ai.v2.037.3",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — target module names miss intended projections. Which check would give the most direct evidence?",
+      "answer": [
+        "list trainable tensors and verify nonzero update norms"
+      ],
+      "hint": "Focus on the assumption behind LoRA.",
+      "why": "List trainable tensors and verify nonzero update norms. This targets the risk that target module names miss intended projections. A low-rank factor product supplies the update.",
+      "options": [
+        "list trainable tensors and verify nonzero update norms",
+        "embed the same text at multiple padded lengths",
+        "inspect the fraction of labelled assistant tokens",
+        "judge entailment of each claim against its cited span"
+      ]
+    },
+    {
+      "id": "ai.v2.037.4",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "written"
+      ],
+      "objective": "Repair and verify · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this LoRA issue and explain how to verify it.\nTarget module names miss intended projections.",
+      "answer": [
+        "Validate adapter placement on a toy batch. Verify the result — list trainable tensors and verify nonzero update norms. A low-rank factor product supplies the update."
+      ],
+      "hint": "A low-rank factor product supplies the update.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate adapter placement on a toy batch",
+        "list trainable tensors and verify nonzero update norms"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that limited rank restricts available updates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.037.5",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Target module names miss intended projections.\nB · Aggressive pruning drops true neighbours.",
+      "answer": [
+        "validate adapter placement on a toy batch",
+        "tune search breadth against the latency budget"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · LoRA — validate adapter placement on a toy batch, since a low-rank factor product supplies the update.\nB · Approximate nearest neighbours — tune search breadth against the latency budget, since an index explores a subset of vector candidates.",
+      "options": [
+        "require grounded citations and abstain on missing support",
+        "tune search breadth against the latency budget",
+        "improve first-stage recall before enlarging the reranker",
+        "validate adapter placement on a toy batch"
+      ]
+    },
+    {
+      "id": "ai.v2.037.6",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to answer questions using a changing policy manual and to adapt a frozen large matrix with few trainable parameters. Match LoRA and Retrieval-augmented generation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "LoRA can help adapt a frozen large matrix with few trainable parameters because a low-rank factor product supplies the update. Diagnostic — list trainable tensors and verify nonzero update norms. Retrieval-augmented generation can help answer questions using a changing policy manual because retrieved evidence conditions the generated answer. Diagnostic — judge entailment of each claim against its cited span."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a low-rank factor product supplies the update",
+        "retrieved evidence conditions the generated answer",
+        "adapt a frozen large matrix with few trainable parameters",
+        "answer questions using a changing policy manual",
+        "list trainable tensors and verify nonzero update norms",
+        "judge entailment of each claim against its cited span"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.037.7",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "calc"
+      ],
+      "objective": "Apply the concept · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A 512 by 256 projection receives rank-8 factors, without bias. New trainable scalars?",
+      "answer": [
+        "6144"
+      ],
+      "why": "Compute 8*(512+256) = 6144. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "8*(512+256)"
+    },
+    {
+      "id": "ai.v2.037.8",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering LoRA. The goal is to adapt a frozen large matrix with few trainable parameters. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a low-rank factor product supplies the update. Budget for the possibility that limited rank restricts available updates. Before wider use, list trainable tensors and verify nonzero update norms. If the concern persists, validate adapter placement on a toy batch and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether target module names miss intended projections?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "limited rank restricts available updates",
+        "list trainable tensors and verify nonzero update norms",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if limited rank restricts available updates. Explain which evidence would change the decision.",
+      "mistake": "Promising that LoRA alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.037.9",
+      "subject": "ai",
+      "topic": "Instruction tuning & adapters",
+      "subtopic": "LoRA",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "LoRA",
+        "Instruction tuning & adapters",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · LoRA",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A tuned model is preferred by a judge but answers are twice as long and factual accuracy is unchanged.\n\nYou own the LoRA review. A colleague proposes the following change — validate adapter placement on a toy batch. Design a falsifiable check of its value, address the constraint that limited rank restricts available updates, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether target module names miss intended projections. In a controlled comparison, list trainable tensors and verify nonzero update norms. Hold the other changes fixed, then validate adapter placement on a toy batch and repeat on independent examples. Use matched-length pairs and a blinded human subset. Compare frozen and adapted models on unseen instructions and prior capabilities. Compare the benefit against the cost — limited rank restricts available updates. Separate stylistic preference from correctness. Reserve an independent set outside development. Vary the conditions surrounding this risk — target module names miss intended projections. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about LoRA. What evidence could rule it out?",
+      "why": "A low-rank factor product supplies the update. The proposed intervention needs both a direct check and a decision rule. Separate stylistic preference from correctness.",
+      "points": [
+        "list trainable tensors and verify nonzero update norms",
+        "Use matched-length pairs and a blinded human subset. Compare frozen and adapted models on unseen instructions and prior capabilities.",
+        "Compare the intervention against the unchanged baseline",
+        "Separate stylistic preference from correctness.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — target module names miss intended projections. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether target module names miss intended projections.",
+      "mistake": "Ignoring the operational constraint — limited rank restricts available updates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

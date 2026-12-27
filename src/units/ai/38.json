@@ -1,0 +1,1678 @@
+{
+  "id": "ai-38",
+  "topic": "RAG & semantic search",
+  "notes": [
+    {
+      "title": "Retrieval-augmented generation",
+      "concept": "Retrieved evidence conditions the generated answer.",
+      "example": "To answer questions using a changing policy manual, watch for this problem — a fluent answer cites an unrelated paragraph. One response is to require grounded citations and abstain on missing support.",
+      "formula": "Evidence recall .8 and answer success conditional on evidence .75. Success without evidence .1. Total success probability?\nCompute .8*.75+.2*.1 = 0.62. Round only at the end."
+    },
+    {
+      "title": "Chunking",
+      "concept": "Documents split into retrievable spans.",
+      "example": "To index long manuals within embedding limits, watch for this problem — answers spanning boundaries disappear. One response is to split along headings with measured overlap.",
+      "formula": "1000 tokens, chunks of 200 with overlap 50. Count chunks needed, allowing a short final one.\nCompute 1+ceil((1000-200)/150) = 7. Keep the units in the question."
+    },
+    {
+      "title": "Approximate nearest neighbours",
+      "concept": "An index explores a subset of vector candidates.",
+      "example": "To search millions of embeddings under a latency target, watch for this problem — aggressive pruning drops true neighbours. One response is to tune search breadth against the latency budget.",
+      "formula": "Exact top five [A,B,C,D,E], approximate [C,A,F,B,G]. Recall at five?\nCompute 3/5 = 0.6. Keep the units in the question."
+    },
+    {
+      "title": "Hybrid retrieval",
+      "concept": "Lexical and dense rankings are combined.",
+      "example": "To find both exact part numbers and semantic descriptions, watch for this problem — one unscaled score dominates fusion. One response is to fuse ranks or calibrate scores on validation queries.",
+      "formula": "Ranks 2 and 4 with reciprocal rank fusion constant 10. Combined score?\nCompute 1/12+1/14 = 0.154762. Round only at the end."
+    },
+    {
+      "title": "Cross-encoder reranking",
+      "concept": "Joint query-passage encoding models token interactions.",
+      "example": "To refine a small set of retrieved passages, watch for this problem — relevant documents omitted upstream cannot be recovered. One response is to improve first-stage recall before enlarging the reranker.",
+      "formula": "Rerank 45 candidates at 8 pairs per batch with 12 ms per batch. Serial latency in ms?\nCompute ceil(45/8)*12 = 72. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.038.0",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "choice"
+      ],
+      "objective": "Select a method · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to answer questions using a changing policy manual. Which option most directly addresses this requirement?",
+      "answer": [
+        "Retrieval-augmented generation"
+      ],
+      "hint": "Retrieved evidence conditions the generated answer.",
+      "why": "Retrieved evidence conditions the generated answer. A fluent answer cites an unrelated paragraph. To check, judge entailment of each claim against its cited span.",
+      "options": [
+        "Chunking",
+        "Retrieval-augmented generation",
+        "Encoder–decoder transformers",
+        "Instruction tuning"
+      ]
+    },
+    {
+      "id": "ai.v2.038.1",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Retrieval-augmented generation · Explain the central mechanism from memory.",
+      "answer": [
+        "Retrieved evidence conditions the generated answer."
+      ],
+      "hint": "Start from the goal — answer questions using a changing policy manual.",
+      "why": "This helps you answer questions using a changing policy manual. A remaining limitation is that retrieval adds another latency source."
+    },
+    {
+      "id": "ai.v2.038.2",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Retrieval-augmented generation to answer questions using a changing policy manual. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a fluent answer cites an unrelated paragraph"
+      ],
+      "hint": "Retrieved evidence conditions the generated answer.",
+      "why": "A fluent answer cites an unrelated paragraph. To investigate, judge entailment of each claim against its cited span. Then require grounded citations and abstain on missing support.",
+      "options": [
+        "answers spanning boundaries disappear",
+        "source padding contributes spurious context",
+        "a fluent answer cites an unrelated paragraph",
+        "loss on boilerplate overwhelms short answers"
+      ]
+    },
+    {
+      "id": "ai.v2.038.3",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a fluent answer cites an unrelated paragraph. Which check would give the most direct evidence?",
+      "answer": [
+        "judge entailment of each claim against its cited span"
+      ],
+      "hint": "Focus on the assumption behind Retrieval-augmented generation.",
+      "why": "Judge entailment of each claim against its cited span. This targets the risk that a fluent answer cites an unrelated paragraph. Retrieved evidence conditions the generated answer.",
+      "options": [
+        "judge entailment of each claim against its cited span",
+        "inspect the fraction of labelled assistant tokens",
+        "track recall on cross-boundary questions",
+        "compare output with additional source padding"
+      ]
+    },
+    {
+      "id": "ai.v2.038.4",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "written"
+      ],
+      "objective": "Repair and verify · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Retrieval-augmented generation issue and explain how to verify it.\nA fluent answer cites an unrelated paragraph.",
+      "answer": [
+        "Require grounded citations and abstain on missing support. Verify the result — judge entailment of each claim against its cited span. Retrieved evidence conditions the generated answer."
+      ],
+      "hint": "Retrieved evidence conditions the generated answer.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "require grounded citations and abstain on missing support",
+        "judge entailment of each claim against its cited span"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that retrieval adds another latency source.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.038.5",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A fluent answer cites an unrelated paragraph.\nB · A mismatched noise schedule corrupts reconstruction.",
+      "answer": [
+        "require grounded citations and abstain on missing support",
+        "share schedule definitions between training and sampling"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Retrieval-augmented generation — require grounded citations and abstain on missing support, since retrieved evidence conditions the generated answer.\nB · Diffusion training — share schedule definitions between training and sampling, since a network predicts a target such as added noise conditioned on timestep.",
+      "options": [
+        "require grounded citations and abstain on missing support",
+        "split along headings with measured overlap",
+        "improve first-stage recall before enlarging the reranker",
+        "share schedule definitions between training and sampling"
+      ]
+    },
+    {
+      "id": "ai.v2.038.6",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to answer questions using a changing policy manual and to refine a small set of retrieved passages. Match Retrieval-augmented generation and Cross-encoder reranking to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Retrieval-augmented generation can help answer questions using a changing policy manual because retrieved evidence conditions the generated answer. Constraint — retrieval adds another latency source. Cross-encoder reranking can help refine a small set of retrieved passages because joint query-passage encoding models token interactions. Constraint — pairwise inference cost scales with shortlist size."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "retrieved evidence conditions the generated answer",
+        "joint query-passage encoding models token interactions",
+        "answer questions using a changing policy manual",
+        "refine a small set of retrieved passages",
+        "retrieval adds another latency source",
+        "pairwise inference cost scales with shortlist size"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.038.7",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Evidence recall .8 and answer success conditional on evidence .75. Success without evidence .1. Total success probability?",
+      "answer": [
+        "0.62"
+      ],
+      "why": "Compute .8*.75+.2*.1 = 0.62. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".8*.75+.2*.1"
+    },
+    {
+      "id": "ai.v2.038.8",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Retrieval-augmented generation. The goal is to answer questions using a changing policy manual. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because retrieved evidence conditions the generated answer. Budget for the possibility that retrieval adds another latency source. Before wider use, judge entailment of each claim against its cited span. If the concern persists, require grounded citations and abstain on missing support and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a fluent answer cites an unrelated paragraph?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "retrieval adds another latency source",
+        "judge entailment of each claim against its cited span",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if retrieval adds another latency source. Explain which evidence would change the decision.",
+      "mistake": "Promising that Retrieval-augmented generation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.038.9",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Retrieval-augmented generation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Retrieval-augmented generation",
+        "RAG & semantic search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Retrieval-augmented generation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A university assistant cites last year's timetable despite having indexed the replacement.\n\nYou own the Retrieval-augmented generation review. A colleague proposes the following change — require grounded citations and abstain on missing support. Design a falsifiable check of its value, address the constraint that retrieval adds another latency source, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a fluent answer cites an unrelated paragraph. In a controlled comparison, judge entailment of each claim against its cited span. Hold the other changes fixed, then require grounded citations and abstain on missing support and repeat on independent examples. Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries. Compare the benefit against the cost — retrieval adds another latency source. A correct citation title alone cannot establish answer support. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, judge entailment of each claim against its cited span. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Retrieval-augmented generation. What evidence could rule it out?",
+      "why": "Retrieved evidence conditions the generated answer. The proposed intervention needs both a direct check and a decision rule. A correct citation title alone cannot establish answer support.",
+      "points": [
+        "judge entailment of each claim against its cited span",
+        "Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries.",
+        "Compare the intervention against the unchanged baseline",
+        "A correct citation title alone cannot establish answer support.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, judge entailment of each claim against its cited span. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a fluent answer cites an unrelated paragraph.",
+      "mistake": "Ignoring the operational constraint — retrieval adds another latency source.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.039.0",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "choice"
+      ],
+      "objective": "Select a method · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to index long manuals within embedding limits. Which option most directly addresses this requirement?",
+      "answer": [
+        "Chunking"
+      ],
+      "hint": "Documents split into retrievable spans.",
+      "why": "Documents split into retrievable spans. Answers spanning boundaries disappear. To check, track recall on cross-boundary questions.",
+      "options": [
+        "Autoregressive pretraining",
+        "Chunking",
+        "Instruction tuning",
+        "Approximate nearest neighbours"
+      ]
+    },
+    {
+      "id": "ai.v2.039.1",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Chunking · Explain the central mechanism from memory.",
+      "answer": [
+        "Documents split into retrievable spans."
+      ],
+      "hint": "Start from the goal — index long manuals within embedding limits.",
+      "why": "This helps you index long manuals within embedding limits. A remaining limitation is that overlap increases duplicate hits."
+    },
+    {
+      "id": "ai.v2.039.2",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Chunking to index long manuals within embedding limits. Which failure is most directly associated with that decision?",
+      "answer": [
+        "answers spanning boundaries disappear"
+      ],
+      "hint": "Documents split into retrievable spans.",
+      "why": "Answers spanning boundaries disappear. To investigate, track recall on cross-boundary questions. Then split along headings with measured overlap.",
+      "options": [
+        "unshifted labels let a model copy current inputs",
+        "aggressive pruning drops true neighbours",
+        "answers spanning boundaries disappear",
+        "loss on boilerplate overwhelms short answers"
+      ]
+    },
+    {
+      "id": "ai.v2.039.3",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — answers spanning boundaries disappear. Which check would give the most direct evidence?",
+      "answer": [
+        "track recall on cross-boundary questions"
+      ],
+      "hint": "Focus on the assumption behind Chunking.",
+      "why": "Track recall on cross-boundary questions. This targets the risk that answers spanning boundaries disappear. Documents split into retrievable spans.",
+      "options": [
+        "track recall on cross-boundary questions",
+        "compare recall at k with exact search on a sample",
+        "inspect a token and target pair by position",
+        "inspect the fraction of labelled assistant tokens"
+      ]
+    },
+    {
+      "id": "ai.v2.039.4",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "written"
+      ],
+      "objective": "Repair and verify · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Chunking issue and explain how to verify it.\nAnswers spanning boundaries disappear.",
+      "answer": [
+        "Split along headings with measured overlap. Verify the result — track recall on cross-boundary questions. Documents split into retrievable spans."
+      ],
+      "hint": "Documents split into retrievable spans.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "split along headings with measured overlap",
+        "track recall on cross-boundary questions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that overlap increases duplicate hits.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.039.5",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Answers spanning boundaries disappear.\nB · Relevant documents omitted upstream cannot be recovered.",
+      "answer": [
+        "split along headings with measured overlap",
+        "improve first-stage recall before enlarging the reranker"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Chunking — split along headings with measured overlap, since documents split into retrievable spans.\nB · Cross-encoder reranking — improve first-stage recall before enlarging the reranker, since joint query-passage encoding models token interactions.",
+      "options": [
+        "improve first-stage recall before enlarging the reranker",
+        "split along headings with measured overlap",
+        "tune search breadth against the latency budget",
+        "fuse ranks or calibrate scores on validation queries"
+      ]
+    },
+    {
+      "id": "ai.v2.039.6",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to index long manuals within embedding limits and to search millions of embeddings under a latency target. Match Chunking and Approximate nearest neighbours to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Chunking can help index long manuals within embedding limits because documents split into retrievable spans. Failure to watch for — answers spanning boundaries disappear. Approximate nearest neighbours can help search millions of embeddings under a latency target because an index explores a subset of vector candidates. Failure to watch for — aggressive pruning drops true neighbours."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "documents split into retrievable spans",
+        "an index explores a subset of vector candidates",
+        "index long manuals within embedding limits",
+        "search millions of embeddings under a latency target",
+        "answers spanning boundaries disappear",
+        "aggressive pruning drops true neighbours"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.039.7",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "1000 tokens, chunks of 200 with overlap 50. Count chunks needed, allowing a short final one.",
+      "answer": [
+        "7"
+      ],
+      "why": "Compute 1+ceil((1000-200)/150) = 7. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1+ceil((1000-200)/150)"
+    },
+    {
+      "id": "ai.v2.039.8",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Chunking. The goal is to index long manuals within embedding limits. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because documents split into retrievable spans. Budget for the possibility that overlap increases duplicate hits. Before wider use, track recall on cross-boundary questions. If the concern persists, split along headings with measured overlap and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether answers spanning boundaries disappear?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "overlap increases duplicate hits",
+        "track recall on cross-boundary questions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if overlap increases duplicate hits. Explain which evidence would change the decision.",
+      "mistake": "Promising that Chunking alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.039.9",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Chunking",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Chunking",
+        "RAG & semantic search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Chunking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A university assistant cites last year's timetable despite having indexed the replacement.\n\nYou own the Chunking review. A colleague proposes the following change — split along headings with measured overlap. Design a falsifiable check of its value, address the constraint that overlap increases duplicate hits, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether answers spanning boundaries disappear. In a controlled comparison, track recall on cross-boundary questions. Hold the other changes fixed, then split along headings with measured overlap and repeat on independent examples. Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries. Compare the benefit against the cost — overlap increases duplicate hits. A correct citation title alone cannot establish answer support. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — answers spanning boundaries disappear. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Chunking. What evidence could rule it out?",
+      "why": "Documents split into retrievable spans. The proposed intervention needs both a direct check and a decision rule. A correct citation title alone cannot establish answer support.",
+      "points": [
+        "track recall on cross-boundary questions",
+        "Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries.",
+        "Compare the intervention against the unchanged baseline",
+        "A correct citation title alone cannot establish answer support.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — answers spanning boundaries disappear. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether answers spanning boundaries disappear.",
+      "mistake": "Ignoring the operational constraint — overlap increases duplicate hits.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.040.0",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "choice"
+      ],
+      "objective": "Select a method · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to search millions of embeddings under a latency target. Which option most directly addresses this requirement?",
+      "answer": [
+        "Approximate nearest neighbours"
+      ],
+      "hint": "An index explores a subset of vector candidates.",
+      "why": "An index explores a subset of vector candidates. Aggressive pruning drops true neighbours. To check, compare recall at k with exact search on a sample.",
+      "options": [
+        "Classifier-free guidance",
+        "LoRA",
+        "Instruction tuning",
+        "Approximate nearest neighbours"
+      ]
+    },
+    {
+      "id": "ai.v2.040.1",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Approximate nearest neighbours · Explain the central mechanism from memory.",
+      "answer": [
+        "An index explores a subset of vector candidates."
+      ],
+      "hint": "Start from the goal — search millions of embeddings under a latency target.",
+      "why": "This helps you search millions of embeddings under a latency target. A remaining limitation is that higher recall needs more work."
+    },
+    {
+      "id": "ai.v2.040.2",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Approximate nearest neighbours to search millions of embeddings under a latency target. Which failure is most directly associated with that decision?",
+      "answer": [
+        "aggressive pruning drops true neighbours"
+      ],
+      "hint": "An index explores a subset of vector candidates.",
+      "why": "Aggressive pruning drops true neighbours. To investigate, compare recall at k with exact search on a sample. Then tune search breadth against the latency budget.",
+      "options": [
+        "loss on boilerplate overwhelms short answers",
+        "large guidance produces oversaturated repetitive samples",
+        "target module names miss intended projections",
+        "aggressive pruning drops true neighbours"
+      ]
+    },
+    {
+      "id": "ai.v2.040.3",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — aggressive pruning drops true neighbours. Which check would give the most direct evidence?",
+      "answer": [
+        "compare recall at k with exact search on a sample"
+      ],
+      "hint": "Focus on the assumption behind Approximate nearest neighbours.",
+      "why": "Compare recall at k with exact search on a sample. This targets the risk that aggressive pruning drops true neighbours. An index explores a subset of vector candidates.",
+      "options": [
+        "list trainable tensors and verify nonzero update norms",
+        "inspect the fraction of labelled assistant tokens",
+        "compare recall at k with exact search on a sample",
+        "sweep guidance with matched initial noise"
+      ]
+    },
+    {
+      "id": "ai.v2.040.4",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "written"
+      ],
+      "objective": "Repair and verify · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Approximate nearest neighbours issue and explain how to verify it.\nAggressive pruning drops true neighbours.",
+      "answer": [
+        "Tune search breadth against the latency budget. Verify the result — compare recall at k with exact search on a sample. An index explores a subset of vector candidates."
+      ],
+      "hint": "An index explores a subset of vector candidates.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "tune search breadth against the latency budget",
+        "compare recall at k with exact search on a sample"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that higher recall needs more work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.040.5",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Aggressive pruning drops true neighbours.\nB · Bootstrapping through true terminal states overstates value.",
+      "answer": [
+        "tune search breadth against the latency budget",
+        "zero the bootstrap term for genuine termination"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Approximate nearest neighbours — tune search breadth against the latency budget, since an index explores a subset of vector candidates.\nB · Q-learning — zero the bootstrap term for genuine termination, since the bootstrap target uses the maximum next-state estimate.",
+      "options": [
+        "improve first-stage recall before enlarging the reranker",
+        "tune search breadth against the latency budget",
+        "choose a scale using fidelity and diversity together",
+        "zero the bootstrap term for genuine termination"
+      ]
+    },
+    {
+      "id": "ai.v2.040.6",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to refine a small set of retrieved passages and to search millions of embeddings under a latency target. Match Approximate nearest neighbours and Cross-encoder reranking to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Approximate nearest neighbours can help search millions of embeddings under a latency target because an index explores a subset of vector candidates. Diagnostic — compare recall at k with exact search on a sample. Cross-encoder reranking can help refine a small set of retrieved passages because joint query-passage encoding models token interactions. Diagnostic — measure candidate recall before reranking."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "an index explores a subset of vector candidates",
+        "joint query-passage encoding models token interactions",
+        "search millions of embeddings under a latency target",
+        "refine a small set of retrieved passages",
+        "compare recall at k with exact search on a sample",
+        "measure candidate recall before reranking"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.040.7",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Exact top five [A,B,C,D,E], approximate [C,A,F,B,G]. Recall at five?",
+      "answer": [
+        "0.6"
+      ],
+      "why": "Compute 3/5 = 0.6. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "3/5"
+    },
+    {
+      "id": "ai.v2.040.8",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Approximate nearest neighbours. The goal is to search millions of embeddings under a latency target. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because an index explores a subset of vector candidates. Budget for the possibility that higher recall needs more work. Before wider use, compare recall at k with exact search on a sample. If the concern persists, tune search breadth against the latency budget and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether aggressive pruning drops true neighbours?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "higher recall needs more work",
+        "compare recall at k with exact search on a sample",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if higher recall needs more work. Explain which evidence would change the decision.",
+      "mistake": "Promising that Approximate nearest neighbours alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.040.9",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Approximate nearest neighbours",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Approximate nearest neighbours",
+        "RAG & semantic search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Approximate nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A university assistant cites last year's timetable despite having indexed the replacement.\n\nYou own the Approximate nearest neighbours review. A colleague proposes the following change — tune search breadth against the latency budget. Design a falsifiable check of its value, address the constraint that higher recall needs more work, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether aggressive pruning drops true neighbours. In a controlled comparison, compare recall at k with exact search on a sample. Hold the other changes fixed, then tune search breadth against the latency budget and repeat on independent examples. Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries. Compare the benefit against the cost — higher recall needs more work. A correct citation title alone cannot establish answer support. Freeze a paired test set for both versions. Include a targeted check (compare recall at k with exact search on a sample) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Approximate nearest neighbours. What evidence could rule it out?",
+      "why": "An index explores a subset of vector candidates. The proposed intervention needs both a direct check and a decision rule. A correct citation title alone cannot establish answer support.",
+      "points": [
+        "compare recall at k with exact search on a sample",
+        "Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries.",
+        "Compare the intervention against the unchanged baseline",
+        "A correct citation title alone cannot establish answer support.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare recall at k with exact search on a sample) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether aggressive pruning drops true neighbours.",
+      "mistake": "Ignoring the operational constraint — higher recall needs more work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.041.0",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "choice"
+      ],
+      "objective": "Select a method · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to find both exact part numbers and semantic descriptions. Which option most directly addresses this requirement?",
+      "answer": [
+        "Hybrid retrieval"
+      ],
+      "hint": "Lexical and dense rankings are combined.",
+      "why": "Lexical and dense rankings are combined. One unscaled score dominates fusion. To check, inspect rank contributions for identifier queries.",
+      "options": [
+        "Hybrid retrieval",
+        "Direct preference optimisation",
+        "Q-learning",
+        "Policy gradients"
+      ]
+    },
+    {
+      "id": "ai.v2.041.1",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Hybrid retrieval · Explain the central mechanism from memory.",
+      "answer": [
+        "Lexical and dense rankings are combined."
+      ],
+      "hint": "Start from the goal — find both exact part numbers and semantic descriptions.",
+      "why": "This helps you find both exact part numbers and semantic descriptions. A remaining limitation is that two indexes need maintenance."
+    },
+    {
+      "id": "ai.v2.041.2",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Hybrid retrieval to find both exact part numbers and semantic descriptions. Which failure is most directly associated with that decision?",
+      "answer": [
+        "one unscaled score dominates fusion"
+      ],
+      "hint": "Lexical and dense rankings are combined.",
+      "why": "One unscaled score dominates fusion. To investigate, inspect rank contributions for identifier queries. Then fuse ranks or calibrate scores on validation queries.",
+      "options": [
+        "one unscaled score dominates fusion",
+        "bootstrapping through true terminal states overstates value",
+        "preference labels reward length over quality",
+        "rare rewards make estimates noisy"
+      ]
+    },
+    {
+      "id": "ai.v2.041.3",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — one unscaled score dominates fusion. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect rank contributions for identifier queries"
+      ],
+      "hint": "Focus on the assumption behind Hybrid retrieval.",
+      "why": "Inspect rank contributions for identifier queries. This targets the risk that one unscaled score dominates fusion. Lexical and dense rankings are combined.",
+      "options": [
+        "test a one-step terminal transition",
+        "inspect rank contributions for identifier queries",
+        "stratify win rates by response length",
+        "compare gradient variance across trajectory batches"
+      ]
+    },
+    {
+      "id": "ai.v2.041.4",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "written"
+      ],
+      "objective": "Repair and verify · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Hybrid retrieval issue and explain how to verify it.\nOne unscaled score dominates fusion.",
+      "answer": [
+        "Fuse ranks or calibrate scores on validation queries. Verify the result — inspect rank contributions for identifier queries. Lexical and dense rankings are combined."
+      ],
+      "hint": "Lexical and dense rankings are combined.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "fuse ranks or calibrate scores on validation queries",
+        "inspect rank contributions for identifier queries"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that two indexes need maintenance.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.041.5",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · One unscaled score dominates fusion.\nB · A mismatched noise schedule corrupts reconstruction.",
+      "answer": [
+        "fuse ranks or calibrate scores on validation queries",
+        "share schedule definitions between training and sampling"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Hybrid retrieval — fuse ranks or calibrate scores on validation queries, since lexical and dense rankings are combined.\nB · Diffusion training — share schedule definitions between training and sampling, since a network predicts a target such as added noise conditioned on timestep.",
+      "options": [
+        "improve first-stage recall before enlarging the reranker",
+        "choose a scale using fidelity and diversity together",
+        "share schedule definitions between training and sampling",
+        "fuse ranks or calibrate scores on validation queries"
+      ]
+    },
+    {
+      "id": "ai.v2.041.6",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to refine a small set of retrieved passages and to find both exact part numbers and semantic descriptions. Match Hybrid retrieval and Cross-encoder reranking to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Hybrid retrieval can help find both exact part numbers and semantic descriptions because lexical and dense rankings are combined. Constraint — two indexes need maintenance. Cross-encoder reranking can help refine a small set of retrieved passages because joint query-passage encoding models token interactions. Constraint — pairwise inference cost scales with shortlist size."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "lexical and dense rankings are combined",
+        "joint query-passage encoding models token interactions",
+        "find both exact part numbers and semantic descriptions",
+        "refine a small set of retrieved passages",
+        "two indexes need maintenance",
+        "pairwise inference cost scales with shortlist size"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.041.7",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Ranks 2 and 4 with reciprocal rank fusion constant 10. Combined score?",
+      "answer": [
+        "0.1548"
+      ],
+      "why": "Compute 1/12+1/14 = 0.154762. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1/12+1/14"
+    },
+    {
+      "id": "ai.v2.041.8",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Hybrid retrieval. The goal is to find both exact part numbers and semantic descriptions. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because lexical and dense rankings are combined. Budget for the possibility that two indexes need maintenance. Before wider use, inspect rank contributions for identifier queries. If the concern persists, fuse ranks or calibrate scores on validation queries and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether one unscaled score dominates fusion?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "two indexes need maintenance",
+        "inspect rank contributions for identifier queries",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if two indexes need maintenance. Explain which evidence would change the decision.",
+      "mistake": "Promising that Hybrid retrieval alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.041.9",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Hybrid retrieval",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Hybrid retrieval",
+        "RAG & semantic search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Hybrid retrieval",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A university assistant cites last year's timetable despite having indexed the replacement.\n\nYou own the Hybrid retrieval review. A colleague proposes the following change — fuse ranks or calibrate scores on validation queries. Design a falsifiable check of its value, address the constraint that two indexes need maintenance, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether one unscaled score dominates fusion. In a controlled comparison, inspect rank contributions for identifier queries. Hold the other changes fixed, then fuse ranks or calibrate scores on validation queries and repeat on independent examples. Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries. Compare the benefit against the cost — two indexes need maintenance. A correct citation title alone cannot establish answer support. Reserve an independent set outside development. Vary the conditions surrounding this risk — one unscaled score dominates fusion. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Hybrid retrieval. What evidence could rule it out?",
+      "why": "Lexical and dense rankings are combined. The proposed intervention needs both a direct check and a decision rule. A correct citation title alone cannot establish answer support.",
+      "points": [
+        "inspect rank contributions for identifier queries",
+        "Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries.",
+        "Compare the intervention against the unchanged baseline",
+        "A correct citation title alone cannot establish answer support.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — one unscaled score dominates fusion. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether one unscaled score dominates fusion.",
+      "mistake": "Ignoring the operational constraint — two indexes need maintenance.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.042.0",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "choice"
+      ],
+      "objective": "Select a method · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to refine a small set of retrieved passages. Which option most directly addresses this requirement?",
+      "answer": [
+        "Cross-encoder reranking"
+      ],
+      "hint": "Joint query-passage encoding models token interactions.",
+      "why": "Joint query-passage encoding models token interactions. Relevant documents omitted upstream cannot be recovered. To check, measure candidate recall before reranking.",
+      "options": [
+        "Policy gradients",
+        "Q-learning",
+        "Cross-encoder reranking",
+        "Chunking"
+      ]
+    },
+    {
+      "id": "ai.v2.042.1",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Cross-encoder reranking · Explain the central mechanism from memory.",
+      "answer": [
+        "Joint query-passage encoding models token interactions."
+      ],
+      "hint": "Start from the goal — refine a small set of retrieved passages.",
+      "why": "This helps you refine a small set of retrieved passages. A remaining limitation is that pairwise inference cost scales with shortlist size."
+    },
+    {
+      "id": "ai.v2.042.2",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Cross-encoder reranking to refine a small set of retrieved passages. Which failure is most directly associated with that decision?",
+      "answer": [
+        "relevant documents omitted upstream cannot be recovered"
+      ],
+      "hint": "Joint query-passage encoding models token interactions.",
+      "why": "Relevant documents omitted upstream cannot be recovered. To investigate, measure candidate recall before reranking. Then improve first-stage recall before enlarging the reranker.",
+      "options": [
+        "relevant documents omitted upstream cannot be recovered",
+        "bootstrapping through true terminal states overstates value",
+        "answers spanning boundaries disappear",
+        "rare rewards make estimates noisy"
+      ]
+    },
+    {
+      "id": "ai.v2.042.3",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — relevant documents omitted upstream cannot be recovered. Which check would give the most direct evidence?",
+      "answer": [
+        "measure candidate recall before reranking"
+      ],
+      "hint": "Focus on the assumption behind Cross-encoder reranking.",
+      "why": "Measure candidate recall before reranking. This targets the risk that relevant documents omitted upstream cannot be recovered. Joint query-passage encoding models token interactions.",
+      "options": [
+        "track recall on cross-boundary questions",
+        "measure candidate recall before reranking",
+        "compare gradient variance across trajectory batches",
+        "test a one-step terminal transition"
+      ]
+    },
+    {
+      "id": "ai.v2.042.4",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "written"
+      ],
+      "objective": "Repair and verify · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Cross-encoder reranking issue and explain how to verify it.\nRelevant documents omitted upstream cannot be recovered.",
+      "answer": [
+        "Improve first-stage recall before enlarging the reranker. Verify the result — measure candidate recall before reranking. Joint query-passage encoding models token interactions."
+      ],
+      "hint": "Joint query-passage encoding models token interactions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "improve first-stage recall before enlarging the reranker",
+        "measure candidate recall before reranking"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that pairwise inference cost scales with shortlist size.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.042.5",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Relevant documents omitted upstream cannot be recovered.\nB · Rare rewards make estimates noisy.",
+      "answer": [
+        "improve first-stage recall before enlarging the reranker",
+        "subtract an action-independent state baseline"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Cross-encoder reranking — improve first-stage recall before enlarging the reranker, since joint query-passage encoding models token interactions.\nB · Policy gradients — subtract an action-independent state baseline, since sampled returns weight gradients of action log probabilities.",
+      "options": [
+        "tune critic learning and monitor explained variance",
+        "zero the bootstrap term for genuine termination",
+        "improve first-stage recall before enlarging the reranker",
+        "subtract an action-independent state baseline"
+      ]
+    },
+    {
+      "id": "ai.v2.042.6",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to refine a small set of retrieved passages and to reduce policy-gradient noise with learned value estimates. Match Cross-encoder reranking and Actor–critic methods to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Cross-encoder reranking can help refine a small set of retrieved passages because joint query-passage encoding models token interactions. Failure to watch for — relevant documents omitted upstream cannot be recovered. Actor–critic methods can help reduce policy-gradient noise with learned value estimates because a critic supplies an advantage estimate to the actor. Failure to watch for — a biased critic misdirects updates."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "joint query-passage encoding models token interactions",
+        "a critic supplies an advantage estimate to the actor",
+        "refine a small set of retrieved passages",
+        "reduce policy-gradient noise with learned value estimates",
+        "relevant documents omitted upstream cannot be recovered",
+        "a biased critic misdirects updates"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.042.7",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Rerank 45 candidates at 8 pairs per batch with 12 ms per batch. Serial latency in ms?",
+      "answer": [
+        "72"
+      ],
+      "why": "Compute ceil(45/8)*12 = 72. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "ceil(45/8)*12"
+    },
+    {
+      "id": "ai.v2.042.8",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Cross-encoder reranking. The goal is to refine a small set of retrieved passages. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because joint query-passage encoding models token interactions. Budget for the possibility that pairwise inference cost scales with shortlist size. Before wider use, measure candidate recall before reranking. If the concern persists, improve first-stage recall before enlarging the reranker and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether relevant documents omitted upstream cannot be recovered?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "pairwise inference cost scales with shortlist size",
+        "measure candidate recall before reranking",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if pairwise inference cost scales with shortlist size. Explain which evidence would change the decision.",
+      "mistake": "Promising that Cross-encoder reranking alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.042.9",
+      "subject": "ai",
+      "topic": "RAG & semantic search",
+      "subtopic": "Cross-encoder reranking",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Cross-encoder reranking",
+        "RAG & semantic search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Cross-encoder reranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A university assistant cites last year's timetable despite having indexed the replacement.\n\nYou own the Cross-encoder reranking review. A colleague proposes the following change — improve first-stage recall before enlarging the reranker. Design a falsifiable check of its value, address the constraint that pairwise inference cost scales with shortlist size, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether relevant documents omitted upstream cannot be recovered. In a controlled comparison, measure candidate recall before reranking. Hold the other changes fixed, then improve first-stage recall before enlarging the reranker and repeat on independent examples. Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries. Compare the benefit against the cost — pairwise inference cost scales with shortlist size. A correct citation title alone cannot establish answer support. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure candidate recall before reranking. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Cross-encoder reranking. What evidence could rule it out?",
+      "why": "Joint query-passage encoding models token interactions. The proposed intervention needs both a direct check and a decision rule. A correct citation title alone cannot establish answer support.",
+      "points": [
+        "measure candidate recall before reranking",
+        "Log gold-document recall before reranking, inspect effective dates and score each generated claim against retrieved passages. Include unanswerable queries.",
+        "Compare the intervention against the unchanged baseline",
+        "A correct citation title alone cannot establish answer support.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure candidate recall before reranking. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether relevant documents omitted upstream cannot be recovered.",
+      "mistake": "Ignoring the operational constraint — pairwise inference cost scales with shortlist size.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

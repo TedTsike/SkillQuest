@@ -1,0 +1,1167 @@
+{
+  "topic": "HSK 3 · Food, objects & nature",
+  "id": "zh.v2.3.5",
+  "questions": [
+    {
+      "id": "zh.v2.3.word24",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "伞",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "伞",
+      "english": "umbrella",
+      "pinyin": "sǎn",
+      "pronunciation": "伞",
+      "audio": "m0448",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 伞",
+      "hint": "Think about food, objects & nature. The reading starts with s.",
+      "why": "伞 · sǎn · umbrella",
+      "type": "choice",
+      "prompt": "Which meaning matches 伞?",
+      "answer": [
+        "umbrella"
+      ],
+      "options": [
+        "foot",
+        "umbrella",
+        "beverage",
+        "refrigerator"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word43",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "冰箱",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "冰箱",
+      "english": "refrigerator",
+      "pinyin": "bīng xiāng",
+      "pronunciation": "冰箱",
+      "audio": "m0467",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 冰箱",
+      "hint": "Think about food, objects & nature. The reading starts with b.",
+      "why": "冰箱 · bīng xiāng · refrigerator",
+      "type": "flash",
+      "prompt": "Read 冰箱 aloud and explain its meaning.",
+      "answer": [
+        "bīng xiāng · refrigerator"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word54",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "动物",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "动物",
+      "english": "animal",
+      "pinyin": "dòng wù",
+      "pronunciation": "动物",
+      "audio": "m0478",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 动物",
+      "hint": "Think about food, objects & nature. The reading starts with d.",
+      "why": "动物 · dòng wù · animal",
+      "type": "choice",
+      "prompt": "Find the characters meaning “animal”.",
+      "options": [
+        "饮料",
+        "动物",
+        "裤子",
+        "蛋糕"
+      ],
+      "answer": [
+        "动物"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word56",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "包",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "包",
+      "english": "bag",
+      "pinyin": "bāo",
+      "pronunciation": "包",
+      "audio": "m0480",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 包",
+      "hint": "Think about food, objects & nature. The reading starts with b.",
+      "why": "包 · bāo · bag",
+      "type": "choice",
+      "prompt": "Which meaning matches 包?",
+      "answer": [
+        "bag"
+      ],
+      "options": [
+        "gift",
+        "bag",
+        "cake",
+        "menu"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word83",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "啤酒",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "啤酒",
+      "english": "beer",
+      "pinyin": "pí jiǔ",
+      "pronunciation": "啤酒",
+      "audio": "m0507",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 啤酒",
+      "hint": "Think about food, objects & nature. The reading starts with p.",
+      "why": "啤酒 · pí jiǔ · beer",
+      "type": "flash",
+      "prompt": "Read 啤酒 aloud and explain its meaning.",
+      "answer": [
+        "pí jiǔ · beer"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word98",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "太阳",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "太阳",
+      "english": "sun",
+      "pinyin": "tài yáng",
+      "pronunciation": "太阳",
+      "audio": "m0522",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 太阳",
+      "hint": "Think about food, objects & nature. The reading starts with t.",
+      "why": "太阳 · tài yáng · sun",
+      "type": "choice",
+      "prompt": "Find the characters meaning “sun”.",
+      "options": [
+        "冰箱",
+        "太阳",
+        "动物",
+        "皮鞋"
+      ],
+      "answer": [
+        "太阳"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word155",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "月亮",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "月亮",
+      "english": "moon",
+      "pinyin": "yuè liàng",
+      "pronunciation": "月亮",
+      "audio": "m0579",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 月亮",
+      "hint": "Think about food, objects & nature. The reading starts with y.",
+      "why": "月亮 · yuè liàng · moon",
+      "type": "flash",
+      "prompt": "Read 月亮 aloud and explain its meaning.",
+      "answer": [
+        "yuè liàng · moon"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word160",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "树",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "树",
+      "english": "tree",
+      "pinyin": "shù",
+      "pronunciation": "树",
+      "audio": "m0584",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 树",
+      "hint": "Think about food, objects & nature. The reading starts with s.",
+      "why": "树 · shù · tree",
+      "type": "choice",
+      "prompt": "Which meaning matches 树?",
+      "answer": [
+        "tree"
+      ],
+      "options": [
+        "moon",
+        "lamp",
+        "sun",
+        "tree"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word177",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "灯",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "灯",
+      "english": "lamp",
+      "pinyin": "dēng",
+      "pronunciation": "灯",
+      "audio": "m0601",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 灯",
+      "hint": "Think about food, objects & nature. The reading starts with d.",
+      "why": "灯 · dēng · lamp",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “lamp”.",
+      "answer": [
+        "灯 · dēng"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word183",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "熊猫",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "熊猫",
+      "english": "panda",
+      "pinyin": "xióng māo",
+      "pronunciation": "熊猫",
+      "audio": "m0607",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 熊猫",
+      "hint": "Think about food, objects & nature. The reading starts with x.",
+      "why": "熊猫 · xióng māo · panda",
+      "type": "flash",
+      "prompt": "Read 熊猫 aloud and explain its meaning.",
+      "answer": [
+        "xióng māo · panda"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word190",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "瓶子",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "瓶子",
+      "english": "bottle",
+      "pinyin": "píng zi",
+      "pronunciation": "瓶子",
+      "audio": "m0614",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 瓶子",
+      "hint": "Think about food, objects & nature. The reading starts with p.",
+      "why": "瓶子 · píng zi · bottle",
+      "type": "choice",
+      "prompt": "Find the characters meaning “bottle”.",
+      "options": [
+        "瓶子",
+        "皮鞋",
+        "树",
+        "蛋糕"
+      ],
+      "answer": [
+        "瓶子"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word200",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "皮鞋",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "皮鞋",
+      "english": "leather shoes",
+      "pinyin": "pí xié",
+      "pronunciation": "皮鞋",
+      "audio": "m0624",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 皮鞋",
+      "hint": "Think about food, objects & nature. The reading starts with p.",
+      "why": "皮鞋 · pí xié · leather shoes",
+      "type": "choice",
+      "prompt": "Which meaning matches 皮鞋?",
+      "answer": [
+        "leather shoes"
+      ],
+      "options": [
+        "moon",
+        "leather shoes",
+        "horse",
+        "plate"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word201",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "盘子",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "盘子",
+      "english": "plate",
+      "pinyin": "pán zi",
+      "pronunciation": "盘子",
+      "audio": "m0625",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 盘子",
+      "hint": "Think about food, objects & nature. The reading starts with p.",
+      "why": "盘子 · pán zi · plate",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “plate”.",
+      "answer": [
+        "盘子 · pán zi"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word206",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "碗",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "碗",
+      "english": "bowl",
+      "pinyin": "wǎn",
+      "pronunciation": "碗",
+      "audio": "m0630",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 碗",
+      "hint": "Think about food, objects & nature. The reading starts with w.",
+      "why": "碗 · wǎn · bowl",
+      "type": "choice",
+      "prompt": "Find the characters meaning “bowl”.",
+      "options": [
+        "灯",
+        "菜单",
+        "碗",
+        "皮鞋"
+      ],
+      "answer": [
+        "碗"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word207",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "礼物",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "礼物",
+      "english": "gift",
+      "pinyin": "lǐ wù",
+      "pronunciation": "礼物",
+      "audio": "m0631",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 礼物",
+      "hint": "Think about food, objects & nature. The reading starts with l.",
+      "why": "礼物 · lǐ wù · gift",
+      "type": "flash",
+      "prompt": "Read 礼物 aloud and explain its meaning.",
+      "answer": [
+        "lǐ wù · gift"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word215",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "筷子",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "筷子",
+      "english": "chopsticks",
+      "pinyin": "kuài zi",
+      "pronunciation": "筷子",
+      "audio": "m0639",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 筷子",
+      "hint": "Think about food, objects & nature. The reading starts with k.",
+      "why": "筷子 · kuài zi · chopsticks",
+      "type": "flash",
+      "prompt": "Read 筷子 aloud and explain its meaning.",
+      "answer": [
+        "kuài zi · chopsticks"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word231",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "脚",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "脚",
+      "english": "foot",
+      "pinyin": "jiǎo",
+      "pronunciation": "脚",
+      "audio": "m0655",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 脚",
+      "hint": "Think about food, objects & nature. The reading starts with j.",
+      "why": "脚 · jiǎo · foot",
+      "type": "flash",
+      "prompt": "Read 脚 aloud and explain its meaning.",
+      "answer": [
+        "jiǎo · foot"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word240",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "花",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "花",
+      "english": "flower",
+      "pinyin": "huā",
+      "pronunciation": "花",
+      "audio": "m0664",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 花",
+      "hint": "Think about food, objects & nature. The reading starts with h.",
+      "why": "花 · huā · flower",
+      "type": "choice",
+      "prompt": "Which meaning matches 花? (huā)",
+      "answer": [
+        "flower"
+      ],
+      "options": [
+        "menu",
+        "umbrella",
+        "flower",
+        "bird"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word241",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "草",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "草",
+      "english": "grass",
+      "pinyin": "cǎo",
+      "pronunciation": "草",
+      "audio": "m0665",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 草",
+      "hint": "Think about food, objects & nature. The reading starts with c.",
+      "why": "草 · cǎo · grass",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “grass”.",
+      "answer": [
+        "草 · cǎo"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word242",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "菜单",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "菜单",
+      "english": "menu",
+      "pinyin": "cài dān",
+      "pronunciation": "菜单",
+      "audio": "m0666",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 菜单",
+      "hint": "Think about food, objects & nature. The reading starts with c.",
+      "why": "菜单 · cài dān · menu",
+      "type": "choice",
+      "prompt": "Find the characters meaning “menu”.",
+      "options": [
+        "鼻子",
+        "皮鞋",
+        "菜单",
+        "马"
+      ],
+      "answer": [
+        "菜单"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word244",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "蛋糕",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "蛋糕",
+      "english": "cake",
+      "pinyin": "dàn gāo",
+      "pronunciation": "蛋糕",
+      "audio": "m0668",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 蛋糕",
+      "hint": "Think about food, objects & nature. The reading starts with d.",
+      "why": "蛋糕 · dàn gāo · cake",
+      "type": "choice",
+      "prompt": "Which meaning matches 蛋糕?",
+      "answer": [
+        "cake"
+      ],
+      "options": [
+        "panda",
+        "bowl",
+        "cake",
+        "moon"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word249",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "裙子",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "裙子",
+      "english": "skirt",
+      "pinyin": "qún zi",
+      "pronunciation": "裙子",
+      "audio": "m0673",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 裙子",
+      "hint": "Think about food, objects & nature. The reading starts with q.",
+      "why": "裙子 · qún zi · skirt",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “skirt”.",
+      "answer": [
+        "裙子 · qún zi"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word250",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "裤子",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "裤子",
+      "english": "trousers",
+      "pinyin": "kù zi",
+      "pronunciation": "裤子",
+      "audio": "m0674",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 裤子",
+      "hint": "Think about food, objects & nature. The reading starts with k.",
+      "why": "裤子 · kù zi · trousers",
+      "type": "choice",
+      "prompt": "Find the characters meaning “trousers”.",
+      "options": [
+        "树",
+        "裤子",
+        "包",
+        "动物"
+      ],
+      "answer": [
+        "裤子"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word287",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "面包",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "面包",
+      "english": "bread",
+      "pinyin": "miàn bāo",
+      "pronunciation": "面包",
+      "audio": "m0708",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 面包",
+      "hint": "Think about food, objects & nature. The reading starts with m.",
+      "why": "面包 · miàn bāo · bread",
+      "type": "flash",
+      "prompt": "Read 面包 aloud and explain its meaning.",
+      "answer": [
+        "miàn bāo · bread"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word289",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "饮料",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "饮料",
+      "english": "beverage",
+      "pinyin": "yǐn liào",
+      "pronunciation": "饮料",
+      "audio": "m0710",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 饮料",
+      "hint": "Think about food, objects & nature. The reading starts with y.",
+      "why": "饮料 · yǐn liào · beverage",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “beverage”.",
+      "answer": [
+        "饮料 · yǐn liào"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word292",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "香蕉",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "香蕉",
+      "english": "banana",
+      "pinyin": "xiāng jiāo",
+      "pronunciation": "香蕉",
+      "audio": "m0713",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 香蕉",
+      "hint": "Think about food, objects & nature. The reading starts with x.",
+      "why": "香蕉 · xiāng jiāo · banana",
+      "type": "choice",
+      "prompt": "Which meaning matches 香蕉?",
+      "answer": [
+        "banana"
+      ],
+      "options": [
+        "beer",
+        "foot",
+        "banana",
+        "sun"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word293",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "马",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "马",
+      "english": "horse",
+      "pinyin": "mǎ",
+      "pronunciation": "马",
+      "audio": "m0714",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 马",
+      "hint": "Think about food, objects & nature. The reading starts with m.",
+      "why": "马 · mǎ · horse",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “horse”.",
+      "answer": [
+        "马 · mǎ"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word296",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "鸟",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "鸟",
+      "english": "bird",
+      "pinyin": "niǎo",
+      "pronunciation": "鸟",
+      "audio": "m0717",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 鸟",
+      "hint": "Think about food, objects & nature. The reading starts with n.",
+      "why": "鸟 · niǎo · bird",
+      "type": "choice",
+      "prompt": "Which meaning matches 鸟?",
+      "answer": [
+        "bird"
+      ],
+      "options": [
+        "to spend money or time",
+        "leather shoes",
+        "bird",
+        "panda"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word299",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "鼻子",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "鼻子",
+      "english": "nose",
+      "pinyin": "bí zi",
+      "pronunciation": "鼻子",
+      "audio": "m0720",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 鼻子",
+      "hint": "Think about food, objects & nature. The reading starts with b.",
+      "why": "鼻子 · bí zi · nose",
+      "type": "flash",
+      "prompt": "Read 鼻子 aloud and explain its meaning.",
+      "answer": [
+        "bí zi · nose"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word300",
+      "subject": "zh",
+      "topic": "HSK 3 · Food, objects & nature",
+      "subtopic": "花",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "花",
+      "english": "to spend money or time",
+      "pinyin": "huā",
+      "pronunciation": "花",
+      "audio": "m0664",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Food, objects & nature · 花",
+      "hint": "Think about food, objects & nature. The reading starts with h.",
+      "why": "花 · huā · to spend money or time",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “to spend money or time”.",
+      "answer": [
+        "花 · huā"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Food, objects & nature",
+      "concept": "Identify the object after the action. 喝 selects drinks and 吃 usually selects food.",
+      "example": "请把照片发给我 · qǐng bǎ zhào piàn fā gěi wǒ · Please send me the photo."
+    },
+    {
+      "title": "伞",
+      "concept": "sǎn",
+      "example": "umbrella"
+    },
+    {
+      "title": "冰箱",
+      "concept": "bīng xiāng",
+      "example": "refrigerator"
+    },
+    {
+      "title": "动物",
+      "concept": "dòng wù",
+      "example": "animal"
+    },
+    {
+      "title": "包",
+      "concept": "bāo",
+      "example": "bag"
+    }
+  ]
+}

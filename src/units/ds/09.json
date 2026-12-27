@@ -1,0 +1,1678 @@
+{
+  "id": "ds-09",
+  "topic": "Sampling & uncertainty",
+  "notes": [
+    {
+      "title": "Stratified sampling",
+      "concept": "Sampling occurs separately within predefined groups.",
+      "example": "To ensure a rare region appears in a survey, watch for this problem — oversampled regions dominate an unweighted mean. One response is to weight stratum estimates by population proportions.",
+      "formula": "Survey strata with population shares .7 and .3 have means 10 and 30. Population mean estimate?\nCompute .7*10+.3*30 = 16. Keep the units in the question."
+    },
+    {
+      "title": "Cluster sampling",
+      "concept": "Observations share a first-stage sampling unit.",
+      "example": "To survey shops by sampling whole districts, watch for this problem — ordinary independent standard errors are too small with positive intracluster correlation. One response is to use design-aware cluster variance estimates.",
+      "formula": "Equal clusters of 9 with intracluster correlation .15. Design effect?\nCompute 1+(9-1)*.15 = 2.2. Keep the units in the question."
+    },
+    {
+      "title": "Nonresponse bias",
+      "concept": "Response propensity changes the observed composition.",
+      "example": "To estimate satisfaction when many customers ignore a survey, watch for this problem — only enthusiastic customers reply. One response is to follow up a random subset of nonrespondents.",
+      "formula": "70% respond with mean 8. If remaining mean is 4, what is the full-population mean?\nCompute .7*8+.3*4 = 6.8. Keep the units in the question."
+    },
+    {
+      "title": "Bootstrap intervals",
+      "concept": "Resampling observations with replacement approximates repeated sampling.",
+      "example": "To quantify uncertainty in a sample median, watch for this problem — independent row resampling breaks time dependence. One response is to resample suitable time blocks.",
+      "formula": "Chance one specified record is absent in a size-5 bootstrap sample of five observations?\nCompute (4/5)**5 = 0.32768. Round only at the end."
+    },
+    {
+      "title": "Confidence intervals",
+      "concept": "A calibrated procedure covers the fixed parameter across repeated samples.",
+      "example": "To report the precision of an estimated mean, watch for this problem — a reader treats the interval as a prediction range for individuals. One response is to report a separate prediction interval for individual values.",
+      "formula": "Known SD 5, independent n=100, mean 12. Lower normal 95% confidence limit using 1.96?\nCompute 12-1.96*5/10 = 11.02. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.009.0",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "choice"
+      ],
+      "objective": "Select a method · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to ensure a rare region appears in a survey. Which option most directly addresses this requirement?",
+      "answer": [
+        "Stratified sampling"
+      ],
+      "hint": "Sampling occurs separately within predefined groups.",
+      "why": "Sampling occurs separately within predefined groups. Oversampled regions dominate an unweighted mean. To check, compare sample shares to population shares.",
+      "options": [
+        "Bootstrap intervals",
+        "Confidence intervals",
+        "Poisson model",
+        "Stratified sampling"
+      ]
+    },
+    {
+      "id": "ds.v2.009.1",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Stratified sampling · Explain the central mechanism from memory.",
+      "answer": [
+        "Sampling occurs separately within predefined groups."
+      ],
+      "hint": "Start from the goal — ensure a rare region appears in a survey.",
+      "why": "This helps you ensure a rare region appears in a survey. A remaining limitation is that highly variable weights reduce precision."
+    },
+    {
+      "id": "ds.v2.009.2",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Stratified sampling to ensure a rare region appears in a survey. Which failure is most directly associated with that decision?",
+      "answer": [
+        "oversampled regions dominate an unweighted mean"
+      ],
+      "hint": "Sampling occurs separately within predefined groups.",
+      "why": "Oversampled regions dominate an unweighted mean. To investigate, compare sample shares to population shares. Then weight stratum estimates by population proportions.",
+      "options": [
+        "oversampled regions dominate an unweighted mean",
+        "bursty traffic creates overdispersion",
+        "independent row resampling breaks time dependence",
+        "a reader treats the interval as a prediction range for individuals"
+      ]
+    },
+    {
+      "id": "ds.v2.009.3",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — oversampled regions dominate an unweighted mean. Which check would give the most direct evidence?",
+      "answer": [
+        "compare sample shares to population shares"
+      ],
+      "hint": "Focus on the assumption behind Stratified sampling.",
+      "why": "Compare sample shares to population shares. This targets the risk that oversampled regions dominate an unweighted mean. Sampling occurs separately within predefined groups.",
+      "options": [
+        "compare standard deviation with standard error",
+        "compare lag dependence in observed and resampled data",
+        "compare sample shares to population shares",
+        "compare mean and variance across equal windows"
+      ]
+    },
+    {
+      "id": "ds.v2.009.4",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "written"
+      ],
+      "objective": "Repair and verify · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Stratified sampling issue and explain how to verify it.\nOversampled regions dominate an unweighted mean.",
+      "answer": [
+        "Weight stratum estimates by population proportions. Verify the result — compare sample shares to population shares. Sampling occurs separately within predefined groups."
+      ],
+      "hint": "Sampling occurs separately within predefined groups.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "weight stratum estimates by population proportions",
+        "compare sample shares to population shares"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that highly variable weights reduce precision.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.009.5",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Oversampled regions dominate an unweighted mean.\nB · A reader treats the interval as a prediction range for individuals.",
+      "answer": [
+        "weight stratum estimates by population proportions",
+        "report a separate prediction interval for individual values"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Stratified sampling — weight stratum estimates by population proportions, since sampling occurs separately within predefined groups.\nB · Confidence intervals — report a separate prediction interval for individual values, since a calibrated procedure covers the fixed parameter across repeated samples.",
+      "options": [
+        "follow up a random subset of nonrespondents",
+        "use design-aware cluster variance estimates",
+        "report a separate prediction interval for individual values",
+        "weight stratum estimates by population proportions"
+      ]
+    },
+    {
+      "id": "ds.v2.009.6",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to survey shops by sampling whole districts and to ensure a rare region appears in a survey. Match Stratified sampling and Cluster sampling to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Stratified sampling can help ensure a rare region appears in a survey because sampling occurs separately within predefined groups. Failure to watch for — oversampled regions dominate an unweighted mean. Cluster sampling can help survey shops by sampling whole districts because observations share a first-stage sampling unit. Failure to watch for — ordinary independent standard errors are too small with positive intracluster correlation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "sampling occurs separately within predefined groups",
+        "observations share a first-stage sampling unit",
+        "ensure a rare region appears in a survey",
+        "survey shops by sampling whole districts",
+        "oversampled regions dominate an unweighted mean",
+        "ordinary independent standard errors are too small with positive intracluster correlation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.009.7",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "calc"
+      ],
+      "objective": "Apply the concept · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Survey strata with population shares .7 and .3 have means 10 and 30. Population mean estimate?",
+      "answer": [
+        "16"
+      ],
+      "why": "Compute .7*10+.3*30 = 16. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".7*10+.3*30"
+    },
+    {
+      "id": "ds.v2.009.8",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Stratified sampling. The goal is to ensure a rare region appears in a survey. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because sampling occurs separately within predefined groups. Budget for the possibility that highly variable weights reduce precision. Before wider use, compare sample shares to population shares. If the concern persists, weight stratum estimates by population proportions and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether oversampled regions dominate an unweighted mean?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "highly variable weights reduce precision",
+        "compare sample shares to population shares",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if highly variable weights reduce precision. Explain which evidence would change the decision.",
+      "mistake": "Promising that Stratified sampling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.009.9",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Stratified sampling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Stratified sampling",
+        "Sampling & uncertainty",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Stratified sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A satisfaction survey oversamples small branches and has low response among infrequent users.\n\nYou own the Stratified sampling review. A colleague proposes the following change — weight stratum estimates by population proportions. Design a falsifiable check of its value, address the constraint that highly variable weights reduce precision, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether oversampled regions dominate an unweighted mean. In a controlled comparison, compare sample shares to population shares. Hold the other changes fixed, then weight stratum estimates by population proportions and repeat on independent examples. Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level. Compare the benefit against the cost — highly variable weights reduce precision. Report the dependence on assumptions about nonrespondents. Reserve an independent set outside development. Vary the conditions surrounding this risk — oversampled regions dominate an unweighted mean. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Stratified sampling. What evidence could rule it out?",
+      "why": "Sampling occurs separately within predefined groups. The proposed intervention needs both a direct check and a decision rule. Report the dependence on assumptions about nonrespondents.",
+      "points": [
+        "compare sample shares to population shares",
+        "Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level.",
+        "Compare the intervention against the unchanged baseline",
+        "Report the dependence on assumptions about nonrespondents.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — oversampled regions dominate an unweighted mean. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether oversampled regions dominate an unweighted mean.",
+      "mistake": "Ignoring the operational constraint — highly variable weights reduce precision.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.010.0",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "choice"
+      ],
+      "objective": "Select a method · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to survey shops by sampling whole districts. Which option most directly addresses this requirement?",
+      "answer": [
+        "Cluster sampling"
+      ],
+      "hint": "Observations share a first-stage sampling unit.",
+      "why": "Observations share a first-stage sampling unit. Ordinary independent standard errors are too small with positive intracluster correlation. To check, compare within-district and between-district variation.",
+      "options": [
+        "Cluster sampling",
+        "Welch t-test",
+        "Bootstrap intervals",
+        "Exponential waiting times"
+      ]
+    },
+    {
+      "id": "ds.v2.010.1",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Cluster sampling · Explain the central mechanism from memory.",
+      "answer": [
+        "Observations share a first-stage sampling unit."
+      ],
+      "hint": "Start from the goal — survey shops by sampling whole districts.",
+      "why": "This helps you survey shops by sampling whole districts. A remaining limitation is that precision depends on independent district count."
+    },
+    {
+      "id": "ds.v2.010.2",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Cluster sampling to survey shops by sampling whole districts. Which failure is most directly associated with that decision?",
+      "answer": [
+        "ordinary independent standard errors are too small with positive intracluster correlation"
+      ],
+      "hint": "Observations share a first-stage sampling unit.",
+      "why": "Ordinary independent standard errors are too small with positive intracluster correlation. To investigate, compare within-district and between-district variation. Then use design-aware cluster variance estimates.",
+      "options": [
+        "independent row resampling breaks time dependence",
+        "ordinary independent standard errors are too small with positive intracluster correlation",
+        "paired measurements are treated as independent groups",
+        "changing hazard contradicts memorylessness"
+      ]
+    },
+    {
+      "id": "ds.v2.010.3",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — ordinary independent standard errors are too small with positive intracluster correlation. Which check would give the most direct evidence?",
+      "answer": [
+        "compare within-district and between-district variation"
+      ],
+      "hint": "Focus on the assumption behind Cluster sampling.",
+      "why": "Compare within-district and between-district variation. This targets the risk that ordinary independent standard errors are too small with positive intracluster correlation. Observations share a first-stage sampling unit.",
+      "options": [
+        "plot empirical remaining time by elapsed duration",
+        "compare within-district and between-district variation",
+        "compare lag dependence in observed and resampled data",
+        "check whether identifiers recur across conditions"
+      ]
+    },
+    {
+      "id": "ds.v2.010.4",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "written"
+      ],
+      "objective": "Repair and verify · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Cluster sampling issue and explain how to verify it.\nOrdinary independent standard errors are too small with positive intracluster correlation.",
+      "answer": [
+        "Use design-aware cluster variance estimates. Verify the result — compare within-district and between-district variation. Observations share a first-stage sampling unit."
+      ],
+      "hint": "Observations share a first-stage sampling unit.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use design-aware cluster variance estimates",
+        "compare within-district and between-district variation"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that precision depends on independent district count.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.010.5",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Ordinary independent standard errors are too small with positive intracluster correlation.\nB · Only enthusiastic customers reply.",
+      "answer": [
+        "use design-aware cluster variance estimates",
+        "follow up a random subset of nonrespondents"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Cluster sampling — use design-aware cluster variance estimates, since observations share a first-stage sampling unit.\nB · Nonresponse bias — follow up a random subset of nonrespondents, since response propensity changes the observed composition.",
+      "options": [
+        "analyse paired differences for a matched design",
+        "follow up a random subset of nonrespondents",
+        "report a separate prediction interval for individual values",
+        "use design-aware cluster variance estimates"
+      ]
+    },
+    {
+      "id": "ds.v2.010.6",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compare means of two independent groups with unequal variances and to survey shops by sampling whole districts. Match Cluster sampling and Welch t-test to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Cluster sampling can help survey shops by sampling whole districts because observations share a first-stage sampling unit. Diagnostic — compare within-district and between-district variation. Welch t-test can help compare means of two independent groups with unequal variances because separate variance estimates determine the standard error. Diagnostic — check whether identifiers recur across conditions."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "observations share a first-stage sampling unit",
+        "separate variance estimates determine the standard error",
+        "survey shops by sampling whole districts",
+        "compare means of two independent groups with unequal variances",
+        "compare within-district and between-district variation",
+        "check whether identifiers recur across conditions"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.010.7",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "calc"
+      ],
+      "objective": "Apply the concept · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Equal clusters of 9 with intracluster correlation .15. Design effect?",
+      "answer": [
+        "2.2"
+      ],
+      "why": "Compute 1+(9-1)*.15 = 2.2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1+(9-1)*.15"
+    },
+    {
+      "id": "ds.v2.010.8",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Cluster sampling. The goal is to survey shops by sampling whole districts. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because observations share a first-stage sampling unit. Budget for the possibility that precision depends on independent district count. Before wider use, compare within-district and between-district variation. If the concern persists, use design-aware cluster variance estimates and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether ordinary independent standard errors are too small with positive intracluster correlation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "precision depends on independent district count",
+        "compare within-district and between-district variation",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if precision depends on independent district count. Explain which evidence would change the decision.",
+      "mistake": "Promising that Cluster sampling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.010.9",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Cluster sampling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Cluster sampling",
+        "Sampling & uncertainty",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Cluster sampling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A satisfaction survey oversamples small branches and has low response among infrequent users.\n\nYou own the Cluster sampling review. A colleague proposes the following change — use design-aware cluster variance estimates. Design a falsifiable check of its value, address the constraint that precision depends on independent district count, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether ordinary independent standard errors are too small with positive intracluster correlation. In a controlled comparison, compare within-district and between-district variation. Hold the other changes fixed, then use design-aware cluster variance estimates and repeat on independent examples. Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level. Compare the benefit against the cost — precision depends on independent district count. Report the dependence on assumptions about nonrespondents. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare within-district and between-district variation. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Cluster sampling. What evidence could rule it out?",
+      "why": "Observations share a first-stage sampling unit. The proposed intervention needs both a direct check and a decision rule. Report the dependence on assumptions about nonrespondents.",
+      "points": [
+        "compare within-district and between-district variation",
+        "Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level.",
+        "Compare the intervention against the unchanged baseline",
+        "Report the dependence on assumptions about nonrespondents.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare within-district and between-district variation. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether ordinary independent standard errors are too small with positive intracluster correlation.",
+      "mistake": "Ignoring the operational constraint — precision depends on independent district count.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.011.0",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "choice"
+      ],
+      "objective": "Select a method · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "The response rate is low and dissatisfied customers are less likely to respond. Which bias specifically concerns this second fact?",
+      "answer": [
+        "Nonresponse bias"
+      ],
+      "hint": "Response propensity changes the observed composition.",
+      "why": "Response propensity changes the observed composition. Only enthusiastic customers reply. To check, compare respondents with the sampling frame on known fields.",
+      "options": [
+        "Recall bias",
+        "Frame undercoverage",
+        "Question order bias",
+        "Nonresponse bias"
+      ]
+    },
+    {
+      "id": "ds.v2.011.1",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Nonresponse bias · Explain the central mechanism from memory.",
+      "answer": [
+        "Response propensity changes the observed composition."
+      ],
+      "hint": "Start from the goal — estimate satisfaction when many customers ignore a survey.",
+      "why": "This helps you estimate satisfaction when many customers ignore a survey. A remaining limitation is that unobserved differences can remain."
+    },
+    {
+      "id": "ds.v2.011.2",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Nonresponse bias to estimate satisfaction when many customers ignore a survey. Which failure is most directly associated with that decision?",
+      "answer": [
+        "only enthusiastic customers reply"
+      ],
+      "hint": "Response propensity changes the observed composition.",
+      "why": "Only enthusiastic customers reply. To investigate, compare respondents with the sampling frame on known fields. Then follow up a random subset of nonrespondents.",
+      "options": [
+        "independent row resampling breaks time dependence",
+        "paired measurements are treated as independent groups",
+        "strong skew slows convergence in small samples",
+        "only enthusiastic customers reply"
+      ]
+    },
+    {
+      "id": "ds.v2.011.3",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — only enthusiastic customers reply. Which check would give the most direct evidence?",
+      "answer": [
+        "compare respondents with the sampling frame on known fields"
+      ],
+      "hint": "Focus on the assumption behind Nonresponse bias.",
+      "why": "Compare respondents with the sampling frame on known fields. This targets the risk that only enthusiastic customers reply. Response propensity changes the observed composition.",
+      "options": [
+        "compare lag dependence in observed and resampled data",
+        "check whether identifiers recur across conditions",
+        "simulate repeated samples under a plausible skewed model",
+        "compare respondents with the sampling frame on known fields"
+      ]
+    },
+    {
+      "id": "ds.v2.011.4",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "written"
+      ],
+      "objective": "Repair and verify · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Nonresponse bias issue and explain how to verify it.\nOnly enthusiastic customers reply.",
+      "answer": [
+        "Follow up a random subset of nonrespondents. Verify the result — compare respondents with the sampling frame on known fields. Response propensity changes the observed composition."
+      ],
+      "hint": "Response propensity changes the observed composition.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "follow up a random subset of nonrespondents",
+        "compare respondents with the sampling frame on known fields"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that unobserved differences can remain.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.011.5",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Only enthusiastic customers reply.\nB · Paired measurements are treated as independent groups.",
+      "answer": [
+        "follow up a random subset of nonrespondents",
+        "analyse paired differences for a matched design"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Nonresponse bias — follow up a random subset of nonrespondents, since response propensity changes the observed composition.\nB · Welch t-test — analyse paired differences for a matched design, since separate variance estimates determine the standard error.",
+      "options": [
+        "resample suitable time blocks",
+        "include the prespecified family and check dependence assumptions",
+        "analyse paired differences for a matched design",
+        "follow up a random subset of nonrespondents"
+      ]
+    },
+    {
+      "id": "ds.v2.011.6",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to quantify uncertainty in a sample median and to estimate satisfaction when many customers ignore a survey. Match Nonresponse bias and Bootstrap intervals to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Nonresponse bias can help estimate satisfaction when many customers ignore a survey because response propensity changes the observed composition. Constraint — unobserved differences can remain. Bootstrap intervals can help quantify uncertainty in a sample median because resampling observations with replacement approximates repeated sampling. Constraint — interval quality depends on block length."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "response propensity changes the observed composition",
+        "resampling observations with replacement approximates repeated sampling",
+        "estimate satisfaction when many customers ignore a survey",
+        "quantify uncertainty in a sample median",
+        "unobserved differences can remain",
+        "interval quality depends on block length"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.011.7",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "calc"
+      ],
+      "objective": "Apply the concept · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "70% respond with mean 8. If remaining mean is 4, what is the full-population mean?",
+      "answer": [
+        "6.8"
+      ],
+      "why": "Compute .7*8+.3*4 = 6.8. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".7*8+.3*4"
+    },
+    {
+      "id": "ds.v2.011.8",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Nonresponse bias. The goal is to estimate satisfaction when many customers ignore a survey. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because response propensity changes the observed composition. Budget for the possibility that unobserved differences can remain. Before wider use, compare respondents with the sampling frame on known fields. If the concern persists, follow up a random subset of nonrespondents and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether only enthusiastic customers reply?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "unobserved differences can remain",
+        "compare respondents with the sampling frame on known fields",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if unobserved differences can remain. Explain which evidence would change the decision.",
+      "mistake": "Promising that Nonresponse bias alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.011.9",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Nonresponse bias",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Nonresponse bias",
+        "Sampling & uncertainty",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Nonresponse bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A satisfaction survey oversamples small branches and has low response among infrequent users.\n\nYou own the Nonresponse bias review. A colleague proposes the following change — follow up a random subset of nonrespondents. Design a falsifiable check of its value, address the constraint that unobserved differences can remain, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether only enthusiastic customers reply. In a controlled comparison, compare respondents with the sampling frame on known fields. Hold the other changes fixed, then follow up a random subset of nonrespondents and repeat on independent examples. Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level. Compare the benefit against the cost — unobserved differences can remain. Report the dependence on assumptions about nonrespondents. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — only enthusiastic customers reply. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Nonresponse bias. What evidence could rule it out?",
+      "why": "Response propensity changes the observed composition. The proposed intervention needs both a direct check and a decision rule. Report the dependence on assumptions about nonrespondents.",
+      "points": [
+        "compare respondents with the sampling frame on known fields",
+        "Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level.",
+        "Compare the intervention against the unchanged baseline",
+        "Report the dependence on assumptions about nonrespondents.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — only enthusiastic customers reply. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether only enthusiastic customers reply.",
+      "mistake": "Ignoring the operational constraint — unobserved differences can remain.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.012.0",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "choice"
+      ],
+      "objective": "Select a method · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to quantify uncertainty in a sample median. Which option most directly addresses this requirement?",
+      "answer": [
+        "Bootstrap intervals"
+      ],
+      "hint": "Resampling observations with replacement approximates repeated sampling.",
+      "why": "Resampling observations with replacement approximates repeated sampling. Independent row resampling breaks time dependence. To check, compare lag dependence in observed and resampled data.",
+      "options": [
+        "Bootstrap intervals",
+        "Stratified sampling",
+        "Normal approximation",
+        "Effect size"
+      ]
+    },
+    {
+      "id": "ds.v2.012.1",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Bootstrap intervals · Explain the central mechanism from memory.",
+      "answer": [
+        "Resampling observations with replacement approximates repeated sampling."
+      ],
+      "hint": "Start from the goal — quantify uncertainty in a sample median.",
+      "why": "This helps you quantify uncertainty in a sample median. A remaining limitation is that interval quality depends on block length."
+    },
+    {
+      "id": "ds.v2.012.2",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Bootstrap intervals to quantify uncertainty in a sample median. Which failure is most directly associated with that decision?",
+      "answer": [
+        "independent row resampling breaks time dependence"
+      ],
+      "hint": "Resampling observations with replacement approximates repeated sampling.",
+      "why": "Independent row resampling breaks time dependence. To investigate, compare lag dependence in observed and resampled data. Then resample suitable time blocks.",
+      "options": [
+        "oversampled regions dominate an unweighted mean",
+        "huge samples make negligible differences significant",
+        "strong skew slows convergence in small samples",
+        "independent row resampling breaks time dependence"
+      ]
+    },
+    {
+      "id": "ds.v2.012.3",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — independent row resampling breaks time dependence. Which check would give the most direct evidence?",
+      "answer": [
+        "compare lag dependence in observed and resampled data"
+      ],
+      "hint": "Focus on the assumption behind Bootstrap intervals.",
+      "why": "Compare lag dependence in observed and resampled data. This targets the risk that independent row resampling breaks time dependence. Resampling observations with replacement approximates repeated sampling.",
+      "options": [
+        "compare the interval to a business relevance margin",
+        "compare lag dependence in observed and resampled data",
+        "compare sample shares to population shares",
+        "simulate repeated samples under a plausible skewed model"
+      ]
+    },
+    {
+      "id": "ds.v2.012.4",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "written"
+      ],
+      "objective": "Repair and verify · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Bootstrap intervals issue and explain how to verify it.\nIndependent row resampling breaks time dependence.",
+      "answer": [
+        "Resample suitable time blocks. Verify the result — compare lag dependence in observed and resampled data. Resampling observations with replacement approximates repeated sampling."
+      ],
+      "hint": "Resampling observations with replacement approximates repeated sampling.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "resample suitable time blocks",
+        "compare lag dependence in observed and resampled data"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that interval quality depends on block length.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.012.5",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Independent row resampling breaks time dependence.\nB · Huge samples make negligible differences significant.",
+      "answer": [
+        "resample suitable time blocks",
+        "report absolute lift and operational impact"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Bootstrap intervals — resample suitable time blocks, since resampling observations with replacement approximates repeated sampling.\nB · Effect size — report absolute lift and operational impact, since an absolute or standardised contrast measures magnitude.",
+      "options": [
+        "permute labels within legal blocks",
+        "resample suitable time blocks",
+        "report absolute lift and operational impact",
+        "analyse paired differences for a matched design"
+      ]
+    },
+    {
+      "id": "ds.v2.012.6",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to evaluate a treatment contrast under random assignment and to quantify uncertainty in a sample median. Match Bootstrap intervals and Permutation test to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Bootstrap intervals can help quantify uncertainty in a sample median because resampling observations with replacement approximates repeated sampling. Failure to watch for — independent row resampling breaks time dependence. Permutation test can help evaluate a treatment contrast under random assignment because assignments are permuted according to the design under a sharp null. Failure to watch for — unrestricted shuffling violates blocked allocation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "resampling observations with replacement approximates repeated sampling",
+        "assignments are permuted according to the design under a sharp null",
+        "quantify uncertainty in a sample median",
+        "evaluate a treatment contrast under random assignment",
+        "independent row resampling breaks time dependence",
+        "unrestricted shuffling violates blocked allocation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.012.7",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "calc"
+      ],
+      "objective": "Apply the concept · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Chance one specified record is absent in a size-5 bootstrap sample of five observations?",
+      "answer": [
+        "0.3277"
+      ],
+      "why": "Compute (4/5)**5 = 0.32768. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(4/5)**5"
+    },
+    {
+      "id": "ds.v2.012.8",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Bootstrap intervals. The goal is to quantify uncertainty in a sample median. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because resampling observations with replacement approximates repeated sampling. Budget for the possibility that interval quality depends on block length. Before wider use, compare lag dependence in observed and resampled data. If the concern persists, resample suitable time blocks and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether independent row resampling breaks time dependence?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "interval quality depends on block length",
+        "compare lag dependence in observed and resampled data",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if interval quality depends on block length. Explain which evidence would change the decision.",
+      "mistake": "Promising that Bootstrap intervals alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.012.9",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Bootstrap intervals",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Bootstrap intervals",
+        "Sampling & uncertainty",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Bootstrap intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A satisfaction survey oversamples small branches and has low response among infrequent users.\n\nYou own the Bootstrap intervals review. A colleague proposes the following change — resample suitable time blocks. Design a falsifiable check of its value, address the constraint that interval quality depends on block length, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether independent row resampling breaks time dependence. In a controlled comparison, compare lag dependence in observed and resampled data. Hold the other changes fixed, then resample suitable time blocks and repeat on independent examples. Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level. Compare the benefit against the cost — interval quality depends on block length. Report the dependence on assumptions about nonrespondents. Freeze a paired test set for both versions. Include a targeted check (compare lag dependence in observed and resampled data) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Bootstrap intervals. What evidence could rule it out?",
+      "why": "Resampling observations with replacement approximates repeated sampling. The proposed intervention needs both a direct check and a decision rule. Report the dependence on assumptions about nonrespondents.",
+      "points": [
+        "compare lag dependence in observed and resampled data",
+        "Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level.",
+        "Compare the intervention against the unchanged baseline",
+        "Report the dependence on assumptions about nonrespondents.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare lag dependence in observed and resampled data) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether independent row resampling breaks time dependence.",
+      "mistake": "Ignoring the operational constraint — interval quality depends on block length.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.013.0",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "choice"
+      ],
+      "objective": "Select a method · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to report the precision of an estimated mean. Which option most directly addresses this requirement?",
+      "answer": [
+        "Confidence intervals"
+      ],
+      "hint": "A calibrated procedure covers the fixed parameter across repeated samples.",
+      "why": "A calibrated procedure covers the fixed parameter across repeated samples. A reader treats the interval as a prediction range for individuals. To check, compare standard deviation with standard error.",
+      "options": [
+        "Nonresponse bias",
+        "Confidence intervals",
+        "Pearson correlation",
+        "Welch t-test"
+      ]
+    },
+    {
+      "id": "ds.v2.013.1",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Confidence intervals · Explain the central mechanism from memory.",
+      "answer": [
+        "A calibrated procedure covers the fixed parameter across repeated samples."
+      ],
+      "hint": "Start from the goal — report the precision of an estimated mean.",
+      "why": "This helps you report the precision of an estimated mean. A remaining limitation is that coverage depends on modelling assumptions."
+    },
+    {
+      "id": "ds.v2.013.2",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Confidence intervals to report the precision of an estimated mean. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a reader treats the interval as a prediction range for individuals"
+      ],
+      "hint": "A calibrated procedure covers the fixed parameter across repeated samples.",
+      "why": "A reader treats the interval as a prediction range for individuals. To investigate, compare standard deviation with standard error. Then report a separate prediction interval for individual values.",
+      "options": [
+        "a reader treats the interval as a prediction range for individuals",
+        "a strong curved relationship has near-zero correlation",
+        "only enthusiastic customers reply",
+        "paired measurements are treated as independent groups"
+      ]
+    },
+    {
+      "id": "ds.v2.013.3",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a reader treats the interval as a prediction range for individuals. Which check would give the most direct evidence?",
+      "answer": [
+        "compare standard deviation with standard error"
+      ],
+      "hint": "Focus on the assumption behind Confidence intervals.",
+      "why": "Compare standard deviation with standard error. This targets the risk that a reader treats the interval as a prediction range for individuals. A calibrated procedure covers the fixed parameter across repeated samples.",
+      "options": [
+        "compare respondents with the sampling frame on known fields",
+        "compare standard deviation with standard error",
+        "check whether identifiers recur across conditions",
+        "inspect a scatter plot and nonlinear smooth"
+      ]
+    },
+    {
+      "id": "ds.v2.013.4",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "written"
+      ],
+      "objective": "Repair and verify · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Confidence intervals issue and explain how to verify it.\nA reader treats the interval as a prediction range for individuals.",
+      "answer": [
+        "Report a separate prediction interval for individual values. Verify the result — compare standard deviation with standard error. A calibrated procedure covers the fixed parameter across repeated samples."
+      ],
+      "hint": "A calibrated procedure covers the fixed parameter across repeated samples.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "report a separate prediction interval for individual values",
+        "compare standard deviation with standard error"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that coverage depends on modelling assumptions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.013.5",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A reader treats the interval as a prediction range for individuals.\nB · Unrestricted shuffling violates blocked allocation.",
+      "answer": [
+        "report a separate prediction interval for individual values",
+        "permute labels within legal blocks"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Confidence intervals — report a separate prediction interval for individual values, since a calibrated procedure covers the fixed parameter across repeated samples.\nB · Permutation test — permute labels within legal blocks, since assignments are permuted according to the design under a sharp null.",
+      "options": [
+        "permute labels within legal blocks",
+        "report a separate prediction interval for individual values",
+        "analyse paired differences for a matched design",
+        "report the shape alongside linear association"
+      ]
+    },
+    {
+      "id": "ds.v2.013.6",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to summarise linear association of two continuous measures and to report the precision of an estimated mean. Match Confidence intervals and Pearson correlation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Confidence intervals can help report the precision of an estimated mean because a calibrated procedure covers the fixed parameter across repeated samples. Diagnostic — compare standard deviation with standard error. Pearson correlation can help summarise linear association of two continuous measures because covariance is normalised by both standard deviations. Diagnostic — inspect a scatter plot and nonlinear smooth."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a calibrated procedure covers the fixed parameter across repeated samples",
+        "covariance is normalised by both standard deviations",
+        "report the precision of an estimated mean",
+        "summarise linear association of two continuous measures",
+        "compare standard deviation with standard error",
+        "inspect a scatter plot and nonlinear smooth"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.013.7",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "calc"
+      ],
+      "objective": "Apply the concept · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Known SD 5, independent n=100, mean 12. Lower normal 95% confidence limit using 1.96?",
+      "answer": [
+        "11.02"
+      ],
+      "why": "Compute 12-1.96*5/10 = 11.02. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "12-1.96*5/10"
+    },
+    {
+      "id": "ds.v2.013.8",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Confidence intervals. The goal is to report the precision of an estimated mean. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a calibrated procedure covers the fixed parameter across repeated samples. Budget for the possibility that coverage depends on modelling assumptions. Before wider use, compare standard deviation with standard error. If the concern persists, report a separate prediction interval for individual values and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a reader treats the interval as a prediction range for individuals?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "coverage depends on modelling assumptions",
+        "compare standard deviation with standard error",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if coverage depends on modelling assumptions. Explain which evidence would change the decision.",
+      "mistake": "Promising that Confidence intervals alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.013.9",
+      "subject": "ds",
+      "topic": "Sampling & uncertainty",
+      "subtopic": "Confidence intervals",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Confidence intervals",
+        "Sampling & uncertainty",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Confidence intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A satisfaction survey oversamples small branches and has low response among infrequent users.\n\nYou own the Confidence intervals review. A colleague proposes the following change — report a separate prediction interval for individual values. Design a falsifiable check of its value, address the constraint that coverage depends on modelling assumptions, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a reader treats the interval as a prediction range for individuals. In a controlled comparison, compare standard deviation with standard error. Hold the other changes fixed, then report a separate prediction interval for individual values and repeat on independent examples. Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level. Compare the benefit against the cost — coverage depends on modelling assumptions. Report the dependence on assumptions about nonrespondents. Reserve an independent set outside development. Vary the conditions surrounding this risk — a reader treats the interval as a prediction range for individuals. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Confidence intervals. What evidence could rule it out?",
+      "why": "A calibrated procedure covers the fixed parameter across repeated samples. The proposed intervention needs both a direct check and a decision rule. Report the dependence on assumptions about nonrespondents.",
+      "points": [
+        "compare standard deviation with standard error",
+        "Reconstruct sampling probabilities, audit response against the customer frame and resample at the independent cluster level.",
+        "Compare the intervention against the unchanged baseline",
+        "Report the dependence on assumptions about nonrespondents.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a reader treats the interval as a prediction range for individuals. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a reader treats the interval as a prediction range for individuals.",
+      "mistake": "Ignoring the operational constraint — coverage depends on modelling assumptions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1010 @@
+{
+  "id": "ds-50",
+  "topic": "Product metrics",
+  "notes": [
+    {
+      "title": "Retention cohorts",
+      "concept": "Each cohort is followed by age since signup.",
+      "example": "To compare repeat use across signup months, watch for this problem — recent cohorts lack a full observation window. One response is to compare mature cohorts at equal ages.",
+      "formula": "A signup cohort of 240 includes 80 users active in week two and 50 in both weeks one and two. Week-two retention?\nCompute 80/240 = 0.333333. Round only at the end."
+    },
+    {
+      "title": "Conversion funnels",
+      "concept": "Ordered events define stage eligibility.",
+      "example": "To measure progression through checkout, watch for this problem — repeated clicks inflate step counts. One response is to deduplicate at the declared user or session grain.",
+      "formula": "1200 sessions, 300 add items, 90 of those purchase. Conditional cart abandonment fraction?\nCompute 1-90/300 = 0.7. Keep the units in the question."
+    },
+    {
+      "title": "Weighted average price",
+      "concept": "Total revenue divides by total units.",
+      "example": "To estimate revenue per item across stores, watch for this problem — averaging store averages overweights small shops. One response is to aggregate numerators and denominators separately.",
+      "formula": "Store A sells 3 units at 20 and B sells 7 at 10. Blended price?\nCompute (3*20+7*10)/10 = 13. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.050.0",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "choice"
+      ],
+      "objective": "Select a method · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compare repeat use across signup months. Which option most directly addresses this requirement?",
+      "answer": [
+        "Retention cohorts"
+      ],
+      "hint": "Each cohort is followed by age since signup.",
+      "why": "Each cohort is followed by age since signup. Recent cohorts lack a full observation window. To check, identify the latest fully observed age.",
+      "options": [
+        "Retention cohorts",
+        "Accessible charts",
+        "Schema contracts",
+        "Exponential smoothing"
+      ]
+    },
+    {
+      "id": "ds.v2.050.1",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Retention cohorts · Explain the central mechanism from memory.",
+      "answer": [
+        "Each cohort is followed by age since signup."
+      ],
+      "hint": "Start from the goal — compare repeat use across signup months.",
+      "why": "This helps you compare repeat use across signup months. A remaining limitation is that early results exclude recent changes."
+    },
+    {
+      "id": "ds.v2.050.2",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Retention cohorts to compare repeat use across signup months. Which failure is most directly associated with that decision?",
+      "answer": [
+        "recent cohorts lack a full observation window"
+      ],
+      "hint": "Each cohort is followed by age since signup.",
+      "why": "Recent cohorts lack a full observation window. To investigate, identify the latest fully observed age. Then compare mature cohorts at equal ages.",
+      "options": [
+        "truncated bars exaggerate small changes",
+        "recent cohorts lack a full observation window",
+        "silent coercion removes leading zeros from identifiers",
+        "a high smoothing factor chases noise"
+      ]
+    },
+    {
+      "id": "ds.v2.050.3",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — recent cohorts lack a full observation window. Which check would give the most direct evidence?",
+      "answer": [
+        "identify the latest fully observed age"
+      ],
+      "hint": "Focus on the assumption behind Retention cohorts.",
+      "why": "Identify the latest fully observed age. This targets the risk that recent cohorts lack a full observation window. Each cohort is followed by age since signup.",
+      "options": [
+        "test known codes with leading zeros",
+        "backtest after stable and volatile periods",
+        "inspect the axis origin and grayscale rendering",
+        "identify the latest fully observed age"
+      ]
+    },
+    {
+      "id": "ds.v2.050.4",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "written"
+      ],
+      "objective": "Repair and verify · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Retention cohorts issue and explain how to verify it.\nRecent cohorts lack a full observation window.",
+      "answer": [
+        "Compare mature cohorts at equal ages. Verify the result — identify the latest fully observed age. Each cohort is followed by age since signup."
+      ],
+      "hint": "Each cohort is followed by age since signup.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "compare mature cohorts at equal ages",
+        "identify the latest fully observed age"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that early results exclude recent changes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.050.5",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Recent cohorts lack a full observation window.\nB · Averaging store averages overweights small shops.",
+      "answer": [
+        "compare mature cohorts at equal ages",
+        "aggregate numerators and denominators separately"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Retention cohorts — compare mature cohorts at equal ages, since each cohort is followed by age since signup.\nB · Weighted average price — aggregate numerators and denominators separately, since total revenue divides by total units.",
+      "options": [
+        "replay an overlap window with idempotent upserts",
+        "compare mature cohorts at equal ages",
+        "enforce a unique event key in a transaction",
+        "aggregate numerators and denominators separately"
+      ]
+    },
+    {
+      "id": "ds.v2.050.6",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compare repeat use across signup months and to refresh a warehouse without reloading all history. Match Retention cohorts and Incremental ETL to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Retention cohorts can help compare repeat use across signup months because each cohort is followed by age since signup. Constraint — early results exclude recent changes. Incremental ETL can help refresh a warehouse without reloading all history because a watermark limits extraction to changed records. Constraint — overlap increases processing cost."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each cohort is followed by age since signup",
+        "a watermark limits extraction to changed records",
+        "compare repeat use across signup months",
+        "refresh a warehouse without reloading all history",
+        "early results exclude recent changes",
+        "overlap increases processing cost"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.050.7",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "calc"
+      ],
+      "objective": "Apply the concept · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A signup cohort of 240 includes 80 users active in week two and 50 in both weeks one and two. Week-two retention?",
+      "answer": [
+        "0.3333"
+      ],
+      "why": "Compute 80/240 = 0.333333. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "80/240"
+    },
+    {
+      "id": "ds.v2.050.8",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Retention cohorts. The goal is to compare repeat use across signup months. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each cohort is followed by age since signup. Budget for the possibility that early results exclude recent changes. Before wider use, identify the latest fully observed age. If the concern persists, compare mature cohorts at equal ages and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether recent cohorts lack a full observation window?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "early results exclude recent changes",
+        "identify the latest fully observed age",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if early results exclude recent changes. Explain which evidence would change the decision.",
+      "mistake": "Promising that Retention cohorts alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.050.9",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Retention cohorts",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Retention cohorts",
+        "Product metrics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Retention cohorts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Acquisition doubled after a campaign but most new users have incomplete observation windows.\n\nYou own the Retention cohorts review. A colleague proposes the following change — compare mature cohorts at equal ages. Design a falsifiable check of its value, address the constraint that early results exclude recent changes, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether recent cohorts lack a full observation window. In a controlled comparison, identify the latest fully observed age. Hold the other changes fixed, then compare mature cohorts at equal ages and repeat on independent examples. Compare cohorts at equal age. Recover the numerator, denominator and mix for each rate and separate new traffic from behavioural changes. Compare the benefit against the cost — early results exclude recent changes. Do not count incomplete follow-up as churn. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, identify the latest fully observed age. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Retention cohorts. What evidence could rule it out?",
+      "why": "Each cohort is followed by age since signup. The proposed intervention needs both a direct check and a decision rule. Do not count incomplete follow-up as churn.",
+      "points": [
+        "identify the latest fully observed age",
+        "Compare cohorts at equal age. Recover the numerator, denominator and mix for each rate and separate new traffic from behavioural changes.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not count incomplete follow-up as churn.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, identify the latest fully observed age. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether recent cohorts lack a full observation window.",
+      "mistake": "Ignoring the operational constraint — early results exclude recent changes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.051.0",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "choice"
+      ],
+      "objective": "Select a method · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to measure progression through checkout. Which option most directly addresses this requirement?",
+      "answer": [
+        "Conversion funnels"
+      ],
+      "hint": "Ordered events define stage eligibility.",
+      "why": "Ordered events define stage eligibility. Repeated clicks inflate step counts. To check, trace distinct sessions through ordered stages.",
+      "options": [
+        "Conversion funnels",
+        "Exponential smoothing",
+        "Retention cohorts",
+        "Idempotent loads"
+      ]
+    },
+    {
+      "id": "ds.v2.051.1",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Conversion funnels · Explain the central mechanism from memory.",
+      "answer": [
+        "Ordered events define stage eligibility."
+      ],
+      "hint": "Start from the goal — measure progression through checkout.",
+      "why": "This helps you measure progression through checkout. A remaining limitation is that cross-device journeys may be fragmented."
+    },
+    {
+      "id": "ds.v2.051.2",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Conversion funnels to measure progression through checkout. Which failure is most directly associated with that decision?",
+      "answer": [
+        "repeated clicks inflate step counts"
+      ],
+      "hint": "Ordered events define stage eligibility.",
+      "why": "Repeated clicks inflate step counts. To investigate, trace distinct sessions through ordered stages. Then deduplicate at the declared user or session grain.",
+      "options": [
+        "repeated clicks inflate step counts",
+        "replaying a batch double-counts sales",
+        "a high smoothing factor chases noise",
+        "recent cohorts lack a full observation window"
+      ]
+    },
+    {
+      "id": "ds.v2.051.3",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — repeated clicks inflate step counts. Which check would give the most direct evidence?",
+      "answer": [
+        "trace distinct sessions through ordered stages"
+      ],
+      "hint": "Focus on the assumption behind Conversion funnels.",
+      "why": "Trace distinct sessions through ordered stages. This targets the risk that repeated clicks inflate step counts. Ordered events define stage eligibility.",
+      "options": [
+        "identify the latest fully observed age",
+        "trace distinct sessions through ordered stages",
+        "load the same fixture twice and compare totals",
+        "backtest after stable and volatile periods"
+      ]
+    },
+    {
+      "id": "ds.v2.051.4",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "written"
+      ],
+      "objective": "Repair and verify · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Conversion funnels issue and explain how to verify it.\nRepeated clicks inflate step counts.",
+      "answer": [
+        "Deduplicate at the declared user or session grain. Verify the result — trace distinct sessions through ordered stages. Ordered events define stage eligibility."
+      ],
+      "hint": "Ordered events define stage eligibility.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "deduplicate at the declared user or session grain",
+        "trace distinct sessions through ordered stages"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that cross-device journeys may be fragmented.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.051.5",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Repeated clicks inflate step counts.\nB · Averaging store averages overweights small shops.",
+      "answer": [
+        "deduplicate at the declared user or session grain",
+        "aggregate numerators and denominators separately"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Conversion funnels — deduplicate at the declared user or session grain, since ordered events define stage eligibility.\nB · Weighted average price — aggregate numerators and denominators separately, since total revenue divides by total units.",
+      "options": [
+        "aggregate numerators and denominators separately",
+        "deduplicate at the declared user or session grain",
+        "enforce a unique event key in a transaction",
+        "treat identifiers as strings and quarantine violations"
+      ]
+    },
+    {
+      "id": "ds.v2.051.6",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to detect incompatible upstream data changes and to measure progression through checkout. Match Conversion funnels and Schema contracts to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Conversion funnels can help measure progression through checkout because ordered events define stage eligibility. Failure to watch for — repeated clicks inflate step counts. Schema contracts can help detect incompatible upstream data changes because declared types and required fields gate ingestion. Failure to watch for — silent coercion removes leading zeros from identifiers."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "ordered events define stage eligibility",
+        "declared types and required fields gate ingestion",
+        "measure progression through checkout",
+        "detect incompatible upstream data changes",
+        "repeated clicks inflate step counts",
+        "silent coercion removes leading zeros from identifiers"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.051.7",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "calc"
+      ],
+      "objective": "Apply the concept · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "1200 sessions, 300 add items, 90 of those purchase. Conditional cart abandonment fraction?",
+      "answer": [
+        "0.7"
+      ],
+      "why": "Compute 1-90/300 = 0.7. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1-90/300"
+    },
+    {
+      "id": "ds.v2.051.8",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Conversion funnels. The goal is to measure progression through checkout. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because ordered events define stage eligibility. Budget for the possibility that cross-device journeys may be fragmented. Before wider use, trace distinct sessions through ordered stages. If the concern persists, deduplicate at the declared user or session grain and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether repeated clicks inflate step counts?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "cross-device journeys may be fragmented",
+        "trace distinct sessions through ordered stages",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if cross-device journeys may be fragmented. Explain which evidence would change the decision.",
+      "mistake": "Promising that Conversion funnels alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.051.9",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Conversion funnels",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Conversion funnels",
+        "Product metrics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Conversion funnels",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Acquisition doubled after a campaign but most new users have incomplete observation windows.\n\nYou own the Conversion funnels review. A colleague proposes the following change — deduplicate at the declared user or session grain. Design a falsifiable check of its value, address the constraint that cross-device journeys may be fragmented, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether repeated clicks inflate step counts. In a controlled comparison, trace distinct sessions through ordered stages. Hold the other changes fixed, then deduplicate at the declared user or session grain and repeat on independent examples. Compare cohorts at equal age. Recover the numerator, denominator and mix for each rate and separate new traffic from behavioural changes. Compare the benefit against the cost — cross-device journeys may be fragmented. Do not count incomplete follow-up as churn. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — repeated clicks inflate step counts. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Conversion funnels. What evidence could rule it out?",
+      "why": "Ordered events define stage eligibility. The proposed intervention needs both a direct check and a decision rule. Do not count incomplete follow-up as churn.",
+      "points": [
+        "trace distinct sessions through ordered stages",
+        "Compare cohorts at equal age. Recover the numerator, denominator and mix for each rate and separate new traffic from behavioural changes.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not count incomplete follow-up as churn.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — repeated clicks inflate step counts. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether repeated clicks inflate step counts.",
+      "mistake": "Ignoring the operational constraint — cross-device journeys may be fragmented.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.052.0",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "choice"
+      ],
+      "objective": "Select a method · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate revenue per item across stores. Which option most directly addresses this requirement?",
+      "answer": [
+        "Weighted average price"
+      ],
+      "hint": "Total revenue divides by total units.",
+      "why": "Total revenue divides by total units. Averaging store averages overweights small shops. To check, compare stores with radically different volume.",
+      "options": [
+        "Weighted average price",
+        "Idempotent loads",
+        "Retention cohorts",
+        "Incremental ETL"
+      ]
+    },
+    {
+      "id": "ds.v2.052.1",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Weighted average price · Explain the central mechanism from memory.",
+      "answer": [
+        "Total revenue divides by total units."
+      ],
+      "hint": "Start from the goal — estimate revenue per item across stores.",
+      "why": "This helps you estimate revenue per item across stores. A remaining limitation is that high-volume stores dominate the result."
+    },
+    {
+      "id": "ds.v2.052.2",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Weighted average price to estimate revenue per item across stores. Which failure is most directly associated with that decision?",
+      "answer": [
+        "averaging store averages overweights small shops"
+      ],
+      "hint": "Total revenue divides by total units.",
+      "why": "Averaging store averages overweights small shops. To investigate, compare stores with radically different volume. Then aggregate numerators and denominators separately.",
+      "options": [
+        "replaying a batch double-counts sales",
+        "recent cohorts lack a full observation window",
+        "late updates fall behind the cursor",
+        "averaging store averages overweights small shops"
+      ]
+    },
+    {
+      "id": "ds.v2.052.3",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — averaging store averages overweights small shops. Which check would give the most direct evidence?",
+      "answer": [
+        "compare stores with radically different volume"
+      ],
+      "hint": "Focus on the assumption behind Weighted average price.",
+      "why": "Compare stores with radically different volume. This targets the risk that averaging store averages overweights small shops. Total revenue divides by total units.",
+      "options": [
+        "identify the latest fully observed age",
+        "compare incremental counts with a periodic full snapshot",
+        "load the same fixture twice and compare totals",
+        "compare stores with radically different volume"
+      ]
+    },
+    {
+      "id": "ds.v2.052.4",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "written"
+      ],
+      "objective": "Repair and verify · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Weighted average price issue and explain how to verify it.\nAveraging store averages overweights small shops.",
+      "answer": [
+        "Aggregate numerators and denominators separately. Verify the result — compare stores with radically different volume. Total revenue divides by total units."
+      ],
+      "hint": "Total revenue divides by total units.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "aggregate numerators and denominators separately",
+        "compare stores with radically different volume"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that high-volume stores dominate the result.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.052.5",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Averaging store averages overweights small shops.\nB · Silent coercion removes leading zeros from identifiers.",
+      "answer": [
+        "aggregate numerators and denominators separately",
+        "treat identifiers as strings and quarantine violations"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Weighted average price — aggregate numerators and denominators separately, since total revenue divides by total units.\nB · Schema contracts — treat identifiers as strings and quarantine violations, since declared types and required fields gate ingestion.",
+      "options": [
+        "treat identifiers as strings and quarantine violations",
+        "aggregate numerators and denominators separately",
+        "investigate differences before publishing",
+        "replay an overlap window with idempotent upserts"
+      ]
+    },
+    {
+      "id": "ds.v2.052.6",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to prove that transformed ledger totals match source records and to estimate revenue per item across stores. Match Weighted average price and Reconciliation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Weighted average price can help estimate revenue per item across stores because total revenue divides by total units. Diagnostic — compare stores with radically different volume. Reconciliation can help prove that transformed ledger totals match source records because independent control totals are compared at shared grain. Diagnostic — compare counts and sums per date and currency."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "total revenue divides by total units",
+        "independent control totals are compared at shared grain",
+        "estimate revenue per item across stores",
+        "prove that transformed ledger totals match source records",
+        "compare stores with radically different volume",
+        "compare counts and sums per date and currency"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.052.7",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "calc"
+      ],
+      "objective": "Apply the concept · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Store A sells 3 units at 20 and B sells 7 at 10. Blended price?",
+      "answer": [
+        "13"
+      ],
+      "why": "Compute (3*20+7*10)/10 = 13. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(3*20+7*10)/10"
+    },
+    {
+      "id": "ds.v2.052.8",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Weighted average price. The goal is to estimate revenue per item across stores. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because total revenue divides by total units. Budget for the possibility that high-volume stores dominate the result. Before wider use, compare stores with radically different volume. If the concern persists, aggregate numerators and denominators separately and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether averaging store averages overweights small shops?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "high-volume stores dominate the result",
+        "compare stores with radically different volume",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if high-volume stores dominate the result. Explain which evidence would change the decision.",
+      "mistake": "Promising that Weighted average price alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.052.9",
+      "subject": "ds",
+      "topic": "Product metrics",
+      "subtopic": "Weighted average price",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Weighted average price",
+        "Product metrics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Weighted average price",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Acquisition doubled after a campaign but most new users have incomplete observation windows.\n\nYou own the Weighted average price review. A colleague proposes the following change — aggregate numerators and denominators separately. Design a falsifiable check of its value, address the constraint that high-volume stores dominate the result, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether averaging store averages overweights small shops. In a controlled comparison, compare stores with radically different volume. Hold the other changes fixed, then aggregate numerators and denominators separately and repeat on independent examples. Compare cohorts at equal age. Recover the numerator, denominator and mix for each rate and separate new traffic from behavioural changes. Compare the benefit against the cost — high-volume stores dominate the result. Do not count incomplete follow-up as churn. Freeze a paired test set for both versions. Include a targeted check (compare stores with radically different volume) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Weighted average price. What evidence could rule it out?",
+      "why": "Total revenue divides by total units. The proposed intervention needs both a direct check and a decision rule. Do not count incomplete follow-up as churn.",
+      "points": [
+        "compare stores with radically different volume",
+        "Compare cohorts at equal age. Recover the numerator, denominator and mix for each rate and separate new traffic from behavioural changes.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not count incomplete follow-up as churn.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare stores with radically different volume) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether averaging store averages overweights small shops.",
+      "mistake": "Ignoring the operational constraint — high-volume stores dominate the result.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

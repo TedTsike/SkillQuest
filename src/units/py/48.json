@@ -1,0 +1,1354 @@
+{
+  "id": "py-48",
+  "topic": "Testing, APIs & JSON",
+  "notes": [
+    {
+      "title": "Parametrised testing",
+      "concept": "Each argument set creates an independent test invocation.",
+      "example": "To check one contract across many edge cases, watch for this problem — reusing mutable parameters contaminates later cases. One response is to build fresh fixtures per invocation.",
+      "formula": "Enumerate ordered boundary pairs with repetition. Supply the missing name.\nsolve([0,1]) → [(0, 0), (0, 1), (1, 0), (1, 1)]"
+    },
+    {
+      "title": "Mock boundaries",
+      "concept": "Patching replaces the name looked up at runtime.",
+      "example": "To isolate an API client in a unit test, watch for this problem — patching the source module misses an imported alias. One response is to patch in the consuming namespace.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nExtract positional tuples from call records of args and kwargs.\nsolve([[[1],{}],[[2,3],{}]]) → [[1], [2, 3]]"
+    },
+    {
+      "title": "JSON serialisation",
+      "concept": "JSON object keys are strings.",
+      "example": "To preserve an API payload through a round trip, watch for this problem — integer keys return as strings. One response is to encode typed keys as explicit fields.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nReturn sorted keys after a JSON round trip.\nsolve({2:'x',10:'y'}) → ['10', '2']"
+    },
+    {
+      "title": "Paginated APIs",
+      "concept": "The next cursor carries continuation state.",
+      "example": "To collect all records from a cursor endpoint, watch for this problem — a repeated token causes an infinite loop. One response is to remember seen tokens and stop on repeats.",
+      "formula": "Detect a repeated cursor. Supply the missing name.\nsolve(['a','b','a']) → True"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.048.0",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "choice"
+      ],
+      "objective": "Select a method · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to check one contract across many edge cases. Which option most directly addresses this requirement?",
+      "answer": [
+        "Parametrised testing"
+      ],
+      "hint": "Each argument set creates an independent test invocation.",
+      "why": "Each argument set creates an independent test invocation. Reusing mutable parameters contaminates later cases. To check, reverse case order and compare outcomes.",
+      "options": [
+        "Pandas alignment",
+        "NumPy broadcasting",
+        "Pandas grouping",
+        "Parametrised testing"
+      ]
+    },
+    {
+      "id": "py.v2.048.1",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Parametrised testing · Explain the central mechanism from memory.",
+      "answer": [
+        "Each argument set creates an independent test invocation."
+      ],
+      "hint": "Start from the goal — check one contract across many edge cases.",
+      "why": "This helps you check one contract across many edge cases. A remaining limitation is that large parameter grids slow CI."
+    },
+    {
+      "id": "py.v2.048.2",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Parametrised testing to check one contract across many edge cases. Which failure is most directly associated with that decision?",
+      "answer": [
+        "reusing mutable parameters contaminates later cases"
+      ],
+      "hint": "Each argument set creates an independent test invocation.",
+      "why": "Reusing mutable parameters contaminates later cases. To investigate, reverse case order and compare outcomes. Then build fresh fixtures per invocation.",
+      "options": [
+        "missing labels introduce nulls",
+        "a square matrix hides wrong-axis subtraction",
+        "plain aggregation loses row granularity",
+        "reusing mutable parameters contaminates later cases"
+      ]
+    },
+    {
+      "id": "py.v2.048.3",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — reusing mutable parameters contaminates later cases. Which check would give the most direct evidence?",
+      "answer": [
+        "reverse case order and compare outcomes"
+      ],
+      "hint": "Focus on the assumption behind Parametrised testing.",
+      "why": "Reverse case order and compare outcomes. This targets the risk that reusing mutable parameters contaminates later cases. Each argument set creates an independent test invocation.",
+      "options": [
+        "reverse case order and compare outcomes",
+        "try a nonsquare input with distinct means",
+        "check length and index equality",
+        "compare the two index sets"
+      ]
+    },
+    {
+      "id": "py.v2.048.4",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "written"
+      ],
+      "objective": "Repair and verify · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Parametrised testing issue and explain how to verify it.\nReusing mutable parameters contaminates later cases.",
+      "answer": [
+        "Build fresh fixtures per invocation. Verify the result — reverse case order and compare outcomes. Each argument set creates an independent test invocation."
+      ],
+      "hint": "Each argument set creates an independent test invocation.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "build fresh fixtures per invocation",
+        "reverse case order and compare outcomes"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that large parameter grids slow CI.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.048.5",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Reusing mutable parameters contaminates later cases.\nB · Repeated concatenation can copy growing prefixes.",
+      "answer": [
+        "build fresh fixtures per invocation",
+        "collect fragments and join once"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Parametrised testing — build fresh fixtures per invocation, since each argument set creates an independent test invocation.\nB · String assembly — collect fragments and join once, since join constructs the final string from the sequence.",
+      "options": [
+        "profile representative inputs before refactoring",
+        "collect fragments and join once",
+        "build fresh fixtures per invocation",
+        "patch in the consuming namespace"
+      ]
+    },
+    {
+      "id": "py.v2.048.6",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to check one contract across many edge cases and to locate the dominant cost of a slow pipeline. Match Parametrised testing and Profiling to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Parametrised testing can help check one contract across many edge cases because each argument set creates an independent test invocation. Failure to watch for — reusing mutable parameters contaminates later cases. Profiling can help locate the dominant cost of a slow pipeline because cumulative time includes descendant calls. Failure to watch for — a slow parent is blamed for child work."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each argument set creates an independent test invocation",
+        "cumulative time includes descendant calls",
+        "check one contract across many edge cases",
+        "locate the dominant cost of a slow pipeline",
+        "reusing mutable parameters contaminates later cases",
+        "a slow parent is blamed for child work"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.048.7",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "completion"
+      ],
+      "objective": "Apply the concept · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "A Cartesian product includes equal pairs.",
+      "hint": "A Cartesian product includes equal pairs",
+      "tests": "solve([0,1]) → [(0, 0), (0, 1), (1, 0), (1, 1)]\nsolve(['x']) → [('x', 'x')]",
+      "type": "completion",
+      "prompt": "Enumerate ordered boundary pairs with repetition. Supply the missing name.",
+      "code": "def solve(r):\n    return list(itertools.___(r,repeat=2))\nsolve([0,1]) → [(0, 0), (0, 1), (1, 0), (1, 1)]\nsolve(['x']) → [('x', 'x')]\nAvailable modules or aliases · itertools",
+      "answer": [
+        "product"
+      ]
+    },
+    {
+      "id": "py.v2.048.8",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Parametrised testing. The goal is to check one contract across many edge cases. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each argument set creates an independent test invocation. Budget for the possibility that large parameter grids slow CI. Before wider use, reverse case order and compare outcomes. If the concern persists, build fresh fixtures per invocation and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether reusing mutable parameters contaminates later cases?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "large parameter grids slow CI",
+        "reverse case order and compare outcomes",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if large parameter grids slow CI. Explain which evidence would change the decision.",
+      "mistake": "Promising that Parametrised testing alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.048.9",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Parametrised testing",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Parametrised testing",
+        "Testing, APIs & JSON",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Parametrised testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An API client must survive optional fields, pagination and a mid-request interruption without contacting a live service.\n\nYou own the Parametrised testing review. A colleague proposes the following change — build fresh fixtures per invocation. Design a falsifiable check of its value, address the constraint that large parameter grids slow CI, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether reusing mutable parameters contaminates later cases. In a controlled comparison, reverse case order and compare outcomes. Hold the other changes fixed, then build fresh fixtures per invocation and repeat on independent examples. Script a fake endpoint with empty pages, repeated IDs and a retry. Verify both returned values and the calls made. Compare the benefit against the cost — large parameter grids slow CI. A mock must observe the intended boundary or it supplies no evidence. Freeze a paired test set for both versions. Include a targeted check (reverse case order and compare outcomes) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Parametrised testing. What evidence could rule it out?",
+      "why": "Each argument set creates an independent test invocation. The proposed intervention needs both a direct check and a decision rule. A mock must observe the intended boundary or it supplies no evidence.",
+      "points": [
+        "reverse case order and compare outcomes",
+        "Script a fake endpoint with empty pages, repeated IDs and a retry. Verify both returned values and the calls made.",
+        "Compare the intervention against the unchanged baseline",
+        "A mock must observe the intended boundary or it supplies no evidence.",
+        "Freeze a paired test set for both versions. Include a targeted check (reverse case order and compare outcomes) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether reusing mutable parameters contaminates later cases.",
+      "mistake": "Ignoring the operational constraint — large parameter grids slow CI.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.049.0",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "choice"
+      ],
+      "objective": "Select a method · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to isolate an API client in a unit test. Which option most directly addresses this requirement?",
+      "answer": [
+        "Mock boundaries"
+      ],
+      "hint": "Patching replaces the name looked up at runtime.",
+      "why": "Patching replaces the name looked up at runtime. Patching the source module misses an imported alias. To check, assert the mock actually received a call.",
+      "options": [
+        "NumPy views",
+        "NumPy broadcasting",
+        "Mock boundaries",
+        "Pandas grouping"
+      ]
+    },
+    {
+      "id": "py.v2.049.1",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Mock boundaries · Explain the central mechanism from memory.",
+      "answer": [
+        "Patching replaces the name looked up at runtime."
+      ],
+      "hint": "Start from the goal — isolate an API client in a unit test.",
+      "why": "This helps you isolate an API client in a unit test. A remaining limitation is that mocks can diverge from the real API."
+    },
+    {
+      "id": "py.v2.049.2",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Mock boundaries to isolate an API client in a unit test. Which failure is most directly associated with that decision?",
+      "answer": [
+        "patching the source module misses an imported alias"
+      ],
+      "hint": "Patching replaces the name looked up at runtime.",
+      "why": "Patching the source module misses an imported alias. To investigate, assert the mock actually received a call. Then patch in the consuming namespace.",
+      "options": [
+        "patching the source module misses an imported alias",
+        "a square matrix hides wrong-axis subtraction",
+        "advanced indexing returns an independent array",
+        "plain aggregation loses row granularity"
+      ]
+    },
+    {
+      "id": "py.v2.049.3",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — patching the source module misses an imported alias. Which check would give the most direct evidence?",
+      "answer": [
+        "assert the mock actually received a call"
+      ],
+      "hint": "Focus on the assumption behind Mock boundaries.",
+      "why": "Assert the mock actually received a call. This targets the risk that patching the source module misses an imported alias. Patching replaces the name looked up at runtime.",
+      "options": [
+        "check length and index equality",
+        "check shares_memory on the selection",
+        "try a nonsquare input with distinct means",
+        "assert the mock actually received a call"
+      ]
+    },
+    {
+      "id": "py.v2.049.4",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "written"
+      ],
+      "objective": "Repair and verify · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Mock boundaries issue and explain how to verify it.\nPatching the source module misses an imported alias.",
+      "answer": [
+        "Patch in the consuming namespace. Verify the result — assert the mock actually received a call. Patching replaces the name looked up at runtime."
+      ],
+      "hint": "Patching replaces the name looked up at runtime.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "patch in the consuming namespace",
+        "assert the mock actually received a call"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that mocks can diverge from the real API.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.049.5",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Patching the source module misses an imported alias.\nB · Integer keys return as strings.",
+      "answer": [
+        "patch in the consuming namespace",
+        "encode typed keys as explicit fields"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Mock boundaries — patch in the consuming namespace, since patching replaces the name looked up at runtime.\nB · JSON serialisation — encode typed keys as explicit fields, since JSON object keys are strings.",
+      "options": [
+        "encode typed keys as explicit fields",
+        "patch in the consuming namespace",
+        "collect fragments and join once",
+        "profile representative inputs before refactoring"
+      ]
+    },
+    {
+      "id": "py.v2.049.6",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to combine many text fragments efficiently and to isolate an API client in a unit test. Match Mock boundaries and String assembly to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Mock boundaries can help isolate an API client in a unit test because patching replaces the name looked up at runtime. Diagnostic — assert the mock actually received a call. String assembly can help combine many text fragments efficiently because join constructs the final string from the sequence. Diagnostic — benchmark runtime against doubled input sizes."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "patching replaces the name looked up at runtime",
+        "join constructs the final string from the sequence",
+        "isolate an API client in a unit test",
+        "combine many text fragments efficiently",
+        "assert the mock actually received a call",
+        "benchmark runtime against doubled input sizes"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.049.7",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "output"
+      ],
+      "objective": "Apply the concept · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "The first field holds positional arguments.",
+      "hint": "The first field holds positional arguments",
+      "tests": "solve([[[1],{}],[[2,3],{}]]) → [[1], [2, 3]]\nsolve([]) → []",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nExtract positional tuples from call records of args and kwargs.",
+      "code": "def solve(r):\n    return [c[0] for c in r]\nprint(repr(solve([[[1],{}],[[2,3],{}]])))",
+      "answer": [
+        "[[1], [2, 3]]"
+      ]
+    },
+    {
+      "id": "py.v2.049.8",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Mock boundaries. The goal is to isolate an API client in a unit test. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because patching replaces the name looked up at runtime. Budget for the possibility that mocks can diverge from the real API. Before wider use, assert the mock actually received a call. If the concern persists, patch in the consuming namespace and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether patching the source module misses an imported alias?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "mocks can diverge from the real API",
+        "assert the mock actually received a call",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if mocks can diverge from the real API. Explain which evidence would change the decision.",
+      "mistake": "Promising that Mock boundaries alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.049.9",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Mock boundaries",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Mock boundaries",
+        "Testing, APIs & JSON",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Mock boundaries",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An API client must survive optional fields, pagination and a mid-request interruption without contacting a live service.\n\nYou own the Mock boundaries review. A colleague proposes the following change — patch in the consuming namespace. Design a falsifiable check of its value, address the constraint that mocks can diverge from the real API, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether patching the source module misses an imported alias. In a controlled comparison, assert the mock actually received a call. Hold the other changes fixed, then patch in the consuming namespace and repeat on independent examples. Script a fake endpoint with empty pages, repeated IDs and a retry. Verify both returned values and the calls made. Compare the benefit against the cost — mocks can diverge from the real API. A mock must observe the intended boundary or it supplies no evidence. Reserve an independent set outside development. Vary the conditions surrounding this risk — patching the source module misses an imported alias. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Mock boundaries. What evidence could rule it out?",
+      "why": "Patching replaces the name looked up at runtime. The proposed intervention needs both a direct check and a decision rule. A mock must observe the intended boundary or it supplies no evidence.",
+      "points": [
+        "assert the mock actually received a call",
+        "Script a fake endpoint with empty pages, repeated IDs and a retry. Verify both returned values and the calls made.",
+        "Compare the intervention against the unchanged baseline",
+        "A mock must observe the intended boundary or it supplies no evidence.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — patching the source module misses an imported alias. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether patching the source module misses an imported alias.",
+      "mistake": "Ignoring the operational constraint — mocks can diverge from the real API.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.050.0",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "choice"
+      ],
+      "objective": "Select a method · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to preserve an API payload through a round trip. Which option most directly addresses this requirement?",
+      "answer": [
+        "JSON serialisation"
+      ],
+      "hint": "JSON object keys are strings.",
+      "why": "JSON object keys are strings. Integer keys return as strings. To check, compare types after dumps and loads.",
+      "options": [
+        "Pandas grouping",
+        "Parametrised testing",
+        "JSON serialisation",
+        "Mock boundaries"
+      ]
+    },
+    {
+      "id": "py.v2.050.1",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "JSON serialisation · Explain the central mechanism from memory.",
+      "answer": [
+        "JSON object keys are strings."
+      ],
+      "hint": "Start from the goal — preserve an API payload through a round trip.",
+      "why": "This helps you preserve an API payload through a round trip. A remaining limitation is that a conversion schema needs versioning."
+    },
+    {
+      "id": "py.v2.050.2",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses JSON serialisation to preserve an API payload through a round trip. Which failure is most directly associated with that decision?",
+      "answer": [
+        "integer keys return as strings"
+      ],
+      "hint": "JSON object keys are strings.",
+      "why": "Integer keys return as strings. To investigate, compare types after dumps and loads. Then encode typed keys as explicit fields.",
+      "options": [
+        "integer keys return as strings",
+        "reusing mutable parameters contaminates later cases",
+        "patching the source module misses an imported alias",
+        "plain aggregation loses row granularity"
+      ]
+    },
+    {
+      "id": "py.v2.050.3",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "JSON serialisation · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "TypeError"
+      ],
+      "hint": "JSON object keys are strings.",
+      "why": "Sets have no standard JSON representation. Define a deterministic list representation first.",
+      "options": [
+        "AttributeError",
+        "KeyError",
+        "ValueError",
+        "TypeError"
+      ],
+      "code": "json.dumps({'users':{1,2}})",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.050.4",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "written"
+      ],
+      "objective": "Repair and verify · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this JSON serialisation issue and explain how to verify it.\nInteger keys return as strings.",
+      "answer": [
+        "Encode typed keys as explicit fields. Verify the result — compare types after dumps and loads. JSON object keys are strings."
+      ],
+      "hint": "JSON object keys are strings.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "encode typed keys as explicit fields",
+        "compare types after dumps and loads"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a conversion schema needs versioning.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.050.5",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Integer keys return as strings.\nB · Many collisions make lookups approach linear time.",
+      "answer": [
+        "encode typed keys as explicit fields",
+        "use stable well-distributed built-in key components"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · JSON serialisation — encode typed keys as explicit fields, since JSON object keys are strings.\nB · Hash table complexity — use stable well-distributed built-in key components, since well-distributed hashes limit expected probes.",
+      "options": [
+        "use stable well-distributed built-in key components",
+        "encode typed keys as explicit fields",
+        "size the cache against observed reuse distances",
+        "collect fragments and join once"
+      ]
+    },
+    {
+      "id": "py.v2.050.6",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to bound storage for repeated pure calls and to preserve an API payload through a round trip. Match JSON serialisation and LRU caching to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "JSON serialisation can help preserve an API payload through a round trip because JSON object keys are strings. Constraint — a conversion schema needs versioning. LRU caching can help bound storage for repeated pure calls because recent use moves an entry away from eviction. Constraint — referenced results remain live until eviction."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "JSON object keys are strings",
+        "recent use moves an entry away from eviction",
+        "preserve an API payload through a round trip",
+        "bound storage for repeated pure calls",
+        "a conversion schema needs versioning",
+        "referenced results remain live until eviction"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.050.7",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "output"
+      ],
+      "objective": "Apply the concept · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Keys become strings.",
+      "hint": "Keys become strings",
+      "tests": "solve({2:'x',10:'y'}) → ['10', '2']\nsolve({1:'z'}) → ['1']",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nReturn sorted keys after a JSON round trip.",
+      "code": "def solve(r):\n    return sorted(json.loads(json.dumps(r)))\nprint(repr(solve({2:'x',10:'y'})))\nAvailable modules or aliases · json",
+      "answer": [
+        "['10', '2']"
+      ]
+    },
+    {
+      "id": "py.v2.050.8",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering JSON serialisation. The goal is to preserve an API payload through a round trip. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because JSON object keys are strings. Budget for the possibility that a conversion schema needs versioning. Before wider use, compare types after dumps and loads. If the concern persists, encode typed keys as explicit fields and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether integer keys return as strings?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a conversion schema needs versioning",
+        "compare types after dumps and loads",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a conversion schema needs versioning. Explain which evidence would change the decision.",
+      "mistake": "Promising that JSON serialisation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.050.9",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "JSON serialisation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "JSON serialisation",
+        "Testing, APIs & JSON",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · JSON serialisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An API client must survive optional fields, pagination and a mid-request interruption without contacting a live service.\n\nYou own the JSON serialisation review. A colleague proposes the following change — encode typed keys as explicit fields. Design a falsifiable check of its value, address the constraint that a conversion schema needs versioning, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether integer keys return as strings. In a controlled comparison, compare types after dumps and loads. Hold the other changes fixed, then encode typed keys as explicit fields and repeat on independent examples. Script a fake endpoint with empty pages, repeated IDs and a retry. Verify both returned values and the calls made. Compare the benefit against the cost — a conversion schema needs versioning. A mock must observe the intended boundary or it supplies no evidence. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare types after dumps and loads. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about JSON serialisation. What evidence could rule it out?",
+      "why": "JSON object keys are strings. The proposed intervention needs both a direct check and a decision rule. A mock must observe the intended boundary or it supplies no evidence.",
+      "points": [
+        "compare types after dumps and loads",
+        "Script a fake endpoint with empty pages, repeated IDs and a retry. Verify both returned values and the calls made.",
+        "Compare the intervention against the unchanged baseline",
+        "A mock must observe the intended boundary or it supplies no evidence.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare types after dumps and loads. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether integer keys return as strings.",
+      "mistake": "Ignoring the operational constraint — a conversion schema needs versioning.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.051.0",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "choice"
+      ],
+      "objective": "Select a method · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to collect all records from a cursor endpoint. Which option most directly addresses this requirement?",
+      "answer": [
+        "Paginated APIs"
+      ],
+      "hint": "The next cursor carries continuation state.",
+      "why": "The next cursor carries continuation state. A repeated token causes an infinite loop. To check, simulate a duplicate cursor response.",
+      "options": [
+        "Parametrised testing",
+        "String assembly",
+        "Paginated APIs",
+        "Protocol typing"
+      ]
+    },
+    {
+      "id": "py.v2.051.1",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Paginated APIs · Explain the central mechanism from memory.",
+      "answer": [
+        "The next cursor carries continuation state."
+      ],
+      "hint": "Start from the goal — collect all records from a cursor endpoint.",
+      "why": "This helps you collect all records from a cursor endpoint. A remaining limitation is that deduplication requires state."
+    },
+    {
+      "id": "py.v2.051.2",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Paginated APIs to collect all records from a cursor endpoint. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a repeated token causes an infinite loop"
+      ],
+      "hint": "The next cursor carries continuation state.",
+      "why": "A repeated token causes an infinite loop. To investigate, simulate a duplicate cursor response. Then remember seen tokens and stop on repeats.",
+      "options": [
+        "a repeated token causes an infinite loop",
+        "repeated concatenation can copy growing prefixes",
+        "reusing mutable parameters contaminates later cases",
+        "an untyped implementation violates the expected signature"
+      ]
+    },
+    {
+      "id": "py.v2.051.3",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a repeated token causes an infinite loop. Which check would give the most direct evidence?",
+      "answer": [
+        "simulate a duplicate cursor response"
+      ],
+      "hint": "Focus on the assumption behind Paginated APIs.",
+      "why": "Simulate a duplicate cursor response. This targets the risk that a repeated token causes an infinite loop. The next cursor carries continuation state.",
+      "options": [
+        "run a static checker on a mismatched fake",
+        "simulate a duplicate cursor response",
+        "benchmark runtime against doubled input sizes",
+        "reverse case order and compare outcomes"
+      ]
+    },
+    {
+      "id": "py.v2.051.4",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "written"
+      ],
+      "objective": "Repair and verify · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Paginated APIs issue and explain how to verify it.\nA repeated token causes an infinite loop.",
+      "answer": [
+        "Remember seen tokens and stop on repeats. Verify the result — simulate a duplicate cursor response. The next cursor carries continuation state."
+      ],
+      "hint": "The next cursor carries continuation state.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "remember seen tokens and stop on repeats",
+        "simulate a duplicate cursor response"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that deduplication requires state.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.051.5",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A repeated token causes an infinite loop.\nB · Repeated concatenation can copy growing prefixes.",
+      "answer": [
+        "remember seen tokens and stop on repeats",
+        "collect fragments and join once"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Paginated APIs — remember seen tokens and stop on repeats, since the next cursor carries continuation state.\nB · String assembly — collect fragments and join once, since join constructs the final string from the sequence.",
+      "options": [
+        "use stable well-distributed built-in key components",
+        "collect fragments and join once",
+        "remember seen tokens and stop on repeats",
+        "size the cache against observed reuse distances"
+      ]
+    },
+    {
+      "id": "py.v2.051.6",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to collect all records from a cursor endpoint and to explain why membership is fast on typical dictionary keys. Match Paginated APIs and Hash table complexity to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Paginated APIs can help collect all records from a cursor endpoint because the next cursor carries continuation state. Failure to watch for — a repeated token causes an infinite loop. Hash table complexity can help explain why membership is fast on typical dictionary keys because well-distributed hashes limit expected probes. Failure to watch for — many collisions make lookups approach linear time."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the next cursor carries continuation state",
+        "well-distributed hashes limit expected probes",
+        "collect all records from a cursor endpoint",
+        "explain why membership is fast on typical dictionary keys",
+        "a repeated token causes an infinite loop",
+        "many collisions make lookups approach linear time"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.051.7",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "completion"
+      ],
+      "objective": "Apply the concept · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Repetition reduces set cardinality.",
+      "hint": "Repetition reduces set cardinality",
+      "tests": "solve(['a','b','a']) → True\nsolve(['a','b']) → False",
+      "type": "completion",
+      "prompt": "Detect a repeated cursor. Supply the missing name.",
+      "code": "def solve(r):\n    return len(___(r))!=len(r)\nsolve(['a','b','a']) → True\nsolve(['a','b']) → False",
+      "answer": [
+        "set"
+      ]
+    },
+    {
+      "id": "py.v2.051.8",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Paginated APIs. The goal is to collect all records from a cursor endpoint. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the next cursor carries continuation state. Budget for the possibility that deduplication requires state. Before wider use, simulate a duplicate cursor response. If the concern persists, remember seen tokens and stop on repeats and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a repeated token causes an infinite loop?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "deduplication requires state",
+        "simulate a duplicate cursor response",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if deduplication requires state. Explain which evidence would change the decision.",
+      "mistake": "Promising that Paginated APIs alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.051.9",
+      "subject": "py",
+      "topic": "Testing, APIs & JSON",
+      "subtopic": "Paginated APIs",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Paginated APIs",
+        "Testing, APIs & JSON",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Paginated APIs",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An API client must survive optional fields, pagination and a mid-request interruption without contacting a live service.\n\nYou own the Paginated APIs review. A colleague proposes the following change — remember seen tokens and stop on repeats. Design a falsifiable check of its value, address the constraint that deduplication requires state, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a repeated token causes an infinite loop. In a controlled comparison, simulate a duplicate cursor response. Hold the other changes fixed, then remember seen tokens and stop on repeats and repeat on independent examples. Script a fake endpoint with empty pages, repeated IDs and a retry. Verify both returned values and the calls made. Compare the benefit against the cost — deduplication requires state. A mock must observe the intended boundary or it supplies no evidence. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a repeated token causes an infinite loop. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Paginated APIs. What evidence could rule it out?",
+      "why": "The next cursor carries continuation state. The proposed intervention needs both a direct check and a decision rule. A mock must observe the intended boundary or it supplies no evidence.",
+      "points": [
+        "simulate a duplicate cursor response",
+        "Script a fake endpoint with empty pages, repeated IDs and a retry. Verify both returned values and the calls made.",
+        "Compare the intervention against the unchanged baseline",
+        "A mock must observe the intended boundary or it supplies no evidence.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a repeated token causes an infinite loop. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a repeated token causes an infinite loop.",
+      "mistake": "Ignoring the operational constraint — deduplication requires state.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

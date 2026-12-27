@@ -1,0 +1,1344 @@
+{
+  "id": "ml-13",
+  "topic": "Margins & neighbourhoods",
+  "notes": [
+    {
+      "title": "Linear SVM",
+      "concept": "Hinge loss penalises points inside the margin.",
+      "example": "To separate sparse document classes with a margin, watch for this problem — a large C overreacts to noisy labels. One response is to validate a smaller C.",
+      "formula": "For y=−1 and raw margin score f=0.6, compute hinge loss.\nCompute max(0,1-(-1)*.6) = 1.6. Keep the units in the question."
+    },
+    {
+      "title": "RBF kernel",
+      "concept": "Similarity decays exponentially with squared distance.",
+      "example": "To separate concentric classes through local similarity, watch for this problem — large gamma isolates individual examples. One response is to scale inputs and tune gamma with C.",
+      "formula": "Squared distance 8 and RBF gamma ln(2)/4. Kernel value?\nCompute exp(-log(2)/4*8) = 0.25. Keep the units in the question."
+    },
+    {
+      "title": "K-nearest neighbours",
+      "concept": "Neighbour votes depend on the chosen distance.",
+      "example": "To predict from similar labelled items without fitting a global boundary, watch for this problem — a high-range feature dominates proximity. One response is to standardise distance features using training statistics.",
+      "formula": "Positive neighbours at distances 1 and 2, negative at 1. Inverse-distance positive vote share?\nCompute (1+.5)/(1+.5+1) = 0.6. Keep the units in the question."
+    },
+    {
+      "title": "Multinomial naive Bayes",
+      "concept": "Class priors combine with token likelihoods in log space.",
+      "example": "To classify count-based documents with limited labels, watch for this problem — unseen tokens yield zero likelihood without smoothing. One response is to apply additive smoothing.",
+      "formula": "A token appears 4 times among 20 class tokens. Vocabulary size 5. Estimate its probability with add-one smoothing.\nCompute (4+1)/(20+5) = 0.2. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.013.0",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "choice"
+      ],
+      "objective": "Select a method · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to separate sparse document classes with a margin. Which option most directly addresses this requirement?",
+      "answer": [
+        "Linear SVM"
+      ],
+      "hint": "Hinge loss penalises points inside the margin.",
+      "why": "Hinge loss penalises points inside the margin. A large C overreacts to noisy labels. To check, inspect support vectors at disputed labels.",
+      "options": [
+        "Linear SVM",
+        "RBF kernel",
+        "XGBoost",
+        "LightGBM"
+      ]
+    },
+    {
+      "id": "ml.v2.013.1",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Linear SVM · Explain the central mechanism from memory.",
+      "answer": [
+        "Hinge loss penalises points inside the margin."
+      ],
+      "hint": "Start from the goal — separate sparse document classes with a margin.",
+      "why": "This helps you separate sparse document classes with a margin. A remaining limitation is that decision scores need separate calibration."
+    },
+    {
+      "id": "ml.v2.013.2",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Linear SVM to separate sparse document classes with a margin. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a large C overreacts to noisy labels"
+      ],
+      "hint": "Hinge loss penalises points inside the margin.",
+      "why": "A large C overreacts to noisy labels. To investigate, inspect support vectors at disputed labels. Then validate a smaller C.",
+      "options": [
+        "a large C overreacts to noisy labels",
+        "small data produce overly specific leaves",
+        "large gamma isolates individual examples",
+        "small curvature can create extreme leaf updates"
+      ]
+    },
+    {
+      "id": "ml.v2.013.3",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a large C overreacts to noisy labels. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect support vectors at disputed labels"
+      ],
+      "hint": "Focus on the assumption behind Linear SVM.",
+      "why": "Inspect support vectors at disputed labels. This targets the risk that a large C overreacts to noisy labels. Hinge loss penalises points inside the margin.",
+      "options": [
+        "inspect off-diagonal kernel values",
+        "inspect leaf cover and update sizes",
+        "inspect leaf depths and validation gaps",
+        "inspect support vectors at disputed labels"
+      ]
+    },
+    {
+      "id": "ml.v2.013.4",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "written"
+      ],
+      "objective": "Repair and verify · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Linear SVM issue and explain how to verify it.\nA large C overreacts to noisy labels.",
+      "answer": [
+        "Validate a smaller C. Verify the result — inspect support vectors at disputed labels. Hinge loss penalises points inside the margin."
+      ],
+      "hint": "Hinge loss penalises points inside the margin.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate a smaller C",
+        "inspect support vectors at disputed labels"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that decision scores need separate calibration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.013.5",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A large C overreacts to noisy labels.\nB · One radius merges dense regions or drops sparse ones.",
+      "answer": [
+        "validate a smaller C",
+        "validate a density-adaptive method when densities differ"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Linear SVM — validate a smaller C, since hinge loss penalises points inside the margin.\nB · DBSCAN — validate a density-adaptive method when densities differ, since core points connect through density reachability.",
+      "options": [
+        "validate a smaller C",
+        "validate a density-adaptive method when densities differ",
+        "standardise distance features using training statistics",
+        "apply additive smoothing"
+      ]
+    },
+    {
+      "id": "ml.v2.013.6",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to predict from similar labelled items without fitting a global boundary and to separate sparse document classes with a margin. Match Linear SVM and K-nearest neighbours to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Linear SVM can help separate sparse document classes with a margin because hinge loss penalises points inside the margin. Diagnostic — inspect support vectors at disputed labels. K-nearest neighbours can help predict from similar labelled items without fitting a global boundary because neighbour votes depend on the chosen distance. Diagnostic — inspect neighbours before and after unit conversion."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "hinge loss penalises points inside the margin",
+        "neighbour votes depend on the chosen distance",
+        "separate sparse document classes with a margin",
+        "predict from similar labelled items without fitting a global boundary",
+        "inspect support vectors at disputed labels",
+        "inspect neighbours before and after unit conversion"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.013.7",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "calc"
+      ],
+      "objective": "Apply the concept · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For y=−1 and raw margin score f=0.6, compute hinge loss.",
+      "answer": [
+        "1.6"
+      ],
+      "why": "Compute max(0,1-(-1)*.6) = 1.6. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "max(0,1-(-1)*.6)"
+    },
+    {
+      "id": "ml.v2.013.8",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Linear SVM. The goal is to separate sparse document classes with a margin. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because hinge loss penalises points inside the margin. Budget for the possibility that decision scores need separate calibration. Before wider use, inspect support vectors at disputed labels. If the concern persists, validate a smaller C and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a large C overreacts to noisy labels?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "decision scores need separate calibration",
+        "inspect support vectors at disputed labels",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if decision scores need separate calibration. Explain which evidence would change the decision.",
+      "mistake": "Promising that Linear SVM alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.013.9",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Linear SVM",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Linear SVM",
+        "Margins & neighbourhoods",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Linear SVM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A support ticket router handles sparse multilingual descriptions and must return a reliable confidence score.\n\nYou own the Linear SVM review. A colleague proposes the following change — validate a smaller C. Design a falsifiable check of its value, address the constraint that decision scores need separate calibration, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a large C overreacts to noisy labels. In a controlled comparison, inspect support vectors at disputed labels. Hold the other changes fixed, then validate a smaller C and repeat on independent examples. Group translated duplicates together. Compare macro F1 and calibration by language with latency measured on the same CPU. Compare the benefit against the cost — decision scores need separate calibration. Choose the threshold using held-out traffic with deployment prevalence. Reserve an independent set outside development. Vary the conditions surrounding this risk — a large C overreacts to noisy labels. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Linear SVM. What evidence could rule it out?",
+      "why": "Hinge loss penalises points inside the margin. The proposed intervention needs both a direct check and a decision rule. Choose the threshold using held-out traffic with deployment prevalence.",
+      "points": [
+        "inspect support vectors at disputed labels",
+        "Group translated duplicates together. Compare macro F1 and calibration by language with latency measured on the same CPU.",
+        "Compare the intervention against the unchanged baseline",
+        "Choose the threshold using held-out traffic with deployment prevalence.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a large C overreacts to noisy labels. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a large C overreacts to noisy labels.",
+      "mistake": "Ignoring the operational constraint — decision scores need separate calibration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.014.0",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "choice"
+      ],
+      "objective": "Select a method · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to separate concentric classes through local similarity. Which option most directly addresses this requirement?",
+      "answer": [
+        "RBF kernel"
+      ],
+      "hint": "Similarity decays exponentially with squared distance.",
+      "why": "Similarity decays exponentially with squared distance. Large gamma isolates individual examples. To check, inspect off-diagonal kernel values.",
+      "options": [
+        "Gradient boosting",
+        "Multinomial naive Bayes",
+        "RBF kernel",
+        "Gaussian mixtures"
+      ]
+    },
+    {
+      "id": "ml.v2.014.1",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "RBF kernel · Explain the central mechanism from memory.",
+      "answer": [
+        "Similarity decays exponentially with squared distance."
+      ],
+      "hint": "Start from the goal — separate concentric classes through local similarity.",
+      "why": "This helps you separate concentric classes through local similarity. A remaining limitation is that a dense kernel matrix grows quadratically."
+    },
+    {
+      "id": "ml.v2.014.2",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses RBF kernel to separate concentric classes through local similarity. Which failure is most directly associated with that decision?",
+      "answer": [
+        "large gamma isolates individual examples"
+      ],
+      "hint": "Similarity decays exponentially with squared distance.",
+      "why": "Large gamma isolates individual examples. To investigate, inspect off-diagonal kernel values. Then scale inputs and tune gamma with C.",
+      "options": [
+        "large gamma isolates individual examples",
+        "unseen tokens yield zero likelihood without smoothing",
+        "a covariance collapses around one observation",
+        "too many stages fit residual noise"
+      ]
+    },
+    {
+      "id": "ml.v2.014.3",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — large gamma isolates individual examples. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect off-diagonal kernel values"
+      ],
+      "hint": "Focus on the assumption behind RBF kernel.",
+      "why": "Inspect off-diagonal kernel values. This targets the risk that large gamma isolates individual examples. Similarity decays exponentially with squared distance.",
+      "options": [
+        "inspect off-diagonal kernel values",
+        "inspect minimum covariance eigenvalues",
+        "score a document with a rare class-specific word",
+        "plot holdout loss by stage"
+      ]
+    },
+    {
+      "id": "ml.v2.014.4",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "written"
+      ],
+      "objective": "Repair and verify · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this RBF kernel issue and explain how to verify it.\nLarge gamma isolates individual examples.",
+      "answer": [
+        "Scale inputs and tune gamma with C. Verify the result — inspect off-diagonal kernel values. Similarity decays exponentially with squared distance."
+      ],
+      "hint": "Similarity decays exponentially with squared distance.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "scale inputs and tune gamma with C",
+        "inspect off-diagonal kernel values"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a dense kernel matrix grows quadratically.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.014.5",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Large gamma isolates individual examples.\nB · Unseen tokens yield zero likelihood without smoothing.",
+      "answer": [
+        "scale inputs and tune gamma with C",
+        "apply additive smoothing"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · RBF kernel — scale inputs and tune gamma with C, since similarity decays exponentially with squared distance.\nB · Multinomial naive Bayes — apply additive smoothing, since class priors combine with token likelihoods in log space.",
+      "options": [
+        "run multiple initialisations",
+        "apply additive smoothing",
+        "regularise covariance estimates",
+        "scale inputs and tune gamma with C"
+      ]
+    },
+    {
+      "id": "ml.v2.014.6",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to separate concentric classes through local similarity and to divide customers into compact Euclidean clusters. Match RBF kernel and K-means to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "RBF kernel can help separate concentric classes through local similarity because similarity decays exponentially with squared distance. Constraint — a dense kernel matrix grows quadratically. K-means can help divide customers into compact Euclidean clusters because alternating assignments and means reduce within-cluster squared distances. Constraint — nonconvex groups may still be split."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "similarity decays exponentially with squared distance",
+        "alternating assignments and means reduce within-cluster squared distances",
+        "separate concentric classes through local similarity",
+        "divide customers into compact Euclidean clusters",
+        "a dense kernel matrix grows quadratically",
+        "nonconvex groups may still be split"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.014.7",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "calc"
+      ],
+      "objective": "Apply the concept · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Squared distance 8 and RBF gamma ln(2)/4. Kernel value?",
+      "answer": [
+        "0.25"
+      ],
+      "why": "Compute exp(-log(2)/4*8) = 0.25. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "exp(-log(2)/4*8)"
+    },
+    {
+      "id": "ml.v2.014.8",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering RBF kernel. The goal is to separate concentric classes through local similarity. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because similarity decays exponentially with squared distance. Budget for the possibility that a dense kernel matrix grows quadratically. Before wider use, inspect off-diagonal kernel values. If the concern persists, scale inputs and tune gamma with C and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether large gamma isolates individual examples?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a dense kernel matrix grows quadratically",
+        "inspect off-diagonal kernel values",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a dense kernel matrix grows quadratically. Explain which evidence would change the decision.",
+      "mistake": "Promising that RBF kernel alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.014.9",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "RBF kernel",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "RBF kernel",
+        "Margins & neighbourhoods",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · RBF kernel",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A support ticket router handles sparse multilingual descriptions and must return a reliable confidence score.\n\nYou own the RBF kernel review. A colleague proposes the following change — scale inputs and tune gamma with C. Design a falsifiable check of its value, address the constraint that a dense kernel matrix grows quadratically, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether large gamma isolates individual examples. In a controlled comparison, inspect off-diagonal kernel values. Hold the other changes fixed, then scale inputs and tune gamma with C and repeat on independent examples. Group translated duplicates together. Compare macro F1 and calibration by language with latency measured on the same CPU. Compare the benefit against the cost — a dense kernel matrix grows quadratically. Choose the threshold using held-out traffic with deployment prevalence. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect off-diagonal kernel values. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about RBF kernel. What evidence could rule it out?",
+      "why": "Similarity decays exponentially with squared distance. The proposed intervention needs both a direct check and a decision rule. Choose the threshold using held-out traffic with deployment prevalence.",
+      "points": [
+        "inspect off-diagonal kernel values",
+        "Group translated duplicates together. Compare macro F1 and calibration by language with latency measured on the same CPU.",
+        "Compare the intervention against the unchanged baseline",
+        "Choose the threshold using held-out traffic with deployment prevalence.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect off-diagonal kernel values. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether large gamma isolates individual examples.",
+      "mistake": "Ignoring the operational constraint — a dense kernel matrix grows quadratically.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.015.0",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "choice"
+      ],
+      "objective": "Select a method · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to predict from similar labelled items without fitting a global boundary. Which option most directly addresses this requirement?",
+      "answer": [
+        "K-nearest neighbours"
+      ],
+      "hint": "Neighbour votes depend on the chosen distance.",
+      "why": "Neighbour votes depend on the chosen distance. A high-range feature dominates proximity. To check, inspect neighbours before and after unit conversion.",
+      "options": [
+        "RBF kernel",
+        "Gaussian mixtures",
+        "Hierarchical clustering",
+        "K-nearest neighbours"
+      ]
+    },
+    {
+      "id": "ml.v2.015.1",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "K-nearest neighbours · Explain the central mechanism from memory.",
+      "answer": [
+        "Neighbour votes depend on the chosen distance."
+      ],
+      "hint": "Start from the goal — predict from similar labelled items without fitting a global boundary.",
+      "why": "This helps you predict from similar labelled items without fitting a global boundary. A remaining limitation is that exact search can be expensive at prediction time."
+    },
+    {
+      "id": "ml.v2.015.2",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses K-nearest neighbours to predict from similar labelled items without fitting a global boundary. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a high-range feature dominates proximity"
+      ],
+      "hint": "Neighbour votes depend on the chosen distance.",
+      "why": "A high-range feature dominates proximity. To investigate, inspect neighbours before and after unit conversion. Then standardise distance features using training statistics.",
+      "options": [
+        "a high-range feature dominates proximity",
+        "a covariance collapses around one observation",
+        "single linkage chains groups through bridges",
+        "large gamma isolates individual examples"
+      ]
+    },
+    {
+      "id": "ml.v2.015.3",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a high-range feature dominates proximity. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect neighbours before and after unit conversion"
+      ],
+      "hint": "Focus on the assumption behind K-nearest neighbours.",
+      "why": "Inspect neighbours before and after unit conversion. This targets the risk that a high-range feature dominates proximity. Neighbour votes depend on the chosen distance.",
+      "options": [
+        "inspect the dendrogram under alternate linkages",
+        "inspect neighbours before and after unit conversion",
+        "inspect off-diagonal kernel values",
+        "inspect minimum covariance eigenvalues"
+      ]
+    },
+    {
+      "id": "ml.v2.015.4",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "written"
+      ],
+      "objective": "Repair and verify · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this K-nearest neighbours issue and explain how to verify it.\nA high-range feature dominates proximity.",
+      "answer": [
+        "Standardise distance features using training statistics. Verify the result — inspect neighbours before and after unit conversion. Neighbour votes depend on the chosen distance."
+      ],
+      "hint": "Neighbour votes depend on the chosen distance.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "standardise distance features using training statistics",
+        "inspect neighbours before and after unit conversion"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that exact search can be expensive at prediction time.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.015.5",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A high-range feature dominates proximity.\nB · One radius merges dense regions or drops sparse ones.",
+      "answer": [
+        "standardise distance features using training statistics",
+        "validate a density-adaptive method when densities differ"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · K-nearest neighbours — standardise distance features using training statistics, since neighbour votes depend on the chosen distance.\nB · DBSCAN — validate a density-adaptive method when densities differ, since core points connect through density reachability.",
+      "options": [
+        "validate a density-adaptive method when densities differ",
+        "run multiple initialisations",
+        "compare complete or average linkage on the same distances",
+        "standardise distance features using training statistics"
+      ]
+    },
+    {
+      "id": "ml.v2.015.6",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to predict from similar labelled items without fitting a global boundary and to divide customers into compact Euclidean clusters. Match K-nearest neighbours and K-means to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "K-nearest neighbours can help predict from similar labelled items without fitting a global boundary because neighbour votes depend on the chosen distance. Failure to watch for — a high-range feature dominates proximity. K-means can help divide customers into compact Euclidean clusters because alternating assignments and means reduce within-cluster squared distances. Failure to watch for — initial centroids trap a poor local solution."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "neighbour votes depend on the chosen distance",
+        "alternating assignments and means reduce within-cluster squared distances",
+        "predict from similar labelled items without fitting a global boundary",
+        "divide customers into compact Euclidean clusters",
+        "a high-range feature dominates proximity",
+        "initial centroids trap a poor local solution"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.015.7",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "calc"
+      ],
+      "objective": "Apply the concept · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Positive neighbours at distances 1 and 2, negative at 1. Inverse-distance positive vote share?",
+      "answer": [
+        "0.6"
+      ],
+      "why": "Compute (1+.5)/(1+.5+1) = 0.6. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(1+.5)/(1+.5+1)"
+    },
+    {
+      "id": "ml.v2.015.8",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering K-nearest neighbours. The goal is to predict from similar labelled items without fitting a global boundary. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because neighbour votes depend on the chosen distance. Budget for the possibility that exact search can be expensive at prediction time. Before wider use, inspect neighbours before and after unit conversion. If the concern persists, standardise distance features using training statistics and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a high-range feature dominates proximity?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "exact search can be expensive at prediction time",
+        "inspect neighbours before and after unit conversion",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if exact search can be expensive at prediction time. Explain which evidence would change the decision.",
+      "mistake": "Promising that K-nearest neighbours alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.015.9",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "K-nearest neighbours",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "K-nearest neighbours",
+        "Margins & neighbourhoods",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · K-nearest neighbours",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A support ticket router handles sparse multilingual descriptions and must return a reliable confidence score.\n\nYou own the K-nearest neighbours review. A colleague proposes the following change — standardise distance features using training statistics. Design a falsifiable check of its value, address the constraint that exact search can be expensive at prediction time, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a high-range feature dominates proximity. In a controlled comparison, inspect neighbours before and after unit conversion. Hold the other changes fixed, then standardise distance features using training statistics and repeat on independent examples. Group translated duplicates together. Compare macro F1 and calibration by language with latency measured on the same CPU. Compare the benefit against the cost — exact search can be expensive at prediction time. Choose the threshold using held-out traffic with deployment prevalence. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a high-range feature dominates proximity. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about K-nearest neighbours. What evidence could rule it out?",
+      "why": "Neighbour votes depend on the chosen distance. The proposed intervention needs both a direct check and a decision rule. Choose the threshold using held-out traffic with deployment prevalence.",
+      "points": [
+        "inspect neighbours before and after unit conversion",
+        "Group translated duplicates together. Compare macro F1 and calibration by language with latency measured on the same CPU.",
+        "Compare the intervention against the unchanged baseline",
+        "Choose the threshold using held-out traffic with deployment prevalence.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a high-range feature dominates proximity. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a high-range feature dominates proximity.",
+      "mistake": "Ignoring the operational constraint — exact search can be expensive at prediction time.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.016.0",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "choice"
+      ],
+      "objective": "Select a method · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to classify count-based documents with limited labels. Which option most directly addresses this requirement?",
+      "answer": [
+        "Multinomial naive Bayes"
+      ],
+      "hint": "Class priors combine with token likelihoods in log space.",
+      "why": "Class priors combine with token likelihoods in log space. Unseen tokens yield zero likelihood without smoothing. To check, score a document with a rare class-specific word.",
+      "options": [
+        "DBSCAN",
+        "Multinomial naive Bayes",
+        "Hierarchical clustering",
+        "PCA"
+      ]
+    },
+    {
+      "id": "ml.v2.016.1",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Multinomial naive Bayes · Explain the central mechanism from memory.",
+      "answer": [
+        "Class priors combine with token likelihoods in log space."
+      ],
+      "hint": "Start from the goal — classify count-based documents with limited labels.",
+      "why": "This helps you classify count-based documents with limited labels. A remaining limitation is that correlated words can exaggerate evidence."
+    },
+    {
+      "id": "ml.v2.016.2",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Multinomial naive Bayes to classify count-based documents with limited labels. Which failure is most directly associated with that decision?",
+      "answer": [
+        "unseen tokens yield zero likelihood without smoothing"
+      ],
+      "hint": "Class priors combine with token likelihoods in log space.",
+      "why": "Unseen tokens yield zero likelihood without smoothing. To investigate, score a document with a rare class-specific word. Then apply additive smoothing.",
+      "options": [
+        "large-unit variables dominate component loadings",
+        "one radius merges dense regions or drops sparse ones",
+        "unseen tokens yield zero likelihood without smoothing",
+        "single linkage chains groups through bridges"
+      ]
+    },
+    {
+      "id": "ml.v2.016.3",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — unseen tokens yield zero likelihood without smoothing. Which check would give the most direct evidence?",
+      "answer": [
+        "score a document with a rare class-specific word"
+      ],
+      "hint": "Focus on the assumption behind Multinomial naive Bayes.",
+      "why": "Score a document with a rare class-specific word. This targets the risk that unseen tokens yield zero likelihood without smoothing. Class priors combine with token likelihoods in log space.",
+      "options": [
+        "compare loadings before and after standardisation",
+        "inspect nearest-neighbour distance distributions by region",
+        "inspect the dendrogram under alternate linkages",
+        "score a document with a rare class-specific word"
+      ]
+    },
+    {
+      "id": "ml.v2.016.4",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "written"
+      ],
+      "objective": "Repair and verify · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Multinomial naive Bayes issue and explain how to verify it.\nUnseen tokens yield zero likelihood without smoothing.",
+      "answer": [
+        "Apply additive smoothing. Verify the result — score a document with a rare class-specific word. Class priors combine with token likelihoods in log space."
+      ],
+      "hint": "Class priors combine with token likelihoods in log space.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "apply additive smoothing",
+        "score a document with a rare class-specific word"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that correlated words can exaggerate evidence.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.016.5",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Unseen tokens yield zero likelihood without smoothing.\nB · Single linkage chains groups through bridges.",
+      "answer": [
+        "apply additive smoothing",
+        "compare complete or average linkage on the same distances"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Multinomial naive Bayes — apply additive smoothing, since class priors combine with token likelihoods in log space.\nB · Hierarchical clustering — compare complete or average linkage on the same distances, since agglomeration successively merges clusters by linkage.",
+      "options": [
+        "apply additive smoothing",
+        "validate a density-adaptive method when densities differ",
+        "run multiple initialisations",
+        "compare complete or average linkage on the same distances"
+      ]
+    },
+    {
+      "id": "ml.v2.016.6",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to classify count-based documents with limited labels and to divide customers into compact Euclidean clusters. Match Multinomial naive Bayes and K-means to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Multinomial naive Bayes can help classify count-based documents with limited labels because class priors combine with token likelihoods in log space. Diagnostic — score a document with a rare class-specific word. K-means can help divide customers into compact Euclidean clusters because alternating assignments and means reduce within-cluster squared distances. Diagnostic — compare inertia and assignments across seeds."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "class priors combine with token likelihoods in log space",
+        "alternating assignments and means reduce within-cluster squared distances",
+        "classify count-based documents with limited labels",
+        "divide customers into compact Euclidean clusters",
+        "score a document with a rare class-specific word",
+        "compare inertia and assignments across seeds"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.016.7",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "calc"
+      ],
+      "objective": "Apply the concept · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A token appears 4 times among 20 class tokens. Vocabulary size 5. Estimate its probability with add-one smoothing.",
+      "answer": [
+        "0.2"
+      ],
+      "why": "Compute (4+1)/(20+5) = 0.2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(4+1)/(20+5)"
+    },
+    {
+      "id": "ml.v2.016.8",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Multinomial naive Bayes. The goal is to classify count-based documents with limited labels. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because class priors combine with token likelihoods in log space. Budget for the possibility that correlated words can exaggerate evidence. Before wider use, score a document with a rare class-specific word. If the concern persists, apply additive smoothing and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether unseen tokens yield zero likelihood without smoothing?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "correlated words can exaggerate evidence",
+        "score a document with a rare class-specific word",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if correlated words can exaggerate evidence. Explain which evidence would change the decision.",
+      "mistake": "Promising that Multinomial naive Bayes alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.016.9",
+      "subject": "ml",
+      "topic": "Margins & neighbourhoods",
+      "subtopic": "Multinomial naive Bayes",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Multinomial naive Bayes",
+        "Margins & neighbourhoods",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Multinomial naive Bayes",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A support ticket router handles sparse multilingual descriptions and must return a reliable confidence score.\n\nYou own the Multinomial naive Bayes review. A colleague proposes the following change — apply additive smoothing. Design a falsifiable check of its value, address the constraint that correlated words can exaggerate evidence, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether unseen tokens yield zero likelihood without smoothing. In a controlled comparison, score a document with a rare class-specific word. Hold the other changes fixed, then apply additive smoothing and repeat on independent examples. Group translated duplicates together. Compare macro F1 and calibration by language with latency measured on the same CPU. Compare the benefit against the cost — correlated words can exaggerate evidence. Choose the threshold using held-out traffic with deployment prevalence. Freeze a paired test set for both versions. Include a targeted check (score a document with a rare class-specific word) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Multinomial naive Bayes. What evidence could rule it out?",
+      "why": "Class priors combine with token likelihoods in log space. The proposed intervention needs both a direct check and a decision rule. Choose the threshold using held-out traffic with deployment prevalence.",
+      "points": [
+        "score a document with a rare class-specific word",
+        "Group translated duplicates together. Compare macro F1 and calibration by language with latency measured on the same CPU.",
+        "Compare the intervention against the unchanged baseline",
+        "Choose the threshold using held-out traffic with deployment prevalence.",
+        "Freeze a paired test set for both versions. Include a targeted check (score a document with a rare class-specific word) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether unseen tokens yield zero likelihood without smoothing.",
+      "mistake": "Ignoring the operational constraint — correlated words can exaggerate evidence.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

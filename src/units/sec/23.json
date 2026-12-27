@@ -1,0 +1,1109 @@
+{
+  "id": "sec-23",
+  "topic": "LLM and RAG boundaries",
+  "notes": [
+    {
+      "title": "Output handling",
+      "concept": "The destination context determines safe rendering.",
+      "example": "To display generated content safely inside a local report, watch for this problem — generated text is treated as trusted executable markup. One response is to render as plain text or use reviewed context-aware sanitisation.",
+      "formula": ""
+    },
+    {
+      "title": "Retrieval authorisation",
+      "concept": "Document permissions constrain retrieval before model exposure.",
+      "example": "To answer questions only from documents the requester may read, watch for this problem — private passages reach the model before response filtering. One response is to enforce access filters during retrieval and recheck before use.",
+      "formula": ""
+    },
+    {
+      "title": "Retrieval provenance",
+      "concept": "Authority and freshness metadata qualify retrieved evidence.",
+      "example": "To distinguish approved policy from an outdated draft, watch for this problem — semantic similarity outranks current policy. One response is to prefer authorised current versions and surface conflicts.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.023.0",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "choice"
+      ],
+      "objective": "Select a method · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to display generated content safely inside a local report. Which option most directly addresses this requirement?",
+      "answer": [
+        "Output handling"
+      ],
+      "hint": "The destination context determines safe rendering.",
+      "why": "The destination context determines safe rendering. Generated text is treated as trusted executable markup. To check, inspect the renderer with inert markup fixtures.",
+      "options": [
+        "Safe model loading",
+        "Output handling",
+        "Human confirmation",
+        "Dependency management"
+      ]
+    },
+    {
+      "id": "sec.v2.023.1",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Output handling · Explain the central mechanism from memory.",
+      "answer": [
+        "The destination context determines safe rendering."
+      ],
+      "hint": "Start from the goal — display generated content safely inside a local report.",
+      "why": "This helps you display generated content safely inside a local report. A remaining limitation is that rich formatting may be limited."
+    },
+    {
+      "id": "sec.v2.023.2",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Output handling to display generated content safely inside a local report. Which failure is most directly associated with that decision?",
+      "answer": [
+        "generated text is treated as trusted executable markup"
+      ],
+      "hint": "The destination context determines safe rendering.",
+      "why": "Generated text is treated as trusted executable markup. To investigate, inspect the renderer with inert markup fixtures. Then render as plain text or use reviewed context-aware sanitisation.",
+      "options": [
+        "generated text is treated as trusted executable markup",
+        "parameters change after the confirmation screen",
+        "a loader implicitly permits untrusted custom code",
+        "an obsolete transitive component remains after a top-level update"
+      ]
+    },
+    {
+      "id": "sec.v2.023.3",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — generated text is treated as trusted executable markup. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect the renderer with inert markup fixtures"
+      ],
+      "hint": "Focus on the assumption behind Output handling.",
+      "why": "Inspect the renderer with inert markup fixtures. This targets the risk that generated text is treated as trusted executable markup. The destination context determines safe rendering.",
+      "options": [
+        "review the full resolved inventory against advisories",
+        "inspect the renderer with inert markup fixtures",
+        "inspect loader policy and allowed artefact formats",
+        "compare approved and executed action summaries"
+      ]
+    },
+    {
+      "id": "sec.v2.023.4",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "written"
+      ],
+      "objective": "Repair and verify · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Output handling issue and explain how to verify it.\nGenerated text is treated as trusted executable markup.",
+      "answer": [
+        "Render as plain text or use reviewed context-aware sanitisation. Verify the result — inspect the renderer with inert markup fixtures. The destination context determines safe rendering."
+      ],
+      "hint": "The destination context determines safe rendering.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "render as plain text or use reviewed context-aware sanitisation",
+        "inspect the renderer with inert markup fixtures"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that rich formatting may be limited.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.023.5",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Generated text is treated as trusted executable markup.\nB · A read-only task inherits write authority.",
+      "answer": [
+        "render as plain text or use reviewed context-aware sanitisation",
+        "remove write access and separate execution identities"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Output handling — render as plain text or use reviewed context-aware sanitisation, since the destination context determines safe rendering.\nB · Agent least privilege — remove write access and separate execution identities, since a task-scoped capability constrains accessible operations.",
+      "options": [
+        "enforce access filters during retrieval and recheck before use",
+        "render as plain text or use reviewed context-aware sanitisation",
+        "remove write access and separate execution identities",
+        "invalidate approval when material fields change"
+      ]
+    },
+    {
+      "id": "sec.v2.023.6",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to answer questions only from documents the requester may read and to display generated content safely inside a local report. Match Output handling and Retrieval authorisation to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Output handling can help display generated content safely inside a local report because the destination context determines safe rendering. Constraint — rich formatting may be limited. Retrieval authorisation can help answer questions only from documents the requester may read because document permissions constrain retrieval before model exposure. Constraint — permission-aware indexes add maintenance work."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the destination context determines safe rendering",
+        "document permissions constrain retrieval before model exposure",
+        "display generated content safely inside a local report",
+        "answer questions only from documents the requester may read",
+        "rich formatting may be limited",
+        "permission-aware indexes add maintenance work"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.023.7",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "binary"
+      ],
+      "objective": "Apply the concept · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "The same rendering policy always suffices for plain text and an interactive command interface.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "The interpretation and consequences of generated content depend on its destination.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.023.8",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Output handling. The goal is to display generated content safely inside a local report. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the destination context determines safe rendering. Budget for the possibility that rich formatting may be limited. Before wider use, inspect the renderer with inert markup fixtures. If the concern persists, render as plain text or use reviewed context-aware sanitisation and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether generated text is treated as trusted executable markup?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "rich formatting may be limited",
+        "inspect the renderer with inert markup fixtures",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if rich formatting may be limited. Explain which evidence would change the decision.",
+      "mistake": "Promising that Output handling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.023.9",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Output handling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Output handling",
+        "LLM and RAG boundaries",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Output handling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal knowledge base contains public FAQs, restricted drafts and obsolete policies.\n\nYou own the Output handling review. A colleague proposes the following change — render as plain text or use reviewed context-aware sanitisation. Design a falsifiable check of its value, address the constraint that rich formatting may be limited, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether generated text is treated as trusted executable markup. In a controlled comparison, inspect the renderer with inert markup fixtures. Hold the other changes fixed, then render as plain text or use reviewed context-aware sanitisation and repeat on independent examples. Use a synthetic permission matrix with an expired document and a revoked user. Inspect the retrieved evidence and rendered output independently. Compare the benefit against the cost — rich formatting may be limited. Any unauthorised passage reaching the model blocks release. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — generated text is treated as trusted executable markup. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Output handling. What evidence could rule it out?",
+      "why": "The destination context determines safe rendering. The proposed intervention needs both a direct check and a decision rule. Any unauthorised passage reaching the model blocks release.",
+      "points": [
+        "inspect the renderer with inert markup fixtures",
+        "Use a synthetic permission matrix with an expired document and a revoked user. Inspect the retrieved evidence and rendered output independently.",
+        "Compare the intervention against the unchanged baseline",
+        "Any unauthorised passage reaching the model blocks release.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — generated text is treated as trusted executable markup. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether generated text is treated as trusted executable markup.",
+      "mistake": "Ignoring the operational constraint — rich formatting may be limited.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.024.0",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "choice"
+      ],
+      "objective": "Select a method · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to answer questions only from documents the requester may read. Which option most directly addresses this requirement?",
+      "answer": [
+        "Retrieval authorisation"
+      ],
+      "hint": "Document permissions constrain retrieval before model exposure.",
+      "why": "Document permissions constrain retrieval before model exposure. Private passages reach the model before response filtering. To check, audit retrieved document IDs using synthetic user scopes.",
+      "options": [
+        "Agent least privilege",
+        "Retrieval provenance",
+        "Safe model loading",
+        "Retrieval authorisation"
+      ]
+    },
+    {
+      "id": "sec.v2.024.1",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Retrieval authorisation · Explain the central mechanism from memory.",
+      "answer": [
+        "Document permissions constrain retrieval before model exposure."
+      ],
+      "hint": "Start from the goal — answer questions only from documents the requester may read.",
+      "why": "This helps you answer questions only from documents the requester may read. A remaining limitation is that permission-aware indexes add maintenance work."
+    },
+    {
+      "id": "sec.v2.024.2",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Retrieval authorisation to answer questions only from documents the requester may read. Which failure is most directly associated with that decision?",
+      "answer": [
+        "private passages reach the model before response filtering"
+      ],
+      "hint": "Document permissions constrain retrieval before model exposure.",
+      "why": "Private passages reach the model before response filtering. To investigate, audit retrieved document IDs using synthetic user scopes. Then enforce access filters during retrieval and recheck before use.",
+      "options": [
+        "a loader implicitly permits untrusted custom code",
+        "a read-only task inherits write authority",
+        "semantic similarity outranks current policy",
+        "private passages reach the model before response filtering"
+      ]
+    },
+    {
+      "id": "sec.v2.024.3",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — private passages reach the model before response filtering. Which check would give the most direct evidence?",
+      "answer": [
+        "audit retrieved document IDs using synthetic user scopes"
+      ],
+      "hint": "Focus on the assumption behind Retrieval authorisation.",
+      "why": "Audit retrieved document IDs using synthetic user scopes. This targets the risk that private passages reach the model before response filtering. Document permissions constrain retrieval before model exposure.",
+      "options": [
+        "inspect loader policy and allowed artefact formats",
+        "compare citation dates with the effective policy register",
+        "compare required actions with granted tool scopes",
+        "audit retrieved document IDs using synthetic user scopes"
+      ]
+    },
+    {
+      "id": "sec.v2.024.4",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "written"
+      ],
+      "objective": "Repair and verify · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Retrieval authorisation issue and explain how to verify it.\nPrivate passages reach the model before response filtering.",
+      "answer": [
+        "Enforce access filters during retrieval and recheck before use. Verify the result — audit retrieved document IDs using synthetic user scopes. Document permissions constrain retrieval before model exposure."
+      ],
+      "hint": "Document permissions constrain retrieval before model exposure.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "enforce access filters during retrieval and recheck before use",
+        "audit retrieved document IDs using synthetic user scopes"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that permission-aware indexes add maintenance work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.024.5",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Private passages reach the model before response filtering.\nB · Debug context includes sensitive configuration.",
+      "answer": [
+        "enforce access filters during retrieval and recheck before use",
+        "remove sensitive context at the source and restrict logging"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Retrieval authorisation — enforce access filters during retrieval and recheck before use, since document permissions constrain retrieval before model exposure.\nB · Secret minimisation — remove sensitive context at the source and restrict logging, since a trusted broker performs authorised work without revealing credentials.",
+      "options": [
+        "use a disposable worker with a task-specific directory",
+        "enforce access filters during retrieval and recheck before use",
+        "invalidate approval when material fields change",
+        "remove sensitive context at the source and restrict logging"
+      ]
+    },
+    {
+      "id": "sec.v2.024.6",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to prevent an unreviewed irreversible booking and to answer questions only from documents the requester may read. Match Retrieval authorisation and Human confirmation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Retrieval authorisation can help answer questions only from documents the requester may read because document permissions constrain retrieval before model exposure. Failure to watch for — private passages reach the model before response filtering. Human confirmation can help prevent an unreviewed irreversible booking because approval binds a person to specific action details. Failure to watch for — parameters change after the confirmation screen."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "document permissions constrain retrieval before model exposure",
+        "approval binds a person to specific action details",
+        "answer questions only from documents the requester may read",
+        "prevent an unreviewed irreversible booking",
+        "private passages reach the model before response filtering",
+        "parameters change after the confirmation screen"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.024.7",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "binary"
+      ],
+      "objective": "Apply the concept · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "An access revocation must also affect future retrieval from cached results.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "A stale cached decision can otherwise bypass a current permission check.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.024.8",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Retrieval authorisation. The goal is to answer questions only from documents the requester may read. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because document permissions constrain retrieval before model exposure. Budget for the possibility that permission-aware indexes add maintenance work. Before wider use, audit retrieved document IDs using synthetic user scopes. If the concern persists, enforce access filters during retrieval and recheck before use and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether private passages reach the model before response filtering?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "permission-aware indexes add maintenance work",
+        "audit retrieved document IDs using synthetic user scopes",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if permission-aware indexes add maintenance work. Explain which evidence would change the decision.",
+      "mistake": "Promising that Retrieval authorisation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.024.9",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval authorisation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Retrieval authorisation",
+        "LLM and RAG boundaries",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Retrieval authorisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal knowledge base contains public FAQs, restricted drafts and obsolete policies.\n\nYou own the Retrieval authorisation review. A colleague proposes the following change — enforce access filters during retrieval and recheck before use. Design a falsifiable check of its value, address the constraint that permission-aware indexes add maintenance work, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether private passages reach the model before response filtering. In a controlled comparison, audit retrieved document IDs using synthetic user scopes. Hold the other changes fixed, then enforce access filters during retrieval and recheck before use and repeat on independent examples. Use a synthetic permission matrix with an expired document and a revoked user. Inspect the retrieved evidence and rendered output independently. Compare the benefit against the cost — permission-aware indexes add maintenance work. Any unauthorised passage reaching the model blocks release. Freeze a paired test set for both versions. Include a targeted check (audit retrieved document IDs using synthetic user scopes) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Retrieval authorisation. What evidence could rule it out?",
+      "why": "Document permissions constrain retrieval before model exposure. The proposed intervention needs both a direct check and a decision rule. Any unauthorised passage reaching the model blocks release.",
+      "points": [
+        "audit retrieved document IDs using synthetic user scopes",
+        "Use a synthetic permission matrix with an expired document and a revoked user. Inspect the retrieved evidence and rendered output independently.",
+        "Compare the intervention against the unchanged baseline",
+        "Any unauthorised passage reaching the model blocks release.",
+        "Freeze a paired test set for both versions. Include a targeted check (audit retrieved document IDs using synthetic user scopes) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether private passages reach the model before response filtering.",
+      "mistake": "Ignoring the operational constraint — permission-aware indexes add maintenance work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.025.0",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "choice"
+      ],
+      "objective": "Select a method · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to distinguish approved policy from an outdated draft. Which option most directly addresses this requirement?",
+      "answer": [
+        "Retrieval provenance"
+      ],
+      "hint": "Authority and freshness metadata qualify retrieved evidence.",
+      "why": "Authority and freshness metadata qualify retrieved evidence. Semantic similarity outranks current policy. To check, compare citation dates with the effective policy register.",
+      "options": [
+        "Model supply chain",
+        "Secret minimisation",
+        "Sandboxing",
+        "Retrieval provenance"
+      ]
+    },
+    {
+      "id": "sec.v2.025.1",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Retrieval provenance · Explain the central mechanism from memory.",
+      "answer": [
+        "Authority and freshness metadata qualify retrieved evidence."
+      ],
+      "hint": "Start from the goal — distinguish approved policy from an outdated draft.",
+      "why": "This helps you distinguish approved policy from an outdated draft. A remaining limitation is that aggressive filtering can reduce historical recall."
+    },
+    {
+      "id": "sec.v2.025.2",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Retrieval provenance to distinguish approved policy from an outdated draft. Which failure is most directly associated with that decision?",
+      "answer": [
+        "semantic similarity outranks current policy"
+      ],
+      "hint": "Authority and freshness metadata qualify retrieved evidence.",
+      "why": "Semantic similarity outranks current policy. To investigate, compare citation dates with the effective policy register. Then prefer authorised current versions and surface conflicts.",
+      "options": [
+        "semantic similarity outranks current policy",
+        "debug context includes sensitive configuration",
+        "a broad shared mount exposes unrelated files",
+        "an unreviewed upstream version replaces an approved model"
+      ]
+    },
+    {
+      "id": "sec.v2.025.3",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — semantic similarity outranks current policy. Which check would give the most direct evidence?",
+      "answer": [
+        "compare citation dates with the effective policy register"
+      ],
+      "hint": "Focus on the assumption behind Retrieval provenance.",
+      "why": "Compare citation dates with the effective policy register. This targets the risk that semantic similarity outranks current policy. Authority and freshness metadata qualify retrieved evidence.",
+      "options": [
+        "review allowed paths and permissions against task needs",
+        "compare the deployed artefact inventory with the approved manifest",
+        "compare citation dates with the effective policy register",
+        "inspect redacted traces for synthetic secret markers"
+      ]
+    },
+    {
+      "id": "sec.v2.025.4",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "written"
+      ],
+      "objective": "Repair and verify · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Retrieval provenance issue and explain how to verify it.\nSemantic similarity outranks current policy.",
+      "answer": [
+        "Prefer authorised current versions and surface conflicts. Verify the result — compare citation dates with the effective policy register. Authority and freshness metadata qualify retrieved evidence."
+      ],
+      "hint": "Authority and freshness metadata qualify retrieved evidence.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "prefer authorised current versions and surface conflicts",
+        "compare citation dates with the effective policy register"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that aggressive filtering can reduce historical recall.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.025.5",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Semantic similarity outranks current policy.\nB · Debug context includes sensitive configuration.",
+      "answer": [
+        "prefer authorised current versions and surface conflicts",
+        "remove sensitive context at the source and restrict logging"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Retrieval provenance — prefer authorised current versions and surface conflicts, since authority and freshness metadata qualify retrieved evidence.\nB · Secret minimisation — remove sensitive context at the source and restrict logging, since a trusted broker performs authorised work without revealing credentials.",
+      "options": [
+        "use a disposable worker with a task-specific directory",
+        "prefer authorised current versions and surface conflicts",
+        "scope storage and expire state on session changes",
+        "remove sensitive context at the source and restrict logging"
+      ]
+    },
+    {
+      "id": "sec.v2.025.6",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to distinguish approved policy from an outdated draft and to avoid mixing conversations across users. Match Retrieval provenance and Session isolation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Retrieval provenance can help distinguish approved policy from an outdated draft because authority and freshness metadata qualify retrieved evidence. Diagnostic — compare citation dates with the effective policy register. Session isolation can help avoid mixing conversations across users because state keys bind user tenant and session identity. Diagnostic — run separate synthetic sessions through the isolation test suite."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "authority and freshness metadata qualify retrieved evidence",
+        "state keys bind user tenant and session identity",
+        "distinguish approved policy from an outdated draft",
+        "avoid mixing conversations across users",
+        "compare citation dates with the effective policy register",
+        "run separate synthetic sessions through the isolation test suite"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.025.7",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "binary"
+      ],
+      "objective": "Apply the concept · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Newer documents should always overrule a formally approved source.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Freshness and institutional authority are separate properties.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.025.8",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Retrieval provenance. The goal is to distinguish approved policy from an outdated draft. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because authority and freshness metadata qualify retrieved evidence. Budget for the possibility that aggressive filtering can reduce historical recall. Before wider use, compare citation dates with the effective policy register. If the concern persists, prefer authorised current versions and surface conflicts and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether semantic similarity outranks current policy?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "aggressive filtering can reduce historical recall",
+        "compare citation dates with the effective policy register",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if aggressive filtering can reduce historical recall. Explain which evidence would change the decision.",
+      "mistake": "Promising that Retrieval provenance alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.025.9",
+      "subject": "sec",
+      "topic": "LLM and RAG boundaries",
+      "subtopic": "Retrieval provenance",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Retrieval provenance",
+        "LLM and RAG boundaries",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Retrieval provenance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal knowledge base contains public FAQs, restricted drafts and obsolete policies.\n\nYou own the Retrieval provenance review. A colleague proposes the following change — prefer authorised current versions and surface conflicts. Design a falsifiable check of its value, address the constraint that aggressive filtering can reduce historical recall, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether semantic similarity outranks current policy. In a controlled comparison, compare citation dates with the effective policy register. Hold the other changes fixed, then prefer authorised current versions and surface conflicts and repeat on independent examples. Use a synthetic permission matrix with an expired document and a revoked user. Inspect the retrieved evidence and rendered output independently. Compare the benefit against the cost — aggressive filtering can reduce historical recall. Any unauthorised passage reaching the model blocks release. Reserve an independent set outside development. Vary the conditions surrounding this risk — semantic similarity outranks current policy. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Retrieval provenance. What evidence could rule it out?",
+      "why": "Authority and freshness metadata qualify retrieved evidence. The proposed intervention needs both a direct check and a decision rule. Any unauthorised passage reaching the model blocks release.",
+      "points": [
+        "compare citation dates with the effective policy register",
+        "Use a synthetic permission matrix with an expired document and a revoked user. Inspect the retrieved evidence and rendered output independently.",
+        "Compare the intervention against the unchanged baseline",
+        "Any unauthorised passage reaching the model blocks release.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — semantic similarity outranks current policy. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether semantic similarity outranks current policy.",
+      "mistake": "Ignoring the operational constraint — aggressive filtering can reduce historical recall.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

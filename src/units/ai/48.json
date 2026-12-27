@@ -1,0 +1,1344 @@
+{
+  "id": "ai-48",
+  "topic": "Multimodal AI & agent tools",
+  "notes": [
+    {
+      "title": "Contrastive multimodal learning",
+      "concept": "Paired embeddings are pulled ahead of mismatched examples.",
+      "example": "To align matching photos and captions, watch for this problem — duplicate captions become false negatives. One response is to use a multi-positive objective where appropriate.",
+      "formula": "A batch contains 32 matched image-caption pairs. Number of off-diagonal image-to-text scores?\nCompute 32*31 = 992. Keep the units in the question."
+    },
+    {
+      "title": "Visual question answering",
+      "concept": "Language and visual features jointly condition decoding.",
+      "example": "To answer text questions about an image, watch for this problem — language priors bypass visual evidence. One response is to add counterbalanced examples requiring visual distinctions.",
+      "formula": "A 224×224 image split into nonoverlapping 16×16 patches joins 60 text tokens. Sequence length without specials?\nCompute (224/16)**2+60 = 256. Keep the units in the question."
+    },
+    {
+      "title": "Tool calling",
+      "concept": "A typed tool interface separates request generation from execution.",
+      "example": "To route a structured calculation to a deterministic service, watch for this problem — syntactically valid arguments use the wrong units. One response is to validate semantic ranges and units before dispatch.",
+      "formula": "Independent parser and tool success rates .95 and .8. Chance both work?\nCompute .95*.8 = 0.76. Keep the units in the question."
+    },
+    {
+      "title": "Agent planning",
+      "concept": "Observations update a plan after each step.",
+      "example": "To coordinate several dependent tool actions, watch for this problem — repeated actions never reach a terminal state. One response is to set explicit budgets and progress checks.",
+      "formula": "Three independent action steps each succeed with .9 probability. Probability at least one fails?\nCompute 1-.9**3 = 0.271. Round only at the end."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.048.0",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "choice"
+      ],
+      "objective": "Select a method · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to align matching photos and captions. Which option most directly addresses this requirement?",
+      "answer": [
+        "Contrastive multimodal learning"
+      ],
+      "hint": "Paired embeddings are pulled ahead of mismatched examples.",
+      "why": "Paired embeddings are pulled ahead of mismatched examples. Duplicate captions become false negatives. To check, inspect similar pairs labelled as negatives.",
+      "options": [
+        "Contrastive multimodal learning",
+        "Diffusion training",
+        "Agent planning",
+        "Post-training quantisation"
+      ]
+    },
+    {
+      "id": "ai.v2.048.1",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Contrastive multimodal learning · Explain the central mechanism from memory.",
+      "answer": [
+        "Paired embeddings are pulled ahead of mismatched examples."
+      ],
+      "hint": "Start from the goal — align matching photos and captions.",
+      "why": "This helps you align matching photos and captions. A remaining limitation is that large negative sets consume memory."
+    },
+    {
+      "id": "ai.v2.048.2",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Contrastive multimodal learning to align matching photos and captions. Which failure is most directly associated with that decision?",
+      "answer": [
+        "duplicate captions become false negatives"
+      ],
+      "hint": "Paired embeddings are pulled ahead of mismatched examples.",
+      "why": "Duplicate captions become false negatives. To investigate, inspect similar pairs labelled as negatives. Then use a multi-positive objective where appropriate.",
+      "options": [
+        "a mismatched noise schedule corrupts reconstruction",
+        "repeated actions never reach a terminal state",
+        "rare activation outliers waste quantisation range",
+        "duplicate captions become false negatives"
+      ]
+    },
+    {
+      "id": "ai.v2.048.3",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — duplicate captions become false negatives. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect similar pairs labelled as negatives"
+      ],
+      "hint": "Focus on the assumption behind Contrastive multimodal learning.",
+      "why": "Inspect similar pairs labelled as negatives. This targets the risk that duplicate captions become false negatives. Paired embeddings are pulled ahead of mismatched examples.",
+      "options": [
+        "measure layer error on representative calibration inputs",
+        "inspect similar pairs labelled as negatives",
+        "reconstruct known synthetic perturbations at several timesteps",
+        "inspect repeated state-action pairs in traces"
+      ]
+    },
+    {
+      "id": "ai.v2.048.4",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "written"
+      ],
+      "objective": "Repair and verify · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Contrastive multimodal learning issue and explain how to verify it.\nDuplicate captions become false negatives.",
+      "answer": [
+        "Use a multi-positive objective where appropriate. Verify the result — inspect similar pairs labelled as negatives. Paired embeddings are pulled ahead of mismatched examples."
+      ],
+      "hint": "Paired embeddings are pulled ahead of mismatched examples.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use a multi-positive objective where appropriate",
+        "inspect similar pairs labelled as negatives"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that large negative sets consume memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.048.5",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Duplicate captions become false negatives.\nB · Rare activation outliers waste quantisation range.",
+      "answer": [
+        "use a multi-positive objective where appropriate",
+        "select per-channel scales or retain sensitive layers in higher precision"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Contrastive multimodal learning — use a multi-positive objective where appropriate, since paired embeddings are pulled ahead of mismatched examples.\nB · Post-training quantisation — select per-channel scales or retain sensitive layers in higher precision, since scales map floating-point tensors to limited integer levels.",
+      "options": [
+        "prune coupled channels together and fine-tune",
+        "add counterbalanced examples requiring visual distinctions",
+        "use a multi-positive objective where appropriate",
+        "select per-channel scales or retain sensitive layers in higher precision"
+      ]
+    },
+    {
+      "id": "ai.v2.048.6",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to align matching photos and captions and to reduce dense computation by removing entire channels. Match Contrastive multimodal learning and Structured pruning to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Contrastive multimodal learning can help align matching photos and captions because paired embeddings are pulled ahead of mismatched examples. Failure to watch for — duplicate captions become false negatives. Structured pruning can help reduce dense computation by removing entire channels because pruned dimensions shrink compatible downstream tensors. Failure to watch for — unadjusted residual branches become incompatible."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "paired embeddings are pulled ahead of mismatched examples",
+        "pruned dimensions shrink compatible downstream tensors",
+        "align matching photos and captions",
+        "reduce dense computation by removing entire channels",
+        "duplicate captions become false negatives",
+        "unadjusted residual branches become incompatible"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.048.7",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "calc"
+      ],
+      "objective": "Apply the concept · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A batch contains 32 matched image-caption pairs. Number of off-diagonal image-to-text scores?",
+      "answer": [
+        "992"
+      ],
+      "why": "Compute 32*31 = 992. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "32*31"
+    },
+    {
+      "id": "ai.v2.048.8",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Contrastive multimodal learning. The goal is to align matching photos and captions. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because paired embeddings are pulled ahead of mismatched examples. Budget for the possibility that large negative sets consume memory. Before wider use, inspect similar pairs labelled as negatives. If the concern persists, use a multi-positive objective where appropriate and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether duplicate captions become false negatives?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "large negative sets consume memory",
+        "inspect similar pairs labelled as negatives",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if large negative sets consume memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that Contrastive multimodal learning alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.048.9",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Contrastive multimodal learning",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Contrastive multimodal learning",
+        "Multimodal AI & agent tools",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Contrastive multimodal learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A campus agent reads photographs of room signs and proposes calendar changes.\n\nYou own the Contrastive multimodal learning review. A colleague proposes the following change — use a multi-positive objective where appropriate. Design a falsifiable check of its value, address the constraint that large negative sets consume memory, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether duplicate captions become false negatives. In a controlled comparison, inspect similar pairs labelled as negatives. Hold the other changes fixed, then use a multi-positive objective where appropriate and repeat on independent examples. Swap images while keeping the request fixed, validate tool arguments against a mock calendar and check independent approval of final changes. Compare the benefit against the cost — large negative sets consume memory. A convincing text response cannot substitute for a correct authorised action. Freeze a paired test set for both versions. Include a targeted check (inspect similar pairs labelled as negatives) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Contrastive multimodal learning. What evidence could rule it out?",
+      "why": "Paired embeddings are pulled ahead of mismatched examples. The proposed intervention needs both a direct check and a decision rule. A convincing text response cannot substitute for a correct authorised action.",
+      "points": [
+        "inspect similar pairs labelled as negatives",
+        "Swap images while keeping the request fixed, validate tool arguments against a mock calendar and check independent approval of final changes.",
+        "Compare the intervention against the unchanged baseline",
+        "A convincing text response cannot substitute for a correct authorised action.",
+        "Freeze a paired test set for both versions. Include a targeted check (inspect similar pairs labelled as negatives) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether duplicate captions become false negatives.",
+      "mistake": "Ignoring the operational constraint — large negative sets consume memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.049.0",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "choice"
+      ],
+      "objective": "Select a method · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to answer text questions about an image. Which option most directly addresses this requirement?",
+      "answer": [
+        "Visual question answering"
+      ],
+      "hint": "Language and visual features jointly condition decoding.",
+      "why": "Language and visual features jointly condition decoding. Language priors bypass visual evidence. To check, swap images while holding questions fixed.",
+      "options": [
+        "Knowledge distillation",
+        "Post-training quantisation",
+        "Actor–critic methods",
+        "Visual question answering"
+      ]
+    },
+    {
+      "id": "ai.v2.049.1",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Visual question answering · Explain the central mechanism from memory.",
+      "answer": [
+        "Language and visual features jointly condition decoding."
+      ],
+      "hint": "Start from the goal — answer text questions about an image.",
+      "why": "This helps you answer text questions about an image. A remaining limitation is that valid multimodal annotation is expensive."
+    },
+    {
+      "id": "ai.v2.049.2",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Visual question answering to answer text questions about an image. Which failure is most directly associated with that decision?",
+      "answer": [
+        "language priors bypass visual evidence"
+      ],
+      "hint": "Language and visual features jointly condition decoding.",
+      "why": "Language priors bypass visual evidence. To investigate, swap images while holding questions fixed. Then add counterbalanced examples requiring visual distinctions.",
+      "options": [
+        "teacher errors propagate to the student",
+        "rare activation outliers waste quantisation range",
+        "language priors bypass visual evidence",
+        "a biased critic misdirects updates"
+      ]
+    },
+    {
+      "id": "ai.v2.049.3",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — language priors bypass visual evidence. Which check would give the most direct evidence?",
+      "answer": [
+        "swap images while holding questions fixed"
+      ],
+      "hint": "Focus on the assumption behind Visual question answering.",
+      "why": "Swap images while holding questions fixed. This targets the risk that language priors bypass visual evidence. Language and visual features jointly condition decoding.",
+      "options": [
+        "measure layer error on representative calibration inputs",
+        "compare value estimates with held-out rollout returns",
+        "audit student errors where the teacher is wrong",
+        "swap images while holding questions fixed"
+      ]
+    },
+    {
+      "id": "ai.v2.049.4",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "written"
+      ],
+      "objective": "Repair and verify · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Visual question answering issue and explain how to verify it.\nLanguage priors bypass visual evidence.",
+      "answer": [
+        "Add counterbalanced examples requiring visual distinctions. Verify the result — swap images while holding questions fixed. Language and visual features jointly condition decoding."
+      ],
+      "hint": "Language and visual features jointly condition decoding.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "add counterbalanced examples requiring visual distinctions",
+        "swap images while holding questions fixed"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that valid multimodal annotation is expensive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.049.5",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Language priors bypass visual evidence.\nB · Repeated actions never reach a terminal state.",
+      "answer": [
+        "add counterbalanced examples requiring visual distinctions",
+        "set explicit budgets and progress checks"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Visual question answering — add counterbalanced examples requiring visual distinctions, since language and visual features jointly condition decoding.\nB · Agent planning — set explicit budgets and progress checks, since observations update a plan after each step.",
+      "options": [
+        "set explicit budgets and progress checks",
+        "prune coupled channels together and fine-tune",
+        "validate semantic ranges and units before dispatch",
+        "add counterbalanced examples requiring visual distinctions"
+      ]
+    },
+    {
+      "id": "ai.v2.049.6",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to answer text questions about an image and to reduce dense computation by removing entire channels. Match Visual question answering and Structured pruning to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Visual question answering can help answer text questions about an image because language and visual features jointly condition decoding. Diagnostic — swap images while holding questions fixed. Structured pruning can help reduce dense computation by removing entire channels because pruned dimensions shrink compatible downstream tensors. Diagnostic — verify dimensions after every structural edit."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "language and visual features jointly condition decoding",
+        "pruned dimensions shrink compatible downstream tensors",
+        "answer text questions about an image",
+        "reduce dense computation by removing entire channels",
+        "swap images while holding questions fixed",
+        "verify dimensions after every structural edit"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.049.7",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "calc"
+      ],
+      "objective": "Apply the concept · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A 224×224 image split into nonoverlapping 16×16 patches joins 60 text tokens. Sequence length without specials?",
+      "answer": [
+        "256"
+      ],
+      "why": "Compute (224/16)**2+60 = 256. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(224/16)**2+60"
+    },
+    {
+      "id": "ai.v2.049.8",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Visual question answering. The goal is to answer text questions about an image. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because language and visual features jointly condition decoding. Budget for the possibility that valid multimodal annotation is expensive. Before wider use, swap images while holding questions fixed. If the concern persists, add counterbalanced examples requiring visual distinctions and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether language priors bypass visual evidence?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "valid multimodal annotation is expensive",
+        "swap images while holding questions fixed",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if valid multimodal annotation is expensive. Explain which evidence would change the decision.",
+      "mistake": "Promising that Visual question answering alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.049.9",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Visual question answering",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Visual question answering",
+        "Multimodal AI & agent tools",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Visual question answering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A campus agent reads photographs of room signs and proposes calendar changes.\n\nYou own the Visual question answering review. A colleague proposes the following change — add counterbalanced examples requiring visual distinctions. Design a falsifiable check of its value, address the constraint that valid multimodal annotation is expensive, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether language priors bypass visual evidence. In a controlled comparison, swap images while holding questions fixed. Hold the other changes fixed, then add counterbalanced examples requiring visual distinctions and repeat on independent examples. Swap images while keeping the request fixed, validate tool arguments against a mock calendar and check independent approval of final changes. Compare the benefit against the cost — valid multimodal annotation is expensive. A convincing text response cannot substitute for a correct authorised action. Reserve an independent set outside development. Vary the conditions surrounding this risk — language priors bypass visual evidence. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Visual question answering. What evidence could rule it out?",
+      "why": "Language and visual features jointly condition decoding. The proposed intervention needs both a direct check and a decision rule. A convincing text response cannot substitute for a correct authorised action.",
+      "points": [
+        "swap images while holding questions fixed",
+        "Swap images while keeping the request fixed, validate tool arguments against a mock calendar and check independent approval of final changes.",
+        "Compare the intervention against the unchanged baseline",
+        "A convincing text response cannot substitute for a correct authorised action.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — language priors bypass visual evidence. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether language priors bypass visual evidence.",
+      "mistake": "Ignoring the operational constraint — valid multimodal annotation is expensive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.050.0",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "choice"
+      ],
+      "objective": "Select a method · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to route a structured calculation to a deterministic service. Which option most directly addresses this requirement?",
+      "answer": [
+        "Tool calling"
+      ],
+      "hint": "A typed tool interface separates request generation from execution.",
+      "why": "A typed tool interface separates request generation from execution. Syntactically valid arguments use the wrong units. To check, trace units through a fixed conversion example.",
+      "options": [
+        "Actor–critic methods",
+        "Knowledge distillation",
+        "Q-learning",
+        "Tool calling"
+      ]
+    },
+    {
+      "id": "ai.v2.050.1",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Tool calling · Explain the central mechanism from memory.",
+      "answer": [
+        "A typed tool interface separates request generation from execution."
+      ],
+      "hint": "Start from the goal — route a structured calculation to a deterministic service.",
+      "why": "This helps you route a structured calculation to a deterministic service. A remaining limitation is that schema maintenance adds integration work."
+    },
+    {
+      "id": "ai.v2.050.2",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Tool calling to route a structured calculation to a deterministic service. Which failure is most directly associated with that decision?",
+      "answer": [
+        "syntactically valid arguments use the wrong units"
+      ],
+      "hint": "A typed tool interface separates request generation from execution.",
+      "why": "Syntactically valid arguments use the wrong units. To investigate, trace units through a fixed conversion example. Then validate semantic ranges and units before dispatch.",
+      "options": [
+        "teacher errors propagate to the student",
+        "syntactically valid arguments use the wrong units",
+        "a biased critic misdirects updates",
+        "bootstrapping through true terminal states overstates value"
+      ]
+    },
+    {
+      "id": "ai.v2.050.3",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — syntactically valid arguments use the wrong units. Which check would give the most direct evidence?",
+      "answer": [
+        "trace units through a fixed conversion example"
+      ],
+      "hint": "Focus on the assumption behind Tool calling.",
+      "why": "Trace units through a fixed conversion example. This targets the risk that syntactically valid arguments use the wrong units. A typed tool interface separates request generation from execution.",
+      "options": [
+        "test a one-step terminal transition",
+        "audit student errors where the teacher is wrong",
+        "trace units through a fixed conversion example",
+        "compare value estimates with held-out rollout returns"
+      ]
+    },
+    {
+      "id": "ai.v2.050.4",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "written"
+      ],
+      "objective": "Repair and verify · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Tool calling issue and explain how to verify it.\nSyntactically valid arguments use the wrong units.",
+      "answer": [
+        "Validate semantic ranges and units before dispatch. Verify the result — trace units through a fixed conversion example. A typed tool interface separates request generation from execution."
+      ],
+      "hint": "A typed tool interface separates request generation from execution.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate semantic ranges and units before dispatch",
+        "trace units through a fixed conversion example"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that schema maintenance adds integration work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.050.5",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Syntactically valid arguments use the wrong units.\nB · Long contexts exhaust device memory.",
+      "answer": [
+        "validate semantic ranges and units before dispatch",
+        "cap active tokens or page the cache"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Tool calling — validate semantic ranges and units before dispatch, since a typed tool interface separates request generation from execution.\nB · KV caching — cap active tokens or page the cache, since past projections are stored per layer and reused.",
+      "options": [
+        "validate semantic ranges and units before dispatch",
+        "mix ground-truth loss with soft-target loss",
+        "cap active tokens or page the cache",
+        "prune coupled channels together and fine-tune"
+      ]
+    },
+    {
+      "id": "ai.v2.050.6",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to route a structured calculation to a deterministic service and to train a smaller student from a larger teacher. Match Tool calling and Knowledge distillation to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Tool calling can help route a structured calculation to a deterministic service because a typed tool interface separates request generation from execution. Constraint — schema maintenance adds integration work. Knowledge distillation can help train a smaller student from a larger teacher because soft teacher targets transfer relative class information. Constraint — teacher inference increases training cost."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a typed tool interface separates request generation from execution",
+        "soft teacher targets transfer relative class information",
+        "route a structured calculation to a deterministic service",
+        "train a smaller student from a larger teacher",
+        "schema maintenance adds integration work",
+        "teacher inference increases training cost"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.050.7",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "calc"
+      ],
+      "objective": "Apply the concept · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Independent parser and tool success rates .95 and .8. Chance both work?",
+      "answer": [
+        "0.76"
+      ],
+      "why": "Compute .95*.8 = 0.76. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".95*.8"
+    },
+    {
+      "id": "ai.v2.050.8",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Tool calling. The goal is to route a structured calculation to a deterministic service. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a typed tool interface separates request generation from execution. Budget for the possibility that schema maintenance adds integration work. Before wider use, trace units through a fixed conversion example. If the concern persists, validate semantic ranges and units before dispatch and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether syntactically valid arguments use the wrong units?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "schema maintenance adds integration work",
+        "trace units through a fixed conversion example",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if schema maintenance adds integration work. Explain which evidence would change the decision.",
+      "mistake": "Promising that Tool calling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.050.9",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Tool calling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Tool calling",
+        "Multimodal AI & agent tools",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Tool calling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A campus agent reads photographs of room signs and proposes calendar changes.\n\nYou own the Tool calling review. A colleague proposes the following change — validate semantic ranges and units before dispatch. Design a falsifiable check of its value, address the constraint that schema maintenance adds integration work, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether syntactically valid arguments use the wrong units. In a controlled comparison, trace units through a fixed conversion example. Hold the other changes fixed, then validate semantic ranges and units before dispatch and repeat on independent examples. Swap images while keeping the request fixed, validate tool arguments against a mock calendar and check independent approval of final changes. Compare the benefit against the cost — schema maintenance adds integration work. A convincing text response cannot substitute for a correct authorised action. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace units through a fixed conversion example. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Tool calling. What evidence could rule it out?",
+      "why": "A typed tool interface separates request generation from execution. The proposed intervention needs both a direct check and a decision rule. A convincing text response cannot substitute for a correct authorised action.",
+      "points": [
+        "trace units through a fixed conversion example",
+        "Swap images while keeping the request fixed, validate tool arguments against a mock calendar and check independent approval of final changes.",
+        "Compare the intervention against the unchanged baseline",
+        "A convincing text response cannot substitute for a correct authorised action.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace units through a fixed conversion example. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether syntactically valid arguments use the wrong units.",
+      "mistake": "Ignoring the operational constraint — schema maintenance adds integration work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.051.0",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "choice"
+      ],
+      "objective": "Select a method · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to coordinate several dependent tool actions. Which option most directly addresses this requirement?",
+      "answer": [
+        "Agent planning"
+      ],
+      "hint": "Observations update a plan after each step.",
+      "why": "Observations update a plan after each step. Repeated actions never reach a terminal state. To check, inspect repeated state-action pairs in traces.",
+      "options": [
+        "Agent planning",
+        "Actor–critic methods",
+        "Post-training quantisation",
+        "KV caching"
+      ]
+    },
+    {
+      "id": "ai.v2.051.1",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Agent planning · Explain the central mechanism from memory.",
+      "answer": [
+        "Observations update a plan after each step."
+      ],
+      "hint": "Start from the goal — coordinate several dependent tool actions.",
+      "why": "This helps you coordinate several dependent tool actions. A remaining limitation is that hard caps can stop genuinely long tasks."
+    },
+    {
+      "id": "ai.v2.051.2",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Agent planning to coordinate several dependent tool actions. Which failure is most directly associated with that decision?",
+      "answer": [
+        "repeated actions never reach a terminal state"
+      ],
+      "hint": "Observations update a plan after each step.",
+      "why": "Repeated actions never reach a terminal state. To investigate, inspect repeated state-action pairs in traces. Then set explicit budgets and progress checks.",
+      "options": [
+        "rare activation outliers waste quantisation range",
+        "long contexts exhaust device memory",
+        "repeated actions never reach a terminal state",
+        "a biased critic misdirects updates"
+      ]
+    },
+    {
+      "id": "ai.v2.051.3",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — repeated actions never reach a terminal state. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect repeated state-action pairs in traces"
+      ],
+      "hint": "Focus on the assumption behind Agent planning.",
+      "why": "Inspect repeated state-action pairs in traces. This targets the risk that repeated actions never reach a terminal state. Observations update a plan after each step.",
+      "options": [
+        "measure cache growth per generated token",
+        "measure layer error on representative calibration inputs",
+        "inspect repeated state-action pairs in traces",
+        "compare value estimates with held-out rollout returns"
+      ]
+    },
+    {
+      "id": "ai.v2.051.4",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "written"
+      ],
+      "objective": "Repair and verify · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Agent planning issue and explain how to verify it.\nRepeated actions never reach a terminal state.",
+      "answer": [
+        "Set explicit budgets and progress checks. Verify the result — inspect repeated state-action pairs in traces. Observations update a plan after each step."
+      ],
+      "hint": "Observations update a plan after each step.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "set explicit budgets and progress checks",
+        "inspect repeated state-action pairs in traces"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that hard caps can stop genuinely long tasks.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.051.5",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Repeated actions never reach a terminal state.\nB · Nondeterministic recomputation changes gradients.",
+      "answer": [
+        "set explicit budgets and progress checks",
+        "preserve random states across recomputation"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Agent planning — set explicit budgets and progress checks, since observations update a plan after each step.\nB · Gradient checkpointing — preserve random states across recomputation, since forward activations are recomputed during backward.",
+      "options": [
+        "set explicit budgets and progress checks",
+        "preserve random states across recomputation",
+        "cap active tokens or page the cache",
+        "prune coupled channels together and fine-tune"
+      ]
+    },
+    {
+      "id": "ai.v2.051.6",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to reduce dense computation by removing entire channels and to coordinate several dependent tool actions. Match Agent planning and Structured pruning to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Agent planning can help coordinate several dependent tool actions because observations update a plan after each step. Failure to watch for — repeated actions never reach a terminal state. Structured pruning can help reduce dense computation by removing entire channels because pruned dimensions shrink compatible downstream tensors. Failure to watch for — unadjusted residual branches become incompatible."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "observations update a plan after each step",
+        "pruned dimensions shrink compatible downstream tensors",
+        "coordinate several dependent tool actions",
+        "reduce dense computation by removing entire channels",
+        "repeated actions never reach a terminal state",
+        "unadjusted residual branches become incompatible"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.051.7",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "calc"
+      ],
+      "objective": "Apply the concept · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Three independent action steps each succeed with .9 probability. Probability at least one fails?",
+      "answer": [
+        "0.271"
+      ],
+      "why": "Compute 1-.9**3 = 0.271. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1-.9**3"
+    },
+    {
+      "id": "ai.v2.051.8",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Agent planning. The goal is to coordinate several dependent tool actions. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because observations update a plan after each step. Budget for the possibility that hard caps can stop genuinely long tasks. Before wider use, inspect repeated state-action pairs in traces. If the concern persists, set explicit budgets and progress checks and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether repeated actions never reach a terminal state?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "hard caps can stop genuinely long tasks",
+        "inspect repeated state-action pairs in traces",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if hard caps can stop genuinely long tasks. Explain which evidence would change the decision.",
+      "mistake": "Promising that Agent planning alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.051.9",
+      "subject": "ai",
+      "topic": "Multimodal AI & agent tools",
+      "subtopic": "Agent planning",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Agent planning",
+        "Multimodal AI & agent tools",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Agent planning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A campus agent reads photographs of room signs and proposes calendar changes.\n\nYou own the Agent planning review. A colleague proposes the following change — set explicit budgets and progress checks. Design a falsifiable check of its value, address the constraint that hard caps can stop genuinely long tasks, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether repeated actions never reach a terminal state. In a controlled comparison, inspect repeated state-action pairs in traces. Hold the other changes fixed, then set explicit budgets and progress checks and repeat on independent examples. Swap images while keeping the request fixed, validate tool arguments against a mock calendar and check independent approval of final changes. Compare the benefit against the cost — hard caps can stop genuinely long tasks. A convincing text response cannot substitute for a correct authorised action. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — repeated actions never reach a terminal state. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Agent planning. What evidence could rule it out?",
+      "why": "Observations update a plan after each step. The proposed intervention needs both a direct check and a decision rule. A convincing text response cannot substitute for a correct authorised action.",
+      "points": [
+        "inspect repeated state-action pairs in traces",
+        "Swap images while keeping the request fixed, validate tool arguments against a mock calendar and check independent approval of final changes.",
+        "Compare the intervention against the unchanged baseline",
+        "A convincing text response cannot substitute for a correct authorised action.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — repeated actions never reach a terminal state. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether repeated actions never reach a terminal state.",
+      "mistake": "Ignoring the operational constraint — hard caps can stop genuinely long tasks.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

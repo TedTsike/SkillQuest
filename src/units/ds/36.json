@@ -1,0 +1,1372 @@
+{
+  "id": "ds-36",
+  "topic": "Pandas, NumPy & joins",
+  "notes": [
+    {
+      "title": "Pandas merge validation",
+      "concept": "A many-to-one contract requires unique dimension keys.",
+      "example": "To enrich orders with one customer row each, watch for this problem — duplicate customer records multiply revenue. One response is to validate key uniqueness and resolve version conflicts.",
+      "formula": "Two orders for account A and three for B. Dimension contains two A rows and one B. Inner join rows?\nCompute 2*2+3*1 = 7. Keep the units in the question."
+    },
+    {
+      "title": "NumPy aggregation",
+      "concept": "Reducing the observation axis retains feature positions.",
+      "example": "To summarise a matrix per sensor, watch for this problem — an omitted axis collapses all sensors. One response is to name axis assumptions and set the axis explicitly.",
+      "formula": "For rows [2,5,3] and [4,1,8] return maximum column sum.\nCompute max(2+4,5+1,3+8) = 11. Keep the units in the question."
+    },
+    {
+      "title": "Inner join",
+      "concept": "Matching keys form row pairs.",
+      "example": "To retain only orders with a matching account, watch for this problem — unmatched orders disappear from totals. One response is to reconcile excluded orders before reporting.",
+      "formula": "SQLite · Return matched customer name and order amount ordered by order ID.\nLee | 10"
+    },
+    {
+      "title": "Left join",
+      "concept": "Unmatched right-hand fields become null.",
+      "example": "To preserve inactive customers in an activity report, watch for this problem — a right-table WHERE filter removes inactive users. One response is to move eligibility conditions into the join predicate.",
+      "formula": "SQLite · Count orders per customer, including zero counts. Return name and count by customer ID.\nLee | 3"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.036.0",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "choice"
+      ],
+      "objective": "Select a method · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to enrich orders with one customer row each. Which option most directly addresses this requirement?",
+      "answer": [
+        "Pandas merge validation"
+      ],
+      "hint": "A many-to-one contract requires unique dimension keys.",
+      "why": "A many-to-one contract requires unique dimension keys. Duplicate customer records multiply revenue. To check, compare row counts and sales sums before and after joining.",
+      "options": [
+        "Pandas merge validation",
+        "NumPy aggregation",
+        "Exploratory profiling",
+        "Missingness indicators"
+      ]
+    },
+    {
+      "id": "ds.v2.036.1",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Pandas merge validation · Explain the central mechanism from memory.",
+      "answer": [
+        "A many-to-one contract requires unique dimension keys."
+      ],
+      "hint": "Start from the goal — enrich orders with one customer row each.",
+      "why": "This helps you enrich orders with one customer row each. A remaining limitation is that historical records may require temporal joins."
+    },
+    {
+      "id": "ds.v2.036.2",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Pandas merge validation to enrich orders with one customer row each. Which failure is most directly associated with that decision?",
+      "answer": [
+        "duplicate customer records multiply revenue"
+      ],
+      "hint": "A many-to-one contract requires unique dimension keys.",
+      "why": "Duplicate customer records multiply revenue. To investigate, compare row counts and sales sums before and after joining. Then validate key uniqueness and resolve version conflicts.",
+      "options": [
+        "duplicate customer records multiply revenue",
+        "missingness reflects a process that later changes",
+        "a plausible average hides mixed currencies",
+        "an omitted axis collapses all sensors"
+      ]
+    },
+    {
+      "id": "ds.v2.036.3",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — duplicate customer records multiply revenue. Which check would give the most direct evidence?",
+      "answer": [
+        "compare row counts and sales sums before and after joining"
+      ],
+      "hint": "Focus on the assumption behind Pandas merge validation.",
+      "why": "Compare row counts and sales sums before and after joining. This targets the risk that duplicate customer records multiply revenue. A many-to-one contract requires unique dimension keys.",
+      "options": [
+        "cross-tab currency codes with order values",
+        "compare row counts and sales sums before and after joining",
+        "plot missing rates by source and date",
+        "check result shape on a two-by-three fixture"
+      ]
+    },
+    {
+      "id": "ds.v2.036.4",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "written"
+      ],
+      "objective": "Repair and verify · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Pandas merge validation issue and explain how to verify it.\nDuplicate customer records multiply revenue.",
+      "answer": [
+        "Validate key uniqueness and resolve version conflicts. Verify the result — compare row counts and sales sums before and after joining. A many-to-one contract requires unique dimension keys."
+      ],
+      "hint": "A many-to-one contract requires unique dimension keys.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate key uniqueness and resolve version conflicts",
+        "compare row counts and sales sums before and after joining"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that historical records may require temporal joins.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.036.5",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Duplicate customer records multiply revenue.\nB · Joining a summary back to detail duplicates totals.",
+      "answer": [
+        "validate key uniqueness and resolve version conflicts",
+        "keep final aggregation at the intended grain"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Pandas merge validation — validate key uniqueness and resolve version conflicts, since a many-to-one contract requires unique dimension keys.\nB · Common table expressions — keep final aggregation at the intended grain, since named intermediate relations clarify data grain.",
+      "options": [
+        "reconcile excluded orders before reporting",
+        "keep final aggregation at the intended grain",
+        "validate key uniqueness and resolve version conflicts",
+        "qualify aliases and correlate on category"
+      ]
+    },
+    {
+      "id": "ds.v2.036.6",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to retain only orders with a matching account and to enrich orders with one customer row each. Match Pandas merge validation and Inner join to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Pandas merge validation can help enrich orders with one customer row each because a many-to-one contract requires unique dimension keys. Failure to watch for — duplicate customer records multiply revenue. Inner join can help retain only orders with a matching account because matching keys form row pairs. Failure to watch for — unmatched orders disappear from totals."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a many-to-one contract requires unique dimension keys",
+        "matching keys form row pairs",
+        "enrich orders with one customer row each",
+        "retain only orders with a matching account",
+        "duplicate customer records multiply revenue",
+        "unmatched orders disappear from totals"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.036.7",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "calc"
+      ],
+      "objective": "Apply the concept · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Two orders for account A and three for B. Dimension contains two A rows and one B. Inner join rows?",
+      "answer": [
+        "7"
+      ],
+      "why": "Compute 2*2+3*1 = 7. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2*2+3*1"
+    },
+    {
+      "id": "ds.v2.036.8",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Pandas merge validation. The goal is to enrich orders with one customer row each. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a many-to-one contract requires unique dimension keys. Budget for the possibility that historical records may require temporal joins. Before wider use, compare row counts and sales sums before and after joining. If the concern persists, validate key uniqueness and resolve version conflicts and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether duplicate customer records multiply revenue?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "historical records may require temporal joins",
+        "compare row counts and sales sums before and after joining",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if historical records may require temporal joins. Explain which evidence would change the decision.",
+      "mistake": "Promising that Pandas merge validation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.036.9",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Pandas merge validation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Pandas merge validation",
+        "Pandas, NumPy & joins",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Pandas merge validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A dashboard doubles revenue after order items are joined to a history of customer addresses.\n\nYou own the Pandas merge validation review. A colleague proposes the following change — validate key uniqueness and resolve version conflicts. Design a falsifiable check of its value, address the constraint that historical records may require temporal joins, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether duplicate customer records multiply revenue. In a controlled comparison, compare row counts and sales sums before and after joining. Hold the other changes fixed, then validate key uniqueness and resolve version conflicts and repeat on independent examples. Assert order grain, count matches per key and match the address valid at order time. Compare totals with an independent record set. Compare the benefit against the cost — historical records may require temporal joins. A blanket DISTINCT can hide legitimate repeated purchases. Freeze a paired test set for both versions. Include a targeted check (compare row counts and sales sums before and after joining) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Pandas merge validation. What evidence could rule it out?",
+      "why": "A many-to-one contract requires unique dimension keys. The proposed intervention needs both a direct check and a decision rule. A blanket DISTINCT can hide legitimate repeated purchases.",
+      "points": [
+        "compare row counts and sales sums before and after joining",
+        "Assert order grain, count matches per key and match the address valid at order time. Compare totals with an independent record set.",
+        "Compare the intervention against the unchanged baseline",
+        "A blanket DISTINCT can hide legitimate repeated purchases.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare row counts and sales sums before and after joining) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether duplicate customer records multiply revenue.",
+      "mistake": "Ignoring the operational constraint — historical records may require temporal joins.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.037.0",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "choice"
+      ],
+      "objective": "Select a method · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to summarise a matrix per sensor. Which option most directly addresses this requirement?",
+      "answer": [
+        "NumPy aggregation"
+      ],
+      "hint": "Reducing the observation axis retains feature positions.",
+      "why": "Reducing the observation axis retains feature positions. An omitted axis collapses all sensors. To check, check result shape on a two-by-three fixture.",
+      "options": [
+        "NumPy aggregation",
+        "Pandas merge validation",
+        "Multiple imputation",
+        "Inner join"
+      ]
+    },
+    {
+      "id": "ds.v2.037.1",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "NumPy aggregation · Explain the central mechanism from memory.",
+      "answer": [
+        "Reducing the observation axis retains feature positions."
+      ],
+      "hint": "Start from the goal — summarise a matrix per sensor.",
+      "why": "This helps you summarise a matrix per sensor. A remaining limitation is that wide reductions may need higher precision."
+    },
+    {
+      "id": "ds.v2.037.2",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses NumPy aggregation to summarise a matrix per sensor. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an omitted axis collapses all sensors"
+      ],
+      "hint": "Reducing the observation axis retains feature positions.",
+      "why": "An omitted axis collapses all sensors. To investigate, check result shape on a two-by-three fixture. Then name axis assumptions and set the axis explicitly.",
+      "options": [
+        "unmatched orders disappear from totals",
+        "duplicate customer records multiply revenue",
+        "an omitted axis collapses all sensors",
+        "single mean substitution suppresses variability"
+      ]
+    },
+    {
+      "id": "ds.v2.037.3",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — an omitted axis collapses all sensors. Which check would give the most direct evidence?",
+      "answer": [
+        "check result shape on a two-by-three fixture"
+      ],
+      "hint": "Focus on the assumption behind NumPy aggregation.",
+      "why": "Check result shape on a two-by-three fixture. This targets the risk that an omitted axis collapses all sensors. Reducing the observation axis retains feature positions.",
+      "options": [
+        "compare within- and between-imputation variance",
+        "check result shape on a two-by-three fixture",
+        "count missing keys with an anti-join",
+        "compare row counts and sales sums before and after joining"
+      ]
+    },
+    {
+      "id": "ds.v2.037.4",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "written"
+      ],
+      "objective": "Repair and verify · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this NumPy aggregation issue and explain how to verify it.\nAn omitted axis collapses all sensors.",
+      "answer": [
+        "Name axis assumptions and set the axis explicitly. Verify the result — check result shape on a two-by-three fixture. Reducing the observation axis retains feature positions."
+      ],
+      "hint": "Reducing the observation axis retains feature positions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "name axis assumptions and set the axis explicitly",
+        "check result shape on a two-by-three fixture"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that wide reductions may need higher precision.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.037.5",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An omitted axis collapses all sensors.\nB · Ties create nondeterministic winners.",
+      "answer": [
+        "name axis assumptions and set the axis explicitly",
+        "add a stable unique tie-breaker"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · NumPy aggregation — name axis assumptions and set the axis explicitly, since reducing the observation axis retains feature positions.\nB · Window ranking — add a stable unique tie-breaker, since row numbers reset by partition and follow the window order.",
+      "options": [
+        "add a stable unique tie-breaker",
+        "move eligibility conditions into the join predicate",
+        "name axis assumptions and set the axis explicitly",
+        "qualify aliases and correlate on category"
+      ]
+    },
+    {
+      "id": "ds.v2.037.6",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to summarise a matrix per sensor and to find products priced above their own category mean. Match NumPy aggregation and Correlated subquery to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "NumPy aggregation can help summarise a matrix per sensor because reducing the observation axis retains feature positions. Diagnostic — check result shape on a two-by-three fixture. Correlated subquery can help find products priced above their own category mean because the inner aggregate references the outer category. Diagnostic — use two categories with very different price scales."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "reducing the observation axis retains feature positions",
+        "the inner aggregate references the outer category",
+        "summarise a matrix per sensor",
+        "find products priced above their own category mean",
+        "check result shape on a two-by-three fixture",
+        "use two categories with very different price scales"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.037.7",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "calc"
+      ],
+      "objective": "Apply the concept · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For rows [2,5,3] and [4,1,8] return maximum column sum.",
+      "answer": [
+        "11"
+      ],
+      "why": "Compute max(2+4,5+1,3+8) = 11. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "max(2+4,5+1,3+8)"
+    },
+    {
+      "id": "ds.v2.037.8",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering NumPy aggregation. The goal is to summarise a matrix per sensor. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because reducing the observation axis retains feature positions. Budget for the possibility that wide reductions may need higher precision. Before wider use, check result shape on a two-by-three fixture. If the concern persists, name axis assumptions and set the axis explicitly and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an omitted axis collapses all sensors?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "wide reductions may need higher precision",
+        "check result shape on a two-by-three fixture",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if wide reductions may need higher precision. Explain which evidence would change the decision.",
+      "mistake": "Promising that NumPy aggregation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.037.9",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "NumPy aggregation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "NumPy aggregation",
+        "Pandas, NumPy & joins",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · NumPy aggregation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A dashboard doubles revenue after order items are joined to a history of customer addresses.\n\nYou own the NumPy aggregation review. A colleague proposes the following change — name axis assumptions and set the axis explicitly. Design a falsifiable check of its value, address the constraint that wide reductions may need higher precision, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether an omitted axis collapses all sensors. In a controlled comparison, check result shape on a two-by-three fixture. Hold the other changes fixed, then name axis assumptions and set the axis explicitly and repeat on independent examples. Assert order grain, count matches per key and match the address valid at order time. Compare totals with an independent record set. Compare the benefit against the cost — wide reductions may need higher precision. A blanket DISTINCT can hide legitimate repeated purchases. Reserve an independent set outside development. Vary the conditions surrounding this risk — an omitted axis collapses all sensors. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about NumPy aggregation. What evidence could rule it out?",
+      "why": "Reducing the observation axis retains feature positions. The proposed intervention needs both a direct check and a decision rule. A blanket DISTINCT can hide legitimate repeated purchases.",
+      "points": [
+        "check result shape on a two-by-three fixture",
+        "Assert order grain, count matches per key and match the address valid at order time. Compare totals with an independent record set.",
+        "Compare the intervention against the unchanged baseline",
+        "A blanket DISTINCT can hide legitimate repeated purchases.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — an omitted axis collapses all sensors. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an omitted axis collapses all sensors.",
+      "mistake": "Ignoring the operational constraint — wide reductions may need higher precision.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.038.0",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "choice"
+      ],
+      "objective": "Select a method · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to retain only orders with a matching account. Which option most directly addresses this requirement?",
+      "answer": [
+        "Inner join"
+      ],
+      "hint": "Matching keys form row pairs.",
+      "why": "Matching keys form row pairs. Unmatched orders disappear from totals. To check, count missing keys with an anti-join.",
+      "options": [
+        "Window ranking",
+        "Log transformation",
+        "Inner join",
+        "Left join"
+      ]
+    },
+    {
+      "id": "ds.v2.038.1",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Inner join · Explain the central mechanism from memory.",
+      "answer": [
+        "Matching keys form row pairs."
+      ],
+      "hint": "Start from the goal — retain only orders with a matching account.",
+      "why": "This helps you retain only orders with a matching account. A remaining limitation is that complete-case totals can be selective."
+    },
+    {
+      "id": "ds.v2.038.2",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Inner join to retain only orders with a matching account. Which failure is most directly associated with that decision?",
+      "answer": [
+        "unmatched orders disappear from totals"
+      ],
+      "hint": "Matching keys form row pairs.",
+      "why": "Unmatched orders disappear from totals. To investigate, count missing keys with an anti-join. Then reconcile excluded orders before reporting.",
+      "options": [
+        "a right-table WHERE filter removes inactive users",
+        "ties create nondeterministic winners",
+        "unmatched orders disappear from totals",
+        "naive exponentiation understates a conditional arithmetic mean"
+      ]
+    },
+    {
+      "id": "ds.v2.038.3",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — unmatched orders disappear from totals. Which check would give the most direct evidence?",
+      "answer": [
+        "count missing keys with an anti-join"
+      ],
+      "hint": "Focus on the assumption behind Inner join.",
+      "why": "Count missing keys with an anti-join. This targets the risk that unmatched orders disappear from totals. Matching keys form row pairs.",
+      "options": [
+        "repeat on equal timestamps with different insertion order",
+        "count missing keys with an anti-join",
+        "compare retransformed predictions with average outcomes",
+        "test a customer with no events"
+      ]
+    },
+    {
+      "id": "ds.v2.038.4",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "written"
+      ],
+      "objective": "Repair and verify · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Inner join issue and explain how to verify it.\nUnmatched orders disappear from totals.",
+      "answer": [
+        "Reconcile excluded orders before reporting. Verify the result — count missing keys with an anti-join. Matching keys form row pairs."
+      ],
+      "hint": "Matching keys form row pairs.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "reconcile excluded orders before reporting",
+        "count missing keys with an anti-join"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that complete-case totals can be selective.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.038.5",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Unmatched orders disappear from totals.\nB · A right-table WHERE filter removes inactive users.",
+      "answer": [
+        "reconcile excluded orders before reporting",
+        "move eligibility conditions into the join predicate"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Inner join — reconcile excluded orders before reporting, since matching keys form row pairs.\nB · Left join — move eligibility conditions into the join predicate, since unmatched right-hand fields become null.",
+      "options": [
+        "specify a ROWS frame and total order",
+        "move eligibility conditions into the join predicate",
+        "reconcile excluded orders before reporting",
+        "add a stable unique tie-breaker"
+      ]
+    },
+    {
+      "id": "ds.v2.038.6",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to retain only orders with a matching account and to compute cumulative daily revenue without collapsing rows. Match Inner join and Running totals to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Inner join can help retain only orders with a matching account because matching keys form row pairs. Constraint — complete-case totals can be selective. Running totals can help compute cumulative daily revenue without collapsing rows because a window frame determines included prior rows. Constraint — late data require recomputation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "matching keys form row pairs",
+        "a window frame determines included prior rows",
+        "retain only orders with a matching account",
+        "compute cumulative daily revenue without collapsing rows",
+        "complete-case totals can be selective",
+        "late data require recomputation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.038.7",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "coding"
+      ],
+      "objective": "Apply the concept · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "coding",
+      "prompt": "SQLite · Return matched customer name and order amount ordered by order ID.",
+      "code": "customers(cid, name)\n1 Lee  ·  2 Nia  ·  3 Kai\norders(oid, cid, amount)\n1  1  10\n2  2  15\n3  1  25\n4  2  12\n5  1   8",
+      "answer": [
+        "SELECT name, amount FROM orders JOIN customers USING(cid) ORDER BY oid"
+      ],
+      "tests": "Lee | 10\nNia | 15\nLee | 25\nNia | 12\nLee | 8",
+      "version": "SQLite 3.53.1",
+      "why": "Applying the query to the displayed rows gives\nLee | 10\nNia | 15\nLee | 25\nNia | 12\nLee | 8",
+      "hint": "State the output grain before selecting columns.",
+      "points": [
+        "Use the requested grain and operation",
+        "Return the expected values and ordering",
+        "Account for unmatched rows or ties where applicable"
+      ],
+      "alternative": "Equivalent SQL with the same result and requested semantics is acceptable.",
+      "mistake": "Checking totals without verifying individual result rows.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.038.8",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Inner join. The goal is to retain only orders with a matching account. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because matching keys form row pairs. Budget for the possibility that complete-case totals can be selective. Before wider use, count missing keys with an anti-join. If the concern persists, reconcile excluded orders before reporting and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether unmatched orders disappear from totals?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "complete-case totals can be selective",
+        "count missing keys with an anti-join",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if complete-case totals can be selective. Explain which evidence would change the decision.",
+      "mistake": "Promising that Inner join alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.038.9",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Inner join",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Inner join",
+        "Pandas, NumPy & joins",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Inner join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A dashboard doubles revenue after order items are joined to a history of customer addresses.\n\nYou own the Inner join review. A colleague proposes the following change — reconcile excluded orders before reporting. Design a falsifiable check of its value, address the constraint that complete-case totals can be selective, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether unmatched orders disappear from totals. In a controlled comparison, count missing keys with an anti-join. Hold the other changes fixed, then reconcile excluded orders before reporting and repeat on independent examples. Assert order grain, count matches per key and match the address valid at order time. Compare totals with an independent record set. Compare the benefit against the cost — complete-case totals can be selective. A blanket DISTINCT can hide legitimate repeated purchases. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, count missing keys with an anti-join. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Inner join. What evidence could rule it out?",
+      "why": "Matching keys form row pairs. The proposed intervention needs both a direct check and a decision rule. A blanket DISTINCT can hide legitimate repeated purchases.",
+      "points": [
+        "count missing keys with an anti-join",
+        "Assert order grain, count matches per key and match the address valid at order time. Compare totals with an independent record set.",
+        "Compare the intervention against the unchanged baseline",
+        "A blanket DISTINCT can hide legitimate repeated purchases.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, count missing keys with an anti-join. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether unmatched orders disappear from totals.",
+      "mistake": "Ignoring the operational constraint — complete-case totals can be selective.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.039.0",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "choice"
+      ],
+      "objective": "Select a method · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to preserve inactive customers in an activity report. Which option most directly addresses this requirement?",
+      "answer": [
+        "Left join"
+      ],
+      "hint": "Unmatched right-hand fields become null.",
+      "why": "Unmatched right-hand fields become null. A right-table WHERE filter removes inactive users. To check, test a customer with no events.",
+      "options": [
+        "Correlated subquery",
+        "Pandas merge validation",
+        "Left join",
+        "IQR screening"
+      ]
+    },
+    {
+      "id": "ds.v2.039.1",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Left join · Explain the central mechanism from memory.",
+      "answer": [
+        "Unmatched right-hand fields become null."
+      ],
+      "hint": "Start from the goal — preserve inactive customers in an activity report.",
+      "why": "This helps you preserve inactive customers in an activity report. A remaining limitation is that counts must distinguish nulls from real matches."
+    },
+    {
+      "id": "ds.v2.039.2",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Left join to preserve inactive customers in an activity report. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a right-table WHERE filter removes inactive users"
+      ],
+      "hint": "Unmatched right-hand fields become null.",
+      "why": "A right-table WHERE filter removes inactive users. To investigate, test a customer with no events. Then move eligibility conditions into the join predicate.",
+      "options": [
+        "legitimate bulk orders are removed as errors",
+        "duplicate customer records multiply revenue",
+        "omitting the correlation compares against a global mean",
+        "a right-table WHERE filter removes inactive users"
+      ]
+    },
+    {
+      "id": "ds.v2.039.3",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a right-table WHERE filter removes inactive users. Which check would give the most direct evidence?",
+      "answer": [
+        "test a customer with no events"
+      ],
+      "hint": "Focus on the assumption behind Left join.",
+      "why": "Test a customer with no events. This targets the risk that a right-table WHERE filter removes inactive users. Unmatched right-hand fields become null.",
+      "options": [
+        "test a customer with no events",
+        "trace flagged values to original invoices",
+        "compare row counts and sales sums before and after joining",
+        "use two categories with very different price scales"
+      ]
+    },
+    {
+      "id": "ds.v2.039.4",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "written"
+      ],
+      "objective": "Repair and verify · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Left join issue and explain how to verify it.\nA right-table WHERE filter removes inactive users.",
+      "answer": [
+        "Move eligibility conditions into the join predicate. Verify the result — test a customer with no events. Unmatched right-hand fields become null."
+      ],
+      "hint": "Unmatched right-hand fields become null.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "move eligibility conditions into the join predicate",
+        "test a customer with no events"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that counts must distinguish nulls from real matches.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.039.5",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A right-table WHERE filter removes inactive users.\nB · Missing months make the preceding row nonadjacent in time.",
+      "answer": [
+        "move eligibility conditions into the join predicate",
+        "join to a complete calendar before lagging"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Left join — move eligibility conditions into the join predicate, since unmatched right-hand fields become null.\nB · Lag features — join to a complete calendar before lagging, since lag accesses a previous row in sorted order.",
+      "options": [
+        "join to a complete calendar before lagging",
+        "keep final aggregation at the intended grain",
+        "move eligibility conditions into the join predicate",
+        "specify a ROWS frame and total order"
+      ]
+    },
+    {
+      "id": "ds.v2.039.6",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to preserve inactive customers in an activity report and to separate transaction aggregation from account-level filtering. Match Left join and Common table expressions to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Left join can help preserve inactive customers in an activity report because unmatched right-hand fields become null. Failure to watch for — a right-table WHERE filter removes inactive users. Common table expressions can help separate transaction aggregation from account-level filtering because named intermediate relations clarify data grain. Failure to watch for — joining a summary back to detail duplicates totals."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "unmatched right-hand fields become null",
+        "named intermediate relations clarify data grain",
+        "preserve inactive customers in an activity report",
+        "separate transaction aggregation from account-level filtering",
+        "a right-table WHERE filter removes inactive users",
+        "joining a summary back to detail duplicates totals"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.039.7",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "coding"
+      ],
+      "objective": "Apply the concept · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "coding",
+      "prompt": "SQLite · Count orders per customer, including zero counts. Return name and count by customer ID.",
+      "code": "customers(cid, name)\n1 Lee  ·  2 Nia  ·  3 Kai\norders(oid, cid, amount)\n1  1  10\n2  2  15\n3  1  25\n4  2  12\n5  1   8",
+      "answer": [
+        "SELECT name, COUNT(oid) FROM customers LEFT JOIN orders USING(cid) GROUP BY cid ORDER BY cid"
+      ],
+      "tests": "Lee | 3\nNia | 2\nKai | 0",
+      "version": "SQLite 3.53.1",
+      "why": "Applying the query to the displayed rows gives\nLee | 3\nNia | 2\nKai | 0",
+      "hint": "State the output grain before selecting columns.",
+      "points": [
+        "Use the requested grain and operation",
+        "Return the expected values and ordering",
+        "Account for unmatched rows or ties where applicable"
+      ],
+      "alternative": "Equivalent SQL with the same result and requested semantics is acceptable.",
+      "mistake": "Checking totals without verifying individual result rows.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.039.8",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Left join. The goal is to preserve inactive customers in an activity report. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because unmatched right-hand fields become null. Budget for the possibility that counts must distinguish nulls from real matches. Before wider use, test a customer with no events. If the concern persists, move eligibility conditions into the join predicate and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a right-table WHERE filter removes inactive users?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "counts must distinguish nulls from real matches",
+        "test a customer with no events",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if counts must distinguish nulls from real matches. Explain which evidence would change the decision.",
+      "mistake": "Promising that Left join alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.039.9",
+      "subject": "ds",
+      "topic": "Pandas, NumPy & joins",
+      "subtopic": "Left join",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Left join",
+        "Pandas, NumPy & joins",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Left join",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A dashboard doubles revenue after order items are joined to a history of customer addresses.\n\nYou own the Left join review. A colleague proposes the following change — move eligibility conditions into the join predicate. Design a falsifiable check of its value, address the constraint that counts must distinguish nulls from real matches, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a right-table WHERE filter removes inactive users. In a controlled comparison, test a customer with no events. Hold the other changes fixed, then move eligibility conditions into the join predicate and repeat on independent examples. Assert order grain, count matches per key and match the address valid at order time. Compare totals with an independent record set. Compare the benefit against the cost — counts must distinguish nulls from real matches. A blanket DISTINCT can hide legitimate repeated purchases. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a right-table WHERE filter removes inactive users. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Left join. What evidence could rule it out?",
+      "why": "Unmatched right-hand fields become null. The proposed intervention needs both a direct check and a decision rule. A blanket DISTINCT can hide legitimate repeated purchases.",
+      "points": [
+        "test a customer with no events",
+        "Assert order grain, count matches per key and match the address valid at order time. Compare totals with an independent record set.",
+        "Compare the intervention against the unchanged baseline",
+        "A blanket DISTINCT can hide legitimate repeated purchases.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a right-table WHERE filter removes inactive users. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a right-table WHERE filter removes inactive users.",
+      "mistake": "Ignoring the operational constraint — counts must distinguish nulls from real matches.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

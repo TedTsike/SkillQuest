@@ -1,0 +1,1344 @@
+{
+  "id": "ds-27",
+  "topic": "Experiments & power",
+  "notes": [
+    {
+      "title": "Randomised A/B testing",
+      "concept": "Persistent user assignment separates treatment exposure.",
+      "example": "To measure a new checkout flow with repeat visits, watch for this problem — session-level switching contaminates both groups. One response is to assign once per user and analyse at that unit.",
+      "formula": "Variant converts 60/500 and control 45/500. Relative lift as a fraction?\nCompute (60-45)/45 = 0.333333. Round only at the end."
+    },
+    {
+      "title": "Sample ratio mismatch",
+      "concept": "Observed allocation is compared with planned proportions.",
+      "example": "To detect implementation failures in an online experiment, watch for this problem — a tracking bug drops one variant disproportionately. One response is to repair exposure logging before interpreting the effect.",
+      "formula": "A 50/50 split yields 540 and 460 users. Pearson chi-square statistic without continuity correction?\nCompute 2*40**2/500 = 6.4. Keep the units in the question."
+    },
+    {
+      "title": "Statistical power",
+      "concept": "Signal relative to standard error determines rejection probability.",
+      "example": "To plan traffic for a minimum detectable conversion lift, watch for this problem — optimistic baseline variance underestimates required traffic. One response is to choose a sample size for a defensible effect and power.",
+      "formula": "Required n scales as inverse squared detectable difference. New n if target shrinks from .04 to .01 and old n was 200?\nCompute 200*(.04/.01)**2 = 3200. Keep the units in the question."
+    },
+    {
+      "title": "Sequential monitoring",
+      "concept": "A prespecified error budget controls multiple looks.",
+      "example": "To make valid decisions while checking an experiment repeatedly, watch for this problem — stopping at the first nominal significance inflates false positives. One response is to use a validated sequential boundary.",
+      "formula": "Four independent null tests each at .05. Probability of one or more false positives?\nCompute 1-.95**4 = 0.185494. Round only at the end."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.027.0",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "choice"
+      ],
+      "objective": "Select a method · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to measure a new checkout flow with repeat visits. Which option most directly addresses this requirement?",
+      "answer": [
+        "Randomised A/B testing"
+      ],
+      "hint": "Persistent user assignment separates treatment exposure.",
+      "why": "Persistent user assignment separates treatment exposure. Session-level switching contaminates both groups. To check, count users exposed to both variants.",
+      "options": [
+        "Sequential monitoring",
+        "Randomised A/B testing",
+        "Chain rule",
+        "Matrix multiplication"
+      ]
+    },
+    {
+      "id": "ds.v2.027.1",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Randomised A/B testing · Explain the central mechanism from memory.",
+      "answer": [
+        "Persistent user assignment separates treatment exposure."
+      ],
+      "hint": "Start from the goal — measure a new checkout flow with repeat visits.",
+      "why": "This helps you measure a new checkout flow with repeat visits. A remaining limitation is that traffic requirements may increase."
+    },
+    {
+      "id": "ds.v2.027.2",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Randomised A/B testing to measure a new checkout flow with repeat visits. Which failure is most directly associated with that decision?",
+      "answer": [
+        "session-level switching contaminates both groups"
+      ],
+      "hint": "Persistent user assignment separates treatment exposure.",
+      "why": "Session-level switching contaminates both groups. To investigate, count users exposed to both variants. Then assign once per user and analyse at that unit.",
+      "options": [
+        "session-level switching contaminates both groups",
+        "omitting the inner derivative changes gradient scale",
+        "a transposed matrix silently mixes entities when dimensions coincide",
+        "stopping at the first nominal significance inflates false positives"
+      ]
+    },
+    {
+      "id": "ds.v2.027.3",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — session-level switching contaminates both groups. Which check would give the most direct evidence?",
+      "answer": [
+        "count users exposed to both variants"
+      ],
+      "hint": "Focus on the assumption behind Randomised A/B testing.",
+      "why": "Count users exposed to both variants. This targets the risk that session-level switching contaminates both groups. Persistent user assignment separates treatment exposure.",
+      "options": [
+        "compare one entry with a hand-computed dot product",
+        "compare a directional derivative with symmetric finite differences",
+        "count users exposed to both variants",
+        "simulate repeated looks under the null"
+      ]
+    },
+    {
+      "id": "ds.v2.027.4",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "written"
+      ],
+      "objective": "Repair and verify · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Randomised A/B testing issue and explain how to verify it.\nSession-level switching contaminates both groups.",
+      "answer": [
+        "Assign once per user and analyse at that unit. Verify the result — count users exposed to both variants. Persistent user assignment separates treatment exposure."
+      ],
+      "hint": "Persistent user assignment separates treatment exposure.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "assign once per user and analyse at that unit",
+        "count users exposed to both variants"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that traffic requirements may increase.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.027.5",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Session-level switching contaminates both groups.\nB · Optimistic baseline variance underestimates required traffic.",
+      "answer": [
+        "assign once per user and analyse at that unit",
+        "choose a sample size for a defensible effect and power"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Randomised A/B testing — assign once per user and analyse at that unit, since persistent user assignment separates treatment exposure.\nB · Statistical power — choose a sample size for a defensible effect and power, since signal relative to standard error determines rejection probability.",
+      "options": [
+        "use a validated sequential boundary",
+        "convert with dated rates before aggregating",
+        "assign once per user and analyse at that unit",
+        "choose a sample size for a defensible effect and power"
+      ]
+    },
+    {
+      "id": "ds.v2.027.6",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to measure a new checkout flow with repeat visits and to make valid decisions while checking an experiment repeatedly. Match Randomised A/B testing and Sequential monitoring to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Randomised A/B testing can help measure a new checkout flow with repeat visits because persistent user assignment separates treatment exposure. Failure to watch for — session-level switching contaminates both groups. Sequential monitoring can help make valid decisions while checking an experiment repeatedly because a prespecified error budget controls multiple looks. Failure to watch for — stopping at the first nominal significance inflates false positives."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "persistent user assignment separates treatment exposure",
+        "a prespecified error budget controls multiple looks",
+        "measure a new checkout flow with repeat visits",
+        "make valid decisions while checking an experiment repeatedly",
+        "session-level switching contaminates both groups",
+        "stopping at the first nominal significance inflates false positives"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.027.7",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "calc"
+      ],
+      "objective": "Apply the concept · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Variant converts 60/500 and control 45/500. Relative lift as a fraction?",
+      "answer": [
+        "0.3333"
+      ],
+      "why": "Compute (60-45)/45 = 0.333333. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(60-45)/45"
+    },
+    {
+      "id": "ds.v2.027.8",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Randomised A/B testing. The goal is to measure a new checkout flow with repeat visits. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because persistent user assignment separates treatment exposure. Budget for the possibility that traffic requirements may increase. Before wider use, count users exposed to both variants. If the concern persists, assign once per user and analyse at that unit and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether session-level switching contaminates both groups?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "traffic requirements may increase",
+        "count users exposed to both variants",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if traffic requirements may increase. Explain which evidence would change the decision.",
+      "mistake": "Promising that Randomised A/B testing alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.027.9",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Randomised A/B testing",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Randomised A/B testing",
+        "Experiments & power",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Randomised A/B testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A checkout experiment has a 54/46 observed split and a manager wants to stop at the first significant result.\n\nYou own the Randomised A/B testing review. A colleague proposes the following change — assign once per user and analyse at that unit. Design a falsifiable check of its value, address the constraint that traffic requirements may increase, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether session-level switching contaminates both groups. In a controlled comparison, count users exposed to both variants. Hold the other changes fixed, then assign once per user and analyse at that unit and repeat on independent examples. Audit randomisation and exposure separately. Reproduce the planned stopping rule and recompute power at the actual independent sample size. Compare the benefit against the cost — traffic requirements may increase. Suspend effect interpretation while allocation discrepancies remain unexplained. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — session-level switching contaminates both groups. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Randomised A/B testing. What evidence could rule it out?",
+      "why": "Persistent user assignment separates treatment exposure. The proposed intervention needs both a direct check and a decision rule. Suspend effect interpretation while allocation discrepancies remain unexplained.",
+      "points": [
+        "count users exposed to both variants",
+        "Audit randomisation and exposure separately. Reproduce the planned stopping rule and recompute power at the actual independent sample size.",
+        "Compare the intervention against the unchanged baseline",
+        "Suspend effect interpretation while allocation discrepancies remain unexplained.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — session-level switching contaminates both groups. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether session-level switching contaminates both groups.",
+      "mistake": "Ignoring the operational constraint — traffic requirements may increase.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.028.0",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "choice"
+      ],
+      "objective": "Select a method · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to detect implementation failures in an online experiment. Which option most directly addresses this requirement?",
+      "answer": [
+        "Sample ratio mismatch"
+      ],
+      "hint": "Observed allocation is compared with planned proportions.",
+      "why": "Observed allocation is compared with planned proportions. A tracking bug drops one variant disproportionately. To check, split allocation counts by browser and time.",
+      "options": [
+        "Sample ratio mismatch",
+        "Singular value decomposition",
+        "Statistical power",
+        "Interaction terms"
+      ]
+    },
+    {
+      "id": "ds.v2.028.1",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Sample ratio mismatch · Explain the central mechanism from memory.",
+      "answer": [
+        "Observed allocation is compared with planned proportions."
+      ],
+      "hint": "Start from the goal — detect implementation failures in an online experiment.",
+      "why": "This helps you detect implementation failures in an online experiment. A remaining limitation is that diagnosis can delay the decision."
+    },
+    {
+      "id": "ds.v2.028.2",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Sample ratio mismatch to detect implementation failures in an online experiment. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a tracking bug drops one variant disproportionately"
+      ],
+      "hint": "Observed allocation is compared with planned proportions.",
+      "why": "A tracking bug drops one variant disproportionately. To investigate, split allocation counts by browser and time. Then repair exposure logging before interpreting the effect.",
+      "options": [
+        "optimistic baseline variance underestimates required traffic",
+        "inverting tiny singular values magnifies noise",
+        "a main effect is read as universal",
+        "a tracking bug drops one variant disproportionately"
+      ]
+    },
+    {
+      "id": "ds.v2.028.3",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a tracking bug drops one variant disproportionately. Which check would give the most direct evidence?",
+      "answer": [
+        "split allocation counts by browser and time"
+      ],
+      "hint": "Focus on the assumption behind Sample ratio mismatch.",
+      "why": "Split allocation counts by browser and time. This targets the risk that a tracking bug drops one variant disproportionately. Observed allocation is compared with planned proportions.",
+      "options": [
+        "split allocation counts by browser and time",
+        "inspect the singular spectrum and solution sensitivity",
+        "run a sensitivity grid over plausible baselines",
+        "compute fitted marginal effects by region"
+      ]
+    },
+    {
+      "id": "ds.v2.028.4",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "written"
+      ],
+      "objective": "Repair and verify · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Sample ratio mismatch issue and explain how to verify it.\nA tracking bug drops one variant disproportionately.",
+      "answer": [
+        "Repair exposure logging before interpreting the effect. Verify the result — split allocation counts by browser and time. Observed allocation is compared with planned proportions."
+      ],
+      "hint": "Observed allocation is compared with planned proportions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "repair exposure logging before interpreting the effect",
+        "split allocation counts by browser and time"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that diagnosis can delay the decision.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.028.5",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A tracking bug drops one variant disproportionately.\nB · Stopping at the first nominal significance inflates false positives.",
+      "answer": [
+        "repair exposure logging before interpreting the effect",
+        "use a validated sequential boundary"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Sample ratio mismatch — repair exposure logging before interpreting the effect, since observed allocation is compared with planned proportions.\nB · Sequential monitoring — use a validated sequential boundary, since a prespecified error budget controls multiple looks.",
+      "options": [
+        "convert with dated rates before aggregating",
+        "validate mask utility on later cohorts",
+        "repair exposure logging before interpreting the effect",
+        "use a validated sequential boundary"
+      ]
+    },
+    {
+      "id": "ds.v2.028.6",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to understand a newly acquired retail table and to detect implementation failures in an online experiment. Match Sample ratio mismatch and Exploratory profiling to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Sample ratio mismatch can help detect implementation failures in an online experiment because observed allocation is compared with planned proportions. Diagnostic — split allocation counts by browser and time. Exploratory profiling can help understand a newly acquired retail table because column summaries and key counts expose structure. Diagnostic — cross-tab currency codes with order values."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "observed allocation is compared with planned proportions",
+        "column summaries and key counts expose structure",
+        "detect implementation failures in an online experiment",
+        "understand a newly acquired retail table",
+        "split allocation counts by browser and time",
+        "cross-tab currency codes with order values"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.028.7",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "calc"
+      ],
+      "objective": "Apply the concept · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A 50/50 split yields 540 and 460 users. Pearson chi-square statistic without continuity correction?",
+      "answer": [
+        "6.4"
+      ],
+      "why": "Compute 2*40**2/500 = 6.4. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2*40**2/500"
+    },
+    {
+      "id": "ds.v2.028.8",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Sample ratio mismatch. The goal is to detect implementation failures in an online experiment. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because observed allocation is compared with planned proportions. Budget for the possibility that diagnosis can delay the decision. Before wider use, split allocation counts by browser and time. If the concern persists, repair exposure logging before interpreting the effect and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a tracking bug drops one variant disproportionately?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "diagnosis can delay the decision",
+        "split allocation counts by browser and time",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if diagnosis can delay the decision. Explain which evidence would change the decision.",
+      "mistake": "Promising that Sample ratio mismatch alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.028.9",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sample ratio mismatch",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Sample ratio mismatch",
+        "Experiments & power",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Sample ratio mismatch",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A checkout experiment has a 54/46 observed split and a manager wants to stop at the first significant result.\n\nYou own the Sample ratio mismatch review. A colleague proposes the following change — repair exposure logging before interpreting the effect. Design a falsifiable check of its value, address the constraint that diagnosis can delay the decision, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a tracking bug drops one variant disproportionately. In a controlled comparison, split allocation counts by browser and time. Hold the other changes fixed, then repair exposure logging before interpreting the effect and repeat on independent examples. Audit randomisation and exposure separately. Reproduce the planned stopping rule and recompute power at the actual independent sample size. Compare the benefit against the cost — diagnosis can delay the decision. Suspend effect interpretation while allocation discrepancies remain unexplained. Freeze a paired test set for both versions. Include a targeted check (split allocation counts by browser and time) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Sample ratio mismatch. What evidence could rule it out?",
+      "why": "Observed allocation is compared with planned proportions. The proposed intervention needs both a direct check and a decision rule. Suspend effect interpretation while allocation discrepancies remain unexplained.",
+      "points": [
+        "split allocation counts by browser and time",
+        "Audit randomisation and exposure separately. Reproduce the planned stopping rule and recompute power at the actual independent sample size.",
+        "Compare the intervention against the unchanged baseline",
+        "Suspend effect interpretation while allocation discrepancies remain unexplained.",
+        "Freeze a paired test set for both versions. Include a targeted check (split allocation counts by browser and time) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a tracking bug drops one variant disproportionately.",
+      "mistake": "Ignoring the operational constraint — diagnosis can delay the decision.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.029.0",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "choice"
+      ],
+      "objective": "Select a method · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to plan traffic for a minimum detectable conversion lift. Which option most directly addresses this requirement?",
+      "answer": [
+        "Statistical power"
+      ],
+      "hint": "Signal relative to standard error determines rejection probability.",
+      "why": "Signal relative to standard error determines rejection probability. Optimistic baseline variance underestimates required traffic. To check, run a sensitivity grid over plausible baselines.",
+      "options": [
+        "Sample ratio mismatch",
+        "Randomised A/B testing",
+        "Statistical power",
+        "Missingness indicators"
+      ]
+    },
+    {
+      "id": "ds.v2.029.1",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Statistical power · Explain the central mechanism from memory.",
+      "answer": [
+        "Signal relative to standard error determines rejection probability."
+      ],
+      "hint": "Start from the goal — plan traffic for a minimum detectable conversion lift.",
+      "why": "This helps you plan traffic for a minimum detectable conversion lift. A remaining limitation is that smaller detectable effects require much more traffic."
+    },
+    {
+      "id": "ds.v2.029.2",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Statistical power to plan traffic for a minimum detectable conversion lift. Which failure is most directly associated with that decision?",
+      "answer": [
+        "optimistic baseline variance underestimates required traffic"
+      ],
+      "hint": "Signal relative to standard error determines rejection probability.",
+      "why": "Optimistic baseline variance underestimates required traffic. To investigate, run a sensitivity grid over plausible baselines. Then choose a sample size for a defensible effect and power.",
+      "options": [
+        "optimistic baseline variance underestimates required traffic",
+        "session-level switching contaminates both groups",
+        "a tracking bug drops one variant disproportionately",
+        "missingness reflects a process that later changes"
+      ]
+    },
+    {
+      "id": "ds.v2.029.3",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — optimistic baseline variance underestimates required traffic. Which check would give the most direct evidence?",
+      "answer": [
+        "run a sensitivity grid over plausible baselines"
+      ],
+      "hint": "Focus on the assumption behind Statistical power.",
+      "why": "Run a sensitivity grid over plausible baselines. This targets the risk that optimistic baseline variance underestimates required traffic. Signal relative to standard error determines rejection probability.",
+      "options": [
+        "plot missing rates by source and date",
+        "count users exposed to both variants",
+        "split allocation counts by browser and time",
+        "run a sensitivity grid over plausible baselines"
+      ]
+    },
+    {
+      "id": "ds.v2.029.4",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "written"
+      ],
+      "objective": "Repair and verify · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Statistical power issue and explain how to verify it.\nOptimistic baseline variance underestimates required traffic.",
+      "answer": [
+        "Choose a sample size for a defensible effect and power. Verify the result — run a sensitivity grid over plausible baselines. Signal relative to standard error determines rejection probability."
+      ],
+      "hint": "Signal relative to standard error determines rejection probability.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "choose a sample size for a defensible effect and power",
+        "run a sensitivity grid over plausible baselines"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that smaller detectable effects require much more traffic.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.029.5",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Optimistic baseline variance underestimates required traffic.\nB · Single mean substitution suppresses variability.",
+      "answer": [
+        "choose a sample size for a defensible effect and power",
+        "fit a defensible imputation model and pool uncertainty"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Statistical power — choose a sample size for a defensible effect and power, since signal relative to standard error determines rejection probability.\nB · Multiple imputation — fit a defensible imputation model and pool uncertainty, since several plausible completions yield pooled estimates.",
+      "options": [
+        "choose a sample size for a defensible effect and power",
+        "separate confirmed errors from rare valid records",
+        "validate mask utility on later cohorts",
+        "fit a defensible imputation model and pool uncertainty"
+      ]
+    },
+    {
+      "id": "ds.v2.029.6",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to plan traffic for a minimum detectable conversion lift and to flag unusual transaction amounts robustly. Match Statistical power and IQR screening to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Statistical power can help plan traffic for a minimum detectable conversion lift because signal relative to standard error determines rejection probability. Constraint — smaller detectable effects require much more traffic. IQR screening can help flag unusual transaction amounts robustly because fences extend beyond quartiles by a multiple of their gap. Constraint — fixed fences can overflag skewed groups."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "signal relative to standard error determines rejection probability",
+        "fences extend beyond quartiles by a multiple of their gap",
+        "plan traffic for a minimum detectable conversion lift",
+        "flag unusual transaction amounts robustly",
+        "smaller detectable effects require much more traffic",
+        "fixed fences can overflag skewed groups"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.029.7",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "calc"
+      ],
+      "objective": "Apply the concept · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Required n scales as inverse squared detectable difference. New n if target shrinks from .04 to .01 and old n was 200?",
+      "answer": [
+        "3200"
+      ],
+      "why": "Compute 200*(.04/.01)**2 = 3200. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "200*(.04/.01)**2"
+    },
+    {
+      "id": "ds.v2.029.8",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Statistical power. The goal is to plan traffic for a minimum detectable conversion lift. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because signal relative to standard error determines rejection probability. Budget for the possibility that smaller detectable effects require much more traffic. Before wider use, run a sensitivity grid over plausible baselines. If the concern persists, choose a sample size for a defensible effect and power and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether optimistic baseline variance underestimates required traffic?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "smaller detectable effects require much more traffic",
+        "run a sensitivity grid over plausible baselines",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if smaller detectable effects require much more traffic. Explain which evidence would change the decision.",
+      "mistake": "Promising that Statistical power alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.029.9",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Statistical power",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Statistical power",
+        "Experiments & power",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Statistical power",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A checkout experiment has a 54/46 observed split and a manager wants to stop at the first significant result.\n\nYou own the Statistical power review. A colleague proposes the following change — choose a sample size for a defensible effect and power. Design a falsifiable check of its value, address the constraint that smaller detectable effects require much more traffic, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether optimistic baseline variance underestimates required traffic. In a controlled comparison, run a sensitivity grid over plausible baselines. Hold the other changes fixed, then choose a sample size for a defensible effect and power and repeat on independent examples. Audit randomisation and exposure separately. Reproduce the planned stopping rule and recompute power at the actual independent sample size. Compare the benefit against the cost — smaller detectable effects require much more traffic. Suspend effect interpretation while allocation discrepancies remain unexplained. Reserve an independent set outside development. Vary the conditions surrounding this risk — optimistic baseline variance underestimates required traffic. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Statistical power. What evidence could rule it out?",
+      "why": "Signal relative to standard error determines rejection probability. The proposed intervention needs both a direct check and a decision rule. Suspend effect interpretation while allocation discrepancies remain unexplained.",
+      "points": [
+        "run a sensitivity grid over plausible baselines",
+        "Audit randomisation and exposure separately. Reproduce the planned stopping rule and recompute power at the actual independent sample size.",
+        "Compare the intervention against the unchanged baseline",
+        "Suspend effect interpretation while allocation discrepancies remain unexplained.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — optimistic baseline variance underestimates required traffic. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether optimistic baseline variance underestimates required traffic.",
+      "mistake": "Ignoring the operational constraint — smaller detectable effects require much more traffic.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.030.0",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "choice"
+      ],
+      "objective": "Select a method · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to make valid decisions while checking an experiment repeatedly. Which option most directly addresses this requirement?",
+      "answer": [
+        "Sequential monitoring"
+      ],
+      "hint": "A prespecified error budget controls multiple looks.",
+      "why": "A prespecified error budget controls multiple looks. Stopping at the first nominal significance inflates false positives. To check, simulate repeated looks under the null.",
+      "options": [
+        "Missingness indicators",
+        "Sequential monitoring",
+        "Log transformation",
+        "Statistical power"
+      ]
+    },
+    {
+      "id": "ds.v2.030.1",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Sequential monitoring · Explain the central mechanism from memory.",
+      "answer": [
+        "A prespecified error budget controls multiple looks."
+      ],
+      "hint": "Start from the goal — make valid decisions while checking an experiment repeatedly.",
+      "why": "This helps you make valid decisions while checking an experiment repeatedly. A remaining limitation is that early boundaries can be conservative."
+    },
+    {
+      "id": "ds.v2.030.2",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Sequential monitoring to make valid decisions while checking an experiment repeatedly. Which failure is most directly associated with that decision?",
+      "answer": [
+        "stopping at the first nominal significance inflates false positives"
+      ],
+      "hint": "A prespecified error budget controls multiple looks.",
+      "why": "Stopping at the first nominal significance inflates false positives. To investigate, simulate repeated looks under the null. Then use a validated sequential boundary.",
+      "options": [
+        "stopping at the first nominal significance inflates false positives",
+        "optimistic baseline variance underestimates required traffic",
+        "missingness reflects a process that later changes",
+        "naive exponentiation understates a conditional arithmetic mean"
+      ]
+    },
+    {
+      "id": "ds.v2.030.3",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — stopping at the first nominal significance inflates false positives. Which check would give the most direct evidence?",
+      "answer": [
+        "simulate repeated looks under the null"
+      ],
+      "hint": "Focus on the assumption behind Sequential monitoring.",
+      "why": "Simulate repeated looks under the null. This targets the risk that stopping at the first nominal significance inflates false positives. A prespecified error budget controls multiple looks.",
+      "options": [
+        "compare retransformed predictions with average outcomes",
+        "plot missing rates by source and date",
+        "run a sensitivity grid over plausible baselines",
+        "simulate repeated looks under the null"
+      ]
+    },
+    {
+      "id": "ds.v2.030.4",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "written"
+      ],
+      "objective": "Repair and verify · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Sequential monitoring issue and explain how to verify it.\nStopping at the first nominal significance inflates false positives.",
+      "answer": [
+        "Use a validated sequential boundary. Verify the result — simulate repeated looks under the null. A prespecified error budget controls multiple looks."
+      ],
+      "hint": "A prespecified error budget controls multiple looks.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use a validated sequential boundary",
+        "simulate repeated looks under the null"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that early boundaries can be conservative.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.030.5",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Stopping at the first nominal significance inflates false positives.\nB · Missingness reflects a process that later changes.",
+      "answer": [
+        "use a validated sequential boundary",
+        "validate mask utility on later cohorts"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Sequential monitoring — use a validated sequential boundary, since a prespecified error budget controls multiple looks.\nB · Missingness indicators — validate mask utility on later cohorts, since a binary mask records which entries were missing.",
+      "options": [
+        "use a justified retransformation correction",
+        "validate mask utility on later cohorts",
+        "convert with dated rates before aggregating",
+        "use a validated sequential boundary"
+      ]
+    },
+    {
+      "id": "ds.v2.030.6",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to model multiplicative changes in positive sales and to make valid decisions while checking an experiment repeatedly. Match Sequential monitoring and Log transformation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Sequential monitoring can help make valid decisions while checking an experiment repeatedly because a prespecified error budget controls multiple looks. Failure to watch for — stopping at the first nominal significance inflates false positives. Log transformation can help model multiplicative changes in positive sales because logs turn products into sums. Failure to watch for — naive exponentiation understates a conditional arithmetic mean."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a prespecified error budget controls multiple looks",
+        "logs turn products into sums",
+        "make valid decisions while checking an experiment repeatedly",
+        "model multiplicative changes in positive sales",
+        "stopping at the first nominal significance inflates false positives",
+        "naive exponentiation understates a conditional arithmetic mean"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.030.7",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "calc"
+      ],
+      "objective": "Apply the concept · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Four independent null tests each at .05. Probability of one or more false positives?",
+      "answer": [
+        "0.1855"
+      ],
+      "why": "Compute 1-.95**4 = 0.185494. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1-.95**4"
+    },
+    {
+      "id": "ds.v2.030.8",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Sequential monitoring. The goal is to make valid decisions while checking an experiment repeatedly. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a prespecified error budget controls multiple looks. Budget for the possibility that early boundaries can be conservative. Before wider use, simulate repeated looks under the null. If the concern persists, use a validated sequential boundary and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether stopping at the first nominal significance inflates false positives?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "early boundaries can be conservative",
+        "simulate repeated looks under the null",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if early boundaries can be conservative. Explain which evidence would change the decision.",
+      "mistake": "Promising that Sequential monitoring alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.030.9",
+      "subject": "ds",
+      "topic": "Experiments & power",
+      "subtopic": "Sequential monitoring",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Sequential monitoring",
+        "Experiments & power",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Sequential monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A checkout experiment has a 54/46 observed split and a manager wants to stop at the first significant result.\n\nYou own the Sequential monitoring review. A colleague proposes the following change — use a validated sequential boundary. Design a falsifiable check of its value, address the constraint that early boundaries can be conservative, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether stopping at the first nominal significance inflates false positives. In a controlled comparison, simulate repeated looks under the null. Hold the other changes fixed, then use a validated sequential boundary and repeat on independent examples. Audit randomisation and exposure separately. Reproduce the planned stopping rule and recompute power at the actual independent sample size. Compare the benefit against the cost — early boundaries can be conservative. Suspend effect interpretation while allocation discrepancies remain unexplained. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, simulate repeated looks under the null. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Sequential monitoring. What evidence could rule it out?",
+      "why": "A prespecified error budget controls multiple looks. The proposed intervention needs both a direct check and a decision rule. Suspend effect interpretation while allocation discrepancies remain unexplained.",
+      "points": [
+        "simulate repeated looks under the null",
+        "Audit randomisation and exposure separately. Reproduce the planned stopping rule and recompute power at the actual independent sample size.",
+        "Compare the intervention against the unchanged baseline",
+        "Suspend effect interpretation while allocation discrepancies remain unexplained.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, simulate repeated looks under the null. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether stopping at the first nominal significance inflates false positives.",
+      "mistake": "Ignoring the operational constraint — early boundaries can be conservative.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

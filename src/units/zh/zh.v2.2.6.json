@@ -1,0 +1,507 @@
+{
+  "topic": "HSK 2 · Food, objects & nature",
+  "id": "zh.v2.2.6",
+  "questions": [
+    {
+      "id": "zh.v2.2.word28",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "咖啡",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "咖啡",
+      "english": "coffee",
+      "pinyin": "kā fēi",
+      "pronunciation": "咖啡",
+      "audio": "m0228",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 咖啡",
+      "hint": "Think about food, objects & nature. The reading starts with k.",
+      "why": "咖啡 · kā fēi · coffee",
+      "type": "choice",
+      "prompt": "Which meaning matches 咖啡?",
+      "answer": [
+        "coffee"
+      ],
+      "options": [
+        "wristwatch",
+        "medicine",
+        "coffee",
+        "milk"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word36",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "好吃",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "好吃",
+      "english": "tasty",
+      "pinyin": "hǎo chī",
+      "pronunciation": "好吃",
+      "audio": "m0236",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 好吃",
+      "hint": "Think about food, objects & nature. The reading starts with h.",
+      "why": "好吃 · hǎo chī · tasty",
+      "type": "choice",
+      "prompt": "Which meaning matches 好吃?",
+      "answer": [
+        "tasty"
+      ],
+      "options": [
+        "medicine",
+        "tasty",
+        "lamb or mutton",
+        "fish"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word64",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "手机",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "手机",
+      "english": "mobile phone",
+      "pinyin": "shǒu jī",
+      "pronunciation": "手机",
+      "audio": "m0264",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 手机",
+      "hint": "Think about food, objects & nature. The reading starts with s.",
+      "why": "手机 · shǒu jī · mobile phone",
+      "type": "choice",
+      "prompt": "Which meaning matches 手机?",
+      "answer": [
+        "mobile phone"
+      ],
+      "options": [
+        "snow",
+        "mobile phone",
+        "milk",
+        "egg"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word65",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "手表",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "手表",
+      "english": "wristwatch",
+      "pinyin": "shǒu biǎo",
+      "pronunciation": "手表",
+      "audio": "m0265",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 手表",
+      "hint": "Think about food, objects & nature. The reading starts with s.",
+      "why": "手表 · shǒu biǎo · wristwatch",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “wristwatch”.",
+      "answer": [
+        "手表 · shǒu biǎo"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word88",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "牛奶",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "牛奶",
+      "english": "milk",
+      "pinyin": "niú nǎi",
+      "pronunciation": "牛奶",
+      "audio": "m0288",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 牛奶",
+      "hint": "Think about food, objects & nature. The reading starts with n.",
+      "why": "牛奶 · niú nǎi · milk",
+      "type": "choice",
+      "prompt": "Which meaning matches 牛奶?",
+      "answer": [
+        "milk"
+      ],
+      "options": [
+        "tasty",
+        "milk",
+        "watermelon",
+        "noodles"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word108",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "羊肉",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "羊肉",
+      "english": "lamb or mutton",
+      "pinyin": "yáng ròu",
+      "pronunciation": "羊肉",
+      "audio": "m0308",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 羊肉",
+      "hint": "Think about food, objects & nature. The reading starts with y.",
+      "why": "羊肉 · yáng ròu · lamb or mutton",
+      "type": "choice",
+      "prompt": "Which meaning matches 羊肉?",
+      "answer": [
+        "lamb or mutton"
+      ],
+      "options": [
+        "lamb or mutton",
+        "wristwatch",
+        "tasty",
+        "watermelon"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word110",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "药",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "药",
+      "english": "medicine",
+      "pinyin": "yào",
+      "pronunciation": "药",
+      "audio": "m0310",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 药",
+      "hint": "Think about food, objects & nature. The reading starts with y.",
+      "why": "药 · yào · medicine",
+      "type": "choice",
+      "prompt": "Find the characters meaning “medicine”.",
+      "options": [
+        "好吃",
+        "药",
+        "咖啡",
+        "手表"
+      ],
+      "answer": [
+        "药"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word112",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "西瓜",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "西瓜",
+      "english": "watermelon",
+      "pinyin": "xī guā",
+      "pronunciation": "西瓜",
+      "audio": "m0312",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 西瓜",
+      "hint": "Think about food, objects & nature. The reading starts with x.",
+      "why": "西瓜 · xī guā · watermelon",
+      "type": "choice",
+      "prompt": "Which meaning matches 西瓜?",
+      "answer": [
+        "watermelon"
+      ],
+      "options": [
+        "fish",
+        "lamb or mutton",
+        "noodles",
+        "watermelon"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word140",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "雪",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "雪",
+      "english": "snow",
+      "pinyin": "xuě",
+      "pronunciation": "雪",
+      "audio": "m0340",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 雪",
+      "hint": "Think about food, objects & nature. The reading starts with x.",
+      "why": "雪 · xuě · snow",
+      "type": "choice",
+      "prompt": "Which meaning matches 雪?",
+      "answer": [
+        "snow"
+      ],
+      "options": [
+        "snow",
+        "egg",
+        "coffee",
+        "tasty"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word143",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "面条",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "面条",
+      "english": "noodles",
+      "pinyin": "miàn tiáo",
+      "pronunciation": "面条",
+      "audio": "m0343",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 面条",
+      "hint": "Think about food, objects & nature. The reading starts with m.",
+      "why": "面条 · miàn tiáo · noodles",
+      "type": "flash",
+      "prompt": "Read 面条 aloud and explain its meaning.",
+      "answer": [
+        "miàn tiáo · noodles"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word147",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "鱼",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "鱼",
+      "english": "fish",
+      "pinyin": "yú",
+      "pronunciation": "鱼",
+      "audio": "m0347",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 鱼",
+      "hint": "Think about food, objects & nature. The reading starts with y.",
+      "why": "鱼 · yú · fish",
+      "type": "flash",
+      "prompt": "Read 鱼 aloud and explain its meaning.",
+      "answer": [
+        "yú · fish"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word148",
+      "subject": "zh",
+      "topic": "HSK 2 · Food, objects & nature",
+      "subtopic": "鸡蛋",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "鸡蛋",
+      "english": "egg",
+      "pinyin": "jī dàn",
+      "pronunciation": "鸡蛋",
+      "audio": "m0348",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Food, objects & nature",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Food, objects & nature · 鸡蛋",
+      "hint": "Think about food, objects & nature. The reading starts with j.",
+      "why": "鸡蛋 · jī dàn · egg",
+      "type": "choice",
+      "prompt": "Which meaning matches 鸡蛋?",
+      "answer": [
+        "egg"
+      ],
+      "options": [
+        "fish",
+        "coffee",
+        "egg",
+        "wristwatch"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Food, objects & nature",
+      "concept": "Identify the object after the action. 喝 selects drinks and 吃 usually selects food.",
+      "example": "我想休息一下 · wǒ xiǎng xiū xi yí xià · I'd like to rest for a moment."
+    },
+    {
+      "title": "咖啡",
+      "concept": "kā fēi",
+      "example": "coffee"
+    },
+    {
+      "title": "好吃",
+      "concept": "hǎo chī",
+      "example": "tasty"
+    },
+    {
+      "title": "手机",
+      "concept": "shǒu jī",
+      "example": "mobile phone"
+    },
+    {
+      "title": "手表",
+      "concept": "shǒu biǎo",
+      "example": "wristwatch"
+    }
+  ]
+}

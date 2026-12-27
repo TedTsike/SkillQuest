@@ -1,0 +1,1010 @@
+{
+  "id": "ml-48",
+  "topic": "Model interpretation",
+  "notes": [
+    {
+      "title": "Permutation importance",
+      "concept": "Shuffling breaks that feature's association with outcomes.",
+      "example": "To measure performance reliance on one feature, watch for this problem — correlated proxies hide individual reliance. One response is to report group-level reliance for correlated predictors.",
+      "formula": "Original accuracy .86, shuffled accuracies .72 and .76. Mean importance as absolute accuracy loss?\nCompute .86-(.72+.76)/2 = 0.12. Keep the units in the question."
+    },
+    {
+      "title": "SHAP attribution",
+      "concept": "Marginal contributions average over feature coalitions.",
+      "example": "To explain a score relative to a background population, watch for this problem — an unrepresentative background changes the interpretation. One response is to document background and output scale.",
+      "formula": "Baseline logit −.4 and local logit contributions 1.1,−.5. Reconstruct the probability.\nCompute 1/(1+exp(-(-.4+1.1-.5))) = 0.549834. Round only at the end."
+    },
+    {
+      "title": "Partial dependence",
+      "concept": "Predictions average over the remaining observed coordinates.",
+      "example": "To summarise average response as a feature varies, watch for this problem — dependent features create unsupported combinations. One response is to restrict the grid or examine local effects.",
+      "formula": "Predictions after setting price to 9 for three records are 4,6,11. Empirical partial dependence?\nCompute (4+6+11)/3 = 7. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.048.0",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "choice"
+      ],
+      "objective": "Select a method · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to measure performance reliance on one feature. Which option most directly addresses this requirement?",
+      "answer": [
+        "Permutation importance"
+      ],
+      "hint": "Shuffling breaks that feature's association with outcomes.",
+      "why": "Shuffling breaks that feature's association with outcomes. Correlated proxies hide individual reliance. To check, compare single-column and joint permutations.",
+      "options": [
+        "Isotonic calibration",
+        "Synthetic oversampling",
+        "Permutation importance",
+        "Platt scaling"
+      ]
+    },
+    {
+      "id": "ml.v2.048.1",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Permutation importance · Explain the central mechanism from memory.",
+      "answer": [
+        "Shuffling breaks that feature's association with outcomes."
+      ],
+      "hint": "Start from the goal — measure performance reliance on one feature.",
+      "why": "This helps you measure performance reliance on one feature. A remaining limitation is that shuffled inputs can be unrealistic."
+    },
+    {
+      "id": "ml.v2.048.2",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Permutation importance to measure performance reliance on one feature. Which failure is most directly associated with that decision?",
+      "answer": [
+        "correlated proxies hide individual reliance"
+      ],
+      "hint": "Shuffling breaks that feature's association with outcomes.",
+      "why": "Correlated proxies hide individual reliance. To investigate, compare single-column and joint permutations. Then report group-level reliance for correlated predictors.",
+      "options": [
+        "using training scores yields overconfident calibration",
+        "small calibration sets produce brittle steps",
+        "correlated proxies hide individual reliance",
+        "sampling before splitting produces related validation examples"
+      ]
+    },
+    {
+      "id": "ml.v2.048.3",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — correlated proxies hide individual reliance. Which check would give the most direct evidence?",
+      "answer": [
+        "compare single-column and joint permutations"
+      ],
+      "hint": "Focus on the assumption behind Permutation importance.",
+      "why": "Compare single-column and joint permutations. This targets the risk that correlated proxies hide individual reliance. Shuffling breaks that feature's association with outcomes.",
+      "options": [
+        "compare maps across bootstrap samples",
+        "audit the order of transforms and splits",
+        "compare single-column and joint permutations",
+        "compare reliability diagrams on fresh samples"
+      ]
+    },
+    {
+      "id": "ml.v2.048.4",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "written"
+      ],
+      "objective": "Repair and verify · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Permutation importance issue and explain how to verify it.\nCorrelated proxies hide individual reliance.",
+      "answer": [
+        "Report group-level reliance for correlated predictors. Verify the result — compare single-column and joint permutations. Shuffling breaks that feature's association with outcomes."
+      ],
+      "hint": "Shuffling breaks that feature's association with outcomes.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "report group-level reliance for correlated predictors",
+        "compare single-column and joint permutations"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that shuffled inputs can be unrealistic.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.048.5",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Correlated proxies hide individual reliance.\nB · A shifted test population breaks exchangeability.",
+      "answer": [
+        "report group-level reliance for correlated predictors",
+        "recalibrate on representative exchangeable examples"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Permutation importance — report group-level reliance for correlated predictors, since shuffling breaks that feature's association with outcomes.\nB · Split conformal prediction — recalibrate on representative exchangeable examples, since a corrected calibration-score quantile sets prediction width.",
+      "options": [
+        "recalibrate on representative exchangeable examples",
+        "fit the calibrator to independent predictions",
+        "collect more calibration labels or use a parametric baseline",
+        "report group-level reliance for correlated predictors"
+      ]
+    },
+    {
+      "id": "ml.v2.048.6",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to learn a flexible monotone score mapping and to measure performance reliance on one feature. Match Permutation importance and Isotonic calibration to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Permutation importance can help measure performance reliance on one feature because shuffling breaks that feature's association with outcomes. Failure to watch for — correlated proxies hide individual reliance. Isotonic calibration can help learn a flexible monotone score mapping because ordered blocks pool adjacent violations. Failure to watch for — small calibration sets produce brittle steps."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "shuffling breaks that feature's association with outcomes",
+        "ordered blocks pool adjacent violations",
+        "measure performance reliance on one feature",
+        "learn a flexible monotone score mapping",
+        "correlated proxies hide individual reliance",
+        "small calibration sets produce brittle steps"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.048.7",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Original accuracy .86, shuffled accuracies .72 and .76. Mean importance as absolute accuracy loss?",
+      "answer": [
+        "0.12"
+      ],
+      "why": "Compute .86-(.72+.76)/2 = 0.12. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".86-(.72+.76)/2"
+    },
+    {
+      "id": "ml.v2.048.8",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Permutation importance. The goal is to measure performance reliance on one feature. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because shuffling breaks that feature's association with outcomes. Budget for the possibility that shuffled inputs can be unrealistic. Before wider use, compare single-column and joint permutations. If the concern persists, report group-level reliance for correlated predictors and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether correlated proxies hide individual reliance?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "shuffled inputs can be unrealistic",
+        "compare single-column and joint permutations",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if shuffled inputs can be unrealistic. Explain which evidence would change the decision.",
+      "mistake": "Promising that Permutation importance alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.048.9",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Permutation importance",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Permutation importance",
+        "Model interpretation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Permutation importance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Two highly correlated camera features exchange importance across laboratories. Management asks which sensor to remove.\n\nYou own the Permutation importance review. A colleague proposes the following change — report group-level reliance for correlated predictors. Design a falsifiable check of its value, address the constraint that shuffled inputs can be unrealistic, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether correlated proxies hide individual reliance. In a controlled comparison, compare single-column and joint permutations. Hold the other changes fixed, then report group-level reliance for correlated predictors and repeat on independent examples. Compare grouped attribution with actual sensor-removal retraining on independent cameras. Report variability across backgrounds or perturbations. Compare the benefit against the cost — shuffled inputs can be unrealistic. Explain that attribution and the effect of removing hardware are different questions. Freeze a paired test set for both versions. Include a targeted check (compare single-column and joint permutations) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Permutation importance. What evidence could rule it out?",
+      "why": "Shuffling breaks that feature's association with outcomes. The proposed intervention needs both a direct check and a decision rule. Explain that attribution and the effect of removing hardware are different questions.",
+      "points": [
+        "compare single-column and joint permutations",
+        "Compare grouped attribution with actual sensor-removal retraining on independent cameras. Report variability across backgrounds or perturbations.",
+        "Compare the intervention against the unchanged baseline",
+        "Explain that attribution and the effect of removing hardware are different questions.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare single-column and joint permutations) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether correlated proxies hide individual reliance.",
+      "mistake": "Ignoring the operational constraint — shuffled inputs can be unrealistic.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.049.0",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "choice"
+      ],
+      "objective": "Select a method · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to explain a score relative to a background population. Which option most directly addresses this requirement?",
+      "answer": [
+        "SHAP attribution"
+      ],
+      "hint": "Marginal contributions average over feature coalitions.",
+      "why": "Marginal contributions average over feature coalitions. An unrepresentative background changes the interpretation. To check, repeat explanations with plausible reference cohorts.",
+      "options": [
+        "SHAP attribution",
+        "Partial dependence",
+        "Split conformal prediction",
+        "Seasonal naive forecasting"
+      ]
+    },
+    {
+      "id": "ml.v2.049.1",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "SHAP attribution · Explain the central mechanism from memory.",
+      "answer": [
+        "Marginal contributions average over feature coalitions."
+      ],
+      "hint": "Start from the goal — explain a score relative to a background population.",
+      "why": "This helps you explain a score relative to a background population. A remaining limitation is that attributions are not causal effects."
+    },
+    {
+      "id": "ml.v2.049.2",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses SHAP attribution to explain a score relative to a background population. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an unrepresentative background changes the interpretation"
+      ],
+      "hint": "Marginal contributions average over feature coalitions.",
+      "why": "An unrepresentative background changes the interpretation. To investigate, repeat explanations with plausible reference cohorts. Then document background and output scale.",
+      "options": [
+        "an unrepresentative background changes the interpretation",
+        "a shifted test population breaks exchangeability",
+        "dependent features create unsupported combinations",
+        "moving holidays misalign demand peaks"
+      ]
+    },
+    {
+      "id": "ml.v2.049.3",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — an unrepresentative background changes the interpretation. Which check would give the most direct evidence?",
+      "answer": [
+        "repeat explanations with plausible reference cohorts"
+      ],
+      "hint": "Focus on the assumption behind SHAP attribution.",
+      "why": "Repeat explanations with plausible reference cohorts. This targets the risk that an unrepresentative background changes the interpretation. Marginal contributions average over feature coalitions.",
+      "options": [
+        "repeat explanations with plausible reference cohorts",
+        "plot data density over the intervention grid",
+        "measure rolling empirical coverage by cohort",
+        "slice errors around calendar exceptions"
+      ]
+    },
+    {
+      "id": "ml.v2.049.4",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "written"
+      ],
+      "objective": "Repair and verify · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this SHAP attribution issue and explain how to verify it.\nAn unrepresentative background changes the interpretation.",
+      "answer": [
+        "Document background and output scale. Verify the result — repeat explanations with plausible reference cohorts. Marginal contributions average over feature coalitions."
+      ],
+      "hint": "Marginal contributions average over feature coalitions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "document background and output scale",
+        "repeat explanations with plausible reference cohorts"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that attributions are not causal effects.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.049.5",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An unrepresentative background changes the interpretation.\nB · Dependent features create unsupported combinations.",
+      "answer": [
+        "document background and output scale",
+        "restrict the grid or examine local effects"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · SHAP attribution — document background and output scale, since marginal contributions average over feature coalitions.\nB · Partial dependence — restrict the grid or examine local effects, since predictions average over the remaining observed coordinates.",
+      "options": [
+        "restrict the grid or examine local effects",
+        "document background and output scale",
+        "recalibrate on representative exchangeable examples",
+        "collect more calibration labels or use a parametric baseline"
+      ]
+    },
+    {
+      "id": "ml.v2.049.6",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to explain a score relative to a background population and to attach a marginal coverage guarantee under exchangeability. Match SHAP attribution and Split conformal prediction to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "SHAP attribution can help explain a score relative to a background population because marginal contributions average over feature coalitions. Diagnostic — repeat explanations with plausible reference cohorts. Split conformal prediction can help attach a marginal coverage guarantee under exchangeability because a corrected calibration-score quantile sets prediction width. Diagnostic — measure rolling empirical coverage by cohort."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "marginal contributions average over feature coalitions",
+        "a corrected calibration-score quantile sets prediction width",
+        "explain a score relative to a background population",
+        "attach a marginal coverage guarantee under exchangeability",
+        "repeat explanations with plausible reference cohorts",
+        "measure rolling empirical coverage by cohort"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.049.7",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "calc"
+      ],
+      "objective": "Apply the concept · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Baseline logit −.4 and local logit contributions 1.1,−.5. Reconstruct the probability.",
+      "answer": [
+        "0.5498"
+      ],
+      "why": "Compute 1/(1+exp(-(-.4+1.1-.5))) = 0.549834. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1/(1+exp(-(-.4+1.1-.5)))"
+    },
+    {
+      "id": "ml.v2.049.8",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering SHAP attribution. The goal is to explain a score relative to a background population. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because marginal contributions average over feature coalitions. Budget for the possibility that attributions are not causal effects. Before wider use, repeat explanations with plausible reference cohorts. If the concern persists, document background and output scale and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an unrepresentative background changes the interpretation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "attributions are not causal effects",
+        "repeat explanations with plausible reference cohorts",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if attributions are not causal effects. Explain which evidence would change the decision.",
+      "mistake": "Promising that SHAP attribution alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.049.9",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "SHAP attribution",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "SHAP attribution",
+        "Model interpretation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · SHAP attribution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Two highly correlated camera features exchange importance across laboratories. Management asks which sensor to remove.\n\nYou own the SHAP attribution review. A colleague proposes the following change — document background and output scale. Design a falsifiable check of its value, address the constraint that attributions are not causal effects, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether an unrepresentative background changes the interpretation. In a controlled comparison, repeat explanations with plausible reference cohorts. Hold the other changes fixed, then document background and output scale and repeat on independent examples. Compare grouped attribution with actual sensor-removal retraining on independent cameras. Report variability across backgrounds or perturbations. Compare the benefit against the cost — attributions are not causal effects. Explain that attribution and the effect of removing hardware are different questions. Reserve an independent set outside development. Vary the conditions surrounding this risk — an unrepresentative background changes the interpretation. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about SHAP attribution. What evidence could rule it out?",
+      "why": "Marginal contributions average over feature coalitions. The proposed intervention needs both a direct check and a decision rule. Explain that attribution and the effect of removing hardware are different questions.",
+      "points": [
+        "repeat explanations with plausible reference cohorts",
+        "Compare grouped attribution with actual sensor-removal retraining on independent cameras. Report variability across backgrounds or perturbations.",
+        "Compare the intervention against the unchanged baseline",
+        "Explain that attribution and the effect of removing hardware are different questions.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — an unrepresentative background changes the interpretation. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an unrepresentative background changes the interpretation.",
+      "mistake": "Ignoring the operational constraint — attributions are not causal effects.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.050.0",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "choice"
+      ],
+      "objective": "Select a method · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to summarise average response as a feature varies. Which option most directly addresses this requirement?",
+      "answer": [
+        "Partial dependence"
+      ],
+      "hint": "Predictions average over the remaining observed coordinates.",
+      "why": "Predictions average over the remaining observed coordinates. Dependent features create unsupported combinations. To check, plot data density over the intervention grid.",
+      "options": [
+        "Stacking",
+        "Partial dependence",
+        "Seasonal naive forecasting",
+        "Split conformal prediction"
+      ]
+    },
+    {
+      "id": "ml.v2.050.1",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Partial dependence · Explain the central mechanism from memory.",
+      "answer": [
+        "Predictions average over the remaining observed coordinates."
+      ],
+      "hint": "Start from the goal — summarise average response as a feature varies.",
+      "why": "This helps you summarise average response as a feature varies. A remaining limitation is that averages hide opposing subgroup trends."
+    },
+    {
+      "id": "ml.v2.050.2",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Partial dependence to summarise average response as a feature varies. Which failure is most directly associated with that decision?",
+      "answer": [
+        "dependent features create unsupported combinations"
+      ],
+      "hint": "Predictions average over the remaining observed coordinates.",
+      "why": "Dependent features create unsupported combinations. To investigate, plot data density over the intervention grid. Then restrict the grid or examine local effects.",
+      "options": [
+        "moving holidays misalign demand peaks",
+        "a shifted test population breaks exchangeability",
+        "dependent features create unsupported combinations",
+        "in-sample predictions make weak learners look perfect"
+      ]
+    },
+    {
+      "id": "ml.v2.050.3",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — dependent features create unsupported combinations. Which check would give the most direct evidence?",
+      "answer": [
+        "plot data density over the intervention grid"
+      ],
+      "hint": "Focus on the assumption behind Partial dependence.",
+      "why": "Plot data density over the intervention grid. This targets the risk that dependent features create unsupported combinations. Predictions average over the remaining observed coordinates.",
+      "options": [
+        "plot data density over the intervention grid",
+        "measure rolling empirical coverage by cohort",
+        "compare base training and out-of-fold errors",
+        "slice errors around calendar exceptions"
+      ]
+    },
+    {
+      "id": "ml.v2.050.4",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "written"
+      ],
+      "objective": "Repair and verify · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Partial dependence issue and explain how to verify it.\nDependent features create unsupported combinations.",
+      "answer": [
+        "Restrict the grid or examine local effects. Verify the result — plot data density over the intervention grid. Predictions average over the remaining observed coordinates."
+      ],
+      "hint": "Predictions average over the remaining observed coordinates.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "restrict the grid or examine local effects",
+        "plot data density over the intervention grid"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that averages hide opposing subgroup trends.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.050.5",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Dependent features create unsupported combinations.\nB · Using training scores yields overconfident calibration.",
+      "answer": [
+        "restrict the grid or examine local effects",
+        "fit the calibrator to independent predictions"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Partial dependence — restrict the grid or examine local effects, since predictions average over the remaining observed coordinates.\nB · Platt scaling — fit the calibrator to independent predictions, since a sigmoid is fitted to held-out scores.",
+      "options": [
+        "recalibrate on representative exchangeable examples",
+        "restrict the grid or examine local effects",
+        "validate the assumption before prior adjustment",
+        "fit the calibrator to independent predictions"
+      ]
+    },
+    {
+      "id": "ml.v2.050.6",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to attach a marginal coverage guarantee under exchangeability and to summarise average response as a feature varies. Match Partial dependence and Split conformal prediction to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Partial dependence can help summarise average response as a feature varies because predictions average over the remaining observed coordinates. Constraint — averages hide opposing subgroup trends. Split conformal prediction can help attach a marginal coverage guarantee under exchangeability because a corrected calibration-score quantile sets prediction width. Constraint — marginal coverage does not ensure subgroup coverage."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "predictions average over the remaining observed coordinates",
+        "a corrected calibration-score quantile sets prediction width",
+        "summarise average response as a feature varies",
+        "attach a marginal coverage guarantee under exchangeability",
+        "averages hide opposing subgroup trends",
+        "marginal coverage does not ensure subgroup coverage"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.050.7",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Predictions after setting price to 9 for three records are 4,6,11. Empirical partial dependence?",
+      "answer": [
+        "7"
+      ],
+      "why": "Compute (4+6+11)/3 = 7. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(4+6+11)/3"
+    },
+    {
+      "id": "ml.v2.050.8",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Partial dependence. The goal is to summarise average response as a feature varies. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because predictions average over the remaining observed coordinates. Budget for the possibility that averages hide opposing subgroup trends. Before wider use, plot data density over the intervention grid. If the concern persists, restrict the grid or examine local effects and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether dependent features create unsupported combinations?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "averages hide opposing subgroup trends",
+        "plot data density over the intervention grid",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if averages hide opposing subgroup trends. Explain which evidence would change the decision.",
+      "mistake": "Promising that Partial dependence alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.050.9",
+      "subject": "ml",
+      "topic": "Model interpretation",
+      "subtopic": "Partial dependence",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Partial dependence",
+        "Model interpretation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Partial dependence",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Two highly correlated camera features exchange importance across laboratories. Management asks which sensor to remove.\n\nYou own the Partial dependence review. A colleague proposes the following change — restrict the grid or examine local effects. Design a falsifiable check of its value, address the constraint that averages hide opposing subgroup trends, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether dependent features create unsupported combinations. In a controlled comparison, plot data density over the intervention grid. Hold the other changes fixed, then restrict the grid or examine local effects and repeat on independent examples. Compare grouped attribution with actual sensor-removal retraining on independent cameras. Report variability across backgrounds or perturbations. Compare the benefit against the cost — averages hide opposing subgroup trends. Explain that attribution and the effect of removing hardware are different questions. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot data density over the intervention grid. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Partial dependence. What evidence could rule it out?",
+      "why": "Predictions average over the remaining observed coordinates. The proposed intervention needs both a direct check and a decision rule. Explain that attribution and the effect of removing hardware are different questions.",
+      "points": [
+        "plot data density over the intervention grid",
+        "Compare grouped attribution with actual sensor-removal retraining on independent cameras. Report variability across backgrounds or perturbations.",
+        "Compare the intervention against the unchanged baseline",
+        "Explain that attribution and the effect of removing hardware are different questions.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot data density over the intervention grid. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether dependent features create unsupported combinations.",
+      "mistake": "Ignoring the operational constraint — averages hide opposing subgroup trends.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

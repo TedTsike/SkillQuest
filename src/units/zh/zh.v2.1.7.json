@@ -1,0 +1,1468 @@
+{
+  "topic": "HSK 1 · Listening",
+  "id": "zh.v2.1.7",
+  "questions": [
+    {
+      "id": "zh.v2.1.ear0",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "喜欢",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "喜欢",
+      "english": "to like",
+      "pinyin": "xǐ huan",
+      "pronunciation": "喜欢",
+      "audio": "m0060",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 喜欢",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "喜欢 · xǐ huan · to like",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "家",
+        "喜欢",
+        "妈妈",
+        "是"
+      ],
+      "answer": [
+        "喜欢"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear2",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "上",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "上",
+      "english": "above",
+      "pinyin": "shàng",
+      "pronunciation": "上",
+      "audio": "m0004",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 上",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "上 · shàng · above",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "米饭",
+        "分钟",
+        "少",
+        "上"
+      ],
+      "answer": [
+        "上"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear4",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "电视",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "电视",
+      "english": "television",
+      "pinyin": "diàn shì",
+      "pronunciation": "电视",
+      "audio": "m0124",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 电视",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "电视 · diàn shì · television",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "电视",
+        "我",
+        "昨天",
+        "月"
+      ],
+      "answer": [
+        "电视"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear6",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "昨天",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "昨天",
+      "english": "yesterday",
+      "pinyin": "zuó tiān",
+      "pronunciation": "昨天",
+      "audio": "m0099",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 昨天",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "昨天 · zuó tiān · yesterday",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "电视",
+        "爸爸",
+        "高兴",
+        "昨天"
+      ],
+      "answer": [
+        "昨天"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear8",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "不",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "不",
+      "english": "not",
+      "pinyin": "bù",
+      "pronunciation": "不",
+      "audio": "m0009",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 不",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "不 · bù · not",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "菜",
+        "茶",
+        "不",
+        "睡觉"
+      ],
+      "answer": [
+        "不"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear10",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "谁",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "谁",
+      "english": "who",
+      "pinyin": "shéi",
+      "pronunciation": "谁",
+      "audio": "m0140",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 谁",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "谁 · shéi · who",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "回",
+        "有",
+        "朋友",
+        "谁"
+      ],
+      "answer": [
+        "谁"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear12",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "漂亮",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "漂亮",
+      "english": "beautiful",
+      "pinyin": "piào liang",
+      "pronunciation": "漂亮",
+      "audio": "m0114",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 漂亮",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "漂亮 · piào liang · beautiful",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "说",
+        "漂亮",
+        "都",
+        "些"
+      ],
+      "answer": [
+        "漂亮"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear14",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "现在",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "现在",
+      "english": "now",
+      "pinyin": "xiàn zài",
+      "pronunciation": "现在",
+      "audio": "m0121",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 现在",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "现在 · xiàn zài · now",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "现在",
+        "是",
+        "米饭",
+        "水"
+      ],
+      "answer": [
+        "现在"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear16",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "学习",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "学习",
+      "english": "to study",
+      "pinyin": "xué xí",
+      "pronunciation": "学习",
+      "audio": "m0077",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 学习",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "学习 · xué xí · to study",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "学习",
+        "号",
+        "下午",
+        "茶"
+      ],
+      "answer": [
+        "学习"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear18",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "吗",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "吗",
+      "english": "yes-no question particle",
+      "pinyin": "ma",
+      "pronunciation": "吗",
+      "audio": "m0052",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 吗",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "吗 · ma · yes-no question particle",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "冷",
+        "吗",
+        "说",
+        "几"
+      ],
+      "answer": [
+        "吗"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear20",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "六",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "六",
+      "english": "six",
+      "pinyin": "liù",
+      "pronunciation": "六",
+      "audio": "m0033",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 六",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "六 · liù · six",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "分钟",
+        "说",
+        "六",
+        "买"
+      ],
+      "answer": [
+        "六"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear22",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "哪",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "哪",
+      "english": "which",
+      "pinyin": "nǎ",
+      "pronunciation": "哪",
+      "audio": "m0056",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 哪",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "哪 · nǎ · which",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "哪",
+        "在",
+        "他",
+        "没关系"
+      ],
+      "answer": [
+        "哪"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear24",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "做",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "做",
+      "english": "to do",
+      "pinyin": "zuò",
+      "pronunciation": "做",
+      "audio": "m0029",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 做",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "做 · zuò · to do",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "做",
+        "水",
+        "小",
+        "很"
+      ],
+      "answer": [
+        "做"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear26",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "狗",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "狗",
+      "english": "dog",
+      "pinyin": "gǒu",
+      "pronunciation": "狗",
+      "audio": "m0119",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 狗",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "狗 · gǒu · dog",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "上",
+        "是",
+        "读",
+        "狗"
+      ],
+      "answer": [
+        "狗"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear28",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "号",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "号",
+      "english": "date number",
+      "pinyin": "hào",
+      "pronunciation": "号",
+      "audio": "m0047",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 号",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "号 · hào · date number",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "书",
+        "二",
+        "号",
+        "桌子"
+      ],
+      "answer": [
+        "号"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear30",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "年",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "年",
+      "english": "year",
+      "pinyin": "nián",
+      "pronunciation": "年",
+      "audio": "m0087",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 年",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "年 · nián · year",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "写",
+        "年",
+        "昨天",
+        "些"
+      ],
+      "answer": [
+        "年"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear32",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "茶",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "茶",
+      "english": "tea",
+      "pinyin": "chá",
+      "pronunciation": "茶",
+      "audio": "m0133",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 茶",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "茶 · chá · tea",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "怎么",
+        "茶",
+        "高兴",
+        "家"
+      ],
+      "answer": [
+        "茶"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear34",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "爸爸",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "爸爸",
+      "english": "dad",
+      "pinyin": "bà ba",
+      "pronunciation": "爸爸",
+      "audio": "m0118",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 爸爸",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "爸爸 · bà ba · dad",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "汉语",
+        "坐",
+        "菜",
+        "爸爸"
+      ],
+      "answer": [
+        "爸爸"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear36",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "再见",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "再见",
+      "english": "goodbye",
+      "pinyin": "zài jiàn",
+      "pronunciation": "再见",
+      "audio": "m0034",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 再见",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "再见 · zài jiàn · goodbye",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "再见",
+        "中国",
+        "北京",
+        "爱"
+      ],
+      "answer": [
+        "再见"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear38",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "下雨",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "下雨",
+      "english": "to rain",
+      "pinyin": "xià yǔ",
+      "pronunciation": "下雨",
+      "audio": "m0008",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 下雨",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "下雨 · xià yǔ · to rain",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "怎么",
+        "下雨",
+        "电脑",
+        "学习"
+      ],
+      "answer": [
+        "下雨"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear40",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "杯子",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "杯子",
+      "english": "cup",
+      "pinyin": "bēi zi",
+      "pronunciation": "杯子",
+      "audio": "m0106",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 杯子",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "杯子 · bēi zi · cup",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "茶",
+        "块",
+        "杯子",
+        "九"
+      ],
+      "answer": [
+        "杯子"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear42",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "说",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "说",
+      "english": "to speak",
+      "pinyin": "shuō",
+      "pronunciation": "说",
+      "audio": "m0137",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 说",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "说 · shuō · to speak",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "医院",
+        "书",
+        "八",
+        "说"
+      ],
+      "answer": [
+        "说"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear44",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "四",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "四",
+      "english": "four",
+      "pinyin": "sì",
+      "pronunciation": "四",
+      "audio": "m0062",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 四",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "四 · sì · four",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "朋友",
+        "都",
+        "四",
+        "里"
+      ],
+      "answer": [
+        "四"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear46",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "九",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "九",
+      "english": "nine",
+      "pinyin": "jiǔ",
+      "pronunciation": "九",
+      "audio": "m0015",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 九",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "九 · jiǔ · nine",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "叫",
+        "怎么样",
+        "九",
+        "四"
+      ],
+      "answer": [
+        "九"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear48",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "出租车",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "出租车",
+      "english": "taxi",
+      "pinyin": "chū zū chē",
+      "pronunciation": "出租车",
+      "audio": "m0038",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 出租车",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "出租车 · chū zū chē · taxi",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "写",
+        "学校",
+        "她",
+        "出租车"
+      ],
+      "answer": [
+        "出租车"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear50",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "学生",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "学生",
+      "english": "student",
+      "pinyin": "xué shēng",
+      "pronunciation": "学生",
+      "audio": "m0079",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 学生",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "学生 · xué shēng · student",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "年",
+        "中午",
+        "学生",
+        "字"
+      ],
+      "answer": [
+        "学生"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear52",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "我",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我",
+      "english": "I",
+      "pinyin": "wǒ",
+      "pronunciation": "我",
+      "audio": "m0093",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 我",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "我 · wǒ · I",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "读",
+        "汉语",
+        "下午",
+        "我"
+      ],
+      "answer": [
+        "我"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear54",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "钱",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "钱",
+      "english": "money",
+      "pinyin": "qián",
+      "pronunciation": "钱",
+      "audio": "m0146",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 钱",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "钱 · qián · money",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "喂",
+        "钱",
+        "同学",
+        "飞机"
+      ],
+      "answer": [
+        "钱"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear56",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "下",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "下",
+      "english": "below",
+      "pinyin": "xià",
+      "pronunciation": "下",
+      "audio": "m0006",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 下",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "下 · xià · below",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "家",
+        "吃",
+        "衣服",
+        "下"
+      ],
+      "answer": [
+        "下"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear58",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "来",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "来",
+      "english": "to come",
+      "pinyin": "lái",
+      "pronunciation": "来",
+      "audio": "m0105",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 来",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "来 · lái · to come",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "先生",
+        "来",
+        "怎么样",
+        "七"
+      ],
+      "answer": [
+        "来"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear60",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "没有",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "没有",
+      "english": "do not have",
+      "pinyin": "méi yǒu",
+      "pronunciation": "没有",
+      "audio": "m0113",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 没有",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "没有 · méi yǒu · do not have",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "一",
+        "没有",
+        "那",
+        "一点儿"
+      ],
+      "answer": [
+        "没有"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear62",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "住",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "住",
+      "english": "to live at",
+      "pinyin": "zhù",
+      "pronunciation": "住",
+      "audio": "m0027",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 住",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "住 · zhù · to live at",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "请",
+        "本",
+        "学习",
+        "住"
+      ],
+      "answer": [
+        "住"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear64",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "喂",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "喂",
+      "english": "hello on the phone",
+      "pinyin": "wèi",
+      "pronunciation": "喂",
+      "audio": "m0059",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 喂",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "喂 · wèi · hello on the phone",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "个",
+        "能",
+        "电影",
+        "喂"
+      ],
+      "answer": [
+        "喂"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear66",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "想",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "想",
+      "english": "would like to",
+      "pinyin": "xiǎng",
+      "pronunciation": "想",
+      "audio": "m0092",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 想",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "想 · xiǎng · would like to",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "买",
+        "想",
+        "中国",
+        "三"
+      ],
+      "answer": [
+        "想"
+      ]
+    },
+    {
+      "id": "zh.v2.1.ear68",
+      "subject": "zh",
+      "topic": "HSK 1 · Listening",
+      "subtopic": "这",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "这",
+      "english": "this",
+      "pinyin": "zhè",
+      "pronunciation": "这",
+      "audio": "m0142",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Listening",
+        "listening"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Listening · 这",
+      "hint": "Listen for the syllable count, then the tones.",
+      "why": "这 · zhè · this",
+      "type": "listening",
+      "prompt": "Which word did you hear?",
+      "options": [
+        "小姐",
+        "家",
+        "这",
+        "现在"
+      ],
+      "answer": [
+        "这"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Listening",
+      "concept": "Listen once for the overall shape of the word and again for initials and tones. Confirm the characters only after choosing.",
+      "example": "今天星期几 · jīn tiān xīng qī jǐ · What day of the week is it today?"
+    },
+    {
+      "title": "喜欢",
+      "concept": "xǐ huan",
+      "example": "to like"
+    },
+    {
+      "title": "上",
+      "concept": "shàng",
+      "example": "above"
+    },
+    {
+      "title": "电视",
+      "concept": "diàn shì",
+      "example": "television"
+    },
+    {
+      "title": "昨天",
+      "concept": "zuó tiān",
+      "example": "yesterday"
+    }
+  ]
+}

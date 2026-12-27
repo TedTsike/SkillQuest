@@ -1,0 +1,1368 @@
+{
+  "id": "py-19",
+  "topic": "Iterators, generators & decorators",
+  "notes": [
+    {
+      "title": "Iterator protocol",
+      "concept": "Next requests items until StopIteration.",
+      "example": "To expose a custom stream to a for loop, watch for this problem — a consumed iterator produces no second pass. One response is to return a fresh iterator from the iterable.",
+      "formula": "Return the first odd value or None. Supply the missing name.\nsolve([2,6,7,3]) → 7"
+    },
+    {
+      "title": "Generator expressions",
+      "concept": "Values are computed on demand.",
+      "example": "To sum transformed rows under a memory cap, watch for this problem — a closed source fails during later iteration. One response is to finish reduction inside the context.",
+      "formula": "Sum nonempty string lengths without a temporary list. Implement solve(r) and justify its cost.\nsolve(['ab','','c']) → 3"
+    },
+    {
+      "title": "Generator delegation",
+      "concept": "Yield from delegates iteration to a subiterator.",
+      "example": "To forward values from nested streams, watch for this problem — yield alone emits the iterable as one object. One response is to delegate each nested stream with yield from.",
+      "formula": "Flatten one layer of nested lists. Supply the missing name.\nsolve([[2],[],[4,5]]) → [2, 4, 5]"
+    },
+    {
+      "title": "Function decorators",
+      "concept": "Decoration replaces the name with a wrapper.",
+      "example": "To time a function without losing its public metadata, watch for this problem — introspection shows the wrapper name. One response is to apply functools.wraps.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nInspect a wrapped function name.\nsolve('a') → 'len'"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.019.0",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "choice"
+      ],
+      "objective": "Select a method · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to expose a custom stream to a for loop. Which option most directly addresses this requirement?",
+      "answer": [
+        "Iterator protocol"
+      ],
+      "hint": "Next requests items until StopIteration.",
+      "why": "Next requests items until StopIteration. A consumed iterator produces no second pass. To check, iterate twice over the same object.",
+      "options": [
+        "Default arguments",
+        "Dataclass factories",
+        "Iterator protocol",
+        "Nonlocal assignment"
+      ]
+    },
+    {
+      "id": "py.v2.019.1",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Iterator protocol · Explain the central mechanism from memory.",
+      "answer": [
+        "Next requests items until StopIteration."
+      ],
+      "hint": "Start from the goal — expose a custom stream to a for loop.",
+      "why": "This helps you expose a custom stream to a for loop. A remaining limitation is that fresh traversal may reopen the data source."
+    },
+    {
+      "id": "py.v2.019.2",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Iterator protocol to expose a custom stream to a for loop. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a consumed iterator produces no second pass"
+      ],
+      "hint": "Next requests items until StopIteration.",
+      "why": "A consumed iterator produces no second pass. To investigate, iterate twice over the same object. Then return a fresh iterator from the iterable.",
+      "options": [
+        "a consumed iterator produces no second pass",
+        "a default list carries entries between calls",
+        "plain assignment creates an uninitialised local read",
+        "sharing an external list defeats isolation"
+      ]
+    },
+    {
+      "id": "py.v2.019.3",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Iterator protocol · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "StopIteration"
+      ],
+      "hint": "Next requests items until StopIteration.",
+      "why": "The first call consumes the only element. Use next(it, default) if exhaustion is expected.",
+      "options": [
+        "TypeError",
+        "StopIteration",
+        "IndexError",
+        "EOFError"
+      ],
+      "code": "it=iter([2])\nnext(it)\nnext(it)",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.019.4",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "written"
+      ],
+      "objective": "Repair and verify · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Iterator protocol issue and explain how to verify it.\nA consumed iterator produces no second pass.",
+      "answer": [
+        "Return a fresh iterator from the iterable. Verify the result — iterate twice over the same object. Next requests items until StopIteration."
+      ],
+      "hint": "Next requests items until StopIteration.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "return a fresh iterator from the iterable",
+        "iterate twice over the same object"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that fresh traversal may reopen the data source.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.019.5",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A consumed iterator produces no second pass.\nB · A truthy exit result suppresses exceptions.",
+      "answer": [
+        "return a fresh iterator from the iterable",
+        "return false for unhandled failures"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Iterator protocol — return a fresh iterator from the iterable, since next requests items until StopIteration.\nB · Context managers — return false for unhandled failures, since exit runs when leaving an entered context.",
+      "options": [
+        "return a fresh iterator from the iterable",
+        "return false for unhandled failures",
+        "delegate each nested stream with yield from",
+        "finish reduction inside the context"
+      ]
+    },
+    {
+      "id": "py.v2.019.6",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to sum transformed rows under a memory cap and to expose a custom stream to a for loop. Match Iterator protocol and Generator expressions to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Iterator protocol can help expose a custom stream to a for loop because next requests items until StopIteration. Diagnostic — iterate twice over the same object. Generator expressions can help sum transformed rows under a memory cap because values are computed on demand. Diagnostic — consume after leaving the file context."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "next requests items until StopIteration",
+        "values are computed on demand",
+        "expose a custom stream to a for loop",
+        "sum transformed rows under a memory cap",
+        "iterate twice over the same object",
+        "consume after leaving the file context"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.019.7",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "completion"
+      ],
+      "objective": "Apply the concept · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "The default handles exhaustion.",
+      "hint": "The default handles exhaustion",
+      "tests": "solve([2,6,7,3]) → 7\nsolve([2]) → None",
+      "type": "completion",
+      "prompt": "Return the first odd value or None. Supply the missing name.",
+      "code": "def solve(r):\n    return ___((i for i in r if i%2),None)\nsolve([2,6,7,3]) → 7\nsolve([2]) → None",
+      "answer": [
+        "next"
+      ]
+    },
+    {
+      "id": "py.v2.019.8",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Iterator protocol. The goal is to expose a custom stream to a for loop. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because next requests items until StopIteration. Budget for the possibility that fresh traversal may reopen the data source. Before wider use, iterate twice over the same object. If the concern persists, return a fresh iterator from the iterable and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a consumed iterator produces no second pass?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "fresh traversal may reopen the data source",
+        "iterate twice over the same object",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if fresh traversal may reopen the data source. Explain which evidence would change the decision.",
+      "mistake": "Promising that Iterator protocol alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.019.9",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Iterator protocol",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Iterator protocol",
+        "Iterators, generators & decorators",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Iterator protocol",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A log stream is larger than RAM and occasionally contains malformed records near the end.\n\nYou own the Iterator protocol review. A colleague proposes the following change — return a fresh iterator from the iterable. Design a falsifiable check of its value, address the constraint that fresh traversal may reopen the data source, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a consumed iterator produces no second pass. In a controlled comparison, iterate twice over the same object. Hold the other changes fixed, then return a fresh iterator from the iterable and repeat on independent examples. Compare a small eager oracle with a lazy run that stops early, then force complete consumption. Measure time to first item separately from throughput. Compare the benefit against the cost — fresh traversal may reopen the data source. A fast first item is insufficient if finalisation leaks a handle. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a consumed iterator produces no second pass. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Iterator protocol. What evidence could rule it out?",
+      "why": "Next requests items until StopIteration. The proposed intervention needs both a direct check and a decision rule. A fast first item is insufficient if finalisation leaks a handle.",
+      "points": [
+        "iterate twice over the same object",
+        "Compare a small eager oracle with a lazy run that stops early, then force complete consumption. Measure time to first item separately from throughput.",
+        "Compare the intervention against the unchanged baseline",
+        "A fast first item is insufficient if finalisation leaks a handle.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a consumed iterator produces no second pass. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a consumed iterator produces no second pass.",
+      "mistake": "Ignoring the operational constraint — fresh traversal may reopen the data source.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.020.0",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "choice"
+      ],
+      "objective": "Select a method · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to sum transformed rows under a memory cap. Which option most directly addresses this requirement?",
+      "answer": [
+        "Generator expressions"
+      ],
+      "hint": "Values are computed on demand.",
+      "why": "Values are computed on demand. A closed source fails during later iteration. To check, consume after leaving the file context.",
+      "options": [
+        "Cooperative inheritance",
+        "Generator delegation",
+        "Property descriptors",
+        "Generator expressions"
+      ]
+    },
+    {
+      "id": "py.v2.020.1",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Generator expressions · Explain the central mechanism from memory.",
+      "answer": [
+        "Values are computed on demand."
+      ],
+      "hint": "Start from the goal — sum transformed rows under a memory cap.",
+      "why": "This helps you sum transformed rows under a memory cap. A remaining limitation is that repeated consumption needs regeneration."
+    },
+    {
+      "id": "py.v2.020.2",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Generator expressions to sum transformed rows under a memory cap. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a closed source fails during later iteration"
+      ],
+      "hint": "Values are computed on demand.",
+      "why": "A closed source fails during later iteration. To investigate, consume after leaving the file context. Then finish reduction inside the context.",
+      "options": [
+        "yield alone emits the iterable as one object",
+        "a closed source fails during later iteration",
+        "direct parent calls can initialise a base twice",
+        "assigning that name in the setter recurses"
+      ]
+    },
+    {
+      "id": "py.v2.020.3",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Generator expressions · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "ValueError"
+      ],
+      "hint": "Values are computed on demand.",
+      "why": "The generator tries to read a closed stream. Move the reduction inside the context.",
+      "options": [
+        "StopIteration",
+        "ZeroDivisionError",
+        "ValueError",
+        "TypeError"
+      ],
+      "code": "with io.StringIO('5') as f:\n    rows=(int(x) for x in f)\nsum(rows)",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.020.4",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "written"
+      ],
+      "objective": "Repair and verify · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Generator expressions issue and explain how to verify it.\nA closed source fails during later iteration.",
+      "answer": [
+        "Finish reduction inside the context. Verify the result — consume after leaving the file context. Values are computed on demand."
+      ],
+      "hint": "Values are computed on demand.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "finish reduction inside the context",
+        "consume after leaving the file context"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that repeated consumption needs regeneration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.020.5",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A closed source fails during later iteration.\nB · Introspection shows the wrapper name.",
+      "answer": [
+        "finish reduction inside the context",
+        "apply functools.wraps"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Generator expressions — finish reduction inside the context, since values are computed on demand.\nB · Function decorators — apply functools.wraps, since decoration replaces the name with a wrapper.",
+      "options": [
+        "return false for unhandled failures",
+        "specify the source encoding explicitly",
+        "apply functools.wraps",
+        "finish reduction inside the context"
+      ]
+    },
+    {
+      "id": "py.v2.020.6",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to release file handles even when processing fails and to sum transformed rows under a memory cap. Match Generator expressions and Context managers to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Generator expressions can help sum transformed rows under a memory cap because values are computed on demand. Constraint — repeated consumption needs regeneration. Context managers can help release file handles even when processing fails because exit runs when leaving an entered context. Constraint — resource lifetime becomes tied to scope."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "values are computed on demand",
+        "exit runs when leaving an entered context",
+        "sum transformed rows under a memory cap",
+        "release file handles even when processing fails",
+        "repeated consumption needs regeneration",
+        "resource lifetime becomes tied to scope"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.020.7",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "coding"
+      ],
+      "objective": "Apply the concept · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "A generator streams values.",
+      "hint": "A generator streams values",
+      "tests": "solve(['ab','','c']) → 3\nsolve([]) → 0",
+      "type": "coding",
+      "prompt": "Sum nonempty string lengths without a temporary list. Implement solve(r) and justify its cost.",
+      "code": "solve(['ab','','c']) → 3\nsolve([]) → 0",
+      "answer": [
+        "def solve(r):\n    return sum(len(v) for v in r if v)"
+      ],
+      "points": [
+        "A generator streams values",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.020.8",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Generator expressions. The goal is to sum transformed rows under a memory cap. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because values are computed on demand. Budget for the possibility that repeated consumption needs regeneration. Before wider use, consume after leaving the file context. If the concern persists, finish reduction inside the context and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a closed source fails during later iteration?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "repeated consumption needs regeneration",
+        "consume after leaving the file context",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if repeated consumption needs regeneration. Explain which evidence would change the decision.",
+      "mistake": "Promising that Generator expressions alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.020.9",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator expressions",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Generator expressions",
+        "Iterators, generators & decorators",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Generator expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A log stream is larger than RAM and occasionally contains malformed records near the end.\n\nYou own the Generator expressions review. A colleague proposes the following change — finish reduction inside the context. Design a falsifiable check of its value, address the constraint that repeated consumption needs regeneration, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a closed source fails during later iteration. In a controlled comparison, consume after leaving the file context. Hold the other changes fixed, then finish reduction inside the context and repeat on independent examples. Compare a small eager oracle with a lazy run that stops early, then force complete consumption. Measure time to first item separately from throughput. Compare the benefit against the cost — repeated consumption needs regeneration. A fast first item is insufficient if finalisation leaks a handle. Freeze a paired test set for both versions. Include a targeted check (consume after leaving the file context) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Generator expressions. What evidence could rule it out?",
+      "why": "Values are computed on demand. The proposed intervention needs both a direct check and a decision rule. A fast first item is insufficient if finalisation leaks a handle.",
+      "points": [
+        "consume after leaving the file context",
+        "Compare a small eager oracle with a lazy run that stops early, then force complete consumption. Measure time to first item separately from throughput.",
+        "Compare the intervention against the unchanged baseline",
+        "A fast first item is insufficient if finalisation leaks a handle.",
+        "Freeze a paired test set for both versions. Include a targeted check (consume after leaving the file context) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a closed source fails during later iteration.",
+      "mistake": "Ignoring the operational constraint — repeated consumption needs regeneration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.021.0",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "choice"
+      ],
+      "objective": "Select a method · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to forward values from nested streams. Which option most directly addresses this requirement?",
+      "answer": [
+        "Generator delegation"
+      ],
+      "hint": "Yield from delegates iteration to a subiterator.",
+      "why": "Yield from delegates iteration to a subiterator. Yield alone emits the iterable as one object. To check, inspect the first yielded value and its type.",
+      "options": [
+        "Dataclass factories",
+        "Property descriptors",
+        "Text decoding",
+        "Generator delegation"
+      ]
+    },
+    {
+      "id": "py.v2.021.1",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Generator delegation · Explain the central mechanism from memory.",
+      "answer": [
+        "Yield from delegates iteration to a subiterator."
+      ],
+      "hint": "Start from the goal — forward values from nested streams.",
+      "why": "This helps you forward values from nested streams. A remaining limitation is that a long inner stream delays later ones."
+    },
+    {
+      "id": "py.v2.021.2",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Generator delegation to forward values from nested streams. Which failure is most directly associated with that decision?",
+      "answer": [
+        "yield alone emits the iterable as one object"
+      ],
+      "hint": "Yield from delegates iteration to a subiterator.",
+      "why": "Yield alone emits the iterable as one object. To investigate, inspect the first yielded value and its type. Then delegate each nested stream with yield from.",
+      "options": [
+        "yield alone emits the iterable as one object",
+        "sharing an external list defeats isolation",
+        "platform defaults corrupt accented text",
+        "assigning that name in the setter recurses"
+      ]
+    },
+    {
+      "id": "py.v2.021.3",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — yield alone emits the iterable as one object. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect the first yielded value and its type"
+      ],
+      "hint": "Focus on the assumption behind Generator delegation.",
+      "why": "Inspect the first yielded value and its type. This targets the risk that yield alone emits the iterable as one object. Yield from delegates iteration to a subiterator.",
+      "options": [
+        "inspect the first yielded value and its type",
+        "round-trip a known multilingual fixture",
+        "set the value once and inspect the traceback",
+        "mutate the tags on one of two records"
+      ]
+    },
+    {
+      "id": "py.v2.021.4",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "written"
+      ],
+      "objective": "Repair and verify · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Generator delegation issue and explain how to verify it.\nYield alone emits the iterable as one object.",
+      "answer": [
+        "Delegate each nested stream with yield from. Verify the result — inspect the first yielded value and its type. Yield from delegates iteration to a subiterator."
+      ],
+      "hint": "Yield from delegates iteration to a subiterator.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "delegate each nested stream with yield from",
+        "inspect the first yielded value and its type"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a long inner stream delays later ones.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.021.5",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Yield alone emits the iterable as one object.\nB · Introspection shows the wrapper name.",
+      "answer": [
+        "delegate each nested stream with yield from",
+        "apply functools.wraps"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Generator delegation — delegate each nested stream with yield from, since yield from delegates iteration to a subiterator.\nB · Function decorators — apply functools.wraps, since decoration replaces the name with a wrapper.",
+      "options": [
+        "apply functools.wraps",
+        "delegate each nested stream with yield from",
+        "catch only the expected parse error",
+        "specify the source encoding explicitly"
+      ]
+    },
+    {
+      "id": "py.v2.021.6",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to forward values from nested streams and to read multilingual logs consistently. Match Generator delegation and Text decoding to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Generator delegation can help forward values from nested streams because yield from delegates iteration to a subiterator. Failure to watch for — yield alone emits the iterable as one object. Text decoding can help read multilingual logs consistently because a codec turns bytes into Unicode strings. Failure to watch for — platform defaults corrupt accented text."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "yield from delegates iteration to a subiterator",
+        "a codec turns bytes into Unicode strings",
+        "forward values from nested streams",
+        "read multilingual logs consistently",
+        "yield alone emits the iterable as one object",
+        "platform defaults corrupt accented text"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.021.7",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "completion"
+      ],
+      "objective": "Apply the concept · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "chain consumes iterables in order.",
+      "hint": "chain consumes iterables in order",
+      "tests": "solve([[2],[],[4,5]]) → [2, 4, 5]\nsolve([]) → []",
+      "type": "completion",
+      "prompt": "Flatten one layer of nested lists. Supply the missing name.",
+      "code": "def solve(r):\n    return list(itertools.chain.___(r))\nsolve([[2],[],[4,5]]) → [2, 4, 5]\nsolve([]) → []\nAvailable modules or aliases · itertools",
+      "answer": [
+        "from_iterable"
+      ]
+    },
+    {
+      "id": "py.v2.021.8",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Generator delegation. The goal is to forward values from nested streams. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because yield from delegates iteration to a subiterator. Budget for the possibility that a long inner stream delays later ones. Before wider use, inspect the first yielded value and its type. If the concern persists, delegate each nested stream with yield from and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether yield alone emits the iterable as one object?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a long inner stream delays later ones",
+        "inspect the first yielded value and its type",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a long inner stream delays later ones. Explain which evidence would change the decision.",
+      "mistake": "Promising that Generator delegation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.021.9",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Generator delegation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Generator delegation",
+        "Iterators, generators & decorators",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Generator delegation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A log stream is larger than RAM and occasionally contains malformed records near the end.\n\nYou own the Generator delegation review. A colleague proposes the following change — delegate each nested stream with yield from. Design a falsifiable check of its value, address the constraint that a long inner stream delays later ones, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether yield alone emits the iterable as one object. In a controlled comparison, inspect the first yielded value and its type. Hold the other changes fixed, then delegate each nested stream with yield from and repeat on independent examples. Compare a small eager oracle with a lazy run that stops early, then force complete consumption. Measure time to first item separately from throughput. Compare the benefit against the cost — a long inner stream delays later ones. A fast first item is insufficient if finalisation leaks a handle. Reserve an independent set outside development. Vary the conditions surrounding this risk — yield alone emits the iterable as one object. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Generator delegation. What evidence could rule it out?",
+      "why": "Yield from delegates iteration to a subiterator. The proposed intervention needs both a direct check and a decision rule. A fast first item is insufficient if finalisation leaks a handle.",
+      "points": [
+        "inspect the first yielded value and its type",
+        "Compare a small eager oracle with a lazy run that stops early, then force complete consumption. Measure time to first item separately from throughput.",
+        "Compare the intervention against the unchanged baseline",
+        "A fast first item is insufficient if finalisation leaks a handle.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — yield alone emits the iterable as one object. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether yield alone emits the iterable as one object.",
+      "mistake": "Ignoring the operational constraint — a long inner stream delays later ones.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.022.0",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "choice"
+      ],
+      "objective": "Select a method · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to time a function without losing its public metadata. Which option most directly addresses this requirement?",
+      "answer": [
+        "Function decorators"
+      ],
+      "hint": "Decoration replaces the name with a wrapper.",
+      "why": "Decoration replaces the name with a wrapper. Introspection shows the wrapper name. To check, compare __name__ before and after decoration.",
+      "options": [
+        "Function decorators",
+        "Context managers",
+        "Generator delegation",
+        "Iterator protocol"
+      ]
+    },
+    {
+      "id": "py.v2.022.1",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Function decorators · Explain the central mechanism from memory.",
+      "answer": [
+        "Decoration replaces the name with a wrapper."
+      ],
+      "hint": "Start from the goal — time a function without losing its public metadata.",
+      "why": "This helps you time a function without losing its public metadata. A remaining limitation is that wrapper calls add overhead."
+    },
+    {
+      "id": "py.v2.022.2",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Function decorators to time a function without losing its public metadata. Which failure is most directly associated with that decision?",
+      "answer": [
+        "introspection shows the wrapper name"
+      ],
+      "hint": "Decoration replaces the name with a wrapper.",
+      "why": "Introspection shows the wrapper name. To investigate, compare __name__ before and after decoration. Then apply functools.wraps.",
+      "options": [
+        "yield alone emits the iterable as one object",
+        "a consumed iterator produces no second pass",
+        "introspection shows the wrapper name",
+        "a truthy exit result suppresses exceptions"
+      ]
+    },
+    {
+      "id": "py.v2.022.3",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — introspection shows the wrapper name. Which check would give the most direct evidence?",
+      "answer": [
+        "compare __name__ before and after decoration"
+      ],
+      "hint": "Focus on the assumption behind Function decorators.",
+      "why": "Compare __name__ before and after decoration. This targets the risk that introspection shows the wrapper name. Decoration replaces the name with a wrapper.",
+      "options": [
+        "iterate twice over the same object",
+        "inspect the first yielded value and its type",
+        "raise a sentinel exception inside the block",
+        "compare __name__ before and after decoration"
+      ]
+    },
+    {
+      "id": "py.v2.022.4",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "written"
+      ],
+      "objective": "Repair and verify · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Function decorators issue and explain how to verify it.\nIntrospection shows the wrapper name.",
+      "answer": [
+        "Apply functools.wraps. Verify the result — compare __name__ before and after decoration. Decoration replaces the name with a wrapper."
+      ],
+      "hint": "Decoration replaces the name with a wrapper.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "apply functools.wraps",
+        "compare __name__ before and after decoration"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that wrapper calls add overhead.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.022.5",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Introspection shows the wrapper name.\nB · Platform defaults corrupt accented text.",
+      "answer": [
+        "apply functools.wraps",
+        "specify the source encoding explicitly"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Function decorators — apply functools.wraps, since decoration replaces the name with a wrapper.\nB · Text decoding — specify the source encoding explicitly, since a codec turns bytes into Unicode strings.",
+      "options": [
+        "specify the source encoding explicitly",
+        "return false for unhandled failures",
+        "use explicit character classes with fullmatch",
+        "apply functools.wraps"
+      ]
+    },
+    {
+      "id": "py.v2.022.6",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to release file handles even when processing fails and to time a function without losing its public metadata. Match Function decorators and Context managers to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Function decorators can help time a function without losing its public metadata because decoration replaces the name with a wrapper. Diagnostic — compare __name__ before and after decoration. Context managers can help release file handles even when processing fails because exit runs when leaving an entered context. Diagnostic — raise a sentinel exception inside the block."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "decoration replaces the name with a wrapper",
+        "exit runs when leaving an entered context",
+        "time a function without losing its public metadata",
+        "release file handles even when processing fails",
+        "compare __name__ before and after decoration",
+        "raise a sentinel exception inside the block"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.022.7",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "output"
+      ],
+      "objective": "Apply the concept · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "wraps copies metadata.",
+      "hint": "wraps copies metadata",
+      "tests": "solve('a') → 'len'\nsolve([]) → 'len'",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nInspect a wrapped function name.",
+      "code": "def solve(r):\n    return functools.wraps(len)(lambda x:len(x)).__name__\nprint(repr(solve('a')))\nAvailable modules or aliases · functools",
+      "answer": [
+        "'len'"
+      ]
+    },
+    {
+      "id": "py.v2.022.8",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Function decorators. The goal is to time a function without losing its public metadata. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because decoration replaces the name with a wrapper. Budget for the possibility that wrapper calls add overhead. Before wider use, compare __name__ before and after decoration. If the concern persists, apply functools.wraps and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether introspection shows the wrapper name?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "wrapper calls add overhead",
+        "compare __name__ before and after decoration",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if wrapper calls add overhead. Explain which evidence would change the decision.",
+      "mistake": "Promising that Function decorators alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.022.9",
+      "subject": "py",
+      "topic": "Iterators, generators & decorators",
+      "subtopic": "Function decorators",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Function decorators",
+        "Iterators, generators & decorators",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Function decorators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A log stream is larger than RAM and occasionally contains malformed records near the end.\n\nYou own the Function decorators review. A colleague proposes the following change — apply functools.wraps. Design a falsifiable check of its value, address the constraint that wrapper calls add overhead, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether introspection shows the wrapper name. In a controlled comparison, compare __name__ before and after decoration. Hold the other changes fixed, then apply functools.wraps and repeat on independent examples. Compare a small eager oracle with a lazy run that stops early, then force complete consumption. Measure time to first item separately from throughput. Compare the benefit against the cost — wrapper calls add overhead. A fast first item is insufficient if finalisation leaks a handle. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare __name__ before and after decoration. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Function decorators. What evidence could rule it out?",
+      "why": "Decoration replaces the name with a wrapper. The proposed intervention needs both a direct check and a decision rule. A fast first item is insufficient if finalisation leaks a handle.",
+      "points": [
+        "compare __name__ before and after decoration",
+        "Compare a small eager oracle with a lazy run that stops early, then force complete consumption. Measure time to first item separately from throughput.",
+        "Compare the intervention against the unchanged baseline",
+        "A fast first item is insufficient if finalisation leaks a handle.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare __name__ before and after decoration. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether introspection shows the wrapper name.",
+      "mistake": "Ignoring the operational constraint — wrapper calls add overhead.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1010 @@
+{
+  "id": "ml-51",
+  "topic": "Calibration & uncertainty",
+  "notes": [
+    {
+      "title": "Platt scaling",
+      "concept": "A sigmoid is fitted to held-out scores.",
+      "example": "To turn a raw margin into a probability with limited calibration data, watch for this problem — using training scores yields overconfident calibration. One response is to fit the calibrator to independent predictions.",
+      "formula": "Calibration sigmoid uses logit 2s−1. Which s gives probability .5?\nCompute 1/2 = 0.5. Keep the units in the question."
+    },
+    {
+      "title": "Isotonic calibration",
+      "concept": "Ordered blocks pool adjacent violations.",
+      "example": "To learn a flexible monotone score mapping, watch for this problem — small calibration sets produce brittle steps. One response is to collect more calibration labels or use a parametric baseline.",
+      "formula": "Ordered bins have rates .8 then .2 with counts 10 then 30. Pooled monotone estimate?\nCompute (.8*10+.2*30)/40 = 0.35. Keep the units in the question."
+    },
+    {
+      "title": "Split conformal prediction",
+      "concept": "A corrected calibration-score quantile sets prediction width.",
+      "example": "To attach a marginal coverage guarantee under exchangeability, watch for this problem — a shifted test population breaks exchangeability. One response is to recalibrate on representative exchangeable examples.",
+      "formula": "For 24 calibration residuals and 90% split conformal coverage, find the corrected one-based rank.\nCompute ceil(25*.9) = 23. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.051.0",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "choice"
+      ],
+      "objective": "Select a method · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to turn a raw margin into a probability with limited calibration data. Which option most directly addresses this requirement?",
+      "answer": [
+        "Platt scaling"
+      ],
+      "hint": "A sigmoid is fitted to held-out scores.",
+      "why": "A sigmoid is fitted to held-out scores. Using training scores yields overconfident calibration. To check, compare reliability diagrams on fresh samples.",
+      "options": [
+        "Partial dependence",
+        "SHAP attribution",
+        "Platt scaling",
+        "Isotonic calibration"
+      ]
+    },
+    {
+      "id": "ml.v2.051.1",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Platt scaling · Explain the central mechanism from memory.",
+      "answer": [
+        "A sigmoid is fitted to held-out scores."
+      ],
+      "hint": "Start from the goal — turn a raw margin into a probability with limited calibration data.",
+      "why": "This helps you turn a raw margin into a probability with limited calibration data. A remaining limitation is that a sigmoid cannot express every distortion."
+    },
+    {
+      "id": "ml.v2.051.2",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Platt scaling to turn a raw margin into a probability with limited calibration data. Which failure is most directly associated with that decision?",
+      "answer": [
+        "using training scores yields overconfident calibration"
+      ],
+      "hint": "A sigmoid is fitted to held-out scores.",
+      "why": "Using training scores yields overconfident calibration. To investigate, compare reliability diagrams on fresh samples. Then fit the calibrator to independent predictions.",
+      "options": [
+        "an unrepresentative background changes the interpretation",
+        "dependent features create unsupported combinations",
+        "using training scores yields overconfident calibration",
+        "small calibration sets produce brittle steps"
+      ]
+    },
+    {
+      "id": "ml.v2.051.3",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — using training scores yields overconfident calibration. Which check would give the most direct evidence?",
+      "answer": [
+        "compare reliability diagrams on fresh samples"
+      ],
+      "hint": "Focus on the assumption behind Platt scaling.",
+      "why": "Compare reliability diagrams on fresh samples. This targets the risk that using training scores yields overconfident calibration. A sigmoid is fitted to held-out scores.",
+      "options": [
+        "compare maps across bootstrap samples",
+        "repeat explanations with plausible reference cohorts",
+        "plot data density over the intervention grid",
+        "compare reliability diagrams on fresh samples"
+      ]
+    },
+    {
+      "id": "ml.v2.051.4",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "written"
+      ],
+      "objective": "Repair and verify · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Platt scaling issue and explain how to verify it.\nUsing training scores yields overconfident calibration.",
+      "answer": [
+        "Fit the calibrator to independent predictions. Verify the result — compare reliability diagrams on fresh samples. A sigmoid is fitted to held-out scores."
+      ],
+      "hint": "A sigmoid is fitted to held-out scores.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "fit the calibrator to independent predictions",
+        "compare reliability diagrams on fresh samples"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a sigmoid cannot express every distortion.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.051.5",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Using training scores yields overconfident calibration.\nB · Overlapping web images inflate transfer results.",
+      "answer": [
+        "fit the calibrator to independent predictions",
+        "remove shared groups before any tuning"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Platt scaling — fit the calibrator to independent predictions, since a sigmoid is fitted to held-out scores.\nB · Cross-dataset validation — remove shared groups before any tuning, since one dataset supplies training and another untouched evaluation.",
+      "options": [
+        "validate the assumption before prior adjustment",
+        "remove shared groups before any tuning",
+        "fit the calibrator to independent predictions",
+        "collect more calibration labels or use a parametric baseline"
+      ]
+    },
+    {
+      "id": "ml.v2.051.6",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to turn a raw margin into a probability with limited calibration data and to learn a flexible monotone score mapping. Match Platt scaling and Isotonic calibration to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Platt scaling can help turn a raw margin into a probability with limited calibration data because a sigmoid is fitted to held-out scores. Failure to watch for — using training scores yields overconfident calibration. Isotonic calibration can help learn a flexible monotone score mapping because ordered blocks pool adjacent violations. Failure to watch for — small calibration sets produce brittle steps."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a sigmoid is fitted to held-out scores",
+        "ordered blocks pool adjacent violations",
+        "turn a raw margin into a probability with limited calibration data",
+        "learn a flexible monotone score mapping",
+        "using training scores yields overconfident calibration",
+        "small calibration sets produce brittle steps"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.051.7",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "calc"
+      ],
+      "objective": "Apply the concept · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Calibration sigmoid uses logit 2s−1. Which s gives probability .5?",
+      "answer": [
+        "0.5"
+      ],
+      "why": "Compute 1/2 = 0.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1/2"
+    },
+    {
+      "id": "ml.v2.051.8",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Platt scaling. The goal is to turn a raw margin into a probability with limited calibration data. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a sigmoid is fitted to held-out scores. Budget for the possibility that a sigmoid cannot express every distortion. Before wider use, compare reliability diagrams on fresh samples. If the concern persists, fit the calibrator to independent predictions and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether using training scores yields overconfident calibration?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a sigmoid cannot express every distortion",
+        "compare reliability diagrams on fresh samples",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a sigmoid cannot express every distortion. Explain which evidence would change the decision.",
+      "mistake": "Promising that Platt scaling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.051.9",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Platt scaling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Platt scaling",
+        "Calibration & uncertainty",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Platt scaling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A triage service needs calibrated risk estimates on a new site with limited labels.\n\nYou own the Platt scaling review. A colleague proposes the following change — fit the calibrator to independent predictions. Design a falsifiable check of its value, address the constraint that a sigmoid cannot express every distortion, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether using training scores yields overconfident calibration. In a controlled comparison, compare reliability diagrams on fresh samples. Hold the other changes fixed, then fit the calibrator to independent predictions and repeat on independent examples. Keep fitting, calibration and final testing independent. Report reliability by risk band and uncertainty in the high-severity tail. Compare the benefit against the cost — a sigmoid cannot express every distortion. Do not equate marginal coverage with a guarantee for every site. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — using training scores yields overconfident calibration. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Platt scaling. What evidence could rule it out?",
+      "why": "A sigmoid is fitted to held-out scores. The proposed intervention needs both a direct check and a decision rule. Do not equate marginal coverage with a guarantee for every site.",
+      "points": [
+        "compare reliability diagrams on fresh samples",
+        "Keep fitting, calibration and final testing independent. Report reliability by risk band and uncertainty in the high-severity tail.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not equate marginal coverage with a guarantee for every site.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — using training scores yields overconfident calibration. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether using training scores yields overconfident calibration.",
+      "mistake": "Ignoring the operational constraint — a sigmoid cannot express every distortion.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.052.0",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "choice"
+      ],
+      "objective": "Select a method · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to learn a flexible monotone score mapping. Which option most directly addresses this requirement?",
+      "answer": [
+        "Isotonic calibration"
+      ],
+      "hint": "Ordered blocks pool adjacent violations.",
+      "why": "Ordered blocks pool adjacent violations. Small calibration sets produce brittle steps. To check, compare maps across bootstrap samples.",
+      "options": [
+        "Split conformal prediction",
+        "Partial dependence",
+        "Cross-dataset validation",
+        "Isotonic calibration"
+      ]
+    },
+    {
+      "id": "ml.v2.052.1",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Isotonic calibration · Explain the central mechanism from memory.",
+      "answer": [
+        "Ordered blocks pool adjacent violations."
+      ],
+      "hint": "Start from the goal — learn a flexible monotone score mapping.",
+      "why": "This helps you learn a flexible monotone score mapping. A remaining limitation is that plateaus introduce ties."
+    },
+    {
+      "id": "ml.v2.052.2",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Isotonic calibration to learn a flexible monotone score mapping. Which failure is most directly associated with that decision?",
+      "answer": [
+        "small calibration sets produce brittle steps"
+      ],
+      "hint": "Ordered blocks pool adjacent violations.",
+      "why": "Small calibration sets produce brittle steps. To investigate, compare maps across bootstrap samples. Then collect more calibration labels or use a parametric baseline.",
+      "options": [
+        "a shifted test population breaks exchangeability",
+        "dependent features create unsupported combinations",
+        "small calibration sets produce brittle steps",
+        "overlapping web images inflate transfer results"
+      ]
+    },
+    {
+      "id": "ml.v2.052.3",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — small calibration sets produce brittle steps. Which check would give the most direct evidence?",
+      "answer": [
+        "compare maps across bootstrap samples"
+      ],
+      "hint": "Focus on the assumption behind Isotonic calibration.",
+      "why": "Compare maps across bootstrap samples. This targets the risk that small calibration sets produce brittle steps. Ordered blocks pool adjacent violations.",
+      "options": [
+        "audit near-duplicate groups across sources",
+        "compare maps across bootstrap samples",
+        "plot data density over the intervention grid",
+        "measure rolling empirical coverage by cohort"
+      ]
+    },
+    {
+      "id": "ml.v2.052.4",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "written"
+      ],
+      "objective": "Repair and verify · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Isotonic calibration issue and explain how to verify it.\nSmall calibration sets produce brittle steps.",
+      "answer": [
+        "Collect more calibration labels or use a parametric baseline. Verify the result — compare maps across bootstrap samples. Ordered blocks pool adjacent violations."
+      ],
+      "hint": "Ordered blocks pool adjacent violations.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "collect more calibration labels or use a parametric baseline",
+        "compare maps across bootstrap samples"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that plateaus introduce ties.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.052.5",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Small calibration sets produce brittle steps.\nB · Near-zero source support creates huge weights.",
+      "answer": [
+        "collect more calibration labels or use a parametric baseline",
+        "collect target labels in unsupported regions"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Isotonic calibration — collect more calibration labels or use a parametric baseline, since ordered blocks pool adjacent violations.\nB · Covariate shift weighting — collect target labels in unsupported regions, since density ratios reweight source losses.",
+      "options": [
+        "remove shared groups before any tuning",
+        "collect target labels in unsupported regions",
+        "collect more calibration labels or use a parametric baseline",
+        "validate the assumption before prior adjustment"
+      ]
+    },
+    {
+      "id": "ml.v2.052.6",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to measure camera transfer across independent image corpora and to learn a flexible monotone score mapping. Match Isotonic calibration and Cross-dataset validation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Isotonic calibration can help learn a flexible monotone score mapping because ordered blocks pool adjacent violations. Diagnostic — compare maps across bootstrap samples. Cross-dataset validation can help measure camera transfer across independent image corpora because one dataset supplies training and another untouched evaluation. Diagnostic — audit near-duplicate groups across sources."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "ordered blocks pool adjacent violations",
+        "one dataset supplies training and another untouched evaluation",
+        "learn a flexible monotone score mapping",
+        "measure camera transfer across independent image corpora",
+        "compare maps across bootstrap samples",
+        "audit near-duplicate groups across sources"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.052.7",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "calc"
+      ],
+      "objective": "Apply the concept · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Ordered bins have rates .8 then .2 with counts 10 then 30. Pooled monotone estimate?",
+      "answer": [
+        "0.35"
+      ],
+      "why": "Compute (.8*10+.2*30)/40 = 0.35. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(.8*10+.2*30)/40"
+    },
+    {
+      "id": "ml.v2.052.8",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Isotonic calibration. The goal is to learn a flexible monotone score mapping. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because ordered blocks pool adjacent violations. Budget for the possibility that plateaus introduce ties. Before wider use, compare maps across bootstrap samples. If the concern persists, collect more calibration labels or use a parametric baseline and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether small calibration sets produce brittle steps?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "plateaus introduce ties",
+        "compare maps across bootstrap samples",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if plateaus introduce ties. Explain which evidence would change the decision.",
+      "mistake": "Promising that Isotonic calibration alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.052.9",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Isotonic calibration",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Isotonic calibration",
+        "Calibration & uncertainty",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Isotonic calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A triage service needs calibrated risk estimates on a new site with limited labels.\n\nYou own the Isotonic calibration review. A colleague proposes the following change — collect more calibration labels or use a parametric baseline. Design a falsifiable check of its value, address the constraint that plateaus introduce ties, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether small calibration sets produce brittle steps. In a controlled comparison, compare maps across bootstrap samples. Hold the other changes fixed, then collect more calibration labels or use a parametric baseline and repeat on independent examples. Keep fitting, calibration and final testing independent. Report reliability by risk band and uncertainty in the high-severity tail. Compare the benefit against the cost — plateaus introduce ties. Do not equate marginal coverage with a guarantee for every site. Freeze a paired test set for both versions. Include a targeted check (compare maps across bootstrap samples) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Isotonic calibration. What evidence could rule it out?",
+      "why": "Ordered blocks pool adjacent violations. The proposed intervention needs both a direct check and a decision rule. Do not equate marginal coverage with a guarantee for every site.",
+      "points": [
+        "compare maps across bootstrap samples",
+        "Keep fitting, calibration and final testing independent. Report reliability by risk band and uncertainty in the high-severity tail.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not equate marginal coverage with a guarantee for every site.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare maps across bootstrap samples) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether small calibration sets produce brittle steps.",
+      "mistake": "Ignoring the operational constraint — plateaus introduce ties.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.053.0",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "choice"
+      ],
+      "objective": "Select a method · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to attach a marginal coverage guarantee under exchangeability. Which option most directly addresses this requirement?",
+      "answer": [
+        "Split conformal prediction"
+      ],
+      "hint": "A corrected calibration-score quantile sets prediction width.",
+      "why": "A corrected calibration-score quantile sets prediction width. A shifted test population breaks exchangeability. To check, measure rolling empirical coverage by cohort.",
+      "options": [
+        "Split conformal prediction",
+        "Corruption robustness",
+        "Permutation importance",
+        "Isotonic calibration"
+      ]
+    },
+    {
+      "id": "ml.v2.053.1",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Split conformal prediction · Explain the central mechanism from memory.",
+      "answer": [
+        "A corrected calibration-score quantile sets prediction width."
+      ],
+      "hint": "Start from the goal — attach a marginal coverage guarantee under exchangeability.",
+      "why": "This helps you attach a marginal coverage guarantee under exchangeability. A remaining limitation is that marginal coverage does not ensure subgroup coverage."
+    },
+    {
+      "id": "ml.v2.053.2",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Split conformal prediction to attach a marginal coverage guarantee under exchangeability. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a shifted test population breaks exchangeability"
+      ],
+      "hint": "A corrected calibration-score quantile sets prediction width.",
+      "why": "A shifted test population breaks exchangeability. To investigate, measure rolling empirical coverage by cohort. Then recalibrate on representative exchangeable examples.",
+      "options": [
+        "one aggregate conceals catastrophic blur failures",
+        "correlated proxies hide individual reliance",
+        "small calibration sets produce brittle steps",
+        "a shifted test population breaks exchangeability"
+      ]
+    },
+    {
+      "id": "ml.v2.053.3",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a shifted test population breaks exchangeability. Which check would give the most direct evidence?",
+      "answer": [
+        "measure rolling empirical coverage by cohort"
+      ],
+      "hint": "Focus on the assumption behind Split conformal prediction.",
+      "why": "Measure rolling empirical coverage by cohort. This targets the risk that a shifted test population breaks exchangeability. A corrected calibration-score quantile sets prediction width.",
+      "options": [
+        "compare maps across bootstrap samples",
+        "plot per-corruption degradation from clean accuracy",
+        "measure rolling empirical coverage by cohort",
+        "compare single-column and joint permutations"
+      ]
+    },
+    {
+      "id": "ml.v2.053.4",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "written"
+      ],
+      "objective": "Repair and verify · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Split conformal prediction issue and explain how to verify it.\nA shifted test population breaks exchangeability.",
+      "answer": [
+        "Recalibrate on representative exchangeable examples. Verify the result — measure rolling empirical coverage by cohort. A corrected calibration-score quantile sets prediction width."
+      ],
+      "hint": "A corrected calibration-score quantile sets prediction width.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "recalibrate on representative exchangeable examples",
+        "measure rolling empirical coverage by cohort"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that marginal coverage does not ensure subgroup coverage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.053.5",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A shifted test population breaks exchangeability.\nB · Overlapping web images inflate transfer results.",
+      "answer": [
+        "recalibrate on representative exchangeable examples",
+        "remove shared groups before any tuning"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Split conformal prediction — recalibrate on representative exchangeable examples, since a corrected calibration-score quantile sets prediction width.\nB · Cross-dataset validation — remove shared groups before any tuning, since one dataset supplies training and another untouched evaluation.",
+      "options": [
+        "collect target labels in unsupported regions",
+        "remove shared groups before any tuning",
+        "recalibrate on representative exchangeable examples",
+        "validate the assumption before prior adjustment"
+      ]
+    },
+    {
+      "id": "ml.v2.053.6",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to attach a marginal coverage guarantee under exchangeability and to adapt when class priors change but class-conditional inputs stay stable. Match Split conformal prediction and Label shift correction to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Split conformal prediction can help attach a marginal coverage guarantee under exchangeability because a corrected calibration-score quantile sets prediction width. Constraint — marginal coverage does not ensure subgroup coverage. Label shift correction can help adapt when class priors change but class-conditional inputs stay stable because prior ratios adjust calibrated posteriors. Constraint — rare source classes produce noisy ratios."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a corrected calibration-score quantile sets prediction width",
+        "prior ratios adjust calibrated posteriors",
+        "attach a marginal coverage guarantee under exchangeability",
+        "adapt when class priors change but class-conditional inputs stay stable",
+        "marginal coverage does not ensure subgroup coverage",
+        "rare source classes produce noisy ratios"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.053.7",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "calc"
+      ],
+      "objective": "Apply the concept · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For 24 calibration residuals and 90% split conformal coverage, find the corrected one-based rank.",
+      "answer": [
+        "23"
+      ],
+      "why": "Compute ceil(25*.9) = 23. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "ceil(25*.9)"
+    },
+    {
+      "id": "ml.v2.053.8",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Split conformal prediction. The goal is to attach a marginal coverage guarantee under exchangeability. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a corrected calibration-score quantile sets prediction width. Budget for the possibility that marginal coverage does not ensure subgroup coverage. Before wider use, measure rolling empirical coverage by cohort. If the concern persists, recalibrate on representative exchangeable examples and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a shifted test population breaks exchangeability?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "marginal coverage does not ensure subgroup coverage",
+        "measure rolling empirical coverage by cohort",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if marginal coverage does not ensure subgroup coverage. Explain which evidence would change the decision.",
+      "mistake": "Promising that Split conformal prediction alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.053.9",
+      "subject": "ml",
+      "topic": "Calibration & uncertainty",
+      "subtopic": "Split conformal prediction",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Split conformal prediction",
+        "Calibration & uncertainty",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Split conformal prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A triage service needs calibrated risk estimates on a new site with limited labels.\n\nYou own the Split conformal prediction review. A colleague proposes the following change — recalibrate on representative exchangeable examples. Design a falsifiable check of its value, address the constraint that marginal coverage does not ensure subgroup coverage, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a shifted test population breaks exchangeability. In a controlled comparison, measure rolling empirical coverage by cohort. Hold the other changes fixed, then recalibrate on representative exchangeable examples and repeat on independent examples. Keep fitting, calibration and final testing independent. Report reliability by risk band and uncertainty in the high-severity tail. Compare the benefit against the cost — marginal coverage does not ensure subgroup coverage. Do not equate marginal coverage with a guarantee for every site. Reserve an independent set outside development. Vary the conditions surrounding this risk — a shifted test population breaks exchangeability. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Split conformal prediction. What evidence could rule it out?",
+      "why": "A corrected calibration-score quantile sets prediction width. The proposed intervention needs both a direct check and a decision rule. Do not equate marginal coverage with a guarantee for every site.",
+      "points": [
+        "measure rolling empirical coverage by cohort",
+        "Keep fitting, calibration and final testing independent. Report reliability by risk band and uncertainty in the high-severity tail.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not equate marginal coverage with a guarantee for every site.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a shifted test population breaks exchangeability. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a shifted test population breaks exchangeability.",
+      "mistake": "Ignoring the operational constraint — marginal coverage does not ensure subgroup coverage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

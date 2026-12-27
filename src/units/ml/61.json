@@ -1,0 +1,1344 @@
+{
+  "id": "ml-61",
+  "topic": "Deployment & drift",
+  "notes": [
+    {
+      "title": "Shadow deployment",
+      "concept": "The candidate processes mirrored inputs off the decision path.",
+      "example": "To measure a candidate online without changing user decisions, watch for this problem — a shadow job adds contention to live serving. One response is to isolate resources and bound shadow traffic.",
+      "formula": "Production consumes 40 GPU hours. A 15% shadow sample costs twice as much per record. Total GPU hours?\nCompute 40*(1+.15*2) = 52. Keep the units in the question."
+    },
+    {
+      "title": "Canary rollout",
+      "concept": "A small eligible cohort receives the candidate first.",
+      "example": "To limit exposure while testing a new model in production, watch for this problem — a biased cohort hides regressions elsewhere. One response is to randomise allocation and define rollback thresholds.",
+      "formula": "Canary exposes 5% of 20000 users. Error increases from 1% to 3% there. Expected excess errors?\nCompute 20000*.05*(.03-.01) = 20. Round only at the end."
+    },
+    {
+      "title": "Feature drift monitoring",
+      "concept": "A current feature window is compared with a reference.",
+      "example": "To detect changing input distributions before labels arrive, watch for this problem — weekly cycles trigger spurious alerts. One response is to use seasonal baselines and persistence rules.",
+      "formula": "Feature category proportions change from [.3,.2,.5] to [.1,.6,.3]. Total variation distance?\nCompute (.2+.4+.2)/2 = 0.4. Keep the units in the question."
+    },
+    {
+      "title": "Concept drift",
+      "concept": "Conditional predictive errors are tracked as labels arrive.",
+      "example": "To detect changing relationships between inputs and labels, watch for this problem — delayed outcomes make recent cohorts look artificially good. One response is to backfill outcomes and evaluate fixed maturity windows.",
+      "formula": "With labels available after 7 days, what is the most recent fully mature event day at end of day 30?\nCompute 30-7 = 23. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.061.0",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "choice"
+      ],
+      "objective": "Select a method · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to measure a candidate online without changing user decisions. Which option most directly addresses this requirement?",
+      "answer": [
+        "Shadow deployment"
+      ],
+      "hint": "The candidate processes mirrored inputs off the decision path.",
+      "why": "The candidate processes mirrored inputs off the decision path. A shadow job adds contention to live serving. To check, compare latency with mirroring on and off.",
+      "options": [
+        "Training-serving parity",
+        "Corruption robustness",
+        "Canary rollout",
+        "Shadow deployment"
+      ]
+    },
+    {
+      "id": "ml.v2.061.1",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Shadow deployment · Explain the central mechanism from memory.",
+      "answer": [
+        "The candidate processes mirrored inputs off the decision path."
+      ],
+      "hint": "Start from the goal — measure a candidate online without changing user decisions.",
+      "why": "This helps you measure a candidate online without changing user decisions. A remaining limitation is that counterfactual user outcomes remain unobserved."
+    },
+    {
+      "id": "ml.v2.061.2",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Shadow deployment to measure a candidate online without changing user decisions. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a shadow job adds contention to live serving"
+      ],
+      "hint": "The candidate processes mirrored inputs off the decision path.",
+      "why": "A shadow job adds contention to live serving. To investigate, compare latency with mirroring on and off. Then isolate resources and bound shadow traffic.",
+      "options": [
+        "a biased cohort hides regressions elsewhere",
+        "different time-zone handling shifts daily features",
+        "a shadow job adds contention to live serving",
+        "one aggregate conceals catastrophic blur failures"
+      ]
+    },
+    {
+      "id": "ml.v2.061.3",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a shadow job adds contention to live serving. Which check would give the most direct evidence?",
+      "answer": [
+        "compare latency with mirroring on and off"
+      ],
+      "hint": "Focus on the assumption behind Shadow deployment.",
+      "why": "Compare latency with mirroring on and off. This targets the risk that a shadow job adds contention to live serving. The candidate processes mirrored inputs off the decision path.",
+      "options": [
+        "compare latency with mirroring on and off",
+        "compare canary traffic composition with target traffic",
+        "plot per-corruption degradation from clean accuracy",
+        "replay a midnight event through both pipelines"
+      ]
+    },
+    {
+      "id": "ml.v2.061.4",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "written"
+      ],
+      "objective": "Repair and verify · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Shadow deployment issue and explain how to verify it.\nA shadow job adds contention to live serving.",
+      "answer": [
+        "Isolate resources and bound shadow traffic. Verify the result — compare latency with mirroring on and off. The candidate processes mirrored inputs off the decision path."
+      ],
+      "hint": "The candidate processes mirrored inputs off the decision path.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "isolate resources and bound shadow traffic",
+        "compare latency with mirroring on and off"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that counterfactual user outcomes remain unobserved.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.061.5",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A shadow job adds contention to live serving.\nB · A biased cohort hides regressions elsewhere.",
+      "answer": [
+        "isolate resources and bound shadow traffic",
+        "randomise allocation and define rollback thresholds"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Shadow deployment — isolate resources and bound shadow traffic, since the candidate processes mirrored inputs off the decision path.\nB · Canary rollout — randomise allocation and define rollback thresholds, since a small eligible cohort receives the candidate first.",
+      "options": [
+        "isolate resources and bound shadow traffic",
+        "randomise allocation and define rollback thresholds",
+        "backfill outcomes and evaluate fixed maturity windows",
+        "reserve controlled exploration for unseen items"
+      ]
+    },
+    {
+      "id": "ml.v2.061.6",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to detect changing relationships between inputs and labels and to measure a candidate online without changing user decisions. Match Shadow deployment and Concept drift to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Shadow deployment can help measure a candidate online without changing user decisions because the candidate processes mirrored inputs off the decision path. Diagnostic — compare latency with mirroring on and off. Concept drift can help detect changing relationships between inputs and labels because conditional predictive errors are tracked as labels arrive. Diagnostic — compare cohorts at equal label maturity."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the candidate processes mirrored inputs off the decision path",
+        "conditional predictive errors are tracked as labels arrive",
+        "measure a candidate online without changing user decisions",
+        "detect changing relationships between inputs and labels",
+        "compare latency with mirroring on and off",
+        "compare cohorts at equal label maturity"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.061.7",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "calc"
+      ],
+      "objective": "Apply the concept · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Production consumes 40 GPU hours. A 15% shadow sample costs twice as much per record. Total GPU hours?",
+      "answer": [
+        "52"
+      ],
+      "why": "Compute 40*(1+.15*2) = 52. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "40*(1+.15*2)"
+    },
+    {
+      "id": "ml.v2.061.8",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Shadow deployment. The goal is to measure a candidate online without changing user decisions. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the candidate processes mirrored inputs off the decision path. Budget for the possibility that counterfactual user outcomes remain unobserved. Before wider use, compare latency with mirroring on and off. If the concern persists, isolate resources and bound shadow traffic and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a shadow job adds contention to live serving?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "counterfactual user outcomes remain unobserved",
+        "compare latency with mirroring on and off",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if counterfactual user outcomes remain unobserved. Explain which evidence would change the decision.",
+      "mistake": "Promising that Shadow deployment alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.061.9",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Shadow deployment",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Shadow deployment",
+        "Deployment & drift",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Shadow deployment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A recommendation model is released before conversion labels mature. One region shows a sudden rise in missing features.\n\nYou own the Shadow deployment review. A colleague proposes the following change — isolate resources and bound shadow traffic. Design a falsifiable check of its value, address the constraint that counterfactual user outcomes remain unobserved, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a shadow job adds contention to live serving. In a controlled comparison, compare latency with mirroring on and off. Hold the other changes fixed, then isolate resources and bound shadow traffic and repeat on independent examples. Use shadow traces and population-matched baselines. Separate feature alarms from confirmed quality changes and revisit complete cohorts when labels arrive. Compare the benefit against the cost — counterfactual user outcomes remain unobserved. Predefine rollback criteria for both immediate failures and delayed business harm. Reserve an independent set outside development. Vary the conditions surrounding this risk — a shadow job adds contention to live serving. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Shadow deployment. What evidence could rule it out?",
+      "why": "The candidate processes mirrored inputs off the decision path. The proposed intervention needs both a direct check and a decision rule. Predefine rollback criteria for both immediate failures and delayed business harm.",
+      "points": [
+        "compare latency with mirroring on and off",
+        "Use shadow traces and population-matched baselines. Separate feature alarms from confirmed quality changes and revisit complete cohorts when labels arrive.",
+        "Compare the intervention against the unchanged baseline",
+        "Predefine rollback criteria for both immediate failures and delayed business harm.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a shadow job adds contention to live serving. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a shadow job adds contention to live serving.",
+      "mistake": "Ignoring the operational constraint — counterfactual user outcomes remain unobserved.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.062.0",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "choice"
+      ],
+      "objective": "Select a method · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to limit exposure while testing a new model in production. Which option most directly addresses this requirement?",
+      "answer": [
+        "Canary rollout"
+      ],
+      "hint": "A small eligible cohort receives the candidate first.",
+      "why": "A small eligible cohort receives the candidate first. A biased cohort hides regressions elsewhere. To check, compare canary traffic composition with target traffic.",
+      "options": [
+        "Training-serving parity",
+        "Canary rollout",
+        "Paired bootstrap",
+        "Concept drift"
+      ]
+    },
+    {
+      "id": "ml.v2.062.1",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Canary rollout · Explain the central mechanism from memory.",
+      "answer": [
+        "A small eligible cohort receives the candidate first."
+      ],
+      "hint": "Start from the goal — limit exposure while testing a new model in production.",
+      "why": "This helps you limit exposure while testing a new model in production. A remaining limitation is that rare failures need longer observation."
+    },
+    {
+      "id": "ml.v2.062.2",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Canary rollout to limit exposure while testing a new model in production. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a biased cohort hides regressions elsewhere"
+      ],
+      "hint": "A small eligible cohort receives the candidate first.",
+      "why": "A biased cohort hides regressions elsewhere. To investigate, compare canary traffic composition with target traffic. Then randomise allocation and define rollback thresholds.",
+      "options": [
+        "a biased cohort hides regressions elsewhere",
+        "different time-zone handling shifts daily features",
+        "independent image draws understate cluster dependence",
+        "delayed outcomes make recent cohorts look artificially good"
+      ]
+    },
+    {
+      "id": "ml.v2.062.3",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a biased cohort hides regressions elsewhere. Which check would give the most direct evidence?",
+      "answer": [
+        "compare canary traffic composition with target traffic"
+      ],
+      "hint": "Focus on the assumption behind Canary rollout.",
+      "why": "Compare canary traffic composition with target traffic. This targets the risk that a biased cohort hides regressions elsewhere. A small eligible cohort receives the candidate first.",
+      "options": [
+        "compare cohorts at equal label maturity",
+        "check whether frames share a capture session",
+        "replay a midnight event through both pipelines",
+        "compare canary traffic composition with target traffic"
+      ]
+    },
+    {
+      "id": "ml.v2.062.4",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "written"
+      ],
+      "objective": "Repair and verify · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Canary rollout issue and explain how to verify it.\nA biased cohort hides regressions elsewhere.",
+      "answer": [
+        "Randomise allocation and define rollback thresholds. Verify the result — compare canary traffic composition with target traffic. A small eligible cohort receives the candidate first."
+      ],
+      "hint": "A small eligible cohort receives the candidate first.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "randomise allocation and define rollback thresholds",
+        "compare canary traffic composition with target traffic"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that rare failures need longer observation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.062.5",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A biased cohort hides regressions elsewhere.\nB · Popular items crowd out niche inventory.",
+      "answer": [
+        "randomise allocation and define rollback thresholds",
+        "reserve controlled exploration for unseen items"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Canary rollout — randomise allocation and define rollback thresholds, since a small eligible cohort receives the candidate first.\nB · Cold-start ranking — reserve controlled exploration for unseen items, since context and item metadata supply initial signals.",
+      "options": [
+        "share transform code and golden fixtures",
+        "randomise allocation and define rollback thresholds",
+        "reserve controlled exploration for unseen items",
+        "use seasonal baselines and persistence rules"
+      ]
+    },
+    {
+      "id": "ml.v2.062.6",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to detect changing input distributions before labels arrive and to limit exposure while testing a new model in production. Match Canary rollout and Feature drift monitoring to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Canary rollout can help limit exposure while testing a new model in production because a small eligible cohort receives the candidate first. Constraint — rare failures need longer observation. Feature drift monitoring can help detect changing input distributions before labels arrive because a current feature window is compared with a reference. Constraint — input drift alone cannot prove quality loss."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a small eligible cohort receives the candidate first",
+        "a current feature window is compared with a reference",
+        "limit exposure while testing a new model in production",
+        "detect changing input distributions before labels arrive",
+        "rare failures need longer observation",
+        "input drift alone cannot prove quality loss"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.062.7",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "calc"
+      ],
+      "objective": "Apply the concept · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Canary exposes 5% of 20000 users. Error increases from 1% to 3% there. Expected excess errors?",
+      "answer": [
+        "20"
+      ],
+      "why": "Compute 20000*.05*(.03-.01) = 20. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "20000*.05*(.03-.01)"
+    },
+    {
+      "id": "ml.v2.062.8",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Canary rollout. The goal is to limit exposure while testing a new model in production. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a small eligible cohort receives the candidate first. Budget for the possibility that rare failures need longer observation. Before wider use, compare canary traffic composition with target traffic. If the concern persists, randomise allocation and define rollback thresholds and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a biased cohort hides regressions elsewhere?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "rare failures need longer observation",
+        "compare canary traffic composition with target traffic",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if rare failures need longer observation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Canary rollout alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.062.9",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Canary rollout",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Canary rollout",
+        "Deployment & drift",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Canary rollout",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A recommendation model is released before conversion labels mature. One region shows a sudden rise in missing features.\n\nYou own the Canary rollout review. A colleague proposes the following change — randomise allocation and define rollback thresholds. Design a falsifiable check of its value, address the constraint that rare failures need longer observation, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a biased cohort hides regressions elsewhere. In a controlled comparison, compare canary traffic composition with target traffic. Hold the other changes fixed, then randomise allocation and define rollback thresholds and repeat on independent examples. Use shadow traces and population-matched baselines. Separate feature alarms from confirmed quality changes and revisit complete cohorts when labels arrive. Compare the benefit against the cost — rare failures need longer observation. Predefine rollback criteria for both immediate failures and delayed business harm. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare canary traffic composition with target traffic. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Canary rollout. What evidence could rule it out?",
+      "why": "A small eligible cohort receives the candidate first. The proposed intervention needs both a direct check and a decision rule. Predefine rollback criteria for both immediate failures and delayed business harm.",
+      "points": [
+        "compare canary traffic composition with target traffic",
+        "Use shadow traces and population-matched baselines. Separate feature alarms from confirmed quality changes and revisit complete cohorts when labels arrive.",
+        "Compare the intervention against the unchanged baseline",
+        "Predefine rollback criteria for both immediate failures and delayed business harm.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare canary traffic composition with target traffic. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a biased cohort hides regressions elsewhere.",
+      "mistake": "Ignoring the operational constraint — rare failures need longer observation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.063.0",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "choice"
+      ],
+      "objective": "Select a method · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to detect changing input distributions before labels arrive. Which option most directly addresses this requirement?",
+      "answer": [
+        "Feature drift monitoring"
+      ],
+      "hint": "A current feature window is compared with a reference.",
+      "why": "A current feature window is compared with a reference. Weekly cycles trigger spurious alerts. To check, compare matched weekdays over prior weeks.",
+      "options": [
+        "Cold-start ranking",
+        "Paired bootstrap",
+        "Shadow deployment",
+        "Feature drift monitoring"
+      ]
+    },
+    {
+      "id": "ml.v2.063.1",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Feature drift monitoring · Explain the central mechanism from memory.",
+      "answer": [
+        "A current feature window is compared with a reference."
+      ],
+      "hint": "Start from the goal — detect changing input distributions before labels arrive.",
+      "why": "This helps you detect changing input distributions before labels arrive. A remaining limitation is that input drift alone cannot prove quality loss."
+    },
+    {
+      "id": "ml.v2.063.2",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Feature drift monitoring to detect changing input distributions before labels arrive. Which failure is most directly associated with that decision?",
+      "answer": [
+        "weekly cycles trigger spurious alerts"
+      ],
+      "hint": "A current feature window is compared with a reference.",
+      "why": "Weekly cycles trigger spurious alerts. To investigate, compare matched weekdays over prior weeks. Then use seasonal baselines and persistence rules.",
+      "options": [
+        "a shadow job adds contention to live serving",
+        "popular items crowd out niche inventory",
+        "independent image draws understate cluster dependence",
+        "weekly cycles trigger spurious alerts"
+      ]
+    },
+    {
+      "id": "ml.v2.063.3",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — weekly cycles trigger spurious alerts. Which check would give the most direct evidence?",
+      "answer": [
+        "compare matched weekdays over prior weeks"
+      ],
+      "hint": "Focus on the assumption behind Feature drift monitoring.",
+      "why": "Compare matched weekdays over prior weeks. This targets the risk that weekly cycles trigger spurious alerts. A current feature window is compared with a reference.",
+      "options": [
+        "compare matched weekdays over prior weeks",
+        "compare latency with mirroring on and off",
+        "check whether frames share a capture session",
+        "measure exposure by item age and user tenure"
+      ]
+    },
+    {
+      "id": "ml.v2.063.4",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "written"
+      ],
+      "objective": "Repair and verify · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Feature drift monitoring issue and explain how to verify it.\nWeekly cycles trigger spurious alerts.",
+      "answer": [
+        "Use seasonal baselines and persistence rules. Verify the result — compare matched weekdays over prior weeks. A current feature window is compared with a reference."
+      ],
+      "hint": "A current feature window is compared with a reference.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use seasonal baselines and persistence rules",
+        "compare matched weekdays over prior weeks"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that input drift alone cannot prove quality loss.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.063.5",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Weekly cycles trigger spurious alerts.\nB · A fixed half-probability threshold ignores asymmetric loss.",
+      "answer": [
+        "use seasonal baselines and persistence rules",
+        "set a validation policy using measured costs"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Feature drift monitoring — use seasonal baselines and persistence rules, since a current feature window is compared with a reference.\nB · Cost-sensitive decisions — set a validation policy using measured costs, since class probabilities weight the costs of each action.",
+      "options": [
+        "backfill outcomes and evaluate fixed maturity windows",
+        "set a validation policy using measured costs",
+        "share transform code and golden fixtures",
+        "use seasonal baselines and persistence rules"
+      ]
+    },
+    {
+      "id": "ml.v2.063.6",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to detect changing input distributions before labels arrive and to prevent inconsistent feature logic across environments. Match Feature drift monitoring and Training-serving parity to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Feature drift monitoring can help detect changing input distributions before labels arrive because a current feature window is compared with a reference. Failure to watch for — weekly cycles trigger spurious alerts. Training-serving parity can help prevent inconsistent feature logic across environments because identical raw events should yield equivalent feature tensors. Failure to watch for — different time-zone handling shifts daily features."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a current feature window is compared with a reference",
+        "identical raw events should yield equivalent feature tensors",
+        "detect changing input distributions before labels arrive",
+        "prevent inconsistent feature logic across environments",
+        "weekly cycles trigger spurious alerts",
+        "different time-zone handling shifts daily features"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.063.7",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "calc"
+      ],
+      "objective": "Apply the concept · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Feature category proportions change from [.3,.2,.5] to [.1,.6,.3]. Total variation distance?",
+      "answer": [
+        "0.4"
+      ],
+      "why": "Compute (.2+.4+.2)/2 = 0.4. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(.2+.4+.2)/2"
+    },
+    {
+      "id": "ml.v2.063.8",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Feature drift monitoring. The goal is to detect changing input distributions before labels arrive. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a current feature window is compared with a reference. Budget for the possibility that input drift alone cannot prove quality loss. Before wider use, compare matched weekdays over prior weeks. If the concern persists, use seasonal baselines and persistence rules and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether weekly cycles trigger spurious alerts?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "input drift alone cannot prove quality loss",
+        "compare matched weekdays over prior weeks",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if input drift alone cannot prove quality loss. Explain which evidence would change the decision.",
+      "mistake": "Promising that Feature drift monitoring alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.063.9",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Feature drift monitoring",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Feature drift monitoring",
+        "Deployment & drift",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Feature drift monitoring",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A recommendation model is released before conversion labels mature. One region shows a sudden rise in missing features.\n\nYou own the Feature drift monitoring review. A colleague proposes the following change — use seasonal baselines and persistence rules. Design a falsifiable check of its value, address the constraint that input drift alone cannot prove quality loss, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether weekly cycles trigger spurious alerts. In a controlled comparison, compare matched weekdays over prior weeks. Hold the other changes fixed, then use seasonal baselines and persistence rules and repeat on independent examples. Use shadow traces and population-matched baselines. Separate feature alarms from confirmed quality changes and revisit complete cohorts when labels arrive. Compare the benefit against the cost — input drift alone cannot prove quality loss. Predefine rollback criteria for both immediate failures and delayed business harm. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — weekly cycles trigger spurious alerts. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Feature drift monitoring. What evidence could rule it out?",
+      "why": "A current feature window is compared with a reference. The proposed intervention needs both a direct check and a decision rule. Predefine rollback criteria for both immediate failures and delayed business harm.",
+      "points": [
+        "compare matched weekdays over prior weeks",
+        "Use shadow traces and population-matched baselines. Separate feature alarms from confirmed quality changes and revisit complete cohorts when labels arrive.",
+        "Compare the intervention against the unchanged baseline",
+        "Predefine rollback criteria for both immediate failures and delayed business harm.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — weekly cycles trigger spurious alerts. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether weekly cycles trigger spurious alerts.",
+      "mistake": "Ignoring the operational constraint — input drift alone cannot prove quality loss.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.064.0",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "choice"
+      ],
+      "objective": "Select a method · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to detect changing relationships between inputs and labels. Which option most directly addresses this requirement?",
+      "answer": [
+        "Concept drift"
+      ],
+      "hint": "Conditional predictive errors are tracked as labels arrive.",
+      "why": "Conditional predictive errors are tracked as labels arrive. Delayed outcomes make recent cohorts look artificially good. To check, compare cohorts at equal label maturity.",
+      "options": [
+        "Benchmark reproducibility",
+        "Cost-sensitive decisions",
+        "Concept drift",
+        "Cold-start ranking"
+      ]
+    },
+    {
+      "id": "ml.v2.064.1",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Concept drift · Explain the central mechanism from memory.",
+      "answer": [
+        "Conditional predictive errors are tracked as labels arrive."
+      ],
+      "hint": "Start from the goal — detect changing relationships between inputs and labels.",
+      "why": "This helps you detect changing relationships between inputs and labels. A remaining limitation is that confirmed detection lags the shift."
+    },
+    {
+      "id": "ml.v2.064.2",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Concept drift to detect changing relationships between inputs and labels. Which failure is most directly associated with that decision?",
+      "answer": [
+        "delayed outcomes make recent cohorts look artificially good"
+      ],
+      "hint": "Conditional predictive errors are tracked as labels arrive.",
+      "why": "Delayed outcomes make recent cohorts look artificially good. To investigate, compare cohorts at equal label maturity. Then backfill outcomes and evaluate fixed maturity windows.",
+      "options": [
+        "a fixed half-probability threshold ignores asymmetric loss",
+        "popular items crowd out niche inventory",
+        "delayed outcomes make recent cohorts look artificially good",
+        "a mutable dataset silently changes the leaderboard"
+      ]
+    },
+    {
+      "id": "ml.v2.064.3",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — delayed outcomes make recent cohorts look artificially good. Which check would give the most direct evidence?",
+      "answer": [
+        "compare cohorts at equal label maturity"
+      ],
+      "hint": "Focus on the assumption behind Concept drift.",
+      "why": "Compare cohorts at equal label maturity. This targets the risk that delayed outcomes make recent cohorts look artificially good. Conditional predictive errors are tracked as labels arrive.",
+      "options": [
+        "measure exposure by item age and user tenure",
+        "compare cohorts at equal label maturity",
+        "compare frozen file manifests and split assignments",
+        "compare expected cost across thresholds"
+      ]
+    },
+    {
+      "id": "ml.v2.064.4",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "written"
+      ],
+      "objective": "Repair and verify · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Concept drift issue and explain how to verify it.\nDelayed outcomes make recent cohorts look artificially good.",
+      "answer": [
+        "Backfill outcomes and evaluate fixed maturity windows. Verify the result — compare cohorts at equal label maturity. Conditional predictive errors are tracked as labels arrive."
+      ],
+      "hint": "Conditional predictive errors are tracked as labels arrive.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "backfill outcomes and evaluate fixed maturity windows",
+        "compare cohorts at equal label maturity"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that confirmed detection lags the shift.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.064.5",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Delayed outcomes make recent cohorts look artificially good.\nB · A fixed half-probability threshold ignores asymmetric loss.",
+      "answer": [
+        "backfill outcomes and evaluate fixed maturity windows",
+        "set a validation policy using measured costs"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Concept drift — backfill outcomes and evaluate fixed maturity windows, since conditional predictive errors are tracked as labels arrive.\nB · Cost-sensitive decisions — set a validation policy using measured costs, since class probabilities weight the costs of each action.",
+      "options": [
+        "reserve controlled exploration for unseen items",
+        "backfill outcomes and evaluate fixed maturity windows",
+        "set a validation policy using measured costs",
+        "set a capacity-aware threshold with an overflow policy"
+      ]
+    },
+    {
+      "id": "ml.v2.064.6",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to defer uncertain examples to human review and to detect changing relationships between inputs and labels. Match Concept drift and Selective prediction to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Concept drift can help detect changing relationships between inputs and labels because conditional predictive errors are tracked as labels arrive. Diagnostic — compare cohorts at equal label maturity. Selective prediction can help defer uncertain examples to human review because a confidence rule trades coverage against retained risk. Diagnostic — plot risk against coverage and queue size."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "conditional predictive errors are tracked as labels arrive",
+        "a confidence rule trades coverage against retained risk",
+        "detect changing relationships between inputs and labels",
+        "defer uncertain examples to human review",
+        "compare cohorts at equal label maturity",
+        "plot risk against coverage and queue size"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.064.7",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "calc"
+      ],
+      "objective": "Apply the concept · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "With labels available after 7 days, what is the most recent fully mature event day at end of day 30?",
+      "answer": [
+        "23"
+      ],
+      "why": "Compute 30-7 = 23. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "30-7"
+    },
+    {
+      "id": "ml.v2.064.8",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Concept drift. The goal is to detect changing relationships between inputs and labels. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because conditional predictive errors are tracked as labels arrive. Budget for the possibility that confirmed detection lags the shift. Before wider use, compare cohorts at equal label maturity. If the concern persists, backfill outcomes and evaluate fixed maturity windows and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether delayed outcomes make recent cohorts look artificially good?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "confirmed detection lags the shift",
+        "compare cohorts at equal label maturity",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if confirmed detection lags the shift. Explain which evidence would change the decision.",
+      "mistake": "Promising that Concept drift alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.064.9",
+      "subject": "ml",
+      "topic": "Deployment & drift",
+      "subtopic": "Concept drift",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Concept drift",
+        "Deployment & drift",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Concept drift",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A recommendation model is released before conversion labels mature. One region shows a sudden rise in missing features.\n\nYou own the Concept drift review. A colleague proposes the following change — backfill outcomes and evaluate fixed maturity windows. Design a falsifiable check of its value, address the constraint that confirmed detection lags the shift, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether delayed outcomes make recent cohorts look artificially good. In a controlled comparison, compare cohorts at equal label maturity. Hold the other changes fixed, then backfill outcomes and evaluate fixed maturity windows and repeat on independent examples. Use shadow traces and population-matched baselines. Separate feature alarms from confirmed quality changes and revisit complete cohorts when labels arrive. Compare the benefit against the cost — confirmed detection lags the shift. Predefine rollback criteria for both immediate failures and delayed business harm. Freeze a paired test set for both versions. Include a targeted check (compare cohorts at equal label maturity) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Concept drift. What evidence could rule it out?",
+      "why": "Conditional predictive errors are tracked as labels arrive. The proposed intervention needs both a direct check and a decision rule. Predefine rollback criteria for both immediate failures and delayed business harm.",
+      "points": [
+        "compare cohorts at equal label maturity",
+        "Use shadow traces and population-matched baselines. Separate feature alarms from confirmed quality changes and revisit complete cohorts when labels arrive.",
+        "Compare the intervention against the unchanged baseline",
+        "Predefine rollback criteria for both immediate failures and delayed business harm.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare cohorts at equal label maturity) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether delayed outcomes make recent cohorts look artificially good.",
+      "mistake": "Ignoring the operational constraint — confirmed detection lags the shift.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

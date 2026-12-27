@@ -1,0 +1,60 @@
+Median sale among 3,5,8,9,17,102?|(8+9)/2|8.5
+Unbiased sample variance of 2,4,6?|(4+0+4)/2|4
+Of 500 visitors, 120 try the product and 18 of those convert. Conversion given trial?|18/120|0.15
+Defect rate .05, sensitivity .9 and specificity .8. Probability of defect after a positive result?|.05*.9/(.05*.9+.95*.2)|0.1915
+Probability of exactly two successes in four independent trials with p=.3?|comb(4,2)*.3**2*.7**2|0.2646
+Three arrivals per hour in a homogeneous Poisson process. Probability of zero in 30 minutes?|exp(-3*.5)|0.2231
+Population SD 14 and sample size 49. Standard error of an independent mean?|14/sqrt(49)|2
+Mean gap 4 minutes under an exponential law. Chance of waiting more than 6 minutes?|exp(-6/4)|0.2231
+Survey strata with population shares .7 and .3 have means 10 and 30. Population mean estimate?|.7*10+.3*30|16
+Equal clusters of 9 with intracluster correlation .15. Design effect?|1+(9-1)*.15|2.2
+70% respond with mean 8. If remaining mean is 4, what is the full-population mean?|.7*8+.3*4|6.8
+Chance one specified record is absent in a size-5 bootstrap sample of five observations?|(4/5)**5|0.3277
+Known SD 5, independent n=100, mean 12. Lower normal 95% confidence limit using 1.96?|12-1.96*5/10|11.02
+Independent group sizes 16 and 25 with SDs 4 and 5 respectively. Welch standard error?|sqrt(16/16+25/25)|1.4142
+Assign exactly two of five units to treatment. Distinct random allocations?|comb(5,2)|10
+Sorted p-values .01,.02,.05,.2. BH procedure at q=.05. Number rejected?|max(i for i,p in enumerate([.01,.02,.05,.2],1) if p<=i*.05/4)|2
+Means 17 and 12 with pooled SD 4. Standardised difference?|(17-12)/4|1.25
+Covariance −6 and marginal SDs 3 and 4. Pearson correlation?|-6/(3*4)|-0.5
+Exposure-group risks .10 and .35 by stratum. Standardise to shares .4 and .6.|.4*.1+.6*.35|0.25
+Two independent fair binary skills. Select if either is present. Among selected people with skill A, probability of skill B?|1/2|0.5
+Treatment rose 12 to 19 and control rose 9 to 13. Difference in differences?|(19-12)-(13-9)|3
+Observed value 6, fitted line 3+2x at x=4. Signed residual?|6-(3+2*4)|-5
+For y=2+3x+4z−2xz, slope in x at z=1?|3-2*1|1
+Nonzero singular values 12,4,.5 for an invertible square matrix. Spectral condition number?|12/.5|24
+User [2,−1,3], item [4,2,1]. Affinity by dot product?|2*4-2+3|9
+Derivative of ln(1+x²) at x=2?|2*2/(1+4)|0.8
+Variant converts 60/500 and control 45/500. Relative lift as a fraction?|(60-45)/45|0.3333
+A 50/50 split yields 540 and 460 users. Pearson chi-square statistic without continuity correction?|2*40**2/500|6.4
+Required n scales as inverse squared detectable difference. New n if target shrinks from .04 to .01 and old n was 200?|200*(.04/.01)**2|3200
+Four independent null tests each at .05. Probability of one or more false positives?|1-.95**4|0.1855
+A shop reports USD 100 and EUR 80 at USD 1.25 per euro. Total in USD?|100+80*1.25|200
+Out of 60 records, 15 lack age, 9 lack income and 5 lack both. Complete records?|60-15-9+5|41
+Rubin pooling with mean within variance 3, between variance 2 and 4 imputations. Total variance?|3+(1+1/4)*2|5.5
+Q1=12 and Q3=24. Upper 1.5-IQR fence?|24+1.5*(24-12)|42
+Normally distributed log outcome with mean zero and variance .5. Original-scale mean?|exp(.5/2)|1.284
+Two orders for account A and three for B. Dimension contains two A rows and one B. Inner join rows?|2*2+3*1|7
+For rows [2,5,3] and [4,1,8] return maximum column sum.|max(2+4,5+1,3+8)|11
+sql|Return matched customer name and order amount ordered by order ID.|SELECT name, amount FROM orders JOIN customers USING(cid) ORDER BY oid
+sql|Count orders per customer, including zero counts. Return name and count by customer ID.|SELECT name, COUNT(oid) FROM customers LEFT JOIN orders USING(cid) GROUP BY cid ORDER BY cid
+sql|Return order IDs above their own customer's average, ascending.|SELECT oid FROM orders a WHERE amount>(SELECT AVG(amount) FROM orders b WHERE b.cid=a.cid) ORDER BY oid
+sql|Use a CTE to list customer IDs and total spend for totals over 20, largest first.|WITH totals AS (SELECT cid,SUM(amount) s FROM orders GROUP BY cid) SELECT * FROM totals WHERE s>20 ORDER BY s DESC
+sql|Return the highest order ID per customer with orders using row_number. Show customer ID and order ID by customer.|WITH ranked AS (SELECT *,row_number() OVER(PARTITION BY cid ORDER BY oid DESC) n FROM orders) SELECT cid,oid FROM ranked WHERE n=1 ORDER BY cid
+sql|Return order ID and cumulative amount in ascending order ID order.|SELECT oid,SUM(amount) OVER(ORDER BY oid ROWS UNBOUNDED PRECEDING) FROM orders ORDER BY oid
+sql|Show order ID and change from previous amount within each customer, ordered by order ID.|SELECT oid,amount-LAG(amount) OVER(PARTITION BY cid ORDER BY oid) FROM orders ORDER BY oid
+Histogram bin of width 4 contains 30 of 150 observations. Probability density height?|30/(150*4)|0.05
+Bars 50 and 60 are drawn from 40. Ratio of longer displayed height to shorter?| (60-40)/(50-40)|2
+Series [1,2,1,2] has mean 1.5. Lag-one centred product sum divided by full squared deviation sum?|(-.25-.25-.25)/1|-.75
+Previous level 40, new observation 50 and smoothing coefficient .3. Next simple exponential level?|.3*50+.7*40|43
+Independent forecast estimation variance 9 and future noise variance 16. Prediction SD?|sqrt(9+16)|5
+A signup cohort of 240 includes 80 users active in week two and 50 in both weeks one and two. Week-two retention?|80/240|0.3333
+1200 sessions, 300 add items, 90 of those purchase. Conditional cart abandonment fraction?|1-90/300|0.7
+Store A sells 3 units at 20 and B sells 7 at 10. Blended price?|(3*20+7*10)/10|13
+sql|Select orders newer than watermark 2 inclusive with amount at least 12. Return IDs ascending.|SELECT oid FROM orders WHERE oid>=2 AND amount>=12 ORDER BY oid
+sql|An archive repeats every order. Count unique order IDs after combining both copies using UNION ALL.|SELECT COUNT(DISTINCT oid) FROM (SELECT oid FROM orders UNION ALL SELECT oid FROM orders)
+sql|Return names of customers with no orders, sorted alphabetically, using NOT EXISTS.|SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.cid=c.cid) ORDER BY name
+sql|A ledger expects 75. Calculate expected minus recorded total from orders.|SELECT 75-SUM(amount) FROM orders
+Rates .2 and .6 shift to .15 and .55. Fix the mix to equal weights. Absolute rate change with sign?|(.15+.55-.2-.6)/2|-0.05
+Kaplan–Meier risk sets 10 and 6 at event times with 2 and 1 events. Survival after both?|(1-2/10)*(1-1/6)|0.6667
+A pilot saves 12 minutes per job for 300 jobs per month. At 25 per hour, value net of a monthly cost of 900?|12/60*300*25-900|600
+A feature costs 7500 with unit contribution 15. Units needed to break even?|7500/15|500

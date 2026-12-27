@@ -1,0 +1,606 @@
+{
+  "topic": "HSK 2 · Time & numbers",
+  "id": "zh.v2.2.0",
+  "questions": [
+    {
+      "id": "zh.v2.2.word0",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "一下",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "一下",
+      "english": "a brief action",
+      "pinyin": "yí xià",
+      "pronunciation": "一下",
+      "audio": "m0200",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 一下",
+      "hint": "Think about time & numbers. The reading starts with y.",
+      "why": "一下 · yí xià · a brief action",
+      "type": "choice",
+      "prompt": "Which meaning matches 一下?",
+      "answer": [
+        "a brief action"
+      ],
+      "options": [
+        "number of times",
+        "two before a classifier",
+        "hundred",
+        "a brief action"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word4",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "两",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "两",
+      "english": "two before a classifier",
+      "pinyin": "liǎng",
+      "pronunciation": "两",
+      "audio": "m0204",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 两",
+      "hint": "Think about time & numbers. The reading starts with l.",
+      "why": "两 · liǎng · two before a classifier",
+      "type": "choice",
+      "prompt": "Which meaning matches 两?",
+      "answer": [
+        "two before a classifier"
+      ],
+      "options": [
+        "a brief action",
+        "two before a classifier",
+        "time",
+        "every"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word20",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "千",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "千",
+      "english": "thousand",
+      "pinyin": "qiān",
+      "pronunciation": "千",
+      "audio": "m0220",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 千",
+      "hint": "Think about time & numbers. The reading starts with q.",
+      "why": "千 · qiān · thousand",
+      "type": "choice",
+      "prompt": "Which meaning matches 千?",
+      "answer": [
+        "thousand"
+      ],
+      "options": [
+        "evening",
+        "thousand",
+        "already",
+        "first"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word22",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "去年",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "去年",
+      "english": "last year",
+      "pinyin": "qù nián",
+      "pronunciation": "去年",
+      "audio": "m0222",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 去年",
+      "hint": "Think about time & numbers. The reading starts with q.",
+      "why": "去年 · qù nián · last year",
+      "type": "choice",
+      "prompt": "Find the characters meaning “last year”.",
+      "options": [
+        "两",
+        "千",
+        "早上",
+        "去年"
+      ],
+      "answer": [
+        "去年"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word46",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "小时",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "小时",
+      "english": "hour",
+      "pinyin": "xiǎo shí",
+      "pronunciation": "小时",
+      "audio": "m0246",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 小时",
+      "hint": "Think about time & numbers. The reading starts with x.",
+      "why": "小时 · xiǎo shí · hour",
+      "type": "choice",
+      "prompt": "Find the characters meaning “hour”.",
+      "options": [
+        "百",
+        "第一",
+        "早上",
+        "小时"
+      ],
+      "answer": [
+        "小时"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word49",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "已经",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "已经",
+      "english": "already",
+      "pinyin": "yǐ jīng",
+      "pronunciation": "已经",
+      "audio": "m0249",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 已经",
+      "hint": "Think about time & numbers. The reading starts with y.",
+      "why": "已经 · yǐ jīng · already",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “already”.",
+      "answer": [
+        "已经 · yǐ jīng"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word73",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "日",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "日",
+      "english": "day of the month",
+      "pinyin": "rì",
+      "pronunciation": "日",
+      "audio": "m0273",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 日",
+      "hint": "Think about time & numbers. The reading starts with r.",
+      "why": "日 · rì · day of the month",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “day of the month”.",
+      "answer": [
+        "日 · rì"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word74",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "早上",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "早上",
+      "english": "early morning",
+      "pinyin": "zǎo shang",
+      "pronunciation": "早上",
+      "audio": "m0274",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 早上",
+      "hint": "Think about time & numbers. The reading starts with z.",
+      "why": "早上 · zǎo shang · early morning",
+      "type": "choice",
+      "prompt": "Find the characters meaning “early morning”.",
+      "options": [
+        "已经",
+        "第一",
+        "早上",
+        "千"
+      ],
+      "answer": [
+        "早上"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word75",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "时间",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "时间",
+      "english": "time",
+      "pinyin": "shí jiān",
+      "pronunciation": "时间",
+      "audio": "m0275",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 时间",
+      "hint": "Think about time & numbers. The reading starts with s.",
+      "why": "时间 · shí jiān · time",
+      "type": "flash",
+      "prompt": "Read 时间 aloud and explain its meaning.",
+      "answer": [
+        "shí jiān · time"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word76",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "晚上",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "晚上",
+      "english": "evening",
+      "pinyin": "wǎn shang",
+      "pronunciation": "晚上",
+      "audio": "m0276",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 晚上",
+      "hint": "Think about time & numbers. The reading starts with w.",
+      "why": "晚上 · wǎn shang · evening",
+      "type": "choice",
+      "prompt": "Which meaning matches 晚上?",
+      "answer": [
+        "evening"
+      ],
+      "options": [
+        "every",
+        "two before a classifier",
+        "evening",
+        "already"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word81",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "次",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "次",
+      "english": "number of times",
+      "pinyin": "cì",
+      "pronunciation": "次",
+      "audio": "m0281",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 次",
+      "hint": "Think about time & numbers. The reading starts with c.",
+      "why": "次 · cì · number of times",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “number of times”.",
+      "answer": [
+        "次 · cì"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word83",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "每",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "每",
+      "english": "every",
+      "pinyin": "měi",
+      "pronunciation": "每",
+      "audio": "m0283",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 每",
+      "hint": "Think about time & numbers. The reading starts with m.",
+      "why": "每 · měi · every",
+      "type": "flash",
+      "prompt": "Read 每 aloud and explain its meaning.",
+      "answer": [
+        "měi · every"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word94",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "百",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "百",
+      "english": "hundred",
+      "pinyin": "bǎi",
+      "pronunciation": "百",
+      "audio": "m0294",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 百",
+      "hint": "Think about time & numbers. The reading starts with b.",
+      "why": "百 · bǎi · hundred",
+      "type": "choice",
+      "prompt": "Find the characters meaning “hundred”.",
+      "options": [
+        "两",
+        "百",
+        "早上",
+        "次"
+      ],
+      "answer": [
+        "百"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word103",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "第一",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "第一",
+      "english": "first",
+      "pinyin": "dì yī",
+      "pronunciation": "第一",
+      "audio": "m0303",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 第一",
+      "hint": "Think about time & numbers. The reading starts with d.",
+      "why": "第一 · dì yī · first",
+      "type": "flash",
+      "prompt": "Read 第一 aloud and explain its meaning.",
+      "answer": [
+        "dì yī · first"
+      ]
+    },
+    {
+      "id": "zh.v2.2.word141",
+      "subject": "zh",
+      "topic": "HSK 2 · Time & numbers",
+      "subtopic": "零",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "零",
+      "english": "zero",
+      "pinyin": "líng",
+      "pronunciation": "零",
+      "audio": "m0341",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 2 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-2-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 2",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Time & numbers · 零",
+      "hint": "Think about time & numbers. The reading starts with l.",
+      "why": "零 · líng · zero",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “zero”.",
+      "answer": [
+        "零 · líng"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Time & numbers",
+      "concept": "A time expression usually precedes the action. State larger units before smaller ones in dates and clock times.",
+      "example": "他比我高 · tā bǐ wǒ gāo · He is taller than me."
+    },
+    {
+      "title": "一下",
+      "concept": "yí xià",
+      "example": "a brief action"
+    },
+    {
+      "title": "两",
+      "concept": "liǎng",
+      "example": "two before a classifier"
+    },
+    {
+      "title": "千",
+      "concept": "qiān",
+      "example": "thousand"
+    },
+    {
+      "title": "去年",
+      "concept": "qù nián",
+      "example": "last year"
+    }
+  ]
+}

@@ -1,0 +1,956 @@
+{
+  "topic": "HSK 1 · Time & numbers",
+  "id": "zh.v2.1.0",
+  "questions": [
+    {
+      "id": "zh.v2.1.word0",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "一",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "一",
+      "english": "one",
+      "pinyin": "yī",
+      "pronunciation": "一",
+      "audio": "m0000",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 一",
+      "hint": "Think about time & numbers. The reading starts with y.",
+      "why": "一 · yī · one",
+      "type": "choice",
+      "prompt": "Which meaning matches 一?",
+      "answer": [
+        "one"
+      ],
+      "options": [
+        "how many (small number)",
+        "now",
+        "year",
+        "one"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word2",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "七",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "七",
+      "english": "seven",
+      "pinyin": "qī",
+      "pronunciation": "七",
+      "audio": "m0002",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 七",
+      "hint": "Think about time & numbers. The reading starts with q.",
+      "why": "七 · qī · seven",
+      "type": "choice",
+      "prompt": "Find the characters meaning “seven”.",
+      "options": [
+        "七",
+        "八",
+        "昨天",
+        "几"
+      ],
+      "answer": [
+        "七"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word3",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "三",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "三",
+      "english": "three",
+      "pinyin": "sān",
+      "pronunciation": "三",
+      "audio": "m0003",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 三",
+      "hint": "Think about time & numbers. The reading starts with s.",
+      "why": "三 · sān · three",
+      "type": "flash",
+      "prompt": "Read 三 aloud and explain its meaning.",
+      "answer": [
+        "sān · three"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word5",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "上午",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "上午",
+      "english": "before noon",
+      "pinyin": "shàng wǔ",
+      "pronunciation": "上午",
+      "audio": "m0005",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 上午",
+      "hint": "Think about time & numbers. The reading starts with s.",
+      "why": "上午 · shàng wǔ · before noon",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “before noon”.",
+      "answer": [
+        "上午 · shàng wǔ"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word7",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "下午",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "下午",
+      "english": "afternoon",
+      "pinyin": "xià wǔ",
+      "pronunciation": "下午",
+      "audio": "m0007",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 下午",
+      "hint": "Think about time & numbers. The reading starts with x.",
+      "why": "下午 · xià wǔ · afternoon",
+      "type": "flash",
+      "prompt": "Read 下午 aloud and explain its meaning.",
+      "answer": [
+        "xià wǔ · afternoon"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word13",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "中午",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "中午",
+      "english": "noon",
+      "pinyin": "zhōng wǔ",
+      "pronunciation": "中午",
+      "audio": "m0013",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 中午",
+      "hint": "Think about time & numbers. The reading starts with z.",
+      "why": "中午 · zhōng wǔ · noon",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “noon”.",
+      "answer": [
+        "中午 · zhōng wǔ"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word15",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "九",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "九",
+      "english": "nine",
+      "pinyin": "jiǔ",
+      "pronunciation": "九",
+      "audio": "m0015",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 九",
+      "hint": "Think about time & numbers. The reading starts with j.",
+      "why": "九 · jiǔ · nine",
+      "type": "flash",
+      "prompt": "Read 九 aloud and explain its meaning.",
+      "answer": [
+        "jiǔ · nine"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word19",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "二",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "二",
+      "english": "two (digit)",
+      "pinyin": "èr",
+      "pronunciation": "二",
+      "audio": "m0019",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 二",
+      "hint": "Think about time & numbers. The reading starts with è.",
+      "why": "二 · èr · two (digit)",
+      "type": "flash",
+      "prompt": "Read 二 aloud and explain its meaning.",
+      "answer": [
+        "èr · two (digit)"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word20",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "五",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "五",
+      "english": "five",
+      "pinyin": "wǔ",
+      "pronunciation": "五",
+      "audio": "m0020",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 五",
+      "hint": "Think about time & numbers. The reading starts with w.",
+      "why": "五 · wǔ · five",
+      "type": "choice",
+      "prompt": "Which meaning matches 五?",
+      "answer": [
+        "five"
+      ],
+      "options": [
+        "five",
+        "now",
+        "noon",
+        "years old"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word24",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "今天",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "今天",
+      "english": "today",
+      "pinyin": "jīn tiān",
+      "pronunciation": "今天",
+      "audio": "m0024",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 今天",
+      "hint": "Think about time & numbers. The reading starts with j.",
+      "why": "今天 · jīn tiān · today",
+      "type": "choice",
+      "prompt": "Which meaning matches 今天?",
+      "answer": [
+        "today"
+      ],
+      "options": [
+        "today",
+        "nine",
+        "seven",
+        "yesterday"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word32",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "八",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "八",
+      "english": "eight",
+      "pinyin": "bā",
+      "pronunciation": "八",
+      "audio": "m0032",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 八",
+      "hint": "Think about time & numbers. The reading starts with b.",
+      "why": "八 · bā · eight",
+      "type": "choice",
+      "prompt": "Which meaning matches 八?",
+      "answer": [
+        "eight"
+      ],
+      "options": [
+        "now",
+        "tomorrow",
+        "eight",
+        "before noon"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word33",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "六",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "六",
+      "english": "six",
+      "pinyin": "liù",
+      "pronunciation": "六",
+      "audio": "m0033",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 六",
+      "hint": "Think about time & numbers. The reading starts with l.",
+      "why": "六 · liù · six",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “six”.",
+      "answer": [
+        "六 · liù"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word37",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "几",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "几",
+      "english": "how many (small number)",
+      "pinyin": "jǐ",
+      "pronunciation": "几",
+      "audio": "m0037",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 几",
+      "hint": "Think about time & numbers. The reading starts with j.",
+      "why": "几 · jǐ · how many (small number)",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “how many (small number)”.",
+      "answer": [
+        "几 · jǐ"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word39",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "分钟",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "分钟",
+      "english": "minute",
+      "pinyin": "fēn zhōng",
+      "pronunciation": "分钟",
+      "audio": "m0039",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 分钟",
+      "hint": "Think about time & numbers. The reading starts with f.",
+      "why": "分钟 · fēn zhōng · minute",
+      "type": "flash",
+      "prompt": "Read 分钟 aloud and explain its meaning.",
+      "answer": [
+        "fēn zhōng · minute"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word44",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "十",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "十",
+      "english": "ten",
+      "pinyin": "shí",
+      "pronunciation": "十",
+      "audio": "m0044",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 十",
+      "hint": "Think about time & numbers. The reading starts with s.",
+      "why": "十 · shí · ten",
+      "type": "choice",
+      "prompt": "Which meaning matches 十?",
+      "answer": [
+        "ten"
+      ],
+      "options": [
+        "one",
+        "today",
+        "three",
+        "ten"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word47",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "号",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "号",
+      "english": "date number",
+      "pinyin": "hào",
+      "pronunciation": "号",
+      "audio": "m0047",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 号",
+      "hint": "Think about time & numbers. The reading starts with h.",
+      "why": "号 · hào · date number",
+      "type": "flash",
+      "prompt": "Read 号 aloud and explain its meaning.",
+      "answer": [
+        "hào · date number"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word85",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "岁",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "岁",
+      "english": "years old",
+      "pinyin": "suì",
+      "pronunciation": "岁",
+      "audio": "m0085",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 岁",
+      "hint": "Think about time & numbers. The reading starts with s.",
+      "why": "岁 · suì · years old",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “years old”.",
+      "answer": [
+        "岁 · suì"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word87",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "年",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "年",
+      "english": "year",
+      "pinyin": "nián",
+      "pronunciation": "年",
+      "audio": "m0087",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 年",
+      "hint": "Think about time & numbers. The reading starts with n.",
+      "why": "年 · nián · year",
+      "type": "flash",
+      "prompt": "Read 年 aloud and explain its meaning.",
+      "answer": [
+        "nián · year"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word96",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "时候",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "时候",
+      "english": "time or occasion",
+      "pinyin": "shí hòu",
+      "pronunciation": "时候",
+      "audio": "m0096",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 时候",
+      "hint": "Think about time & numbers. The reading starts with s.",
+      "why": "时候 · shí hòu · time or occasion",
+      "type": "choice",
+      "prompt": "Which meaning matches 时候?",
+      "answer": [
+        "time or occasion"
+      ],
+      "options": [
+        "now",
+        "five",
+        "o'clock",
+        "time or occasion"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word97",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "明天",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "明天",
+      "english": "tomorrow",
+      "pinyin": "míng tiān",
+      "pronunciation": "明天",
+      "audio": "m0097",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 明天",
+      "hint": "Think about time & numbers. The reading starts with m.",
+      "why": "明天 · míng tiān · tomorrow",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “tomorrow”.",
+      "answer": [
+        "明天 · míng tiān"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word98",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "星期",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "星期",
+      "english": "week",
+      "pinyin": "xīng qī",
+      "pronunciation": "星期",
+      "audio": "m0098",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 星期",
+      "hint": "Think about time & numbers. The reading starts with x.",
+      "why": "星期 · xīng qī · week",
+      "type": "choice",
+      "prompt": "Find the characters meaning “week”.",
+      "options": [
+        "几",
+        "一",
+        "分钟",
+        "星期"
+      ],
+      "answer": [
+        "星期"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word99",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "昨天",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "昨天",
+      "english": "yesterday",
+      "pinyin": "zuó tiān",
+      "pronunciation": "昨天",
+      "audio": "m0099",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 昨天",
+      "hint": "Think about time & numbers. The reading starts with z.",
+      "why": "昨天 · zuó tiān · yesterday",
+      "type": "flash",
+      "prompt": "Read 昨天 aloud and explain its meaning.",
+      "answer": [
+        "zuó tiān · yesterday"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word101",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "月",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "月",
+      "english": "month",
+      "pinyin": "yuè",
+      "pronunciation": "月",
+      "audio": "m0101",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 月",
+      "hint": "Think about time & numbers. The reading starts with y.",
+      "why": "月 · yuè · month",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “month”.",
+      "answer": [
+        "月 · yuè"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word115",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "点",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "点",
+      "english": "o'clock",
+      "pinyin": "diǎn",
+      "pronunciation": "点",
+      "audio": "m0115",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 点",
+      "hint": "Think about time & numbers. The reading starts with d.",
+      "why": "点 · diǎn · o'clock",
+      "type": "flash",
+      "prompt": "Read 点 aloud and explain its meaning.",
+      "answer": [
+        "diǎn · o'clock"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word121",
+      "subject": "zh",
+      "topic": "HSK 1 · Time & numbers",
+      "subtopic": "现在",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "现在",
+      "english": "now",
+      "pinyin": "xiàn zài",
+      "pronunciation": "现在",
+      "audio": "m0121",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Time & numbers",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Time & numbers · 现在",
+      "hint": "Think about time & numbers. The reading starts with x.",
+      "why": "现在 · xiàn zài · now",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “now”.",
+      "answer": [
+        "现在 · xiàn zài"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Time & numbers",
+      "concept": "A time expression usually precedes the action. State larger units before smaller ones in dates and clock times.",
+      "example": "你叫什么名字 · nǐ jiào shén me míng zi · What is your name?"
+    },
+    {
+      "title": "一",
+      "concept": "yī",
+      "example": "one"
+    },
+    {
+      "title": "七",
+      "concept": "qī",
+      "example": "seven"
+    },
+    {
+      "title": "三",
+      "concept": "sān",
+      "example": "three"
+    },
+    {
+      "title": "上午",
+      "concept": "shàng wǔ",
+      "example": "before noon"
+    }
+  ]
+}

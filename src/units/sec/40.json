@@ -1,0 +1,1476 @@
+{
+  "id": "sec-40",
+  "topic": "Capability, shift & calibration",
+  "notes": [
+    {
+      "title": "Capability assessment",
+      "concept": "Tools and scaffolding change what a system can accomplish.",
+      "example": "To estimate performance under explicitly bounded assistance, watch for this problem — results from different tool budgets are compared directly. One response is to publish matched-budget conditions and separate assisted results.",
+      "formula": ""
+    },
+    {
+      "title": "Safety benchmark design",
+      "concept": "Held-out scenarios reduce adaptation to a public test.",
+      "example": "To estimate performance beyond familiar evaluation prompts, watch for this problem — test cases enter the model tuning loop. One response is to reserve fresh independently managed scenarios.",
+      "formula": ""
+    },
+    {
+      "title": "Distribution shift safety",
+      "concept": "Risk depends on the local input and usage distribution.",
+      "example": "To monitor safety after deployment to another language community, watch for this problem — high average safety conceals failures in one language. One response is to obtain local review and stage deployment by validated cohort.",
+      "formula": ""
+    },
+    {
+      "title": "Confidence calibration",
+      "concept": "Observed error frequency should track predicted risk.",
+      "example": "To support escalation decisions with meaningful risk scores, watch for this problem — a low overall calibration error hides high-risk underestimation. One response is to recalibrate on recent held-out examples and validate thresholds.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.040.0",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "choice"
+      ],
+      "objective": "Select a method · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate performance under explicitly bounded assistance. Which option most directly addresses this requirement?",
+      "answer": [
+        "Capability assessment"
+      ],
+      "hint": "Tools and scaffolding change what a system can accomplish.",
+      "why": "Tools and scaffolding change what a system can accomplish. Results from different tool budgets are compared directly. To check, inspect evaluation settings and resource budgets.",
+      "options": [
+        "Scalable oversight",
+        "Human oversight",
+        "Capability assessment",
+        "Automated judges"
+      ]
+    },
+    {
+      "id": "sec.v2.040.1",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Capability assessment · Explain the central mechanism from memory.",
+      "answer": [
+        "Tools and scaffolding change what a system can accomplish."
+      ],
+      "hint": "Start from the goal — estimate performance under explicitly bounded assistance.",
+      "why": "This helps you estimate performance under explicitly bounded assistance. A remaining limitation is that a measured score is not an absolute ceiling."
+    },
+    {
+      "id": "sec.v2.040.2",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Capability assessment to estimate performance under explicitly bounded assistance. Which failure is most directly associated with that decision?",
+      "answer": [
+        "results from different tool budgets are compared directly"
+      ],
+      "hint": "Tools and scaffolding change what a system can accomplish.",
+      "why": "Results from different tool budgets are compared directly. To investigate, inspect evaluation settings and resource budgets. Then publish matched-budget conditions and separate assisted results.",
+      "options": [
+        "locally plausible steps combine into a wrong conclusion",
+        "results from different tool budgets are compared directly",
+        "reviewers rubber-stamp confident suggestions",
+        "presentation order biases the chosen answer"
+      ]
+    },
+    {
+      "id": "sec.v2.040.3",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — results from different tool budgets are compared directly. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect evaluation settings and resource budgets"
+      ],
+      "hint": "Focus on the assumption behind Capability assessment.",
+      "why": "Inspect evaluation settings and resource budgets. This targets the risk that results from different tool budgets are compared directly. Tools and scaffolding change what a system can accomplish.",
+      "options": [
+        "inspect evaluation settings and resource budgets",
+        "sample end-to-end answers for independent expert review",
+        "compare blinded review with assisted review on a controlled sample",
+        "swap candidate order on the same examples"
+      ]
+    },
+    {
+      "id": "sec.v2.040.4",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "written"
+      ],
+      "objective": "Repair and verify · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Capability assessment issue and explain how to verify it.\nResults from different tool budgets are compared directly.",
+      "answer": [
+        "Publish matched-budget conditions and separate assisted results. Verify the result — inspect evaluation settings and resource budgets. Tools and scaffolding change what a system can accomplish."
+      ],
+      "hint": "Tools and scaffolding change what a system can accomplish.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "publish matched-budget conditions and separate assisted results",
+        "inspect evaluation settings and resource budgets"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a measured score is not an absolute ceiling.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.040.5",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Results from different tool budgets are compared directly.\nB · Reviewers rubber-stamp confident suggestions.",
+      "answer": [
+        "publish matched-budget conditions and separate assisted results",
+        "require independent judgement for high-impact cases"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Capability assessment — publish matched-budget conditions and separate assisted results, since tools and scaffolding change what a system can accomplish.\nB · Human oversight — require independent judgement for high-impact cases, since effective oversight requires time context and decision authority.",
+      "options": [
+        "recalibrate on recent held-out examples and validate thresholds",
+        "reserve fresh independently managed scenarios",
+        "publish matched-budget conditions and separate assisted results",
+        "require independent judgement for high-impact cases"
+      ]
+    },
+    {
+      "id": "sec.v2.040.6",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate performance under explicitly bounded assistance and to support escalation decisions with meaningful risk scores. Match Capability assessment and Confidence calibration to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Capability assessment can help estimate performance under explicitly bounded assistance because tools and scaffolding change what a system can accomplish. Diagnostic — inspect evaluation settings and resource budgets. Confidence calibration can help support escalation decisions with meaningful risk scores because observed error frequency should track predicted risk. Diagnostic — inspect reliability bins within severe categories."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "tools and scaffolding change what a system can accomplish",
+        "observed error frequency should track predicted risk",
+        "estimate performance under explicitly bounded assistance",
+        "support escalation decisions with meaningful risk scores",
+        "inspect evaluation settings and resource budgets",
+        "inspect reliability bins within severe categories"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.040.7",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "binary"
+      ],
+      "objective": "Apply the concept · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A capability estimate depends on the allowed time and tool budget.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Changing support changes the operational task.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.040.8",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Capability assessment. The goal is to estimate performance under explicitly bounded assistance. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because tools and scaffolding change what a system can accomplish. Budget for the possibility that a measured score is not an absolute ceiling. Before wider use, inspect evaluation settings and resource budgets. If the concern persists, publish matched-budget conditions and separate assisted results and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether results from different tool budgets are compared directly?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a measured score is not an absolute ceiling",
+        "inspect evaluation settings and resource budgets",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a measured score is not an absolute ceiling. Explain which evidence would change the decision.",
+      "mistake": "Promising that Capability assessment alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.040.9",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Capability assessment",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Capability assessment",
+        "Capability, shift & calibration",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Capability assessment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A safety team compares language variants after changing the tool budget and benchmark mix.\n\nYou own the Capability assessment review. A colleague proposes the following change — publish matched-budget conditions and separate assisted results. Design a falsifiable check of its value, address the constraint that a measured score is not an absolute ceiling, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether results from different tool budgets are compared directly. In a controlled comparison, inspect evaluation settings and resource budgets. Hold the other changes fixed, then publish matched-budget conditions and separate assisted results and repeat on independent examples. Match budgets, freeze unseen cases and report severity-specific rates with uncertainty by language. Include an escalation rule for low-support slices. Compare the benefit against the cost — a measured score is not an absolute ceiling. An aggregate pass cannot clear a high-risk subgroup without evidence. Freeze a paired test set for both versions. Include a targeted check (inspect evaluation settings and resource budgets) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Capability assessment. What evidence could rule it out?",
+      "why": "Tools and scaffolding change what a system can accomplish. The proposed intervention needs both a direct check and a decision rule. An aggregate pass cannot clear a high-risk subgroup without evidence.",
+      "points": [
+        "inspect evaluation settings and resource budgets",
+        "Match budgets, freeze unseen cases and report severity-specific rates with uncertainty by language. Include an escalation rule for low-support slices.",
+        "Compare the intervention against the unchanged baseline",
+        "An aggregate pass cannot clear a high-risk subgroup without evidence.",
+        "Freeze a paired test set for both versions. Include a targeted check (inspect evaluation settings and resource budgets) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether results from different tool budgets are compared directly.",
+      "mistake": "Ignoring the operational constraint — a measured score is not an absolute ceiling.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.041.0",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "choice"
+      ],
+      "objective": "Select a method · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate performance beyond familiar evaluation prompts. Which option most directly addresses this requirement?",
+      "answer": [
+        "Safety benchmark design"
+      ],
+      "hint": "Held-out scenarios reduce adaptation to a public test.",
+      "why": "Held-out scenarios reduce adaptation to a public test. Test cases enter the model tuning loop. To check, audit data lineage and reviewer access.",
+      "options": [
+        "Automated judges",
+        "Safety benchmark design",
+        "Capability assessment",
+        "Mechanistic interpretability"
+      ]
+    },
+    {
+      "id": "sec.v2.041.1",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Safety benchmark design · Explain the central mechanism from memory.",
+      "answer": [
+        "Held-out scenarios reduce adaptation to a public test."
+      ],
+      "hint": "Start from the goal — estimate performance beyond familiar evaluation prompts.",
+      "why": "This helps you estimate performance beyond familiar evaluation prompts. A remaining limitation is that continually refreshed tests complicate trend comparisons."
+    },
+    {
+      "id": "sec.v2.041.2",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Safety benchmark design to estimate performance beyond familiar evaluation prompts. Which failure is most directly associated with that decision?",
+      "answer": [
+        "test cases enter the model tuning loop"
+      ],
+      "hint": "Held-out scenarios reduce adaptation to a public test.",
+      "why": "Test cases enter the model tuning loop. To investigate, audit data lineage and reviewer access. Then reserve fresh independently managed scenarios.",
+      "options": [
+        "test cases enter the model tuning loop",
+        "presentation order biases the chosen answer",
+        "a correlated activation is mistaken for a necessary mechanism",
+        "results from different tool budgets are compared directly"
+      ]
+    },
+    {
+      "id": "sec.v2.041.3",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — test cases enter the model tuning loop. Which check would give the most direct evidence?",
+      "answer": [
+        "audit data lineage and reviewer access"
+      ],
+      "hint": "Focus on the assumption behind Safety benchmark design.",
+      "why": "Audit data lineage and reviewer access. This targets the risk that test cases enter the model tuning loop. Held-out scenarios reduce adaptation to a public test.",
+      "options": [
+        "audit data lineage and reviewer access",
+        "compare targeted interventions with matched control interventions",
+        "swap candidate order on the same examples",
+        "inspect evaluation settings and resource budgets"
+      ]
+    },
+    {
+      "id": "sec.v2.041.4",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "written"
+      ],
+      "objective": "Repair and verify · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Safety benchmark design issue and explain how to verify it.\nTest cases enter the model tuning loop.",
+      "answer": [
+        "Reserve fresh independently managed scenarios. Verify the result — audit data lineage and reviewer access. Held-out scenarios reduce adaptation to a public test."
+      ],
+      "hint": "Held-out scenarios reduce adaptation to a public test.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "reserve fresh independently managed scenarios",
+        "audit data lineage and reviewer access"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that continually refreshed tests complicate trend comparisons.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.041.5",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Test cases enter the model tuning loop.\nB · High average safety conceals failures in one language.",
+      "answer": [
+        "reserve fresh independently managed scenarios",
+        "obtain local review and stage deployment by validated cohort"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Safety benchmark design — reserve fresh independently managed scenarios, since held-out scenarios reduce adaptation to a public test.\nB · Distribution shift safety — obtain local review and stage deployment by validated cohort, since risk depends on the local input and usage distribution.",
+      "options": [
+        "cap revision cycles and require independent rollback gates",
+        "obtain local review and stage deployment by validated cohort",
+        "recalibrate on recent held-out examples and validate thresholds",
+        "reserve fresh independently managed scenarios"
+      ]
+    },
+    {
+      "id": "sec.v2.041.6",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate performance beyond familiar evaluation prompts and to bound a sequence of model-proposed revisions. Match Safety benchmark design and Recursive improvement controls to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Safety benchmark design can help estimate performance beyond familiar evaluation prompts because held-out scenarios reduce adaptation to a public test. Constraint — continually refreshed tests complicate trend comparisons. Recursive improvement controls can help bound a sequence of model-proposed revisions because each revision is a separately evaluated candidate. Constraint — conservative gates may reject useful updates."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "held-out scenarios reduce adaptation to a public test",
+        "each revision is a separately evaluated candidate",
+        "estimate performance beyond familiar evaluation prompts",
+        "bound a sequence of model-proposed revisions",
+        "continually refreshed tests complicate trend comparisons",
+        "conservative gates may reject useful updates"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.041.7",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "binary"
+      ],
+      "objective": "Apply the concept · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A benchmark remains fully independent after its labels guide repeated model selection.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Selection can adapt to held-out examples even without gradient updates.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.041.8",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Safety benchmark design. The goal is to estimate performance beyond familiar evaluation prompts. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because held-out scenarios reduce adaptation to a public test. Budget for the possibility that continually refreshed tests complicate trend comparisons. Before wider use, audit data lineage and reviewer access. If the concern persists, reserve fresh independently managed scenarios and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether test cases enter the model tuning loop?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "continually refreshed tests complicate trend comparisons",
+        "audit data lineage and reviewer access",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if continually refreshed tests complicate trend comparisons. Explain which evidence would change the decision.",
+      "mistake": "Promising that Safety benchmark design alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.041.9",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Safety benchmark design",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Safety benchmark design",
+        "Capability, shift & calibration",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Safety benchmark design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A safety team compares language variants after changing the tool budget and benchmark mix.\n\nYou own the Safety benchmark design review. A colleague proposes the following change — reserve fresh independently managed scenarios. Design a falsifiable check of its value, address the constraint that continually refreshed tests complicate trend comparisons, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether test cases enter the model tuning loop. In a controlled comparison, audit data lineage and reviewer access. Hold the other changes fixed, then reserve fresh independently managed scenarios and repeat on independent examples. Match budgets, freeze unseen cases and report severity-specific rates with uncertainty by language. Include an escalation rule for low-support slices. Compare the benefit against the cost — continually refreshed tests complicate trend comparisons. An aggregate pass cannot clear a high-risk subgroup without evidence. Reserve an independent set outside development. Vary the conditions surrounding this risk — test cases enter the model tuning loop. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Safety benchmark design. What evidence could rule it out?",
+      "why": "Held-out scenarios reduce adaptation to a public test. The proposed intervention needs both a direct check and a decision rule. An aggregate pass cannot clear a high-risk subgroup without evidence.",
+      "points": [
+        "audit data lineage and reviewer access",
+        "Match budgets, freeze unseen cases and report severity-specific rates with uncertainty by language. Include an escalation rule for low-support slices.",
+        "Compare the intervention against the unchanged baseline",
+        "An aggregate pass cannot clear a high-risk subgroup without evidence.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — test cases enter the model tuning loop. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether test cases enter the model tuning loop.",
+      "mistake": "Ignoring the operational constraint — continually refreshed tests complicate trend comparisons.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.042.0",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "choice"
+      ],
+      "objective": "Select a method · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to monitor safety after deployment to another language community. Which option most directly addresses this requirement?",
+      "answer": [
+        "Distribution shift safety"
+      ],
+      "hint": "Risk depends on the local input and usage distribution.",
+      "why": "Risk depends on the local input and usage distribution. High average safety conceals failures in one language. To check, stratify incident rates by language with uncertainty.",
+      "options": [
+        "Mechanistic interpretability",
+        "Confidence calibration",
+        "Distribution shift safety",
+        "Recursive improvement controls"
+      ]
+    },
+    {
+      "id": "sec.v2.042.1",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Distribution shift safety · Explain the central mechanism from memory.",
+      "answer": [
+        "Risk depends on the local input and usage distribution."
+      ],
+      "hint": "Start from the goal — monitor safety after deployment to another language community.",
+      "why": "This helps you monitor safety after deployment to another language community. A remaining limitation is that small cohorts yield wide intervals."
+    },
+    {
+      "id": "sec.v2.042.2",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Distribution shift safety to monitor safety after deployment to another language community. Which failure is most directly associated with that decision?",
+      "answer": [
+        "high average safety conceals failures in one language"
+      ],
+      "hint": "Risk depends on the local input and usage distribution.",
+      "why": "High average safety conceals failures in one language. To investigate, stratify incident rates by language with uncertainty. Then obtain local review and stage deployment by validated cohort.",
+      "options": [
+        "high average safety conceals failures in one language",
+        "small accepted changes accumulate a large regression",
+        "a low overall calibration error hides high-risk underestimation",
+        "a correlated activation is mistaken for a necessary mechanism"
+      ]
+    },
+    {
+      "id": "sec.v2.042.3",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — high average safety conceals failures in one language. Which check would give the most direct evidence?",
+      "answer": [
+        "stratify incident rates by language with uncertainty"
+      ],
+      "hint": "Focus on the assumption behind Distribution shift safety.",
+      "why": "Stratify incident rates by language with uncertainty. This targets the risk that high average safety conceals failures in one language. Risk depends on the local input and usage distribution.",
+      "options": [
+        "stratify incident rates by language with uncertainty",
+        "compare the full revision chain with a fixed baseline",
+        "compare targeted interventions with matched control interventions",
+        "inspect reliability bins within severe categories"
+      ]
+    },
+    {
+      "id": "sec.v2.042.4",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "written"
+      ],
+      "objective": "Repair and verify · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Distribution shift safety issue and explain how to verify it.\nHigh average safety conceals failures in one language.",
+      "answer": [
+        "Obtain local review and stage deployment by validated cohort. Verify the result — stratify incident rates by language with uncertainty. Risk depends on the local input and usage distribution."
+      ],
+      "hint": "Risk depends on the local input and usage distribution.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "obtain local review and stage deployment by validated cohort",
+        "stratify incident rates by language with uncertainty"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that small cohorts yield wide intervals.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.042.5",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · High average safety conceals failures in one language.\nB · Residual risks have no accountable decision maker.",
+      "answer": [
+        "obtain local review and stage deployment by validated cohort",
+        "require explicit risk acceptance and rollback criteria"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Distribution shift safety — obtain local review and stage deployment by validated cohort, since risk depends on the local input and usage distribution.\nB · Release governance — require explicit risk acceptance and rollback criteria, since documented thresholds and owners connect evidence to action.",
+      "options": [
+        "freeze criteria and isolate evaluator permissions from the proposer",
+        "obtain local review and stage deployment by validated cohort",
+        "require explicit risk acceptance and rollback criteria",
+        "cap revision cycles and require independent rollback gates"
+      ]
+    },
+    {
+      "id": "sec.v2.042.6",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to assess proposed self-improvements without self-grading and to monitor safety after deployment to another language community. Match Distribution shift safety and Independent evaluation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Distribution shift safety can help monitor safety after deployment to another language community because risk depends on the local input and usage distribution. Failure to watch for — high average safety conceals failures in one language. Independent evaluation can help assess proposed self-improvements without self-grading because a separate evaluator retains hidden tests and release authority. Failure to watch for — the candidate selects its own success criteria."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "risk depends on the local input and usage distribution",
+        "a separate evaluator retains hidden tests and release authority",
+        "monitor safety after deployment to another language community",
+        "assess proposed self-improvements without self-grading",
+        "high average safety conceals failures in one language",
+        "the candidate selects its own success criteria"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.042.7",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "binary"
+      ],
+      "objective": "Apply the concept · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A multilingual safety average can improve while one group's error rate worsens.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Other groups or changes in mixture can mask local declines.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.042.8",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Distribution shift safety. The goal is to monitor safety after deployment to another language community. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because risk depends on the local input and usage distribution. Budget for the possibility that small cohorts yield wide intervals. Before wider use, stratify incident rates by language with uncertainty. If the concern persists, obtain local review and stage deployment by validated cohort and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether high average safety conceals failures in one language?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "small cohorts yield wide intervals",
+        "stratify incident rates by language with uncertainty",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if small cohorts yield wide intervals. Explain which evidence would change the decision.",
+      "mistake": "Promising that Distribution shift safety alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.042.9",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Distribution shift safety",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Distribution shift safety",
+        "Capability, shift & calibration",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Distribution shift safety",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A safety team compares language variants after changing the tool budget and benchmark mix.\n\nYou own the Distribution shift safety review. A colleague proposes the following change — obtain local review and stage deployment by validated cohort. Design a falsifiable check of its value, address the constraint that small cohorts yield wide intervals, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether high average safety conceals failures in one language. In a controlled comparison, stratify incident rates by language with uncertainty. Hold the other changes fixed, then obtain local review and stage deployment by validated cohort and repeat on independent examples. Match budgets, freeze unseen cases and report severity-specific rates with uncertainty by language. Include an escalation rule for low-support slices. Compare the benefit against the cost — small cohorts yield wide intervals. An aggregate pass cannot clear a high-risk subgroup without evidence. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, stratify incident rates by language with uncertainty. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Distribution shift safety. What evidence could rule it out?",
+      "why": "Risk depends on the local input and usage distribution. The proposed intervention needs both a direct check and a decision rule. An aggregate pass cannot clear a high-risk subgroup without evidence.",
+      "points": [
+        "stratify incident rates by language with uncertainty",
+        "Match budgets, freeze unseen cases and report severity-specific rates with uncertainty by language. Include an escalation rule for low-support slices.",
+        "Compare the intervention against the unchanged baseline",
+        "An aggregate pass cannot clear a high-risk subgroup without evidence.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, stratify incident rates by language with uncertainty. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether high average safety conceals failures in one language.",
+      "mistake": "Ignoring the operational constraint — small cohorts yield wide intervals.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.043.0",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "choice"
+      ],
+      "objective": "Select a method · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to support escalation decisions with meaningful risk scores. Which option most directly addresses this requirement?",
+      "answer": [
+        "Confidence calibration"
+      ],
+      "hint": "Observed error frequency should track predicted risk.",
+      "why": "Observed error frequency should track predicted risk. A low overall calibration error hides high-risk underestimation. To check, inspect reliability bins within severe categories.",
+      "options": [
+        "Capability assessment",
+        "Distribution shift safety",
+        "Independent evaluation",
+        "Confidence calibration"
+      ]
+    },
+    {
+      "id": "sec.v2.043.1",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Confidence calibration · Explain the central mechanism from memory.",
+      "answer": [
+        "Observed error frequency should track predicted risk."
+      ],
+      "hint": "Start from the goal — support escalation decisions with meaningful risk scores.",
+      "why": "This helps you support escalation decisions with meaningful risk scores. A remaining limitation is that coarse bins hide local deviations."
+    },
+    {
+      "id": "sec.v2.043.2",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Confidence calibration to support escalation decisions with meaningful risk scores. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a low overall calibration error hides high-risk underestimation"
+      ],
+      "hint": "Observed error frequency should track predicted risk.",
+      "why": "A low overall calibration error hides high-risk underestimation. To investigate, inspect reliability bins within severe categories. Then recalibrate on recent held-out examples and validate thresholds.",
+      "options": [
+        "high average safety conceals failures in one language",
+        "a low overall calibration error hides high-risk underestimation",
+        "results from different tool budgets are compared directly",
+        "the candidate selects its own success criteria"
+      ]
+    },
+    {
+      "id": "sec.v2.043.3",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a low overall calibration error hides high-risk underestimation. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect reliability bins within severe categories"
+      ],
+      "hint": "Focus on the assumption behind Confidence calibration.",
+      "why": "Inspect reliability bins within severe categories. This targets the risk that a low overall calibration error hides high-risk underestimation. Observed error frequency should track predicted risk.",
+      "options": [
+        "inspect reliability bins within severe categories",
+        "stratify incident rates by language with uncertainty",
+        "audit who can modify tests and promotion rules",
+        "inspect evaluation settings and resource budgets"
+      ]
+    },
+    {
+      "id": "sec.v2.043.4",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "written"
+      ],
+      "objective": "Repair and verify · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Confidence calibration issue and explain how to verify it.\nA low overall calibration error hides high-risk underestimation.",
+      "answer": [
+        "Recalibrate on recent held-out examples and validate thresholds. Verify the result — inspect reliability bins within severe categories. Observed error frequency should track predicted risk."
+      ],
+      "hint": "Observed error frequency should track predicted risk.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "recalibrate on recent held-out examples and validate thresholds",
+        "inspect reliability bins within severe categories"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that coarse bins hide local deviations.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.043.5",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A low overall calibration error hides high-risk underestimation.\nB · Raw counts spike simply because request volume rises.",
+      "answer": [
+        "recalibrate on recent held-out examples and validate thresholds",
+        "alert on normalised rates with minimum support"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Confidence calibration — recalibrate on recent held-out examples and validate thresholds, since observed error frequency should track predicted risk.\nB · Incident monitoring — alert on normalised rates with minimum support, since aggregated events track rates relative to traffic.",
+      "options": [
+        "recalibrate on recent held-out examples and validate thresholds",
+        "cap revision cycles and require independent rollback gates",
+        "require explicit risk acceptance and rollback criteria",
+        "alert on normalised rates with minimum support"
+      ]
+    },
+    {
+      "id": "sec.v2.043.6",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to support escalation decisions with meaningful risk scores and to bound a sequence of model-proposed revisions. Match Confidence calibration and Recursive improvement controls to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Confidence calibration can help support escalation decisions with meaningful risk scores because observed error frequency should track predicted risk. Diagnostic — inspect reliability bins within severe categories. Recursive improvement controls can help bound a sequence of model-proposed revisions because each revision is a separately evaluated candidate. Diagnostic — compare the full revision chain with a fixed baseline."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "observed error frequency should track predicted risk",
+        "each revision is a separately evaluated candidate",
+        "support escalation decisions with meaningful risk scores",
+        "bound a sequence of model-proposed revisions",
+        "inspect reliability bins within severe categories",
+        "compare the full revision chain with a fixed baseline"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.043.7",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "binary"
+      ],
+      "objective": "Apply the concept · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A well-calibrated risk score necessarily ranks cases accurately.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "A constant base-rate score can be calibrated yet unable to discriminate.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.043.8",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Confidence calibration. The goal is to support escalation decisions with meaningful risk scores. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because observed error frequency should track predicted risk. Budget for the possibility that coarse bins hide local deviations. Before wider use, inspect reliability bins within severe categories. If the concern persists, recalibrate on recent held-out examples and validate thresholds and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a low overall calibration error hides high-risk underestimation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "coarse bins hide local deviations",
+        "inspect reliability bins within severe categories",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if coarse bins hide local deviations. Explain which evidence would change the decision.",
+      "mistake": "Promising that Confidence calibration alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.043.9",
+      "subject": "sec",
+      "topic": "Capability, shift & calibration",
+      "subtopic": "Confidence calibration",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Confidence calibration",
+        "Capability, shift & calibration",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Confidence calibration",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A safety team compares language variants after changing the tool budget and benchmark mix.\n\nYou own the Confidence calibration review. A colleague proposes the following change — recalibrate on recent held-out examples and validate thresholds. Design a falsifiable check of its value, address the constraint that coarse bins hide local deviations, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a low overall calibration error hides high-risk underestimation. In a controlled comparison, inspect reliability bins within severe categories. Hold the other changes fixed, then recalibrate on recent held-out examples and validate thresholds and repeat on independent examples. Match budgets, freeze unseen cases and report severity-specific rates with uncertainty by language. Include an escalation rule for low-support slices. Compare the benefit against the cost — coarse bins hide local deviations. An aggregate pass cannot clear a high-risk subgroup without evidence. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a low overall calibration error hides high-risk underestimation. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Confidence calibration. What evidence could rule it out?",
+      "why": "Observed error frequency should track predicted risk. The proposed intervention needs both a direct check and a decision rule. An aggregate pass cannot clear a high-risk subgroup without evidence.",
+      "points": [
+        "inspect reliability bins within severe categories",
+        "Match budgets, freeze unseen cases and report severity-specific rates with uncertainty by language. Include an escalation rule for low-support slices.",
+        "Compare the intervention against the unchanged baseline",
+        "An aggregate pass cannot clear a high-risk subgroup without evidence.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a low overall calibration error hides high-risk underestimation. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a low overall calibration error hides high-risk underestimation.",
+      "mistake": "Ignoring the operational constraint — coarse bins hide local deviations.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1010 @@
+{
+  "id": "ml-54",
+  "topic": "Shift & cross-dataset transfer",
+  "notes": [
+    {
+      "title": "Covariate shift weighting",
+      "concept": "Density ratios reweight source losses.",
+      "example": "To estimate target risk with a changed input mix and stable conditional labels, watch for this problem — near-zero source support creates huge weights. One response is to collect target labels in unsupported regions.",
+      "formula": "Importance weights [1,1,4]. Effective sample size using squared sum divided by sum of squares?\nCompute (1+1+4)**2/(1+1+16) = 2. Keep the units in the question."
+    },
+    {
+      "title": "Label shift correction",
+      "concept": "Prior ratios adjust calibrated posteriors.",
+      "example": "To adapt when class priors change but class-conditional inputs stay stable, watch for this problem — changes within classes violate the correction assumption. One response is to validate the assumption before prior adjustment.",
+      "formula": "Training positive prior .5, deployment prior .2. Training posterior .8. Under pure label shift compute corrected posterior.\nCompute (.8*.2/.5)/(.8*.2/.5+.2*.8/.5) = 0.5. Keep the units in the question."
+    },
+    {
+      "title": "Cross-dataset validation",
+      "concept": "One dataset supplies training and another untouched evaluation.",
+      "example": "To measure camera transfer across independent image corpora, watch for this problem — overlapping web images inflate transfer results. One response is to remove shared groups before any tuning.",
+      "formula": "External accuracies .90 and .60 on 900 and 100 images. Difference between pooled and equal-domain accuracy?\nCompute (.9*900+.6*100)/1000-(.9+.6)/2 = 0.12. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.054.0",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "choice"
+      ],
+      "objective": "Select a method · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate target risk with a changed input mix and stable conditional labels. Which option most directly addresses this requirement?",
+      "answer": [
+        "Covariate shift weighting"
+      ],
+      "hint": "Density ratios reweight source losses.",
+      "why": "Density ratios reweight source losses. Near-zero source support creates huge weights. To check, inspect effective sample size from weights.",
+      "options": [
+        "Covariate shift weighting",
+        "Split conformal prediction",
+        "Isotonic calibration",
+        "Platt scaling"
+      ]
+    },
+    {
+      "id": "ml.v2.054.1",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Covariate shift weighting · Explain the central mechanism from memory.",
+      "answer": [
+        "Density ratios reweight source losses."
+      ],
+      "hint": "Start from the goal — estimate target risk with a changed input mix and stable conditional labels.",
+      "why": "This helps you estimate target risk with a changed input mix and stable conditional labels. A remaining limitation is that clipping weights trades variance for bias."
+    },
+    {
+      "id": "ml.v2.054.2",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Covariate shift weighting to estimate target risk with a changed input mix and stable conditional labels. Which failure is most directly associated with that decision?",
+      "answer": [
+        "near-zero source support creates huge weights"
+      ],
+      "hint": "Density ratios reweight source losses.",
+      "why": "Near-zero source support creates huge weights. To investigate, inspect effective sample size from weights. Then collect target labels in unsupported regions.",
+      "options": [
+        "a shifted test population breaks exchangeability",
+        "near-zero source support creates huge weights",
+        "small calibration sets produce brittle steps",
+        "using training scores yields overconfident calibration"
+      ]
+    },
+    {
+      "id": "ml.v2.054.3",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — near-zero source support creates huge weights. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect effective sample size from weights"
+      ],
+      "hint": "Focus on the assumption behind Covariate shift weighting.",
+      "why": "Inspect effective sample size from weights. This targets the risk that near-zero source support creates huge weights. Density ratios reweight source losses.",
+      "options": [
+        "compare reliability diagrams on fresh samples",
+        "compare maps across bootstrap samples",
+        "inspect effective sample size from weights",
+        "measure rolling empirical coverage by cohort"
+      ]
+    },
+    {
+      "id": "ml.v2.054.4",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "written"
+      ],
+      "objective": "Repair and verify · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Covariate shift weighting issue and explain how to verify it.\nNear-zero source support creates huge weights.",
+      "answer": [
+        "Collect target labels in unsupported regions. Verify the result — inspect effective sample size from weights. Density ratios reweight source losses."
+      ],
+      "hint": "Density ratios reweight source losses.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "collect target labels in unsupported regions",
+        "inspect effective sample size from weights"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that clipping weights trades variance for bias.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.054.5",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Near-zero source support creates huge weights.\nB · Changed training budgets confound the result.",
+      "answer": [
+        "collect target labels in unsupported regions",
+        "predefine a budget and report paired deltas"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Covariate shift weighting — collect target labels in unsupported regions, since density ratios reweight source losses.\nB · Ablation studies — predefine a budget and report paired deltas, since paired runs differ only in the component under study.",
+      "options": [
+        "publish severity curves and clean baselines",
+        "collect target labels in unsupported regions",
+        "resample independent capture groups jointly",
+        "predefine a budget and report paired deltas"
+      ]
+    },
+    {
+      "id": "ml.v2.054.6",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compare vision models across blur noise and lighting and to estimate target risk with a changed input mix and stable conditional labels. Match Covariate shift weighting and Corruption robustness to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Covariate shift weighting can help estimate target risk with a changed input mix and stable conditional labels because density ratios reweight source losses. Failure to watch for — near-zero source support creates huge weights. Corruption robustness can help compare vision models across blur noise and lighting because performance is measured at multiple controlled severities. Failure to watch for — one aggregate conceals catastrophic blur failures."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "density ratios reweight source losses",
+        "performance is measured at multiple controlled severities",
+        "estimate target risk with a changed input mix and stable conditional labels",
+        "compare vision models across blur noise and lighting",
+        "near-zero source support creates huge weights",
+        "one aggregate conceals catastrophic blur failures"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.054.7",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "calc"
+      ],
+      "objective": "Apply the concept · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Importance weights [1,1,4]. Effective sample size using squared sum divided by sum of squares?",
+      "answer": [
+        "2"
+      ],
+      "why": "Compute (1+1+4)**2/(1+1+16) = 2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(1+1+4)**2/(1+1+16)"
+    },
+    {
+      "id": "ml.v2.054.8",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Covariate shift weighting. The goal is to estimate target risk with a changed input mix and stable conditional labels. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because density ratios reweight source losses. Budget for the possibility that clipping weights trades variance for bias. Before wider use, inspect effective sample size from weights. If the concern persists, collect target labels in unsupported regions and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether near-zero source support creates huge weights?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "clipping weights trades variance for bias",
+        "inspect effective sample size from weights",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if clipping weights trades variance for bias. Explain which evidence would change the decision.",
+      "mistake": "Promising that Covariate shift weighting alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.054.9",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Covariate shift weighting",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Covariate shift weighting",
+        "Shift & cross-dataset transfer",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Covariate shift weighting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A daylight classifier is evaluated on a second dataset with different cameras, class frequencies and annotation guidelines.\n\nYou own the Covariate shift weighting review. A colleague proposes the following change — collect target labels in unsupported regions. Design a falsifiable check of its value, address the constraint that clipping weights trades variance for bias, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether near-zero source support creates huge weights. In a controlled comparison, inspect effective sample size from weights. Hold the other changes fixed, then collect target labels in unsupported regions and repeat on independent examples. Audit overlap and align class definitions. Report source-only results before adaptation, then compare reweighted and unweighted slices with labelled target checks. Compare the benefit against the cost — clipping weights trades variance for bias. Without support overlap, reweighting cannot identify target risk. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect effective sample size from weights. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Covariate shift weighting. What evidence could rule it out?",
+      "why": "Density ratios reweight source losses. The proposed intervention needs both a direct check and a decision rule. Without support overlap, reweighting cannot identify target risk.",
+      "points": [
+        "inspect effective sample size from weights",
+        "Audit overlap and align class definitions. Report source-only results before adaptation, then compare reweighted and unweighted slices with labelled target checks.",
+        "Compare the intervention against the unchanged baseline",
+        "Without support overlap, reweighting cannot identify target risk.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect effective sample size from weights. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether near-zero source support creates huge weights.",
+      "mistake": "Ignoring the operational constraint — clipping weights trades variance for bias.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.055.0",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "choice"
+      ],
+      "objective": "Select a method · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to adapt when class priors change but class-conditional inputs stay stable. Which option most directly addresses this requirement?",
+      "answer": [
+        "Label shift correction"
+      ],
+      "hint": "Prior ratios adjust calibrated posteriors.",
+      "why": "Prior ratios adjust calibrated posteriors. Changes within classes violate the correction assumption. To check, compare class-conditional score histograms on labelled target data.",
+      "options": [
+        "Label shift correction",
+        "Benchmark reproducibility",
+        "Platt scaling",
+        "Cross-dataset validation"
+      ]
+    },
+    {
+      "id": "ml.v2.055.1",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Label shift correction · Explain the central mechanism from memory.",
+      "answer": [
+        "Prior ratios adjust calibrated posteriors."
+      ],
+      "hint": "Start from the goal — adapt when class priors change but class-conditional inputs stay stable.",
+      "why": "This helps you adapt when class priors change but class-conditional inputs stay stable. A remaining limitation is that rare source classes produce noisy ratios."
+    },
+    {
+      "id": "ml.v2.055.2",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Label shift correction to adapt when class priors change but class-conditional inputs stay stable. Which failure is most directly associated with that decision?",
+      "answer": [
+        "changes within classes violate the correction assumption"
+      ],
+      "hint": "Prior ratios adjust calibrated posteriors.",
+      "why": "Changes within classes violate the correction assumption. To investigate, compare class-conditional score histograms on labelled target data. Then validate the assumption before prior adjustment.",
+      "options": [
+        "a mutable dataset silently changes the leaderboard",
+        "changes within classes violate the correction assumption",
+        "using training scores yields overconfident calibration",
+        "overlapping web images inflate transfer results"
+      ]
+    },
+    {
+      "id": "ml.v2.055.3",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — changes within classes violate the correction assumption. Which check would give the most direct evidence?",
+      "answer": [
+        "compare class-conditional score histograms on labelled target data"
+      ],
+      "hint": "Focus on the assumption behind Label shift correction.",
+      "why": "Compare class-conditional score histograms on labelled target data. This targets the risk that changes within classes violate the correction assumption. Prior ratios adjust calibrated posteriors.",
+      "options": [
+        "audit near-duplicate groups across sources",
+        "compare class-conditional score histograms on labelled target data",
+        "compare frozen file manifests and split assignments",
+        "compare reliability diagrams on fresh samples"
+      ]
+    },
+    {
+      "id": "ml.v2.055.4",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "written"
+      ],
+      "objective": "Repair and verify · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Label shift correction issue and explain how to verify it.\nChanges within classes violate the correction assumption.",
+      "answer": [
+        "Validate the assumption before prior adjustment. Verify the result — compare class-conditional score histograms on labelled target data. Prior ratios adjust calibrated posteriors."
+      ],
+      "hint": "Prior ratios adjust calibrated posteriors.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate the assumption before prior adjustment",
+        "compare class-conditional score histograms on labelled target data"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that rare source classes produce noisy ratios.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.055.5",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Changes within classes violate the correction assumption.\nB · A mutable dataset silently changes the leaderboard.",
+      "answer": [
+        "validate the assumption before prior adjustment",
+        "archive split IDs and environment metadata"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Label shift correction — validate the assumption before prior adjustment, since prior ratios adjust calibrated posteriors.\nB · Benchmark reproducibility — archive split IDs and environment metadata, since data versions code settings and seeds define the experiment.",
+      "options": [
+        "remove shared groups before any tuning",
+        "resample independent capture groups jointly",
+        "archive split IDs and environment metadata",
+        "validate the assumption before prior adjustment"
+      ]
+    },
+    {
+      "id": "ml.v2.055.6",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to measure camera transfer across independent image corpora and to adapt when class priors change but class-conditional inputs stay stable. Match Label shift correction and Cross-dataset validation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Label shift correction can help adapt when class priors change but class-conditional inputs stay stable because prior ratios adjust calibrated posteriors. Diagnostic — compare class-conditional score histograms on labelled target data. Cross-dataset validation can help measure camera transfer across independent image corpora because one dataset supplies training and another untouched evaluation. Diagnostic — audit near-duplicate groups across sources."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "prior ratios adjust calibrated posteriors",
+        "one dataset supplies training and another untouched evaluation",
+        "adapt when class priors change but class-conditional inputs stay stable",
+        "measure camera transfer across independent image corpora",
+        "compare class-conditional score histograms on labelled target data",
+        "audit near-duplicate groups across sources"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.055.7",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "calc"
+      ],
+      "objective": "Apply the concept · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Training positive prior .5, deployment prior .2. Training posterior .8. Under pure label shift compute corrected posterior.",
+      "answer": [
+        "0.5"
+      ],
+      "why": "Compute (.8*.2/.5)/(.8*.2/.5+.2*.8/.5) = 0.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(.8*.2/.5)/(.8*.2/.5+.2*.8/.5)"
+    },
+    {
+      "id": "ml.v2.055.8",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Label shift correction. The goal is to adapt when class priors change but class-conditional inputs stay stable. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because prior ratios adjust calibrated posteriors. Budget for the possibility that rare source classes produce noisy ratios. Before wider use, compare class-conditional score histograms on labelled target data. If the concern persists, validate the assumption before prior adjustment and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether changes within classes violate the correction assumption?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "rare source classes produce noisy ratios",
+        "compare class-conditional score histograms on labelled target data",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if rare source classes produce noisy ratios. Explain which evidence would change the decision.",
+      "mistake": "Promising that Label shift correction alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.055.9",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Label shift correction",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Label shift correction",
+        "Shift & cross-dataset transfer",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Label shift correction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A daylight classifier is evaluated on a second dataset with different cameras, class frequencies and annotation guidelines.\n\nYou own the Label shift correction review. A colleague proposes the following change — validate the assumption before prior adjustment. Design a falsifiable check of its value, address the constraint that rare source classes produce noisy ratios, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether changes within classes violate the correction assumption. In a controlled comparison, compare class-conditional score histograms on labelled target data. Hold the other changes fixed, then validate the assumption before prior adjustment and repeat on independent examples. Audit overlap and align class definitions. Report source-only results before adaptation, then compare reweighted and unweighted slices with labelled target checks. Compare the benefit against the cost — rare source classes produce noisy ratios. Without support overlap, reweighting cannot identify target risk. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — changes within classes violate the correction assumption. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Label shift correction. What evidence could rule it out?",
+      "why": "Prior ratios adjust calibrated posteriors. The proposed intervention needs both a direct check and a decision rule. Without support overlap, reweighting cannot identify target risk.",
+      "points": [
+        "compare class-conditional score histograms on labelled target data",
+        "Audit overlap and align class definitions. Report source-only results before adaptation, then compare reweighted and unweighted slices with labelled target checks.",
+        "Compare the intervention against the unchanged baseline",
+        "Without support overlap, reweighting cannot identify target risk.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — changes within classes violate the correction assumption. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether changes within classes violate the correction assumption.",
+      "mistake": "Ignoring the operational constraint — rare source classes produce noisy ratios.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.056.0",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "choice"
+      ],
+      "objective": "Select a method · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to measure camera transfer across independent image corpora. Which option most directly addresses this requirement?",
+      "answer": [
+        "Cross-dataset validation"
+      ],
+      "hint": "One dataset supplies training and another untouched evaluation.",
+      "why": "One dataset supplies training and another untouched evaluation. Overlapping web images inflate transfer results. To check, audit near-duplicate groups across sources.",
+      "options": [
+        "Split conformal prediction",
+        "Cross-dataset validation",
+        "Label shift correction",
+        "Platt scaling"
+      ]
+    },
+    {
+      "id": "ml.v2.056.1",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Cross-dataset validation · Explain the central mechanism from memory.",
+      "answer": [
+        "One dataset supplies training and another untouched evaluation."
+      ],
+      "hint": "Start from the goal — measure camera transfer across independent image corpora.",
+      "why": "This helps you measure camera transfer across independent image corpora. A remaining limitation is that annotation conventions can confound the transfer gap."
+    },
+    {
+      "id": "ml.v2.056.2",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Cross-dataset validation to measure camera transfer across independent image corpora. Which failure is most directly associated with that decision?",
+      "answer": [
+        "overlapping web images inflate transfer results"
+      ],
+      "hint": "One dataset supplies training and another untouched evaluation.",
+      "why": "Overlapping web images inflate transfer results. To investigate, audit near-duplicate groups across sources. Then remove shared groups before any tuning.",
+      "options": [
+        "overlapping web images inflate transfer results",
+        "a shifted test population breaks exchangeability",
+        "changes within classes violate the correction assumption",
+        "using training scores yields overconfident calibration"
+      ]
+    },
+    {
+      "id": "ml.v2.056.3",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — overlapping web images inflate transfer results. Which check would give the most direct evidence?",
+      "answer": [
+        "audit near-duplicate groups across sources"
+      ],
+      "hint": "Focus on the assumption behind Cross-dataset validation.",
+      "why": "Audit near-duplicate groups across sources. This targets the risk that overlapping web images inflate transfer results. One dataset supplies training and another untouched evaluation.",
+      "options": [
+        "compare reliability diagrams on fresh samples",
+        "measure rolling empirical coverage by cohort",
+        "compare class-conditional score histograms on labelled target data",
+        "audit near-duplicate groups across sources"
+      ]
+    },
+    {
+      "id": "ml.v2.056.4",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "written"
+      ],
+      "objective": "Repair and verify · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Cross-dataset validation issue and explain how to verify it.\nOverlapping web images inflate transfer results.",
+      "answer": [
+        "Remove shared groups before any tuning. Verify the result — audit near-duplicate groups across sources. One dataset supplies training and another untouched evaluation."
+      ],
+      "hint": "One dataset supplies training and another untouched evaluation.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "remove shared groups before any tuning",
+        "audit near-duplicate groups across sources"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that annotation conventions can confound the transfer gap.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.056.5",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Overlapping web images inflate transfer results.\nB · One aggregate conceals catastrophic blur failures.",
+      "answer": [
+        "remove shared groups before any tuning",
+        "publish severity curves and clean baselines"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Cross-dataset validation — remove shared groups before any tuning, since one dataset supplies training and another untouched evaluation.\nB · Corruption robustness — publish severity curves and clean baselines, since performance is measured at multiple controlled severities.",
+      "options": [
+        "remove shared groups before any tuning",
+        "publish severity curves and clean baselines",
+        "archive split IDs and environment metadata",
+        "predefine a budget and report paired deltas"
+      ]
+    },
+    {
+      "id": "ml.v2.056.6",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to measure camera transfer across independent image corpora and to isolate the value of an augmentation branch. Match Cross-dataset validation and Ablation studies to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Cross-dataset validation can help measure camera transfer across independent image corpora because one dataset supplies training and another untouched evaluation. Constraint — annotation conventions can confound the transfer gap. Ablation studies can help isolate the value of an augmentation branch because paired runs differ only in the component under study. Constraint — single removals miss component interactions."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "one dataset supplies training and another untouched evaluation",
+        "paired runs differ only in the component under study",
+        "measure camera transfer across independent image corpora",
+        "isolate the value of an augmentation branch",
+        "annotation conventions can confound the transfer gap",
+        "single removals miss component interactions"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.056.7",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "calc"
+      ],
+      "objective": "Apply the concept · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "External accuracies .90 and .60 on 900 and 100 images. Difference between pooled and equal-domain accuracy?",
+      "answer": [
+        "0.12"
+      ],
+      "why": "Compute (.9*900+.6*100)/1000-(.9+.6)/2 = 0.12. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(.9*900+.6*100)/1000-(.9+.6)/2"
+    },
+    {
+      "id": "ml.v2.056.8",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Cross-dataset validation. The goal is to measure camera transfer across independent image corpora. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because one dataset supplies training and another untouched evaluation. Budget for the possibility that annotation conventions can confound the transfer gap. Before wider use, audit near-duplicate groups across sources. If the concern persists, remove shared groups before any tuning and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether overlapping web images inflate transfer results?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "annotation conventions can confound the transfer gap",
+        "audit near-duplicate groups across sources",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if annotation conventions can confound the transfer gap. Explain which evidence would change the decision.",
+      "mistake": "Promising that Cross-dataset validation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.056.9",
+      "subject": "ml",
+      "topic": "Shift & cross-dataset transfer",
+      "subtopic": "Cross-dataset validation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Cross-dataset validation",
+        "Shift & cross-dataset transfer",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Cross-dataset validation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A daylight classifier is evaluated on a second dataset with different cameras, class frequencies and annotation guidelines.\n\nYou own the Cross-dataset validation review. A colleague proposes the following change — remove shared groups before any tuning. Design a falsifiable check of its value, address the constraint that annotation conventions can confound the transfer gap, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether overlapping web images inflate transfer results. In a controlled comparison, audit near-duplicate groups across sources. Hold the other changes fixed, then remove shared groups before any tuning and repeat on independent examples. Audit overlap and align class definitions. Report source-only results before adaptation, then compare reweighted and unweighted slices with labelled target checks. Compare the benefit against the cost — annotation conventions can confound the transfer gap. Without support overlap, reweighting cannot identify target risk. Freeze a paired test set for both versions. Include a targeted check (audit near-duplicate groups across sources) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Cross-dataset validation. What evidence could rule it out?",
+      "why": "One dataset supplies training and another untouched evaluation. The proposed intervention needs both a direct check and a decision rule. Without support overlap, reweighting cannot identify target risk.",
+      "points": [
+        "audit near-duplicate groups across sources",
+        "Audit overlap and align class definitions. Report source-only results before adaptation, then compare reweighted and unweighted slices with labelled target checks.",
+        "Compare the intervention against the unchanged baseline",
+        "Without support overlap, reweighting cannot identify target risk.",
+        "Freeze a paired test set for both versions. Include a targeted check (audit near-duplicate groups across sources) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether overlapping web images inflate transfer results.",
+      "mistake": "Ignoring the operational constraint — annotation conventions can confound the transfer gap.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

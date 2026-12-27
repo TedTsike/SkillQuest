@@ -1,0 +1,1722 @@
+{
+  "topic": "HSK 2 · Sentence building",
+  "id": "zh.v2.2.9",
+  "questions": [
+    {
+      "id": "zh.v2.2.order0",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "他比我高",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "他比我高",
+      "english": "He is taller than me.",
+      "pinyin": "tā bǐ wǒ gāo",
+      "pronunciation": "他比我高",
+      "audio": "m0350",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 他比我高",
+      "hint": "Begin with 他.",
+      "why": "比 introduces the comparison before the describing word. 他比我高 · tā bǐ wǒ gāo · He is taller than me.",
+      "type": "arrange",
+      "prompt": "He is taller than me.",
+      "options": [
+        "他",
+        "我",
+        "比",
+        "高"
+      ],
+      "answer": [
+        "他",
+        "比",
+        "我",
+        "高"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order1",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我们一起去游泳吧",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我们一起去游泳吧",
+      "english": "Let's go swimming together.",
+      "pinyin": "wǒ men yì qǐ qù yóu yǒng ba",
+      "pronunciation": "我们一起去游泳吧",
+      "audio": "m0351",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我们一起去游泳吧",
+      "hint": "Begin with 我们.",
+      "why": "Build the sentence in chunks — 我们 · 一起 · 去 · 游泳 · 吧. 我们一起去游泳吧 · wǒ men yì qǐ qù yóu yǒng ba · Let's go swimming together.",
+      "type": "arrange",
+      "prompt": "Let's go swimming together.",
+      "options": [
+        "游泳",
+        "去",
+        "一起",
+        "我们",
+        "吧"
+      ],
+      "answer": [
+        "我们",
+        "一起",
+        "去",
+        "游泳",
+        "吧"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order2",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "姐姐已经起床了",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "姐姐已经起床了",
+      "english": "My older sister has already got up.",
+      "pinyin": "jiě jie yǐ jīng qǐ chuáng le",
+      "pronunciation": "姐姐已经起床了",
+      "audio": "m0352",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 姐姐已经起床了",
+      "hint": "Begin with 姐姐.",
+      "why": "已经 precedes the completed action or changed state. 姐姐已经起床了 · jiě jie yǐ jīng qǐ chuáng le · My older sister has already got up.",
+      "type": "arrange",
+      "prompt": "My older sister has already got up.",
+      "options": [
+        "了",
+        "起床",
+        "姐姐",
+        "已经"
+      ],
+      "answer": [
+        "姐姐",
+        "已经",
+        "起床",
+        "了"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order3",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "你为什么不吃羊肉",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你为什么不吃羊肉",
+      "english": "Why don't you eat lamb?",
+      "pinyin": "nǐ wèi shén me bù chī yáng ròu",
+      "pronunciation": "你为什么不吃羊肉",
+      "audio": "m0353",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 你为什么不吃羊肉",
+      "hint": "Begin with 你.",
+      "why": "Build the sentence in chunks — 你 · 为什么 · 不 · 吃 · 羊肉. 你为什么不吃羊肉 · nǐ wèi shén me bù chī yáng ròu · Why don't you eat lamb?",
+      "type": "arrange",
+      "prompt": "Why don't you eat lamb?",
+      "options": [
+        "为什么",
+        "羊肉",
+        "你",
+        "不",
+        "吃"
+      ],
+      "answer": [
+        "你",
+        "为什么",
+        "不",
+        "吃",
+        "羊肉"
+      ],
+      "accepted": [
+        "为什么你不吃羊肉"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order4",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我正在找手机",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我正在找手机",
+      "english": "I am looking for my phone.",
+      "pinyin": "wǒ zhèng zài zhǎo shǒu jī",
+      "pronunciation": "我正在找手机",
+      "audio": "m0354",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我正在找手机",
+      "hint": "Begin with 我.",
+      "why": "正在 comes before the action in progress. 我正在找手机 · wǒ zhèng zài zhǎo shǒu jī · I am looking for my phone.",
+      "type": "arrange",
+      "prompt": "I am looking for my phone.",
+      "options": [
+        "正在",
+        "我",
+        "找",
+        "手机"
+      ],
+      "answer": [
+        "我",
+        "正在",
+        "找",
+        "手机"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order5",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "她唱歌唱得很好",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "她唱歌唱得很好",
+      "english": "She sings very well.",
+      "pinyin": "tā chàng gē chàng de hěn hǎo",
+      "pronunciation": "她唱歌唱得很好",
+      "audio": "m0355",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 她唱歌唱得很好",
+      "hint": "Begin with 她.",
+      "why": "Build the sentence in chunks — 她 · 唱歌 · 唱 · 得 · 很 · 好. 她唱歌唱得很好 · tā chàng gē chàng de hěn hǎo · She sings very well.",
+      "type": "arrange",
+      "prompt": "She sings very well.",
+      "options": [
+        "唱",
+        "很",
+        "唱歌",
+        "得",
+        "好",
+        "她"
+      ],
+      "answer": [
+        "她",
+        "唱歌",
+        "唱",
+        "得",
+        "很",
+        "好"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order6",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "他去过上海吗",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "他去过上海吗",
+      "english": "Has he been to Shanghai?",
+      "pinyin": "tā qù guo shàng hǎi ma",
+      "pronunciation": "他去过上海吗",
+      "audio": "m0356",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 他去过上海吗",
+      "hint": "Begin with 他.",
+      "why": "吗 turns the preceding statement into a yes-or-no question. 他去过上海吗 · tā qù guo shàng hǎi ma · Has he been to Shanghai?",
+      "type": "arrange",
+      "prompt": "Has he been to Shanghai?",
+      "options": [
+        "他",
+        "上海",
+        "去",
+        "过",
+        "吗"
+      ],
+      "answer": [
+        "他",
+        "去",
+        "过",
+        "上海",
+        "吗"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order7",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "门开着",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "门开着",
+      "english": "The door is open.",
+      "pinyin": "mén kāi zhe",
+      "pronunciation": "门开着",
+      "audio": "m0357",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 门开着",
+      "hint": "Begin with 门.",
+      "why": "Build the sentence in chunks — 门 · 开 · 着. 门开着 · mén kāi zhe · The door is open.",
+      "type": "arrange",
+      "prompt": "The door is open.",
+      "options": [
+        "着",
+        "开",
+        "门"
+      ],
+      "answer": [
+        "门",
+        "开",
+        "着"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order8",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "你姓什么",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你姓什么",
+      "english": "What's your surname?",
+      "pinyin": "nǐ xìng shén me",
+      "pronunciation": "你姓什么",
+      "audio": "m0358",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 你姓什么",
+      "hint": "Begin with 你.",
+      "why": "Build the sentence in chunks — 你 · 姓 · 什么. 你姓什么 · nǐ xìng shén me · What's your surname?",
+      "type": "arrange",
+      "prompt": "What's your surname?",
+      "options": [
+        "姓",
+        "什么",
+        "你"
+      ],
+      "answer": [
+        "你",
+        "姓",
+        "什么"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order9",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "这件衣服很贵",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "这件衣服很贵",
+      "english": "This item of clothing is expensive.",
+      "pinyin": "zhè jiàn yī fu hěn guì",
+      "pronunciation": "这件衣服很贵",
+      "audio": "m0359",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 这件衣服很贵",
+      "hint": "Begin with 这.",
+      "why": "Build the sentence in chunks — 这 · 件 · 衣服 · 很 · 贵. 这件衣服很贵 · zhè jiàn yī fu hěn guì · This item of clothing is expensive.",
+      "type": "arrange",
+      "prompt": "This item of clothing is expensive.",
+      "options": [
+        "很",
+        "贵",
+        "衣服",
+        "件",
+        "这"
+      ],
+      "answer": [
+        "这",
+        "件",
+        "衣服",
+        "很",
+        "贵"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order10",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我要两张票",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我要两张票",
+      "english": "I want two tickets.",
+      "pinyin": "wǒ yào liǎng zhāng piào",
+      "pronunciation": "我要两张票",
+      "audio": "m0360",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我要两张票",
+      "hint": "Begin with 我.",
+      "why": "Build the sentence in chunks — 我 · 要 · 两 · 张 · 票. 我要两张票 · wǒ yào liǎng zhāng piào · I want two tickets.",
+      "type": "arrange",
+      "prompt": "I want two tickets.",
+      "options": [
+        "张",
+        "要",
+        "我",
+        "票",
+        "两"
+      ],
+      "answer": [
+        "我",
+        "要",
+        "两",
+        "张",
+        "票"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order11",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "你觉得怎么样",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你觉得怎么样",
+      "english": "What do you think?",
+      "pinyin": "nǐ jué de zěn me yàng",
+      "pronunciation": "你觉得怎么样",
+      "audio": "m0361",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 你觉得怎么样",
+      "hint": "Begin with 你.",
+      "why": "Build the sentence in chunks — 你 · 觉得 · 怎么样. 你觉得怎么样 · nǐ jué de zěn me yàng · What do you think?",
+      "type": "arrange",
+      "prompt": "What do you think?",
+      "options": [
+        "怎么样",
+        "觉得",
+        "你"
+      ],
+      "answer": [
+        "你",
+        "觉得",
+        "怎么样"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order12",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我想休息一下",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我想休息一下",
+      "english": "I'd like to rest for a moment.",
+      "pinyin": "wǒ xiǎng xiū xi yí xià",
+      "pronunciation": "我想休息一下",
+      "audio": "m0362",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我想休息一下",
+      "hint": "Begin with 我.",
+      "why": "想 introduces the intended action. 我想休息一下 · wǒ xiǎng xiū xi yí xià · I'd like to rest for a moment.",
+      "type": "arrange",
+      "prompt": "I'd like to rest for a moment.",
+      "options": [
+        "想",
+        "休息",
+        "我",
+        "一下"
+      ],
+      "answer": [
+        "我",
+        "想",
+        "休息",
+        "一下"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order13",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "别说话了",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "别说话了",
+      "english": "Stop talking.",
+      "pinyin": "bié shuō huà le",
+      "pronunciation": "别说话了",
+      "audio": "m0363",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 别说话了",
+      "hint": "Begin with 别.",
+      "why": "Build the sentence in chunks — 别 · 说话 · 了. 别说话了 · bié shuō huà le · Stop talking.",
+      "type": "arrange",
+      "prompt": "Stop talking.",
+      "options": [
+        "说话",
+        "别",
+        "了"
+      ],
+      "answer": [
+        "别",
+        "说话",
+        "了"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order14",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "教室里有很多学生",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "教室里有很多学生",
+      "english": "There are many students in the classroom.",
+      "pinyin": "jiào shì lǐ yǒu hěn duō xué shēng",
+      "pronunciation": "教室里有很多学生",
+      "audio": "m0364",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 教室里有很多学生",
+      "hint": "Begin with 教室.",
+      "why": "Build the sentence in chunks — 教室 · 里 · 有 · 很多 · 学生. 教室里有很多学生 · jiào shì lǐ yǒu hěn duō xué shēng · There are many students in the classroom.",
+      "type": "arrange",
+      "prompt": "There are many students in the classroom.",
+      "options": [
+        "学生",
+        "里",
+        "有",
+        "很多",
+        "教室"
+      ],
+      "answer": [
+        "教室",
+        "里",
+        "有",
+        "很多",
+        "学生"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order15",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "你每天几点上班",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你每天几点上班",
+      "english": "What time do you start work every day?",
+      "pinyin": "nǐ měi tiān jǐ diǎn shàng bān",
+      "pronunciation": "你每天几点上班",
+      "audio": "m0365",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 你每天几点上班",
+      "hint": "Begin with 你.",
+      "why": "Build the sentence in chunks — 你 · 每天 · 几点 · 上班. 你每天几点上班 · nǐ měi tiān jǐ diǎn shàng bān · What time do you start work every day?",
+      "type": "arrange",
+      "prompt": "What time do you start work every day?",
+      "options": [
+        "上班",
+        "每天",
+        "几点",
+        "你"
+      ],
+      "answer": [
+        "你",
+        "每天",
+        "几点",
+        "上班"
+      ],
+      "accepted": [
+        "每天你几点上班"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order16",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "他离学校很远",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "他离学校很远",
+      "english": "He is far from school.",
+      "pinyin": "tā lí xué xiào hěn yuǎn",
+      "pronunciation": "他离学校很远",
+      "audio": "m0366",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 他离学校很远",
+      "hint": "Begin with 他.",
+      "why": "Build the sentence in chunks — 他 · 离 · 学校 · 很 · 远. 他离学校很远 · tā lí xué xiào hěn yuǎn · He is far from school.",
+      "type": "arrange",
+      "prompt": "He is far from school.",
+      "options": [
+        "学校",
+        "他",
+        "很",
+        "离",
+        "远"
+      ],
+      "answer": [
+        "他",
+        "离",
+        "学校",
+        "很",
+        "远"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order17",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "弟弟在打篮球",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "弟弟在打篮球",
+      "english": "My younger brother is playing basketball.",
+      "pinyin": "dì di zài dǎ lán qiú",
+      "pronunciation": "弟弟在打篮球",
+      "audio": "m0367",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 弟弟在打篮球",
+      "hint": "Begin with 弟弟.",
+      "why": "Build the sentence in chunks — 弟弟 · 在 · 打篮球. 弟弟在打篮球 · dì di zài dǎ lán qiú · My younger brother is playing basketball.",
+      "type": "arrange",
+      "prompt": "My younger brother is playing basketball.",
+      "options": [
+        "在",
+        "打篮球",
+        "弟弟"
+      ],
+      "answer": [
+        "弟弟",
+        "在",
+        "打篮球"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order18",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我最喜欢红色",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我最喜欢红色",
+      "english": "I like red best.",
+      "pinyin": "wǒ zuì xǐ huan hóng sè",
+      "pronunciation": "我最喜欢红色",
+      "audio": "m0368",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我最喜欢红色",
+      "hint": "Begin with 我.",
+      "why": "Build the sentence in chunks — 我 · 最 · 喜欢 · 红色. 我最喜欢红色 · wǒ zuì xǐ huan hóng sè · I like red best.",
+      "type": "arrange",
+      "prompt": "I like red best.",
+      "options": [
+        "红色",
+        "我",
+        "喜欢",
+        "最"
+      ],
+      "answer": [
+        "我",
+        "最",
+        "喜欢",
+        "红色"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order19",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "她的眼睛很大",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "她的眼睛很大",
+      "english": "Her eyes are very big.",
+      "pinyin": "tā de yǎn jing hěn dà",
+      "pronunciation": "她的眼睛很大",
+      "audio": "m0369",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 她的眼睛很大",
+      "hint": "Begin with 她.",
+      "why": "Build the sentence in chunks — 她 · 的 · 眼睛 · 很 · 大. 她的眼睛很大 · tā de yǎn jing hěn dà · Her eyes are very big.",
+      "type": "arrange",
+      "prompt": "Her eyes are very big.",
+      "options": [
+        "很",
+        "的",
+        "眼睛",
+        "大",
+        "她"
+      ],
+      "answer": [
+        "她",
+        "的",
+        "眼睛",
+        "很",
+        "大"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order20",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "请往左边走",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "请往左边走",
+      "english": "Please go left.",
+      "pinyin": "qǐng wǎng zuǒ biān zǒu",
+      "pronunciation": "请往左边走",
+      "audio": "m0370",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 请往左边走",
+      "hint": "Begin with 请.",
+      "why": "Build the sentence in chunks — 请 · 往 · 左边 · 走. 请往左边走 · qǐng wǎng zuǒ biān zǒu · Please go left.",
+      "type": "arrange",
+      "prompt": "Please go left.",
+      "options": [
+        "往",
+        "左边",
+        "请",
+        "走"
+      ],
+      "answer": [
+        "请",
+        "往",
+        "左边",
+        "走"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order21",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "他从北京来",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "他从北京来",
+      "english": "He comes from Beijing.",
+      "pinyin": "tā cóng běi jīng lái",
+      "pronunciation": "他从北京来",
+      "audio": "m0371",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 他从北京来",
+      "hint": "Begin with 他.",
+      "why": "Build the sentence in chunks — 他 · 从 · 北京 · 来. 他从北京来 · tā cóng běi jīng lái · He comes from Beijing.",
+      "type": "arrange",
+      "prompt": "He comes from Beijing.",
+      "options": [
+        "来",
+        "他",
+        "从",
+        "北京"
+      ],
+      "answer": [
+        "他",
+        "从",
+        "北京",
+        "来"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order22",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我还没吃饭",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我还没吃饭",
+      "english": "I haven't eaten yet.",
+      "pinyin": "wǒ hái méi chī fàn",
+      "pronunciation": "我还没吃饭",
+      "audio": "m0372",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我还没吃饭",
+      "hint": "Begin with 我.",
+      "why": "Build the sentence in chunks — 我 · 还 · 没 · 吃 · 饭. 我还没吃饭 · wǒ hái méi chī fàn · I haven't eaten yet.",
+      "type": "arrange",
+      "prompt": "I haven't eaten yet.",
+      "options": [
+        "饭",
+        "没",
+        "吃",
+        "我",
+        "还"
+      ],
+      "answer": [
+        "我",
+        "还",
+        "没",
+        "吃",
+        "饭"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order23",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "你可以帮助我吗",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你可以帮助我吗",
+      "english": "Could you help me?",
+      "pinyin": "nǐ kě yǐ bāng zhù wǒ ma",
+      "pronunciation": "你可以帮助我吗",
+      "audio": "m0373",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 你可以帮助我吗",
+      "hint": "Begin with 你.",
+      "why": "吗 turns the preceding statement into a yes-or-no question. 你可以帮助我吗 · nǐ kě yǐ bāng zhù wǒ ma · Could you help me?",
+      "type": "arrange",
+      "prompt": "Could you help me?",
+      "options": [
+        "你",
+        "帮助",
+        "吗",
+        "可以",
+        "我"
+      ],
+      "answer": [
+        "你",
+        "可以",
+        "帮助",
+        "我",
+        "吗"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order24",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "这杯咖啡真好喝",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "这杯咖啡真好喝",
+      "english": "This cup of coffee tastes really good.",
+      "pinyin": "zhè bēi kā fēi zhēn hǎo hē",
+      "pronunciation": "这杯咖啡真好喝",
+      "audio": "m0374",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 这杯咖啡真好喝",
+      "hint": "Begin with 这.",
+      "why": "Build the sentence in chunks — 这 · 杯 · 咖啡 · 真 · 好喝. 这杯咖啡真好喝 · zhè bēi kā fēi zhēn hǎo hē · This cup of coffee tastes really good.",
+      "type": "arrange",
+      "prompt": "This cup of coffee tastes really good.",
+      "options": [
+        "好喝",
+        "杯",
+        "真",
+        "咖啡",
+        "这"
+      ],
+      "answer": [
+        "这",
+        "杯",
+        "咖啡",
+        "真",
+        "好喝"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order25",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "他让我等一下",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "他让我等一下",
+      "english": "He asked me to wait a moment.",
+      "pinyin": "tā ràng wǒ děng yí xià",
+      "pronunciation": "他让我等一下",
+      "audio": "m0375",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 他让我等一下",
+      "hint": "Begin with 他.",
+      "why": "Build the sentence in chunks — 他 · 让 · 我 · 等 · 一下. 他让我等一下 · tā ràng wǒ děng yí xià · He asked me to wait a moment.",
+      "type": "arrange",
+      "prompt": "He asked me to wait a moment.",
+      "options": [
+        "让",
+        "一下",
+        "他",
+        "等",
+        "我"
+      ],
+      "answer": [
+        "他",
+        "让",
+        "我",
+        "等",
+        "一下"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order26",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "你知道她的生日吗",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你知道她的生日吗",
+      "english": "Do you know her birthday?",
+      "pinyin": "nǐ zhī dào tā de shēng rì ma",
+      "pronunciation": "你知道她的生日吗",
+      "audio": "m0376",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 你知道她的生日吗",
+      "hint": "Begin with 你.",
+      "why": "吗 turns the preceding statement into a yes-or-no question. 你知道她的生日吗 · nǐ zhī dào tā de shēng rì ma · Do you know her birthday?",
+      "type": "arrange",
+      "prompt": "Do you know her birthday?",
+      "options": [
+        "吗",
+        "她",
+        "知道",
+        "生日",
+        "你",
+        "的"
+      ],
+      "answer": [
+        "你",
+        "知道",
+        "她",
+        "的",
+        "生日",
+        "吗"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order27",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我希望去中国旅游",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我希望去中国旅游",
+      "english": "I hope to travel to China.",
+      "pinyin": "wǒ xī wàng qù zhōng guó lǚ yóu",
+      "pronunciation": "我希望去中国旅游",
+      "audio": "m0377",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我希望去中国旅游",
+      "hint": "Begin with 我.",
+      "why": "Build the sentence in chunks — 我 · 希望 · 去 · 中国 · 旅游. 我希望去中国旅游 · wǒ xī wàng qù zhōng guó lǚ yóu · I hope to travel to China.",
+      "type": "arrange",
+      "prompt": "I hope to travel to China.",
+      "options": [
+        "去",
+        "中国",
+        "我",
+        "旅游",
+        "希望"
+      ],
+      "answer": [
+        "我",
+        "希望",
+        "去",
+        "中国",
+        "旅游"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order28",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "外面在下雪",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "外面在下雪",
+      "english": "It is snowing outside.",
+      "pinyin": "wài miàn zài xià xuě",
+      "pronunciation": "外面在下雪",
+      "audio": "m0378",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 外面在下雪",
+      "hint": "Begin with 外面.",
+      "why": "Build the sentence in chunks — 外面 · 在 · 下雪. 外面在下雪 · wài miàn zài xià xuě · It is snowing outside.",
+      "type": "arrange",
+      "prompt": "It is snowing outside.",
+      "options": [
+        "下雪",
+        "在",
+        "外面"
+      ],
+      "answer": [
+        "外面",
+        "在",
+        "下雪"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order29",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "她正在洗衣服",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "她正在洗衣服",
+      "english": "She is washing clothes.",
+      "pinyin": "tā zhèng zài xǐ yī fu",
+      "pronunciation": "她正在洗衣服",
+      "audio": "m0379",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 她正在洗衣服",
+      "hint": "Begin with 她.",
+      "why": "正在 comes before the action in progress. 她正在洗衣服 · tā zhèng zài xǐ yī fu · She is washing clothes.",
+      "type": "arrange",
+      "prompt": "She is washing clothes.",
+      "options": [
+        "正在",
+        "她",
+        "衣服",
+        "洗"
+      ],
+      "answer": [
+        "她",
+        "正在",
+        "洗",
+        "衣服"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order30",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我已经看完了",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我已经看完了",
+      "english": "I've finished reading it.",
+      "pinyin": "wǒ yǐ jīng kàn wán le",
+      "pronunciation": "我已经看完了",
+      "audio": "m0380",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我已经看完了",
+      "hint": "Begin with 我.",
+      "why": "已经 precedes the completed action or changed state. 我已经看完了 · wǒ yǐ jīng kàn wán le · I've finished reading it.",
+      "type": "arrange",
+      "prompt": "I've finished reading it.",
+      "options": [
+        "了",
+        "我",
+        "完",
+        "已经",
+        "看"
+      ],
+      "answer": [
+        "我",
+        "已经",
+        "看",
+        "完",
+        "了"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order31",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "他的手表是黑色的",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "他的手表是黑色的",
+      "english": "His watch is black.",
+      "pinyin": "tā de shǒu biǎo shì hēi sè de",
+      "pronunciation": "他的手表是黑色的",
+      "audio": "m0381",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 他的手表是黑色的",
+      "hint": "Begin with 他.",
+      "why": "Build the sentence in chunks — 他 · 的 · 手表 · 是 · 黑色的. 他的手表是黑色的 · tā de shǒu biǎo shì hēi sè de · His watch is black.",
+      "type": "arrange",
+      "prompt": "His watch is black.",
+      "options": [
+        "的",
+        "他",
+        "是",
+        "手表",
+        "黑色的"
+      ],
+      "answer": [
+        "他",
+        "的",
+        "手表",
+        "是",
+        "黑色的"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order32",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我给妹妹买了牛奶",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我给妹妹买了牛奶",
+      "english": "I bought milk for my younger sister.",
+      "pinyin": "wǒ gěi mèi mei mǎi le niú nǎi",
+      "pronunciation": "我给妹妹买了牛奶",
+      "audio": "m0382",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我给妹妹买了牛奶",
+      "hint": "Begin with 我.",
+      "why": "Build the sentence in chunks — 我 · 给 · 妹妹 · 买 · 了 · 牛奶. 我给妹妹买了牛奶 · wǒ gěi mèi mei mǎi le niú nǎi · I bought milk for my younger sister.",
+      "type": "arrange",
+      "prompt": "I bought milk for my younger sister.",
+      "options": [
+        "我",
+        "了",
+        "给",
+        "牛奶",
+        "妹妹",
+        "买"
+      ],
+      "answer": [
+        "我",
+        "给",
+        "妹妹",
+        "买",
+        "了",
+        "牛奶"
+      ],
+      "accepted": [
+        "我买了牛奶给妹妹"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order33",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "你怎么去机场",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你怎么去机场",
+      "english": "How do you get to the airport?",
+      "pinyin": "nǐ zěn me qù jī chǎng",
+      "pronunciation": "你怎么去机场",
+      "audio": "m0383",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 你怎么去机场",
+      "hint": "Begin with 你.",
+      "why": "Build the sentence in chunks — 你 · 怎么 · 去 · 机场. 你怎么去机场 · nǐ zěn me qù jī chǎng · How do you get to the airport?",
+      "type": "arrange",
+      "prompt": "How do you get to the airport?",
+      "options": [
+        "机场",
+        "怎么",
+        "你",
+        "去"
+      ],
+      "answer": [
+        "你",
+        "怎么",
+        "去",
+        "机场"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order34",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我不会做这道题",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我不会做这道题",
+      "english": "I cannot do this question.",
+      "pinyin": "wǒ bú huì zuò zhè dào tí",
+      "pronunciation": "我不会做这道题",
+      "audio": "m0384",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我不会做这道题",
+      "hint": "Begin with 我.",
+      "why": "Build the sentence in chunks — 我 · 不 · 会 · 做 · 这道题. 我不会做这道题 · wǒ bú huì zuò zhè dào tí · I cannot do this question.",
+      "type": "arrange",
+      "prompt": "I cannot do this question.",
+      "options": [
+        "做",
+        "会",
+        "这道题",
+        "不",
+        "我"
+      ],
+      "answer": [
+        "我",
+        "不",
+        "会",
+        "做",
+        "这道题"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order35",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "她快到了",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "她快到了",
+      "english": "She is almost here.",
+      "pinyin": "tā kuài dào le",
+      "pronunciation": "她快到了",
+      "audio": "m0385",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 她快到了",
+      "hint": "Begin with 她.",
+      "why": "Build the sentence in chunks — 她 · 快 · 到 · 了. 她快到了 · tā kuài dào le · She is almost here.",
+      "type": "arrange",
+      "prompt": "She is almost here.",
+      "options": [
+        "到",
+        "了",
+        "快",
+        "她"
+      ],
+      "answer": [
+        "她",
+        "快",
+        "到",
+        "了"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order36",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我想再看一次",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我想再看一次",
+      "english": "I'd like to watch it one more time.",
+      "pinyin": "wǒ xiǎng zài kàn yí cì",
+      "pronunciation": "我想再看一次",
+      "audio": "m0386",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我想再看一次",
+      "hint": "Begin with 我.",
+      "why": "想 introduces the intended action. 我想再看一次 · wǒ xiǎng zài kàn yí cì · I'd like to watch it one more time.",
+      "type": "arrange",
+      "prompt": "I'd like to watch it one more time.",
+      "options": [
+        "我",
+        "看",
+        "一",
+        "再",
+        "次",
+        "想"
+      ],
+      "answer": [
+        "我",
+        "想",
+        "再",
+        "看",
+        "一",
+        "次"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order37",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "哥哥送我一本书",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "哥哥送我一本书",
+      "english": "My older brother gives me a book.",
+      "pinyin": "gē ge sòng wǒ yì běn shū",
+      "pronunciation": "哥哥送我一本书",
+      "audio": "m0387",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 哥哥送我一本书",
+      "hint": "Begin with 哥哥.",
+      "why": "Build the sentence in chunks — 哥哥 · 送 · 我 · 一 · 本 · 书. 哥哥送我一本书 · gē ge sòng wǒ yì běn shū · My older brother gives me a book.",
+      "type": "arrange",
+      "prompt": "My older brother gives me a book.",
+      "options": [
+        "书",
+        "送",
+        "一",
+        "本",
+        "哥哥",
+        "我"
+      ],
+      "answer": [
+        "哥哥",
+        "送",
+        "我",
+        "一",
+        "本",
+        "书"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order38",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "他会踢足球",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "他会踢足球",
+      "english": "He can play football.",
+      "pinyin": "tā huì tī zú qiú",
+      "pronunciation": "他会踢足球",
+      "audio": "m0388",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 他会踢足球",
+      "hint": "Begin with 他.",
+      "why": "Build the sentence in chunks — 他 · 会 · 踢足球. 他会踢足球 · tā huì tī zú qiú · He can play football.",
+      "type": "arrange",
+      "prompt": "He can play football.",
+      "options": [
+        "会",
+        "踢足球",
+        "他"
+      ],
+      "answer": [
+        "他",
+        "会",
+        "踢足球"
+      ]
+    },
+    {
+      "id": "zh.v2.2.order39",
+      "subject": "zh",
+      "topic": "HSK 2 · Sentence building",
+      "subtopic": "我对你说谢谢",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我对你说谢谢",
+      "english": "I say thank you to you.",
+      "pinyin": "wǒ duì nǐ shuō xiè xie",
+      "pronunciation": "我对你说谢谢",
+      "audio": "m0389",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Sentence building",
+        "arrange"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Sentence building · 我对你说谢谢",
+      "hint": "Begin with 我.",
+      "why": "Build the sentence in chunks — 我 · 对 · 你 · 说 · 谢谢. 我对你说谢谢 · wǒ duì nǐ shuō xiè xie · I say thank you to you.",
+      "type": "arrange",
+      "prompt": "I say thank you to you.",
+      "options": [
+        "对",
+        "你",
+        "谢谢",
+        "说",
+        "我"
+      ],
+      "answer": [
+        "我",
+        "对",
+        "你",
+        "说",
+        "谢谢"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Sentence building",
+      "concept": "Place 比 before a comparison target. Use 得 after a verb to introduce a description of how it is done.",
+      "example": "我最喜欢红色 · wǒ zuì xǐ huan hóng sè · I like red best."
+    },
+    {
+      "title": "他比我高",
+      "concept": "tā bǐ wǒ gāo",
+      "example": "He is taller than me."
+    },
+    {
+      "title": "我们一起去游泳吧",
+      "concept": "wǒ men yì qǐ qù yóu yǒng ba",
+      "example": "Let's go swimming together."
+    },
+    {
+      "title": "姐姐已经起床了",
+      "concept": "jiě jie yǐ jīng qǐ chuáng le",
+      "example": "My older sister has already got up."
+    },
+    {
+      "title": "你为什么不吃羊肉",
+      "concept": "nǐ wèi shén me bù chī yáng ròu",
+      "example": "Why don't you eat lamb?"
+    }
+  ]
+}

@@ -1,0 +1,2612 @@
+{
+  "id": "py-01",
+  "topic": "Sequences & collections",
+  "notes": [
+    {
+      "title": "Sequence unpacking",
+      "concept": "A starred target gathers leftover values into a list.",
+      "example": "To split a header from remaining fields, watch for this problem — an empty row has no head. One response is to validate minimum arity.",
+      "formula": "Split header and remainder as a pair. Implement solve(r) and justify its cost.\nsolve([3,8,2]) → (3, [8, 2])"
+    },
+    {
+      "title": "Slice notation",
+      "concept": "A stride advances from an inclusive start to an excluded stop.",
+      "example": "To sample alternate readings, watch for this problem — a negative stop can omit the first element in reverse traversal. One response is to omit both bounds when reversing.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nTake every second entry from the right.\nsolve([1,2,3,4,5]) → [5, 3, 1]"
+    },
+    {
+      "title": "Tuple keys",
+      "concept": "Hashing combines the component hashes.",
+      "example": "To index results by a coordinate pair, watch for this problem — a nested list makes the key unhashable. One response is to freeze nested sequences as tuples.",
+      "formula": "Count distinct integer coordinate lists. Implement solve(r) and justify its cost.\nsolve([[1,2],[1,2],[2,1]]) → 2"
+    },
+    {
+      "title": "Set intersection",
+      "concept": "Hash membership filters shared values.",
+      "example": "To find distinct users active in both periods, watch for this problem — duplicates disappear from frequency reports. One response is to retain counts in a Counter for multiplicity.",
+      "formula": "Find sorted distinct common values. Supply the missing name.\nsolve([[1,2,2],[2,3]]) → [2]"
+    },
+    {
+      "title": "Dictionary lookup",
+      "concept": "Get returns the supplied fallback only for absent keys.",
+      "example": "To resolve optional fields without inserting defaults, watch for this problem — an explicit null bypasses the fallback. One response is to handle None separately if it means missing.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nRead mode with fallback auto only for absent keys.\nsolve({}) → 'auto'"
+    },
+    {
+      "title": "List comprehension",
+      "concept": "The filter runs before the output expression.",
+      "example": "To square only positive measurements, watch for this problem — side effects in the expression skip rejected rows. One response is to use an explicit loop for unconditional logging.",
+      "formula": "Square positive multiples of three. Implement solve(r) and justify its cost.\nsolve([-3,0,3,5,6]) → [9, 36]"
+    },
+    {
+      "title": "Dictionary comprehension",
+      "concept": "Later assignments replace earlier values at equal keys.",
+      "example": "To invert a one-to-one identifier map, watch for this problem — nonunique labels lose IDs. One response is to group IDs by label when collisions matter.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nReverse a mapping with last key winning.\nsolve({'a':1,'b':1}) → {1: 'b'}"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.001.0",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "choice"
+      ],
+      "objective": "Select a method · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to split a header from remaining fields. Which option most directly addresses this requirement?",
+      "answer": [
+        "Sequence unpacking"
+      ],
+      "hint": "A starred target gathers leftover values into a list.",
+      "why": "A starred target gathers leftover values into a list. An empty row has no head. To check, try a row with no fields.",
+      "options": [
+        "Tuple keys",
+        "Dictionary lookup",
+        "Sequence unpacking",
+        "Slice notation"
+      ]
+    },
+    {
+      "id": "py.v2.001.1",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Sequence unpacking · Explain the central mechanism from memory.",
+      "answer": [
+        "A starred target gathers leftover values into a list."
+      ],
+      "hint": "Start from the goal — split a header from remaining fields.",
+      "why": "This helps you split a header from remaining fields. A remaining limitation is that the tail is copied."
+    },
+    {
+      "id": "py.v2.001.2",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Sequence unpacking to split a header from remaining fields. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an empty row has no head"
+      ],
+      "hint": "A starred target gathers leftover values into a list.",
+      "why": "An empty row has no head. To investigate, try a row with no fields. Then validate minimum arity.",
+      "options": [
+        "an empty row has no head",
+        "an explicit null bypasses the fallback",
+        "a nested list makes the key unhashable",
+        "a negative stop can omit the first element in reverse traversal"
+      ]
+    },
+    {
+      "id": "py.v2.001.3",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Sequence unpacking · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "ValueError"
+      ],
+      "hint": "A starred target gathers leftover values into a list.",
+      "why": "The left side needs at least one value. Check for empty input before unpacking it.",
+      "options": [
+        "KeyError",
+        "IndexError",
+        "ValueError",
+        "TypeError"
+      ],
+      "code": "head,*tail=[]",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.001.4",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "written"
+      ],
+      "objective": "Repair and verify · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Sequence unpacking issue and explain how to verify it.\nAn empty row has no head.",
+      "answer": [
+        "Validate minimum arity. Verify the result — try a row with no fields. A starred target gathers leftover values into a list."
+      ],
+      "hint": "A starred target gathers leftover values into a list.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate minimum arity",
+        "try a row with no fields"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that the tail is copied.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.001.5",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An empty row has no head.\nB · A negative stop can omit the first element in reverse traversal.",
+      "answer": [
+        "validate minimum arity",
+        "omit both bounds when reversing"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Sequence unpacking — validate minimum arity, since a starred target gathers leftover values into a list.\nB · Slice notation — omit both bounds when reversing, since a stride advances from an inclusive start to an excluded stop.",
+      "options": [
+        "use an explicit loop for unconditional logging",
+        "retain counts in a Counter for multiplicity",
+        "validate minimum arity",
+        "omit both bounds when reversing"
+      ]
+    },
+    {
+      "id": "py.v2.001.6",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to square only positive measurements and to split a header from remaining fields. Match Sequence unpacking and List comprehension to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Sequence unpacking can help split a header from remaining fields because a starred target gathers leftover values into a list. Diagnostic — try a row with no fields. List comprehension can help square only positive measurements because the filter runs before the output expression. Diagnostic — log calls on mixed signs."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a starred target gathers leftover values into a list",
+        "the filter runs before the output expression",
+        "split a header from remaining fields",
+        "square only positive measurements",
+        "try a row with no fields",
+        "log calls on mixed signs"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.001.7",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "coding"
+      ],
+      "objective": "Apply the concept · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Slice past the first field.",
+      "hint": "Slice past the first field",
+      "tests": "solve([3,8,2]) → (3, [8, 2])\nsolve(['a',4,9]) → ('a', [4, 9])",
+      "type": "coding",
+      "prompt": "Split header and remainder as a pair. Implement solve(r) and justify its cost.",
+      "code": "solve([3,8,2]) → (3, [8, 2])\nsolve(['a',4,9]) → ('a', [4, 9])",
+      "answer": [
+        "def solve(r):\n    return r[0],r[1:]"
+      ],
+      "points": [
+        "Slice past the first field",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.001.8",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Sequence unpacking. The goal is to split a header from remaining fields. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a starred target gathers leftover values into a list. Budget for the possibility that the tail is copied. Before wider use, try a row with no fields. If the concern persists, validate minimum arity and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an empty row has no head?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "the tail is copied",
+        "try a row with no fields",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if the tail is copied. Explain which evidence would change the decision.",
+      "mistake": "Promising that Sequence unpacking alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.001.9",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Sequence unpacking",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Sequence unpacking",
+        "Sequences & collections",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Sequence unpacking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A CSV importer receives five million rows with optional trailing fields and duplicate customer IDs.\n\nYou own the Sequence unpacking review. A colleague proposes the following change — validate minimum arity. Design a falsifiable check of its value, address the constraint that the tail is copied, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether an empty row has no head. In a controlled comparison, try a row with no fields. Hold the other changes fixed, then validate minimum arity and repeat on independent examples. Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second. Compare the benefit against the cost — the tail is copied. Reject silent record loss even if the new parser is faster. Reserve an independent set outside development. Vary the conditions surrounding this risk — an empty row has no head. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Sequence unpacking. What evidence could rule it out?",
+      "why": "A starred target gathers leftover values into a list. The proposed intervention needs both a direct check and a decision rule. Reject silent record loss even if the new parser is faster.",
+      "points": [
+        "try a row with no fields",
+        "Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject silent record loss even if the new parser is faster.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — an empty row has no head. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an empty row has no head.",
+      "mistake": "Ignoring the operational constraint — the tail is copied.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.002.0",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "choice"
+      ],
+      "objective": "Select a method · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to sample alternate readings. Which option most directly addresses this requirement?",
+      "answer": [
+        "Slice notation"
+      ],
+      "hint": "A stride advances from an inclusive start to an excluded stop.",
+      "why": "A stride advances from an inclusive start to an excluded stop. A negative stop can omit the first element in reverse traversal. To check, trace a three-element reversal.",
+      "options": [
+        "Set intersection",
+        "Tuple keys",
+        "Slice notation",
+        "Dictionary lookup"
+      ]
+    },
+    {
+      "id": "py.v2.002.1",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Slice notation · Explain the central mechanism from memory.",
+      "answer": [
+        "A stride advances from an inclusive start to an excluded stop."
+      ],
+      "hint": "Start from the goal — sample alternate readings.",
+      "why": "This helps you sample alternate readings. A remaining limitation is that list slices allocate new storage."
+    },
+    {
+      "id": "py.v2.002.2",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Slice notation to sample alternate readings. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a negative stop can omit the first element in reverse traversal"
+      ],
+      "hint": "A stride advances from an inclusive start to an excluded stop.",
+      "why": "A negative stop can omit the first element in reverse traversal. To investigate, trace a three-element reversal. Then omit both bounds when reversing.",
+      "options": [
+        "duplicates disappear from frequency reports",
+        "a nested list makes the key unhashable",
+        "an explicit null bypasses the fallback",
+        "a negative stop can omit the first element in reverse traversal"
+      ]
+    },
+    {
+      "id": "py.v2.002.3",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a negative stop can omit the first element in reverse traversal. Which check would give the most direct evidence?",
+      "answer": [
+        "trace a three-element reversal"
+      ],
+      "hint": "Focus on the assumption behind Slice notation.",
+      "why": "Trace a three-element reversal. This targets the risk that a negative stop can omit the first element in reverse traversal. A stride advances from an inclusive start to an excluded stop.",
+      "options": [
+        "compare repeated IDs against unique overlap",
+        "contrast an omitted key with a null value",
+        "call hash on a representative key",
+        "trace a three-element reversal"
+      ]
+    },
+    {
+      "id": "py.v2.002.4",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "written"
+      ],
+      "objective": "Repair and verify · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Slice notation issue and explain how to verify it.\nA negative stop can omit the first element in reverse traversal.",
+      "answer": [
+        "Omit both bounds when reversing. Verify the result — trace a three-element reversal. A stride advances from an inclusive start to an excluded stop."
+      ],
+      "hint": "A stride advances from an inclusive start to an excluded stop.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "omit both bounds when reversing",
+        "trace a three-element reversal"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that list slices allocate new storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.002.5",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A negative stop can omit the first element in reverse traversal.\nB · A nested list makes the key unhashable.",
+      "answer": [
+        "omit both bounds when reversing",
+        "freeze nested sequences as tuples"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Slice notation — omit both bounds when reversing, since a stride advances from an inclusive start to an excluded stop.\nB · Tuple keys — freeze nested sequences as tuples, since hashing combines the component hashes.",
+      "options": [
+        "freeze nested sequences as tuples",
+        "retain counts in a Counter for multiplicity",
+        "handle None separately if it means missing",
+        "omit both bounds when reversing"
+      ]
+    },
+    {
+      "id": "py.v2.002.6",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to resolve optional fields without inserting defaults and to sample alternate readings. Match Slice notation and Dictionary lookup to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Slice notation can help sample alternate readings because a stride advances from an inclusive start to an excluded stop. Constraint — list slices allocate new storage. Dictionary lookup can help resolve optional fields without inserting defaults because get returns the supplied fallback only for absent keys. Constraint — extra branches encode business semantics."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a stride advances from an inclusive start to an excluded stop",
+        "get returns the supplied fallback only for absent keys",
+        "sample alternate readings",
+        "resolve optional fields without inserting defaults",
+        "list slices allocate new storage",
+        "extra branches encode business semantics"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.002.7",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "output"
+      ],
+      "objective": "Apply the concept · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Negative stride reverses direction.",
+      "hint": "Negative stride reverses direction",
+      "tests": "solve([1,2,3,4,5]) → [5, 3, 1]\nsolve('abcd') → 'db'",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nTake every second entry from the right.",
+      "code": "def solve(r):\n    return r[::-2]\nprint(repr(solve([1,2,3,4,5])))",
+      "answer": [
+        "[5, 3, 1]"
+      ]
+    },
+    {
+      "id": "py.v2.002.8",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Slice notation. The goal is to sample alternate readings. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a stride advances from an inclusive start to an excluded stop. Budget for the possibility that list slices allocate new storage. Before wider use, trace a three-element reversal. If the concern persists, omit both bounds when reversing and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a negative stop can omit the first element in reverse traversal?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "list slices allocate new storage",
+        "trace a three-element reversal",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if list slices allocate new storage. Explain which evidence would change the decision.",
+      "mistake": "Promising that Slice notation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.002.9",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Slice notation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Slice notation",
+        "Sequences & collections",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Slice notation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A CSV importer receives five million rows with optional trailing fields and duplicate customer IDs.\n\nYou own the Slice notation review. A colleague proposes the following change — omit both bounds when reversing. Design a falsifiable check of its value, address the constraint that list slices allocate new storage, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a negative stop can omit the first element in reverse traversal. In a controlled comparison, trace a three-element reversal. Hold the other changes fixed, then omit both bounds when reversing and repeat on independent examples. Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second. Compare the benefit against the cost — list slices allocate new storage. Reject silent record loss even if the new parser is faster. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace a three-element reversal. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Slice notation. What evidence could rule it out?",
+      "why": "A stride advances from an inclusive start to an excluded stop. The proposed intervention needs both a direct check and a decision rule. Reject silent record loss even if the new parser is faster.",
+      "points": [
+        "trace a three-element reversal",
+        "Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject silent record loss even if the new parser is faster.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace a three-element reversal. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a negative stop can omit the first element in reverse traversal.",
+      "mistake": "Ignoring the operational constraint — list slices allocate new storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.003.0",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "choice"
+      ],
+      "objective": "Select a method · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to index results by a coordinate pair. Which option most directly addresses this requirement?",
+      "answer": [
+        "Tuple keys"
+      ],
+      "hint": "Hashing combines the component hashes.",
+      "why": "Hashing combines the component hashes. A nested list makes the key unhashable. To check, call hash on a representative key.",
+      "options": [
+        "Dictionary lookup",
+        "Set intersection",
+        "Tuple keys",
+        "Slice notation"
+      ]
+    },
+    {
+      "id": "py.v2.003.1",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Tuple keys · Explain the central mechanism from memory.",
+      "answer": [
+        "Hashing combines the component hashes."
+      ],
+      "hint": "Start from the goal — index results by a coordinate pair.",
+      "why": "This helps you index results by a coordinate pair. A remaining limitation is that updating coordinates requires new keys."
+    },
+    {
+      "id": "py.v2.003.2",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Tuple keys to index results by a coordinate pair. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a nested list makes the key unhashable"
+      ],
+      "hint": "Hashing combines the component hashes.",
+      "why": "A nested list makes the key unhashable. To investigate, call hash on a representative key. Then freeze nested sequences as tuples.",
+      "options": [
+        "duplicates disappear from frequency reports",
+        "a negative stop can omit the first element in reverse traversal",
+        "an explicit null bypasses the fallback",
+        "a nested list makes the key unhashable"
+      ]
+    },
+    {
+      "id": "py.v2.003.3",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Tuple keys · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "TypeError"
+      ],
+      "hint": "Hashing combines the component hashes.",
+      "why": "The tuple contains an unhashable list. Freeze the coordinate with tuple before using it as a key.",
+      "options": [
+        "IndexError",
+        "ValueError",
+        "KeyError",
+        "TypeError"
+      ],
+      "code": "d={([1,2],3):4}",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.003.4",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "written"
+      ],
+      "objective": "Repair and verify · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Tuple keys issue and explain how to verify it.\nA nested list makes the key unhashable.",
+      "answer": [
+        "Freeze nested sequences as tuples. Verify the result — call hash on a representative key. Hashing combines the component hashes."
+      ],
+      "hint": "Hashing combines the component hashes.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "freeze nested sequences as tuples",
+        "call hash on a representative key"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that updating coordinates requires new keys.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.003.5",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A nested list makes the key unhashable.\nB · Duplicates disappear from frequency reports.",
+      "answer": [
+        "freeze nested sequences as tuples",
+        "retain counts in a Counter for multiplicity"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Tuple keys — freeze nested sequences as tuples, since hashing combines the component hashes.\nB · Set intersection — retain counts in a Counter for multiplicity, since hash membership filters shared values.",
+      "options": [
+        "freeze nested sequences as tuples",
+        "retain counts in a Counter for multiplicity",
+        "use an explicit loop for unconditional logging",
+        "group IDs by label when collisions matter"
+      ]
+    },
+    {
+      "id": "py.v2.003.6",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to index results by a coordinate pair and to square only positive measurements. Match Tuple keys and List comprehension to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Tuple keys can help index results by a coordinate pair because hashing combines the component hashes. Failure to watch for — a nested list makes the key unhashable. List comprehension can help square only positive measurements because the filter runs before the output expression. Failure to watch for — side effects in the expression skip rejected rows."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "hashing combines the component hashes",
+        "the filter runs before the output expression",
+        "index results by a coordinate pair",
+        "square only positive measurements",
+        "a nested list makes the key unhashable",
+        "side effects in the expression skip rejected rows"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.003.7",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "coding"
+      ],
+      "objective": "Apply the concept · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Tuples of numbers are hashable.",
+      "hint": "Tuples of numbers are hashable",
+      "tests": "solve([[1,2],[1,2],[2,1]]) → 2\nsolve([]) → 0",
+      "type": "coding",
+      "prompt": "Count distinct integer coordinate lists. Implement solve(r) and justify its cost.",
+      "code": "solve([[1,2],[1,2],[2,1]]) → 2\nsolve([]) → 0",
+      "answer": [
+        "def solve(r):\n    return len(set(map(tuple,r)))"
+      ],
+      "points": [
+        "Tuples of numbers are hashable",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.003.8",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Tuple keys. The goal is to index results by a coordinate pair. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because hashing combines the component hashes. Budget for the possibility that updating coordinates requires new keys. Before wider use, call hash on a representative key. If the concern persists, freeze nested sequences as tuples and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a nested list makes the key unhashable?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "updating coordinates requires new keys",
+        "call hash on a representative key",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if updating coordinates requires new keys. Explain which evidence would change the decision.",
+      "mistake": "Promising that Tuple keys alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.003.9",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Tuple keys",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Tuple keys",
+        "Sequences & collections",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Tuple keys",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A CSV importer receives five million rows with optional trailing fields and duplicate customer IDs.\n\nYou own the Tuple keys review. A colleague proposes the following change — freeze nested sequences as tuples. Design a falsifiable check of its value, address the constraint that updating coordinates requires new keys, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a nested list makes the key unhashable. In a controlled comparison, call hash on a representative key. Hold the other changes fixed, then freeze nested sequences as tuples and repeat on independent examples. Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second. Compare the benefit against the cost — updating coordinates requires new keys. Reject silent record loss even if the new parser is faster. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a nested list makes the key unhashable. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Tuple keys. What evidence could rule it out?",
+      "why": "Hashing combines the component hashes. The proposed intervention needs both a direct check and a decision rule. Reject silent record loss even if the new parser is faster.",
+      "points": [
+        "call hash on a representative key",
+        "Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject silent record loss even if the new parser is faster.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a nested list makes the key unhashable. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a nested list makes the key unhashable.",
+      "mistake": "Ignoring the operational constraint — updating coordinates requires new keys.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.004.0",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "choice"
+      ],
+      "objective": "Select a method · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to find distinct users active in both periods. Which option most directly addresses this requirement?",
+      "answer": [
+        "Set intersection"
+      ],
+      "hint": "Hash membership filters shared values.",
+      "why": "Hash membership filters shared values. Duplicates disappear from frequency reports. To check, compare repeated IDs against unique overlap.",
+      "options": [
+        "String partition",
+        "Set intersection",
+        "Tuple keys",
+        "Sequence unpacking"
+      ]
+    },
+    {
+      "id": "py.v2.004.1",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Set intersection · Explain the central mechanism from memory.",
+      "answer": [
+        "Hash membership filters shared values."
+      ],
+      "hint": "Start from the goal — find distinct users active in both periods.",
+      "why": "This helps you find distinct users active in both periods. A remaining limitation is that set order cannot represent arrival order."
+    },
+    {
+      "id": "py.v2.004.2",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Set intersection to find distinct users active in both periods. Which failure is most directly associated with that decision?",
+      "answer": [
+        "duplicates disappear from frequency reports"
+      ],
+      "hint": "Hash membership filters shared values.",
+      "why": "Duplicates disappear from frequency reports. To investigate, compare repeated IDs against unique overlap. Then retain counts in a Counter for multiplicity.",
+      "options": [
+        "empty suffix and absent separator look similar",
+        "an empty row has no head",
+        "a nested list makes the key unhashable",
+        "duplicates disappear from frequency reports"
+      ]
+    },
+    {
+      "id": "py.v2.004.3",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — duplicates disappear from frequency reports. Which check would give the most direct evidence?",
+      "answer": [
+        "compare repeated IDs against unique overlap"
+      ],
+      "hint": "Focus on the assumption behind Set intersection.",
+      "why": "Compare repeated IDs against unique overlap. This targets the risk that duplicates disappear from frequency reports. Hash membership filters shared values.",
+      "options": [
+        "compare key= with key",
+        "try a row with no fields",
+        "call hash on a representative key",
+        "compare repeated IDs against unique overlap"
+      ]
+    },
+    {
+      "id": "py.v2.004.4",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "written"
+      ],
+      "objective": "Repair and verify · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Set intersection issue and explain how to verify it.\nDuplicates disappear from frequency reports.",
+      "answer": [
+        "Retain counts in a Counter for multiplicity. Verify the result — compare repeated IDs against unique overlap. Hash membership filters shared values."
+      ],
+      "hint": "Hash membership filters shared values.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "retain counts in a Counter for multiplicity",
+        "compare repeated IDs against unique overlap"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that set order cannot represent arrival order.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.004.5",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Duplicates disappear from frequency reports.\nB · An explicit null bypasses the fallback.",
+      "answer": [
+        "retain counts in a Counter for multiplicity",
+        "handle None separately if it means missing"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Set intersection — retain counts in a Counter for multiplicity, since hash membership filters shared values.\nB · Dictionary lookup — handle None separately if it means missing, since get returns the supplied fallback only for absent keys.",
+      "options": [
+        "use an explicit loop for unconditional logging",
+        "handle None separately if it means missing",
+        "retain counts in a Counter for multiplicity",
+        "inspect the separator field"
+      ]
+    },
+    {
+      "id": "py.v2.004.6",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to split an assignment at just the first equals sign and to find distinct users active in both periods. Match Set intersection and String partition to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Set intersection can help find distinct users active in both periods because hash membership filters shared values. Diagnostic — compare repeated IDs against unique overlap. String partition can help split an assignment at just the first equals sign because partition returns prefix separator and suffix. Diagnostic — compare key= with key."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "hash membership filters shared values",
+        "partition returns prefix separator and suffix",
+        "find distinct users active in both periods",
+        "split an assignment at just the first equals sign",
+        "compare repeated IDs against unique overlap",
+        "compare key= with key"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.004.7",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "completion"
+      ],
+      "objective": "Apply the concept · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Intersection removes duplicates.",
+      "hint": "Intersection removes duplicates",
+      "tests": "solve([[1,2,2],[2,3]]) → [2]\nsolve([[4,1],[1,4]]) → [1, 4]",
+      "type": "completion",
+      "prompt": "Find sorted distinct common values. Supply the missing name.",
+      "code": "def solve(r):\n    return ___(set(r[0])&set(r[1]))\nsolve([[1,2,2],[2,3]]) → [2]\nsolve([[4,1],[1,4]]) → [1, 4]",
+      "answer": [
+        "sorted"
+      ]
+    },
+    {
+      "id": "py.v2.004.8",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Set intersection. The goal is to find distinct users active in both periods. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because hash membership filters shared values. Budget for the possibility that set order cannot represent arrival order. Before wider use, compare repeated IDs against unique overlap. If the concern persists, retain counts in a Counter for multiplicity and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether duplicates disappear from frequency reports?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "set order cannot represent arrival order",
+        "compare repeated IDs against unique overlap",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if set order cannot represent arrival order. Explain which evidence would change the decision.",
+      "mistake": "Promising that Set intersection alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.004.9",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Set intersection",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Set intersection",
+        "Sequences & collections",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Set intersection",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A CSV importer receives five million rows with optional trailing fields and duplicate customer IDs.\n\nYou own the Set intersection review. A colleague proposes the following change — retain counts in a Counter for multiplicity. Design a falsifiable check of its value, address the constraint that set order cannot represent arrival order, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether duplicates disappear from frequency reports. In a controlled comparison, compare repeated IDs against unique overlap. Hold the other changes fixed, then retain counts in a Counter for multiplicity and repeat on independent examples. Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second. Compare the benefit against the cost — set order cannot represent arrival order. Reject silent record loss even if the new parser is faster. Freeze a paired test set for both versions. Include a targeted check (compare repeated IDs against unique overlap) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Set intersection. What evidence could rule it out?",
+      "why": "Hash membership filters shared values. The proposed intervention needs both a direct check and a decision rule. Reject silent record loss even if the new parser is faster.",
+      "points": [
+        "compare repeated IDs against unique overlap",
+        "Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject silent record loss even if the new parser is faster.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare repeated IDs against unique overlap) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether duplicates disappear from frequency reports.",
+      "mistake": "Ignoring the operational constraint — set order cannot represent arrival order.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.005.0",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "choice"
+      ],
+      "objective": "Select a method · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to resolve optional fields without inserting defaults. Which option most directly addresses this requirement?",
+      "answer": [
+        "Dictionary lookup"
+      ],
+      "hint": "Get returns the supplied fallback only for absent keys.",
+      "why": "Get returns the supplied fallback only for absent keys. An explicit null bypasses the fallback. To check, contrast an omitted key with a null value.",
+      "options": [
+        "Integer floor division",
+        "Dictionary comprehension",
+        "Dictionary lookup",
+        "Truth testing"
+      ]
+    },
+    {
+      "id": "py.v2.005.1",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Dictionary lookup · Explain the central mechanism from memory.",
+      "answer": [
+        "Get returns the supplied fallback only for absent keys."
+      ],
+      "hint": "Start from the goal — resolve optional fields without inserting defaults.",
+      "why": "This helps you resolve optional fields without inserting defaults. A remaining limitation is that extra branches encode business semantics."
+    },
+    {
+      "id": "py.v2.005.2",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Dictionary lookup to resolve optional fields without inserting defaults. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an explicit null bypasses the fallback"
+      ],
+      "hint": "Get returns the supplied fallback only for absent keys.",
+      "why": "An explicit null bypasses the fallback. To investigate, contrast an omitted key with a null value. Then handle None separately if it means missing.",
+      "options": [
+        "an explicit null bypasses the fallback",
+        "nonunique labels lose IDs",
+        "truncation puts small negative offsets in bin zero",
+        "zero is mistaken for absent data"
+      ]
+    },
+    {
+      "id": "py.v2.005.3",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Dictionary lookup · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "TypeError"
+      ],
+      "hint": "Get returns the supplied fallback only for absent keys.",
+      "why": "The key exists. Handle an explicit null before converting the stored value.",
+      "options": [
+        "TypeError",
+        "ValueError",
+        "KeyError",
+        "AttributeError"
+      ],
+      "code": "int({'limit':None}.get('limit',10))",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.005.4",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "written"
+      ],
+      "objective": "Repair and verify · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Dictionary lookup issue and explain how to verify it.\nAn explicit null bypasses the fallback.",
+      "answer": [
+        "Handle None separately if it means missing. Verify the result — contrast an omitted key with a null value. Get returns the supplied fallback only for absent keys."
+      ],
+      "hint": "Get returns the supplied fallback only for absent keys.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "handle None separately if it means missing",
+        "contrast an omitted key with a null value"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that extra branches encode business semantics.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.005.5",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An explicit null bypasses the fallback.\nB · Nonunique labels lose IDs.",
+      "answer": [
+        "handle None separately if it means missing",
+        "group IDs by label when collisions matter"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Dictionary lookup — handle None separately if it means missing, since get returns the supplied fallback only for absent keys.\nB · Dictionary comprehension — group IDs by label when collisions matter, since later assignments replace earlier values at equal keys.",
+      "options": [
+        "inspect the separator field",
+        "handle None separately if it means missing",
+        "use an explicit loop for unconditional logging",
+        "group IDs by label when collisions matter"
+      ]
+    },
+    {
+      "id": "py.v2.005.6",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to split an assignment at just the first equals sign and to resolve optional fields without inserting defaults. Match Dictionary lookup and String partition to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Dictionary lookup can help resolve optional fields without inserting defaults because get returns the supplied fallback only for absent keys. Constraint — extra branches encode business semantics. String partition can help split an assignment at just the first equals sign because partition returns prefix separator and suffix. Constraint — the three-part return needs unpacking."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "get returns the supplied fallback only for absent keys",
+        "partition returns prefix separator and suffix",
+        "resolve optional fields without inserting defaults",
+        "split an assignment at just the first equals sign",
+        "extra branches encode business semantics",
+        "the three-part return needs unpacking"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.005.7",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "output"
+      ],
+      "objective": "Apply the concept · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Explicit None is a stored value.",
+      "hint": "Explicit None is a stored value",
+      "tests": "solve({}) → 'auto'\nsolve({'mode':None}) → None",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nRead mode with fallback auto only for absent keys.",
+      "code": "def solve(r):\n    return r.get('mode','auto')\nprint(repr(solve({})))",
+      "answer": [
+        "'auto'"
+      ]
+    },
+    {
+      "id": "py.v2.005.8",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Dictionary lookup. The goal is to resolve optional fields without inserting defaults. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because get returns the supplied fallback only for absent keys. Budget for the possibility that extra branches encode business semantics. Before wider use, contrast an omitted key with a null value. If the concern persists, handle None separately if it means missing and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an explicit null bypasses the fallback?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "extra branches encode business semantics",
+        "contrast an omitted key with a null value",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if extra branches encode business semantics. Explain which evidence would change the decision.",
+      "mistake": "Promising that Dictionary lookup alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.005.9",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary lookup",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Dictionary lookup",
+        "Sequences & collections",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Dictionary lookup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A CSV importer receives five million rows with optional trailing fields and duplicate customer IDs.\n\nYou own the Dictionary lookup review. A colleague proposes the following change — handle None separately if it means missing. Design a falsifiable check of its value, address the constraint that extra branches encode business semantics, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether an explicit null bypasses the fallback. In a controlled comparison, contrast an omitted key with a null value. Hold the other changes fixed, then handle None separately if it means missing and repeat on independent examples. Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second. Compare the benefit against the cost — extra branches encode business semantics. Reject silent record loss even if the new parser is faster. Reserve an independent set outside development. Vary the conditions surrounding this risk — an explicit null bypasses the fallback. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Dictionary lookup. What evidence could rule it out?",
+      "why": "Get returns the supplied fallback only for absent keys. The proposed intervention needs both a direct check and a decision rule. Reject silent record loss even if the new parser is faster.",
+      "points": [
+        "contrast an omitted key with a null value",
+        "Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject silent record loss even if the new parser is faster.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — an explicit null bypasses the fallback. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an explicit null bypasses the fallback.",
+      "mistake": "Ignoring the operational constraint — extra branches encode business semantics.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.006.0",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "choice"
+      ],
+      "objective": "Select a method · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to square only positive measurements. Which option most directly addresses this requirement?",
+      "answer": [
+        "List comprehension"
+      ],
+      "hint": "The filter runs before the output expression.",
+      "why": "The filter runs before the output expression. Side effects in the expression skip rejected rows. To check, log calls on mixed signs.",
+      "options": [
+        "List comprehension",
+        "Formatted strings",
+        "Sequence unpacking",
+        "Set intersection"
+      ]
+    },
+    {
+      "id": "py.v2.006.1",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "List comprehension · Explain the central mechanism from memory.",
+      "answer": [
+        "The filter runs before the output expression."
+      ],
+      "hint": "Start from the goal — square only positive measurements.",
+      "why": "This helps you square only positive measurements. A remaining limitation is that materialising output uses space proportional to matches."
+    },
+    {
+      "id": "py.v2.006.2",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses List comprehension to square only positive measurements. Which failure is most directly associated with that decision?",
+      "answer": [
+        "side effects in the expression skip rejected rows"
+      ],
+      "hint": "The filter runs before the output expression.",
+      "why": "Side effects in the expression skip rejected rows. To investigate, log calls on mixed signs. Then use an explicit loop for unconditional logging.",
+      "options": [
+        "an empty row has no head",
+        "side effects in the expression skip rejected rows",
+        "pre-scaled inputs inflate the display",
+        "duplicates disappear from frequency reports"
+      ]
+    },
+    {
+      "id": "py.v2.006.3",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — side effects in the expression skip rejected rows. Which check would give the most direct evidence?",
+      "answer": [
+        "log calls on mixed signs"
+      ],
+      "hint": "Focus on the assumption behind List comprehension.",
+      "why": "Log calls on mixed signs. This targets the risk that side effects in the expression skip rejected rows. The filter runs before the output expression.",
+      "options": [
+        "compare repeated IDs against unique overlap",
+        "format the fraction 0.25",
+        "log calls on mixed signs",
+        "try a row with no fields"
+      ]
+    },
+    {
+      "id": "py.v2.006.4",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "written"
+      ],
+      "objective": "Repair and verify · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this List comprehension issue and explain how to verify it.\nSide effects in the expression skip rejected rows.",
+      "answer": [
+        "Use an explicit loop for unconditional logging. Verify the result — log calls on mixed signs. The filter runs before the output expression."
+      ],
+      "hint": "The filter runs before the output expression.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use an explicit loop for unconditional logging",
+        "log calls on mixed signs"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that materialising output uses space proportional to matches.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.006.5",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Side effects in the expression skip rejected rows.\nB · Truncation puts small negative offsets in bin zero.",
+      "answer": [
+        "use an explicit loop for unconditional logging",
+        "use // with a positive width"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · List comprehension — use an explicit loop for unconditional logging, since the filter runs before the output expression.\nB · Integer floor division — use // with a positive width, since rounding goes toward negative infinity.",
+      "options": [
+        "standardise on fractional units",
+        "group IDs by label when collisions matter",
+        "use // with a positive width",
+        "use an explicit loop for unconditional logging"
+      ]
+    },
+    {
+      "id": "py.v2.006.6",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to square only positive measurements and to render a percentage in a report. Match List comprehension and Formatted strings to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "List comprehension can help square only positive measurements because the filter runs before the output expression. Failure to watch for — side effects in the expression skip rejected rows. Formatted strings can help render a percentage in a report because the percent format multiplies a fraction by 100. Failure to watch for — pre-scaled inputs inflate the display."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the filter runs before the output expression",
+        "the percent format multiplies a fraction by 100",
+        "square only positive measurements",
+        "render a percentage in a report",
+        "side effects in the expression skip rejected rows",
+        "pre-scaled inputs inflate the display"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.006.7",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "coding"
+      ],
+      "objective": "Apply the concept · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Both predicates apply before squaring.",
+      "hint": "Both predicates apply before squaring",
+      "tests": "solve([-3,0,3,5,6]) → [9, 36]\nsolve([]) → []",
+      "type": "coding",
+      "prompt": "Square positive multiples of three. Implement solve(r) and justify its cost.",
+      "code": "solve([-3,0,3,5,6]) → [9, 36]\nsolve([]) → []",
+      "answer": [
+        "def solve(r):\n    return [x*x for x in r if x>0 and x%3==0]"
+      ],
+      "points": [
+        "Both predicates apply before squaring",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.006.8",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering List comprehension. The goal is to square only positive measurements. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the filter runs before the output expression. Budget for the possibility that materialising output uses space proportional to matches. Before wider use, log calls on mixed signs. If the concern persists, use an explicit loop for unconditional logging and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether side effects in the expression skip rejected rows?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "materialising output uses space proportional to matches",
+        "log calls on mixed signs",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if materialising output uses space proportional to matches. Explain which evidence would change the decision.",
+      "mistake": "Promising that List comprehension alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.006.9",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "List comprehension",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "List comprehension",
+        "Sequences & collections",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · List comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A CSV importer receives five million rows with optional trailing fields and duplicate customer IDs.\n\nYou own the List comprehension review. A colleague proposes the following change — use an explicit loop for unconditional logging. Design a falsifiable check of its value, address the constraint that materialising output uses space proportional to matches, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether side effects in the expression skip rejected rows. In a controlled comparison, log calls on mixed signs. Hold the other changes fixed, then use an explicit loop for unconditional logging and repeat on independent examples. Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second. Compare the benefit against the cost — materialising output uses space proportional to matches. Reject silent record loss even if the new parser is faster. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, log calls on mixed signs. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about List comprehension. What evidence could rule it out?",
+      "why": "The filter runs before the output expression. The proposed intervention needs both a direct check and a decision rule. Reject silent record loss even if the new parser is faster.",
+      "points": [
+        "log calls on mixed signs",
+        "Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject silent record loss even if the new parser is faster.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, log calls on mixed signs. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether side effects in the expression skip rejected rows.",
+      "mistake": "Ignoring the operational constraint — materialising output uses space proportional to matches.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.007.0",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "choice"
+      ],
+      "objective": "Select a method · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to invert a one-to-one identifier map. Which option most directly addresses this requirement?",
+      "answer": [
+        "Dictionary comprehension"
+      ],
+      "hint": "Later assignments replace earlier values at equal keys.",
+      "why": "Later assignments replace earlier values at equal keys. Nonunique labels lose IDs. To check, compare input length with inverse length.",
+      "options": [
+        "String partition",
+        "Dictionary comprehension",
+        "Set intersection",
+        "Argument binding"
+      ]
+    },
+    {
+      "id": "py.v2.007.1",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Dictionary comprehension · Explain the central mechanism from memory.",
+      "answer": [
+        "Later assignments replace earlier values at equal keys."
+      ],
+      "hint": "Start from the goal — invert a one-to-one identifier map.",
+      "why": "This helps you invert a one-to-one identifier map. A remaining limitation is that grouped results require a collection per key."
+    },
+    {
+      "id": "py.v2.007.2",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Dictionary comprehension to invert a one-to-one identifier map. Which failure is most directly associated with that decision?",
+      "answer": [
+        "nonunique labels lose IDs"
+      ],
+      "hint": "Later assignments replace earlier values at equal keys.",
+      "why": "Nonunique labels lose IDs. To investigate, compare input length with inverse length. Then group IDs by label when collisions matter.",
+      "options": [
+        "duplicates disappear from frequency reports",
+        "empty suffix and absent separator look similar",
+        "old positional calls break",
+        "nonunique labels lose IDs"
+      ]
+    },
+    {
+      "id": "py.v2.007.3",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — nonunique labels lose IDs. Which check would give the most direct evidence?",
+      "answer": [
+        "compare input length with inverse length"
+      ],
+      "hint": "Focus on the assumption behind Dictionary comprehension.",
+      "why": "Compare input length with inverse length. This targets the risk that nonunique labels lose IDs. Later assignments replace earlier values at equal keys.",
+      "options": [
+        "compare repeated IDs against unique overlap",
+        "compare input length with inverse length",
+        "call with a second positional value",
+        "compare key= with key"
+      ]
+    },
+    {
+      "id": "py.v2.007.4",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "written"
+      ],
+      "objective": "Repair and verify · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Dictionary comprehension issue and explain how to verify it.\nNonunique labels lose IDs.",
+      "answer": [
+        "Group IDs by label when collisions matter. Verify the result — compare input length with inverse length. Later assignments replace earlier values at equal keys."
+      ],
+      "hint": "Later assignments replace earlier values at equal keys.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "group IDs by label when collisions matter",
+        "compare input length with inverse length"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that grouped results require a collection per key.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.007.5",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Nonunique labels lose IDs.\nB · Old positional calls break.",
+      "answer": [
+        "group IDs by label when collisions matter",
+        "migrate callers to explicit keywords"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Dictionary comprehension — group IDs by label when collisions matter, since later assignments replace earlier values at equal keys.\nB · Argument binding — migrate callers to explicit keywords, since a bare star makes following parameters keyword-only.",
+      "options": [
+        "use // with a positive width",
+        "group IDs by label when collisions matter",
+        "migrate callers to explicit keywords",
+        "check identity with None for missingness"
+      ]
+    },
+    {
+      "id": "py.v2.007.6",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to invert a one-to-one identifier map and to detect empty containers. Match Dictionary comprehension and Truth testing to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Dictionary comprehension can help invert a one-to-one identifier map because later assignments replace earlier values at equal keys. Diagnostic — compare input length with inverse length. Truth testing can help detect empty containers because empty built-in collections are falsy. Diagnostic — pass a valid zero."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "later assignments replace earlier values at equal keys",
+        "empty built-in collections are falsy",
+        "invert a one-to-one identifier map",
+        "detect empty containers",
+        "compare input length with inverse length",
+        "pass a valid zero"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.007.7",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "output"
+      ],
+      "objective": "Apply the concept · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Later keys replace earlier ones.",
+      "hint": "Later keys replace earlier ones",
+      "tests": "solve({'a':1,'b':1}) → {1: 'b'}\nsolve({}) → {}",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nReverse a mapping with last key winning.",
+      "code": "def solve(r):\n    return {v:k for k,v in r.items()}\nprint(repr(solve({'a':1,'b':1})))",
+      "answer": [
+        "{1: 'b'}"
+      ]
+    },
+    {
+      "id": "py.v2.007.8",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Dictionary comprehension. The goal is to invert a one-to-one identifier map. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because later assignments replace earlier values at equal keys. Budget for the possibility that grouped results require a collection per key. Before wider use, compare input length with inverse length. If the concern persists, group IDs by label when collisions matter and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether nonunique labels lose IDs?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "grouped results require a collection per key",
+        "compare input length with inverse length",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if grouped results require a collection per key. Explain which evidence would change the decision.",
+      "mistake": "Promising that Dictionary comprehension alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.007.9",
+      "subject": "py",
+      "topic": "Sequences & collections",
+      "subtopic": "Dictionary comprehension",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Dictionary comprehension",
+        "Sequences & collections",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Dictionary comprehension",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "Python · Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A CSV importer receives five million rows with optional trailing fields and duplicate customer IDs.\n\nYou own the Dictionary comprehension review. A colleague proposes the following change — group IDs by label when collisions matter. Design a falsifiable check of its value, address the constraint that grouped results require a collection per key, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether nonunique labels lose IDs. In a controlled comparison, compare input length with inverse length. Hold the other changes fixed, then group IDs by label when collisions matter and repeat on independent examples. Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second. Compare the benefit against the cost — grouped results require a collection per key. Reject silent record loss even if the new parser is faster. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — nonunique labels lose IDs. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Dictionary comprehension. What evidence could rule it out?",
+      "why": "Later assignments replace earlier values at equal keys. The proposed intervention needs both a direct check and a decision rule. Reject silent record loss even if the new parser is faster.",
+      "points": [
+        "compare input length with inverse length",
+        "Check empty rows, repeated keys and explicitly missing values against a small hand-written fixture. Report peak memory as well as rows per second.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject silent record loss even if the new parser is faster.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — nonunique labels lose IDs. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether nonunique labels lose IDs.",
+      "mistake": "Ignoring the operational constraint — grouped results require a collection per key.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

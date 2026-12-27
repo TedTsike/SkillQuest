@@ -1,0 +1,1030 @@
+{
+  "id": "py-27",
+  "topic": "Functional programming & search",
+  "notes": [
+    {
+      "title": "Higher-order mapping",
+      "concept": "Map evaluates calls as results are requested.",
+      "example": "To apply a parser lazily across a sequence, watch for this problem — exceptions surface outside the creation site. One response is to handle failures around iteration.",
+      "formula": "Convert stripped decimal strings to integers. Implement solve(r) and justify its cost.\nsolve([' 2','-3 ']) → [2, -3]"
+    },
+    {
+      "title": "Stable sorting",
+      "concept": "Equal keys preserve prior relative order.",
+      "example": "To sort by score while keeping arrival order for ties, watch for this problem — including an ID in the key reorders ties. One response is to use only score as the key.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nSort pairs by descending second field with stable ties.\nsolve([['b',2],['a',2],['c',4]]) → [['c', 4], ['b', 2], ['a', 2]]"
+    },
+    {
+      "title": "Binary search",
+      "concept": "Each comparison discards half the search interval.",
+      "example": "To locate an insertion boundary in sorted prices, watch for this problem — unsorted input invalidates the boundary. One response is to maintain a sorted invariant.",
+      "formula": "Find first insertion index for 5 in sorted data. Supply the missing name.\nsolve([1,5,5,8]) → 1"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.027.0",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "choice"
+      ],
+      "objective": "Select a method · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to apply a parser lazily across a sequence. Which option most directly addresses this requirement?",
+      "answer": [
+        "Higher-order mapping"
+      ],
+      "hint": "Map evaluates calls as results are requested.",
+      "why": "Map evaluates calls as results are requested. Exceptions surface outside the creation site. To check, consume one malformed record.",
+      "options": [
+        "Graph BFS",
+        "Higher-order mapping",
+        "Context managers",
+        "Function decorators"
+      ]
+    },
+    {
+      "id": "py.v2.027.1",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Higher-order mapping · Explain the central mechanism from memory.",
+      "answer": [
+        "Map evaluates calls as results are requested."
+      ],
+      "hint": "Start from the goal — apply a parser lazily across a sequence.",
+      "why": "This helps you apply a parser lazily across a sequence. A remaining limitation is that deferred computation obscures error timing."
+    },
+    {
+      "id": "py.v2.027.2",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Higher-order mapping to apply a parser lazily across a sequence. Which failure is most directly associated with that decision?",
+      "answer": [
+        "exceptions surface outside the creation site"
+      ],
+      "hint": "Map evaluates calls as results are requested.",
+      "why": "Exceptions surface outside the creation site. To investigate, consume one malformed record. Then handle failures around iteration.",
+      "options": [
+        "a truthy exit result suppresses exceptions",
+        "exceptions surface outside the creation site",
+        "introspection shows the wrapper name",
+        "late marking enqueues duplicates in cycles"
+      ]
+    },
+    {
+      "id": "py.v2.027.3",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Higher-order mapping · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "ValueError"
+      ],
+      "hint": "Map evaluates calls as results are requested.",
+      "why": "Lazy conversion fails only when the malformed value is requested. Validate or quarantine it during iteration.",
+      "options": [
+        "KeyError",
+        "StopIteration",
+        "TypeError",
+        "ValueError"
+      ],
+      "code": "values=map(int,['3','bad'])\nnext(values)\nnext(values)",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.027.4",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "written"
+      ],
+      "objective": "Repair and verify · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Higher-order mapping issue and explain how to verify it.\nExceptions surface outside the creation site.",
+      "answer": [
+        "Handle failures around iteration. Verify the result — consume one malformed record. Map evaluates calls as results are requested."
+      ],
+      "hint": "Map evaluates calls as results are requested.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "handle failures around iteration",
+        "consume one malformed record"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that deferred computation obscures error timing.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.027.5",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Exceptions surface outside the creation site.\nB · Including an ID in the key reorders ties.",
+      "answer": [
+        "handle failures around iteration",
+        "use only score as the key"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Higher-order mapping — handle failures around iteration, since map evaluates calls as results are requested.\nB · Stable sorting — use only score as the key, since equal keys preserve prior relative order.",
+      "options": [
+        "use backpressure when loss is unacceptable",
+        "handle failures around iteration",
+        "replace only above the current minimum",
+        "use only score as the key"
+      ]
+    },
+    {
+      "id": "py.v2.027.6",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to apply a parser lazily across a sequence and to retain the largest k scores online. Match Higher-order mapping and Min heap to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Higher-order mapping can help apply a parser lazily across a sequence because map evaluates calls as results are requested. Failure to watch for — exceptions surface outside the creation site. Min heap can help retain the largest k scores online because the root tracks the smallest retained score. Failure to watch for — unconditional replacement admits worse scores."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "map evaluates calls as results are requested",
+        "the root tracks the smallest retained score",
+        "apply a parser lazily across a sequence",
+        "retain the largest k scores online",
+        "exceptions surface outside the creation site",
+        "unconditional replacement admits worse scores"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.027.7",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "coding"
+      ],
+      "objective": "Apply the concept · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "The inner map removes whitespace.",
+      "hint": "The inner map removes whitespace",
+      "tests": "solve([' 2','-3 ']) → [2, -3]\nsolve([]) → []",
+      "type": "coding",
+      "prompt": "Convert stripped decimal strings to integers. Implement solve(r) and justify its cost.",
+      "code": "solve([' 2','-3 ']) → [2, -3]\nsolve([]) → []",
+      "answer": [
+        "def solve(r):\n    return list(map(int,map(str.strip,r)))"
+      ],
+      "points": [
+        "The inner map removes whitespace",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.027.8",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Higher-order mapping. The goal is to apply a parser lazily across a sequence. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because map evaluates calls as results are requested. Budget for the possibility that deferred computation obscures error timing. Before wider use, consume one malformed record. If the concern persists, handle failures around iteration and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether exceptions surface outside the creation site?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "deferred computation obscures error timing",
+        "consume one malformed record",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if deferred computation obscures error timing. Explain which evidence would change the decision.",
+      "mistake": "Promising that Higher-order mapping alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.027.9",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Higher-order mapping",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Higher-order mapping",
+        "Functional programming & search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Higher-order mapping",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A leaderboard receives repeated scores and must preserve the published tie policy.\n\nYou own the Higher-order mapping review. A colleague proposes the following change — handle failures around iteration. Design a falsifiable check of its value, address the constraint that deferred computation obscures error timing, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether exceptions surface outside the creation site. In a controlled comparison, consume one malformed record. Hold the other changes fixed, then handle failures around iteration and repeat on independent examples. Use a stable reference ordering, include ties at the insertion boundary and benchmark an almost-sorted input as well as random input. Compare the benefit against the cost — deferred computation obscures error timing. A tie-order change is a correctness regression. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — exceptions surface outside the creation site. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Higher-order mapping. What evidence could rule it out?",
+      "why": "Map evaluates calls as results are requested. The proposed intervention needs both a direct check and a decision rule. A tie-order change is a correctness regression.",
+      "points": [
+        "consume one malformed record",
+        "Use a stable reference ordering, include ties at the insertion boundary and benchmark an almost-sorted input as well as random input.",
+        "Compare the intervention against the unchanged baseline",
+        "A tie-order change is a correctness regression.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — exceptions surface outside the creation site. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether exceptions surface outside the creation site.",
+      "mistake": "Ignoring the operational constraint — deferred computation obscures error timing.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.028.0",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "choice"
+      ],
+      "objective": "Select a method · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to sort by score while keeping arrival order for ties. Which option most directly addresses this requirement?",
+      "answer": [
+        "Stable sorting"
+      ],
+      "hint": "Equal keys preserve prior relative order.",
+      "why": "Equal keys preserve prior relative order. Including an ID in the key reorders ties. To check, test two equal scores with reversed IDs.",
+      "options": [
+        "Exception chaining",
+        "Min heap",
+        "Stable sorting",
+        "Deque"
+      ]
+    },
+    {
+      "id": "py.v2.028.1",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Stable sorting · Explain the central mechanism from memory.",
+      "answer": [
+        "Equal keys preserve prior relative order."
+      ],
+      "hint": "Start from the goal — sort by score while keeping arrival order for ties.",
+      "why": "This helps you sort by score while keeping arrival order for ties. A remaining limitation is that input order must already represent arrival."
+    },
+    {
+      "id": "py.v2.028.2",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Stable sorting to sort by score while keeping arrival order for ties. Which failure is most directly associated with that decision?",
+      "answer": [
+        "including an ID in the key reorders ties"
+      ],
+      "hint": "Equal keys preserve prior relative order.",
+      "why": "Including an ID in the key reorders ties. To investigate, test two equal scores with reversed IDs. Then use only score as the key.",
+      "options": [
+        "a broad handler mislabels unrelated failures",
+        "including an ID in the key reorders ties",
+        "unconditional replacement admits worse scores",
+        "a bounded queue silently drops old entries"
+      ]
+    },
+    {
+      "id": "py.v2.028.3",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — including an ID in the key reorders ties. Which check would give the most direct evidence?",
+      "answer": [
+        "test two equal scores with reversed IDs"
+      ],
+      "hint": "Focus on the assumption behind Stable sorting.",
+      "why": "Test two equal scores with reversed IDs. This targets the risk that including an ID in the key reorders ties. Equal keys preserve prior relative order.",
+      "options": [
+        "append past maxlen",
+        "inspect __cause__ on a malformed record",
+        "feed a low value after filling the heap",
+        "test two equal scores with reversed IDs"
+      ]
+    },
+    {
+      "id": "py.v2.028.4",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "written"
+      ],
+      "objective": "Repair and verify · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Stable sorting issue and explain how to verify it.\nIncluding an ID in the key reorders ties.",
+      "answer": [
+        "Use only score as the key. Verify the result — test two equal scores with reversed IDs. Equal keys preserve prior relative order."
+      ],
+      "hint": "Equal keys preserve prior relative order.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use only score as the key",
+        "test two equal scores with reversed IDs"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that input order must already represent arrival.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.028.5",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Including an ID in the key reorders ties.\nB · Late marking enqueues duplicates in cycles.",
+      "answer": [
+        "use only score as the key",
+        "mark nodes when enqueued"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Stable sorting — use only score as the key, since equal keys preserve prior relative order.\nB · Graph BFS — mark nodes when enqueued, since a FIFO frontier visits increasing distances.",
+      "options": [
+        "maintain a sorted invariant",
+        "replace only above the current minimum",
+        "use only score as the key",
+        "mark nodes when enqueued"
+      ]
+    },
+    {
+      "id": "py.v2.028.6",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to sort by score while keeping arrival order for ties and to locate an insertion boundary in sorted prices. Match Stable sorting and Binary search to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Stable sorting can help sort by score while keeping arrival order for ties because equal keys preserve prior relative order. Diagnostic — test two equal scores with reversed IDs. Binary search can help locate an insertion boundary in sorted prices because each comparison discards half the search interval. Diagnostic — compare bisect_left with a linear scan."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "equal keys preserve prior relative order",
+        "each comparison discards half the search interval",
+        "sort by score while keeping arrival order for ties",
+        "locate an insertion boundary in sorted prices",
+        "test two equal scores with reversed IDs",
+        "compare bisect_left with a linear scan"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.028.7",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "output"
+      ],
+      "objective": "Apply the concept · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Negating only the score preserves ties.",
+      "hint": "Negating only the score preserves ties",
+      "tests": "solve([['b',2],['a',2],['c',4]]) → [['c', 4], ['b', 2], ['a', 2]]\nsolve([]) → []",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nSort pairs by descending second field with stable ties.",
+      "code": "def solve(r):\n    return sorted(r,key=lambda x:-x[1])\nprint(repr(solve([['b',2],['a',2],['c',4]])))",
+      "answer": [
+        "[['c', 4], ['b', 2], ['a', 2]]"
+      ]
+    },
+    {
+      "id": "py.v2.028.8",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Stable sorting. The goal is to sort by score while keeping arrival order for ties. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because equal keys preserve prior relative order. Budget for the possibility that input order must already represent arrival. Before wider use, test two equal scores with reversed IDs. If the concern persists, use only score as the key and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether including an ID in the key reorders ties?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "input order must already represent arrival",
+        "test two equal scores with reversed IDs",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if input order must already represent arrival. Explain which evidence would change the decision.",
+      "mistake": "Promising that Stable sorting alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.028.9",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Stable sorting",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Stable sorting",
+        "Functional programming & search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Stable sorting",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A leaderboard receives repeated scores and must preserve the published tie policy.\n\nYou own the Stable sorting review. A colleague proposes the following change — use only score as the key. Design a falsifiable check of its value, address the constraint that input order must already represent arrival, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether including an ID in the key reorders ties. In a controlled comparison, test two equal scores with reversed IDs. Hold the other changes fixed, then use only score as the key and repeat on independent examples. Use a stable reference ordering, include ties at the insertion boundary and benchmark an almost-sorted input as well as random input. Compare the benefit against the cost — input order must already represent arrival. A tie-order change is a correctness regression. Freeze a paired test set for both versions. Include a targeted check (test two equal scores with reversed IDs) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Stable sorting. What evidence could rule it out?",
+      "why": "Equal keys preserve prior relative order. The proposed intervention needs both a direct check and a decision rule. A tie-order change is a correctness regression.",
+      "points": [
+        "test two equal scores with reversed IDs",
+        "Use a stable reference ordering, include ties at the insertion boundary and benchmark an almost-sorted input as well as random input.",
+        "Compare the intervention against the unchanged baseline",
+        "A tie-order change is a correctness regression.",
+        "Freeze a paired test set for both versions. Include a targeted check (test two equal scores with reversed IDs) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether including an ID in the key reorders ties.",
+      "mistake": "Ignoring the operational constraint — input order must already represent arrival.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.029.0",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "choice"
+      ],
+      "objective": "Select a method · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to locate an insertion boundary in sorted prices. Which option most directly addresses this requirement?",
+      "answer": [
+        "Binary search"
+      ],
+      "hint": "Each comparison discards half the search interval.",
+      "why": "Each comparison discards half the search interval. Unsorted input invalidates the boundary. To check, compare bisect_left with a linear scan.",
+      "options": [
+        "Min heap",
+        "Memoised recursion",
+        "Binary search",
+        "Graph BFS"
+      ]
+    },
+    {
+      "id": "py.v2.029.1",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Binary search · Explain the central mechanism from memory.",
+      "answer": [
+        "Each comparison discards half the search interval."
+      ],
+      "hint": "Start from the goal — locate an insertion boundary in sorted prices.",
+      "why": "This helps you locate an insertion boundary in sorted prices. A remaining limitation is that list insertion still shifts a linear suffix."
+    },
+    {
+      "id": "py.v2.029.2",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Binary search to locate an insertion boundary in sorted prices. Which failure is most directly associated with that decision?",
+      "answer": [
+        "unsorted input invalidates the boundary"
+      ],
+      "hint": "Each comparison discards half the search interval.",
+      "why": "Unsorted input invalidates the boundary. To investigate, compare bisect_left with a linear scan. Then maintain a sorted invariant.",
+      "options": [
+        "mutable ambient state leaves stale entries",
+        "late marking enqueues duplicates in cycles",
+        "unconditional replacement admits worse scores",
+        "unsorted input invalidates the boundary"
+      ]
+    },
+    {
+      "id": "py.v2.029.3",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — unsorted input invalidates the boundary. Which check would give the most direct evidence?",
+      "answer": [
+        "compare bisect_left with a linear scan"
+      ],
+      "hint": "Focus on the assumption behind Binary search.",
+      "why": "Compare bisect_left with a linear scan. This targets the risk that unsorted input invalidates the boundary. Each comparison discards half the search interval.",
+      "options": [
+        "compare bisect_left with a linear scan",
+        "trace a diamond with a back edge",
+        "feed a low value after filling the heap",
+        "change a dependency and repeat an input"
+      ]
+    },
+    {
+      "id": "py.v2.029.4",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "written"
+      ],
+      "objective": "Repair and verify · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Binary search issue and explain how to verify it.\nUnsorted input invalidates the boundary.",
+      "answer": [
+        "Maintain a sorted invariant. Verify the result — compare bisect_left with a linear scan. Each comparison discards half the search interval."
+      ],
+      "hint": "Each comparison discards half the search interval.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "maintain a sorted invariant",
+        "compare bisect_left with a linear scan"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that list insertion still shifts a linear suffix.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.029.5",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Unsorted input invalidates the boundary.\nB · Mutable ambient state leaves stale entries.",
+      "answer": [
+        "maintain a sorted invariant",
+        "include all relevant state in cache keys"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Binary search — maintain a sorted invariant, since each comparison discards half the search interval.\nB · Memoised recursion — include all relevant state in cache keys, since a cache maps argument states to results.",
+      "options": [
+        "maintain a sorted invariant",
+        "use backpressure when loss is unacceptable",
+        "include all relevant state in cache keys",
+        "replace only above the current minimum"
+      ]
+    },
+    {
+      "id": "py.v2.029.6",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to process queued events in arrival order and to locate an insertion boundary in sorted prices. Match Binary search and Deque to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Binary search can help locate an insertion boundary in sorted prices because each comparison discards half the search interval. Constraint — list insertion still shifts a linear suffix. Deque can help process queued events in arrival order because popleft avoids shifting the remaining items. Constraint — middle indexing is linear."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each comparison discards half the search interval",
+        "popleft avoids shifting the remaining items",
+        "locate an insertion boundary in sorted prices",
+        "process queued events in arrival order",
+        "list insertion still shifts a linear suffix",
+        "middle indexing is linear"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.029.7",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "completion"
+      ],
+      "objective": "Apply the concept · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Left boundary precedes equals.",
+      "hint": "Left boundary precedes equals",
+      "tests": "solve([1,5,5,8]) → 1\nsolve([1,2]) → 2",
+      "type": "completion",
+      "prompt": "Find first insertion index for 5 in sorted data. Supply the missing name.",
+      "code": "def solve(r):\n    return bisect.___(r,5)\nsolve([1,5,5,8]) → 1\nsolve([1,2]) → 2\nAvailable modules or aliases · bisect",
+      "answer": [
+        "bisect_left"
+      ]
+    },
+    {
+      "id": "py.v2.029.8",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Binary search. The goal is to locate an insertion boundary in sorted prices. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each comparison discards half the search interval. Budget for the possibility that list insertion still shifts a linear suffix. Before wider use, compare bisect_left with a linear scan. If the concern persists, maintain a sorted invariant and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether unsorted input invalidates the boundary?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "list insertion still shifts a linear suffix",
+        "compare bisect_left with a linear scan",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if list insertion still shifts a linear suffix. Explain which evidence would change the decision.",
+      "mistake": "Promising that Binary search alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.029.9",
+      "subject": "py",
+      "topic": "Functional programming & search",
+      "subtopic": "Binary search",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Binary search",
+        "Functional programming & search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Binary search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A leaderboard receives repeated scores and must preserve the published tie policy.\n\nYou own the Binary search review. A colleague proposes the following change — maintain a sorted invariant. Design a falsifiable check of its value, address the constraint that list insertion still shifts a linear suffix, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether unsorted input invalidates the boundary. In a controlled comparison, compare bisect_left with a linear scan. Hold the other changes fixed, then maintain a sorted invariant and repeat on independent examples. Use a stable reference ordering, include ties at the insertion boundary and benchmark an almost-sorted input as well as random input. Compare the benefit against the cost — list insertion still shifts a linear suffix. A tie-order change is a correctness regression. Reserve an independent set outside development. Vary the conditions surrounding this risk — unsorted input invalidates the boundary. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Binary search. What evidence could rule it out?",
+      "why": "Each comparison discards half the search interval. The proposed intervention needs both a direct check and a decision rule. A tie-order change is a correctness regression.",
+      "points": [
+        "compare bisect_left with a linear scan",
+        "Use a stable reference ordering, include ties at the insertion boundary and benchmark an almost-sorted input as well as random input.",
+        "Compare the intervention against the unchanged baseline",
+        "A tie-order change is a correctness regression.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — unsorted input invalidates the boundary. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether unsorted input invalidates the boundary.",
+      "mistake": "Ignoring the operational constraint — list insertion still shifts a linear suffix.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

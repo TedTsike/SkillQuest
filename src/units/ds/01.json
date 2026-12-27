@@ -1,0 +1,1344 @@
+{
+  "id": "ds-01",
+  "topic": "Statistics & probability",
+  "notes": [
+    {
+      "title": "Median",
+      "concept": "The middle ordered value resists tail magnitude.",
+      "example": "To describe typical order value under extreme purchases, watch for this problem — a bimodal market hides two distinct typical customers. One response is to report segmented quantiles.",
+      "formula": "Median sale among 3,5,8,9,17,102?\nCompute (8+9)/2 = 8.5. Keep the units in the question."
+    },
+    {
+      "title": "Sample variance",
+      "concept": "Dividing squared deviations by n minus one corrects for the fitted mean.",
+      "example": "To estimate spread from independent observations with a common finite variance, watch for this problem — using n biases the estimate downward. One response is to use one degree of freedom correction.",
+      "formula": "Unbiased sample variance of 2,4,6?\nCompute (4+0+4)/2 = 4. Keep the units in the question."
+    },
+    {
+      "title": "Conditional probability",
+      "concept": "The conditioning event defines the denominator.",
+      "example": "To estimate repeat buying among trial users, watch for this problem — reversing the condition changes the population. One response is to restrict to eligible trials before dividing.",
+      "formula": "Of 500 visitors, 120 try the product and 18 of those convert. Conversion given trial?\nCompute 18/120 = 0.15. Keep the units in the question."
+    },
+    {
+      "title": "Bayes rule",
+      "concept": "Prior odds multiply by a likelihood ratio.",
+      "example": "To update a defect probability after a scanner alert, watch for this problem — ignoring prevalence exaggerates positive predictive value. One response is to combine sensitivity specificity and a relevant base rate.",
+      "formula": "Defect rate .05, sensitivity .9 and specificity .8. Probability of defect after a positive result?\nCompute .05*.9/(.05*.9+.95*.2) = 0.191489. Round only at the end."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.001.0",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "choice"
+      ],
+      "objective": "Select a method · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to describe typical order value under extreme purchases. Which option most directly addresses this requirement?",
+      "answer": [
+        "Median"
+      ],
+      "hint": "The middle ordered value resists tail magnitude.",
+      "why": "The middle ordered value resists tail magnitude. A bimodal market hides two distinct typical customers. To check, plot the distribution by customer segment.",
+      "options": [
+        "Median",
+        "Conditional probability",
+        "Poisson model",
+        "Bayes rule"
+      ]
+    },
+    {
+      "id": "ds.v2.001.1",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Median · Explain the central mechanism from memory.",
+      "answer": [
+        "The middle ordered value resists tail magnitude."
+      ],
+      "hint": "Start from the goal — describe typical order value under extreme purchases.",
+      "why": "This helps you describe typical order value under extreme purchases. A remaining limitation is that a median cannot directly recover total sales."
+    },
+    {
+      "id": "ds.v2.001.2",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Median to describe typical order value under extreme purchases. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a bimodal market hides two distinct typical customers"
+      ],
+      "hint": "The middle ordered value resists tail magnitude.",
+      "why": "A bimodal market hides two distinct typical customers. To investigate, plot the distribution by customer segment. Then report segmented quantiles.",
+      "options": [
+        "reversing the condition changes the population",
+        "ignoring prevalence exaggerates positive predictive value",
+        "a bimodal market hides two distinct typical customers",
+        "bursty traffic creates overdispersion"
+      ]
+    },
+    {
+      "id": "ds.v2.001.3",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a bimodal market hides two distinct typical customers. Which check would give the most direct evidence?",
+      "answer": [
+        "plot the distribution by customer segment"
+      ],
+      "hint": "Focus on the assumption behind Median.",
+      "why": "Plot the distribution by customer segment. This targets the risk that a bimodal market hides two distinct typical customers. The middle ordered value resists tail magnitude.",
+      "options": [
+        "calculate expected false alerts in a representative batch",
+        "rebuild the two-way count table",
+        "compare mean and variance across equal windows",
+        "plot the distribution by customer segment"
+      ]
+    },
+    {
+      "id": "ds.v2.001.4",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "written"
+      ],
+      "objective": "Repair and verify · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Median issue and explain how to verify it.\nA bimodal market hides two distinct typical customers.",
+      "answer": [
+        "Report segmented quantiles. Verify the result — plot the distribution by customer segment. The middle ordered value resists tail magnitude."
+      ],
+      "hint": "The middle ordered value resists tail magnitude.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "report segmented quantiles",
+        "plot the distribution by customer segment"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a median cannot directly recover total sales.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.001.5",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A bimodal market hides two distinct typical customers.\nB · Bursty traffic creates overdispersion.",
+      "answer": [
+        "report segmented quantiles",
+        "evaluate a negative binomial alternative"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Median — report segmented quantiles, since the middle ordered value resists tail magnitude.\nB · Poisson model — evaluate a negative binomial alternative, since expected count scales with exposure duration.",
+      "options": [
+        "report segmented quantiles",
+        "evaluate a negative binomial alternative",
+        "combine sensitivity specificity and a relevant base rate",
+        "restrict to eligible trials before dividing"
+      ]
+    },
+    {
+      "id": "ds.v2.001.6",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to describe typical order value under extreme purchases and to estimate repeat buying among trial users. Match Median and Conditional probability to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Median can help describe typical order value under extreme purchases because the middle ordered value resists tail magnitude. Diagnostic — plot the distribution by customer segment. Conditional probability can help estimate repeat buying among trial users because the conditioning event defines the denominator. Diagnostic — rebuild the two-way count table."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the middle ordered value resists tail magnitude",
+        "the conditioning event defines the denominator",
+        "describe typical order value under extreme purchases",
+        "estimate repeat buying among trial users",
+        "plot the distribution by customer segment",
+        "rebuild the two-way count table"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.001.7",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "calc"
+      ],
+      "objective": "Apply the concept · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Median sale among 3,5,8,9,17,102?",
+      "answer": [
+        "8.5"
+      ],
+      "why": "Compute (8+9)/2 = 8.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(8+9)/2"
+    },
+    {
+      "id": "ds.v2.001.8",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Median. The goal is to describe typical order value under extreme purchases. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the middle ordered value resists tail magnitude. Budget for the possibility that a median cannot directly recover total sales. Before wider use, plot the distribution by customer segment. If the concern persists, report segmented quantiles and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a bimodal market hides two distinct typical customers?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a median cannot directly recover total sales",
+        "plot the distribution by customer segment",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a median cannot directly recover total sales. Explain which evidence would change the decision.",
+      "mistake": "Promising that Median alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.001.9",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Median",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Median",
+        "Statistics & probability",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Median",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A retailer wants a typical basket estimate from orders that include a few large wholesale accounts.\n\nYou own the Median review. A colleague proposes the following change — report segmented quantiles. Design a falsifiable check of its value, address the constraint that a median cannot directly recover total sales, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a bimodal market hides two distinct typical customers. In a controlled comparison, plot the distribution by customer segment. Hold the other changes fixed, then report segmented quantiles and repeat on independent examples. Define the customer population, compare order- and customer-weighted summaries and show how wholesale accounts move the result. Compare the benefit against the cost — a median cannot directly recover total sales. State whether the decision concerns a typical customer or total revenue. Reserve an independent set outside development. Vary the conditions surrounding this risk — a bimodal market hides two distinct typical customers. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Median. What evidence could rule it out?",
+      "why": "The middle ordered value resists tail magnitude. The proposed intervention needs both a direct check and a decision rule. State whether the decision concerns a typical customer or total revenue.",
+      "points": [
+        "plot the distribution by customer segment",
+        "Define the customer population, compare order- and customer-weighted summaries and show how wholesale accounts move the result.",
+        "Compare the intervention against the unchanged baseline",
+        "State whether the decision concerns a typical customer or total revenue.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a bimodal market hides two distinct typical customers. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a bimodal market hides two distinct typical customers.",
+      "mistake": "Ignoring the operational constraint — a median cannot directly recover total sales.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.002.0",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "choice"
+      ],
+      "objective": "Select a method · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "For independent observations from the same distribution with finite variance, which estimator uses squared deviations from the sample mean divided by n − 1?",
+      "answer": [
+        "Sample variance"
+      ],
+      "hint": "Dividing squared deviations by n minus one corrects for the fitted mean.",
+      "why": "Dividing squared deviations by n minus one corrects for the fitted mean. Using n biases the estimate downward. To check, compare both denominators on small simulated samples.",
+      "options": [
+        "Mean absolute deviation",
+        "Standard error of the mean",
+        "Sample variance",
+        "Population variance computed with denominator n"
+      ]
+    },
+    {
+      "id": "ds.v2.002.1",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Sample variance · Explain the central mechanism from memory.",
+      "answer": [
+        "Dividing squared deviations by n minus one corrects for the fitted mean."
+      ],
+      "hint": "Start from the goal — estimate spread from independent observations with a common finite variance.",
+      "why": "This helps you estimate spread from independent observations with a common finite variance. A remaining limitation is that squared differences amplify outliers."
+    },
+    {
+      "id": "ds.v2.002.2",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Sample variance to estimate spread from independent observations with a common finite variance. Which failure is most directly associated with that decision?",
+      "answer": [
+        "using n biases the estimate downward"
+      ],
+      "hint": "Dividing squared deviations by n minus one corrects for the fitted mean.",
+      "why": "Using n biases the estimate downward. To investigate, compare both denominators on small simulated samples. Then use one degree of freedom correction.",
+      "options": [
+        "bursty traffic creates overdispersion",
+        "reversing the condition changes the population",
+        "strong skew slows convergence in small samples",
+        "using n biases the estimate downward"
+      ]
+    },
+    {
+      "id": "ds.v2.002.3",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — using n biases the estimate downward. Which check would give the most direct evidence?",
+      "answer": [
+        "compare both denominators on small simulated samples"
+      ],
+      "hint": "Focus on the assumption behind Sample variance.",
+      "why": "Compare both denominators on small simulated samples. This targets the risk that using n biases the estimate downward. Dividing squared deviations by n minus one corrects for the fitted mean.",
+      "options": [
+        "rebuild the two-way count table",
+        "compare mean and variance across equal windows",
+        "simulate repeated samples under a plausible skewed model",
+        "compare both denominators on small simulated samples"
+      ]
+    },
+    {
+      "id": "ds.v2.002.4",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "written"
+      ],
+      "objective": "Repair and verify · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Sample variance issue and explain how to verify it.\nUsing n biases the estimate downward.",
+      "answer": [
+        "Use one degree of freedom correction. Verify the result — compare both denominators on small simulated samples. Dividing squared deviations by n minus one corrects for the fitted mean."
+      ],
+      "hint": "Dividing squared deviations by n minus one corrects for the fitted mean.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use one degree of freedom correction",
+        "compare both denominators on small simulated samples"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that squared differences amplify outliers.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.002.5",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Using n biases the estimate downward.\nB · Bursty traffic creates overdispersion.",
+      "answer": [
+        "use one degree of freedom correction",
+        "evaluate a negative binomial alternative"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Sample variance — use one degree of freedom correction, since dividing squared deviations by n minus one corrects for the fitted mean.\nB · Poisson model — evaluate a negative binomial alternative, since expected count scales with exposure duration.",
+      "options": [
+        "use one degree of freedom correction",
+        "aggregate to users or model clustering",
+        "restrict to eligible trials before dividing",
+        "evaluate a negative binomial alternative"
+      ]
+    },
+    {
+      "id": "ds.v2.002.6",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate spread from independent observations with a common finite variance and to estimate repeat buying among trial users. Match Sample variance and Conditional probability to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Sample variance can help estimate spread from independent observations with a common finite variance because dividing squared deviations by n minus one corrects for the fitted mean. Constraint — squared differences amplify outliers. Conditional probability can help estimate repeat buying among trial users because the conditioning event defines the denominator. Constraint — rare conditions yield noisy estimates."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "dividing squared deviations by n minus one corrects for the fitted mean",
+        "the conditioning event defines the denominator",
+        "estimate spread from independent observations with a common finite variance",
+        "estimate repeat buying among trial users",
+        "squared differences amplify outliers",
+        "rare conditions yield noisy estimates"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.002.7",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "calc"
+      ],
+      "objective": "Apply the concept · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Unbiased sample variance of 2,4,6?",
+      "answer": [
+        "4"
+      ],
+      "why": "Compute (4+0+4)/2 = 4. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(4+0+4)/2"
+    },
+    {
+      "id": "ds.v2.002.8",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Sample variance. The goal is to estimate spread from independent observations with a common finite variance. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because dividing squared deviations by n minus one corrects for the fitted mean. Budget for the possibility that squared differences amplify outliers. Before wider use, compare both denominators on small simulated samples. If the concern persists, use one degree of freedom correction and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether using n biases the estimate downward?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "squared differences amplify outliers",
+        "compare both denominators on small simulated samples",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if squared differences amplify outliers. Explain which evidence would change the decision.",
+      "mistake": "Promising that Sample variance alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.002.9",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Sample variance",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Sample variance",
+        "Statistics & probability",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Sample variance",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A retailer wants a typical basket estimate from orders that include a few large wholesale accounts.\n\nYou own the Sample variance review. A colleague proposes the following change — use one degree of freedom correction. Design a falsifiable check of its value, address the constraint that squared differences amplify outliers, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether using n biases the estimate downward. In a controlled comparison, compare both denominators on small simulated samples. Hold the other changes fixed, then use one degree of freedom correction and repeat on independent examples. Define the customer population, compare order- and customer-weighted summaries and show how wholesale accounts move the result. Compare the benefit against the cost — squared differences amplify outliers. State whether the decision concerns a typical customer or total revenue. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare both denominators on small simulated samples. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Sample variance. What evidence could rule it out?",
+      "why": "Dividing squared deviations by n minus one corrects for the fitted mean. The proposed intervention needs both a direct check and a decision rule. State whether the decision concerns a typical customer or total revenue.",
+      "points": [
+        "compare both denominators on small simulated samples",
+        "Define the customer population, compare order- and customer-weighted summaries and show how wholesale accounts move the result.",
+        "Compare the intervention against the unchanged baseline",
+        "State whether the decision concerns a typical customer or total revenue.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare both denominators on small simulated samples. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether using n biases the estimate downward.",
+      "mistake": "Ignoring the operational constraint — squared differences amplify outliers.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.003.0",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "choice"
+      ],
+      "objective": "Select a method · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate repeat buying among trial users. Which option most directly addresses this requirement?",
+      "answer": [
+        "Conditional probability"
+      ],
+      "hint": "The conditioning event defines the denominator.",
+      "why": "The conditioning event defines the denominator. Reversing the condition changes the population. To check, rebuild the two-way count table.",
+      "options": [
+        "Median",
+        "Exponential waiting times",
+        "Conditional probability",
+        "Sample variance"
+      ]
+    },
+    {
+      "id": "ds.v2.003.1",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Conditional probability · Explain the central mechanism from memory.",
+      "answer": [
+        "The conditioning event defines the denominator."
+      ],
+      "hint": "Start from the goal — estimate repeat buying among trial users.",
+      "why": "This helps you estimate repeat buying among trial users. A remaining limitation is that rare conditions yield noisy estimates."
+    },
+    {
+      "id": "ds.v2.003.2",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Conditional probability to estimate repeat buying among trial users. Which failure is most directly associated with that decision?",
+      "answer": [
+        "reversing the condition changes the population"
+      ],
+      "hint": "The conditioning event defines the denominator.",
+      "why": "Reversing the condition changes the population. To investigate, rebuild the two-way count table. Then restrict to eligible trials before dividing.",
+      "options": [
+        "using n biases the estimate downward",
+        "reversing the condition changes the population",
+        "a bimodal market hides two distinct typical customers",
+        "changing hazard contradicts memorylessness"
+      ]
+    },
+    {
+      "id": "ds.v2.003.3",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — reversing the condition changes the population. Which check would give the most direct evidence?",
+      "answer": [
+        "rebuild the two-way count table"
+      ],
+      "hint": "Focus on the assumption behind Conditional probability.",
+      "why": "Rebuild the two-way count table. This targets the risk that reversing the condition changes the population. The conditioning event defines the denominator.",
+      "options": [
+        "plot the distribution by customer segment",
+        "compare both denominators on small simulated samples",
+        "plot empirical remaining time by elapsed duration",
+        "rebuild the two-way count table"
+      ]
+    },
+    {
+      "id": "ds.v2.003.4",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "written"
+      ],
+      "objective": "Repair and verify · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Conditional probability issue and explain how to verify it.\nReversing the condition changes the population.",
+      "answer": [
+        "Restrict to eligible trials before dividing. Verify the result — rebuild the two-way count table. The conditioning event defines the denominator."
+      ],
+      "hint": "The conditioning event defines the denominator.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "restrict to eligible trials before dividing",
+        "rebuild the two-way count table"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that rare conditions yield noisy estimates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.003.5",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Reversing the condition changes the population.\nB · Bursty traffic creates overdispersion.",
+      "answer": [
+        "restrict to eligible trials before dividing",
+        "evaluate a negative binomial alternative"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Conditional probability — restrict to eligible trials before dividing, since the conditioning event defines the denominator.\nB · Poisson model — evaluate a negative binomial alternative, since expected count scales with exposure duration.",
+      "options": [
+        "use an appropriate finite-sample or resampling method",
+        "restrict to eligible trials before dividing",
+        "allow time-varying hazards where needed",
+        "evaluate a negative binomial alternative"
+      ]
+    },
+    {
+      "id": "ds.v2.003.6",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to approximate the sampling distribution of an independent sample mean and to estimate repeat buying among trial users. Match Conditional probability and Normal approximation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Conditional probability can help estimate repeat buying among trial users because the conditioning event defines the denominator. Failure to watch for — reversing the condition changes the population. Normal approximation can help approximate the sampling distribution of an independent sample mean because finite-variance sample averages approach normality after standardisation. Failure to watch for — strong skew slows convergence in small samples."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the conditioning event defines the denominator",
+        "finite-variance sample averages approach normality after standardisation",
+        "estimate repeat buying among trial users",
+        "approximate the sampling distribution of an independent sample mean",
+        "reversing the condition changes the population",
+        "strong skew slows convergence in small samples"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.003.7",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "calc"
+      ],
+      "objective": "Apply the concept · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Of 500 visitors, 120 try the product and 18 of those convert. Conversion given trial?",
+      "answer": [
+        "0.15"
+      ],
+      "why": "Compute 18/120 = 0.15. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "18/120"
+    },
+    {
+      "id": "ds.v2.003.8",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Conditional probability. The goal is to estimate repeat buying among trial users. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the conditioning event defines the denominator. Budget for the possibility that rare conditions yield noisy estimates. Before wider use, rebuild the two-way count table. If the concern persists, restrict to eligible trials before dividing and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether reversing the condition changes the population?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "rare conditions yield noisy estimates",
+        "rebuild the two-way count table",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if rare conditions yield noisy estimates. Explain which evidence would change the decision.",
+      "mistake": "Promising that Conditional probability alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.003.9",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Conditional probability",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Conditional probability",
+        "Statistics & probability",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Conditional probability",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A retailer wants a typical basket estimate from orders that include a few large wholesale accounts.\n\nYou own the Conditional probability review. A colleague proposes the following change — restrict to eligible trials before dividing. Design a falsifiable check of its value, address the constraint that rare conditions yield noisy estimates, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether reversing the condition changes the population. In a controlled comparison, rebuild the two-way count table. Hold the other changes fixed, then restrict to eligible trials before dividing and repeat on independent examples. Define the customer population, compare order- and customer-weighted summaries and show how wholesale accounts move the result. Compare the benefit against the cost — rare conditions yield noisy estimates. State whether the decision concerns a typical customer or total revenue. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — reversing the condition changes the population. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Conditional probability. What evidence could rule it out?",
+      "why": "The conditioning event defines the denominator. The proposed intervention needs both a direct check and a decision rule. State whether the decision concerns a typical customer or total revenue.",
+      "points": [
+        "rebuild the two-way count table",
+        "Define the customer population, compare order- and customer-weighted summaries and show how wholesale accounts move the result.",
+        "Compare the intervention against the unchanged baseline",
+        "State whether the decision concerns a typical customer or total revenue.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — reversing the condition changes the population. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether reversing the condition changes the population.",
+      "mistake": "Ignoring the operational constraint — rare conditions yield noisy estimates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.004.0",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "choice"
+      ],
+      "objective": "Select a method · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to update a defect probability after a scanner alert. Which option most directly addresses this requirement?",
+      "answer": [
+        "Bayes rule"
+      ],
+      "hint": "Prior odds multiply by a likelihood ratio.",
+      "why": "Prior odds multiply by a likelihood ratio. Ignoring prevalence exaggerates positive predictive value. To check, calculate expected false alerts in a representative batch.",
+      "options": [
+        "Exponential waiting times",
+        "Conditional probability",
+        "Normal approximation",
+        "Bayes rule"
+      ]
+    },
+    {
+      "id": "ds.v2.004.1",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Bayes rule · Explain the central mechanism from memory.",
+      "answer": [
+        "Prior odds multiply by a likelihood ratio."
+      ],
+      "hint": "Start from the goal — update a defect probability after a scanner alert.",
+      "why": "This helps you update a defect probability after a scanner alert. A remaining limitation is that base rates can change between factories."
+    },
+    {
+      "id": "ds.v2.004.2",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Bayes rule to update a defect probability after a scanner alert. Which failure is most directly associated with that decision?",
+      "answer": [
+        "ignoring prevalence exaggerates positive predictive value"
+      ],
+      "hint": "Prior odds multiply by a likelihood ratio.",
+      "why": "Ignoring prevalence exaggerates positive predictive value. To investigate, calculate expected false alerts in a representative batch. Then combine sensitivity specificity and a relevant base rate.",
+      "options": [
+        "reversing the condition changes the population",
+        "strong skew slows convergence in small samples",
+        "ignoring prevalence exaggerates positive predictive value",
+        "changing hazard contradicts memorylessness"
+      ]
+    },
+    {
+      "id": "ds.v2.004.3",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — ignoring prevalence exaggerates positive predictive value. Which check would give the most direct evidence?",
+      "answer": [
+        "calculate expected false alerts in a representative batch"
+      ],
+      "hint": "Focus on the assumption behind Bayes rule.",
+      "why": "Calculate expected false alerts in a representative batch. This targets the risk that ignoring prevalence exaggerates positive predictive value. Prior odds multiply by a likelihood ratio.",
+      "options": [
+        "plot empirical remaining time by elapsed duration",
+        "simulate repeated samples under a plausible skewed model",
+        "calculate expected false alerts in a representative batch",
+        "rebuild the two-way count table"
+      ]
+    },
+    {
+      "id": "ds.v2.004.4",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "written"
+      ],
+      "objective": "Repair and verify · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Bayes rule issue and explain how to verify it.\nIgnoring prevalence exaggerates positive predictive value.",
+      "answer": [
+        "Combine sensitivity specificity and a relevant base rate. Verify the result — calculate expected false alerts in a representative batch. Prior odds multiply by a likelihood ratio."
+      ],
+      "hint": "Prior odds multiply by a likelihood ratio.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "combine sensitivity specificity and a relevant base rate",
+        "calculate expected false alerts in a representative batch"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that base rates can change between factories.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.004.5",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Ignoring prevalence exaggerates positive predictive value.\nB · Bursty traffic creates overdispersion.",
+      "answer": [
+        "combine sensitivity specificity and a relevant base rate",
+        "evaluate a negative binomial alternative"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Bayes rule — combine sensitivity specificity and a relevant base rate, since prior odds multiply by a likelihood ratio.\nB · Poisson model — evaluate a negative binomial alternative, since expected count scales with exposure duration.",
+      "options": [
+        "combine sensitivity specificity and a relevant base rate",
+        "use an appropriate finite-sample or resampling method",
+        "aggregate to users or model clustering",
+        "evaluate a negative binomial alternative"
+      ]
+    },
+    {
+      "id": "ds.v2.004.6",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to approximate the sampling distribution of an independent sample mean and to update a defect probability after a scanner alert. Match Bayes rule and Normal approximation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Bayes rule can help update a defect probability after a scanner alert because prior odds multiply by a likelihood ratio. Diagnostic — calculate expected false alerts in a representative batch. Normal approximation can help approximate the sampling distribution of an independent sample mean because finite-variance sample averages approach normality after standardisation. Diagnostic — simulate repeated samples under a plausible skewed model."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "prior odds multiply by a likelihood ratio",
+        "finite-variance sample averages approach normality after standardisation",
+        "update a defect probability after a scanner alert",
+        "approximate the sampling distribution of an independent sample mean",
+        "calculate expected false alerts in a representative batch",
+        "simulate repeated samples under a plausible skewed model"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.004.7",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "calc"
+      ],
+      "objective": "Apply the concept · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Defect rate .05, sensitivity .9 and specificity .8. Probability of defect after a positive result?",
+      "answer": [
+        "0.1915"
+      ],
+      "why": "Compute .05*.9/(.05*.9+.95*.2) = 0.191489. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".05*.9/(.05*.9+.95*.2)"
+    },
+    {
+      "id": "ds.v2.004.8",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Bayes rule. The goal is to update a defect probability after a scanner alert. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because prior odds multiply by a likelihood ratio. Budget for the possibility that base rates can change between factories. Before wider use, calculate expected false alerts in a representative batch. If the concern persists, combine sensitivity specificity and a relevant base rate and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether ignoring prevalence exaggerates positive predictive value?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "base rates can change between factories",
+        "calculate expected false alerts in a representative batch",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if base rates can change between factories. Explain which evidence would change the decision.",
+      "mistake": "Promising that Bayes rule alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.004.9",
+      "subject": "ds",
+      "topic": "Statistics & probability",
+      "subtopic": "Bayes rule",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Bayes rule",
+        "Statistics & probability",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Bayes rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A retailer wants a typical basket estimate from orders that include a few large wholesale accounts.\n\nYou own the Bayes rule review. A colleague proposes the following change — combine sensitivity specificity and a relevant base rate. Design a falsifiable check of its value, address the constraint that base rates can change between factories, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether ignoring prevalence exaggerates positive predictive value. In a controlled comparison, calculate expected false alerts in a representative batch. Hold the other changes fixed, then combine sensitivity specificity and a relevant base rate and repeat on independent examples. Define the customer population, compare order- and customer-weighted summaries and show how wholesale accounts move the result. Compare the benefit against the cost — base rates can change between factories. State whether the decision concerns a typical customer or total revenue. Freeze a paired test set for both versions. Include a targeted check (calculate expected false alerts in a representative batch) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Bayes rule. What evidence could rule it out?",
+      "why": "Prior odds multiply by a likelihood ratio. The proposed intervention needs both a direct check and a decision rule. State whether the decision concerns a typical customer or total revenue.",
+      "points": [
+        "calculate expected false alerts in a representative batch",
+        "Define the customer population, compare order- and customer-weighted summaries and show how wholesale accounts move the result.",
+        "Compare the intervention against the unchanged baseline",
+        "State whether the decision concerns a typical customer or total revenue.",
+        "Freeze a paired test set for both versions. Include a targeted check (calculate expected false alerts in a representative batch) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether ignoring prevalence exaggerates positive predictive value.",
+      "mistake": "Ignoring the operational constraint — base rates can change between factories.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

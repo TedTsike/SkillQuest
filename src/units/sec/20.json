@@ -1,0 +1,1109 @@
+{
+  "id": "sec-20",
+  "topic": "Supply chain & safe loading",
+  "notes": [
+    {
+      "title": "Model supply chain",
+      "concept": "Traceability binds a release to a reviewed origin and build.",
+      "example": "To approve a pretrained artefact before internal use, watch for this problem — an unreviewed upstream version replaces an approved model. One response is to pin reviewed releases and require provenance evidence.",
+      "formula": ""
+    },
+    {
+      "title": "Safe model loading",
+      "concept": "Data-only formats separate tensor data from executable logic.",
+      "example": "To inspect weights without granting arbitrary program execution, watch for this problem — a loader implicitly permits untrusted custom code. One response is to use a maintained restricted loader in an isolated worker.",
+      "formula": ""
+    },
+    {
+      "title": "Dependency management",
+      "concept": "A lockfile resolves direct and transitive versions.",
+      "example": "To keep inference environments reproducible and maintainable, watch for this problem — an obsolete transitive component remains after a top-level update. One response is to update affected dependencies and rerun compatibility checks.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.020.0",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "choice"
+      ],
+      "objective": "Select a method · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to approve a pretrained artefact before internal use. Which option most directly addresses this requirement?",
+      "answer": [
+        "Model supply chain"
+      ],
+      "hint": "Traceability binds a release to a reviewed origin and build.",
+      "why": "Traceability binds a release to a reviewed origin and build. An unreviewed upstream version replaces an approved model. To check, compare the deployed artefact inventory with the approved manifest.",
+      "options": [
+        "Dependency management",
+        "Model supply chain",
+        "Federated learning",
+        "Privacy composition"
+      ]
+    },
+    {
+      "id": "sec.v2.020.1",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Model supply chain · Explain the central mechanism from memory.",
+      "answer": [
+        "Traceability binds a release to a reviewed origin and build."
+      ],
+      "hint": "Start from the goal — approve a pretrained artefact before internal use.",
+      "why": "This helps you approve a pretrained artefact before internal use. A remaining limitation is that pinned versions require managed updates."
+    },
+    {
+      "id": "sec.v2.020.2",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Model supply chain to approve a pretrained artefact before internal use. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an unreviewed upstream version replaces an approved model"
+      ],
+      "hint": "Traceability binds a release to a reviewed origin and build.",
+      "why": "An unreviewed upstream version replaces an approved model. To investigate, compare the deployed artefact inventory with the approved manifest. Then pin reviewed releases and require provenance evidence.",
+      "options": [
+        "an obsolete transitive component remains after a top-level update",
+        "an unreviewed upstream version replaces an approved model",
+        "a fresh budget is assumed for each dashboard refresh",
+        "updates themselves carry sensitive information"
+      ]
+    },
+    {
+      "id": "sec.v2.020.3",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — an unreviewed upstream version replaces an approved model. Which check would give the most direct evidence?",
+      "answer": [
+        "compare the deployed artefact inventory with the approved manifest"
+      ],
+      "hint": "Focus on the assumption behind Model supply chain.",
+      "why": "Compare the deployed artefact inventory with the approved manifest. This targets the risk that an unreviewed upstream version replaces an approved model. Traceability binds a release to a reviewed origin and build.",
+      "options": [
+        "review the full resolved inventory against advisories",
+        "review which participants and operators see individual updates",
+        "compare the deployed artefact inventory with the approved manifest",
+        "reconcile published outputs with a central privacy ledger"
+      ]
+    },
+    {
+      "id": "sec.v2.020.4",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "written"
+      ],
+      "objective": "Repair and verify · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Model supply chain issue and explain how to verify it.\nAn unreviewed upstream version replaces an approved model.",
+      "answer": [
+        "Pin reviewed releases and require provenance evidence. Verify the result — compare the deployed artefact inventory with the approved manifest. Traceability binds a release to a reviewed origin and build."
+      ],
+      "hint": "Traceability binds a release to a reviewed origin and build.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "pin reviewed releases and require provenance evidence",
+        "compare the deployed artefact inventory with the approved manifest"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that pinned versions require managed updates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.020.5",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An unreviewed upstream version replaces an approved model.\nB · Private passages reach the model before response filtering.",
+      "answer": [
+        "pin reviewed releases and require provenance evidence",
+        "enforce access filters during retrieval and recheck before use"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Model supply chain — pin reviewed releases and require provenance evidence, since traceability binds a release to a reviewed origin and build.\nB · Retrieval authorisation — enforce access filters during retrieval and recheck before use, since document permissions constrain retrieval before model exposure.",
+      "options": [
+        "pin reviewed releases and require provenance evidence",
+        "prefer authorised current versions and surface conflicts",
+        "update affected dependencies and rerun compatibility checks",
+        "enforce access filters during retrieval and recheck before use"
+      ]
+    },
+    {
+      "id": "sec.v2.020.6",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to distinguish approved policy from an outdated draft and to approve a pretrained artefact before internal use. Match Model supply chain and Retrieval provenance to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Model supply chain can help approve a pretrained artefact before internal use because traceability binds a release to a reviewed origin and build. Constraint — pinned versions require managed updates. Retrieval provenance can help distinguish approved policy from an outdated draft because authority and freshness metadata qualify retrieved evidence. Constraint — aggressive filtering can reduce historical recall."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "traceability binds a release to a reviewed origin and build",
+        "authority and freshness metadata qualify retrieved evidence",
+        "approve a pretrained artefact before internal use",
+        "distinguish approved policy from an outdated draft",
+        "pinned versions require managed updates",
+        "aggressive filtering can reduce historical recall"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.020.7",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "binary"
+      ],
+      "objective": "Apply the concept · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A familiar model name uniquely identifies the exact weights used last quarter.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "An identifier can point to changing revisions.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.020.8",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Model supply chain. The goal is to approve a pretrained artefact before internal use. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because traceability binds a release to a reviewed origin and build. Budget for the possibility that pinned versions require managed updates. Before wider use, compare the deployed artefact inventory with the approved manifest. If the concern persists, pin reviewed releases and require provenance evidence and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an unreviewed upstream version replaces an approved model?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "pinned versions require managed updates",
+        "compare the deployed artefact inventory with the approved manifest",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if pinned versions require managed updates. Explain which evidence would change the decision.",
+      "mistake": "Promising that Model supply chain alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.020.9",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Model supply chain",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Model supply chain",
+        "Supply chain & safe loading",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Model supply chain",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal team proposes importing a third-party model with a new loader and dependency bundle.\n\nYou own the Model supply chain review. A colleague proposes the following change — pin reviewed releases and require provenance evidence. Design a falsifiable check of its value, address the constraint that pinned versions require managed updates, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether an unreviewed upstream version replaces an approved model. In a controlled comparison, compare the deployed artefact inventory with the approved manifest. Hold the other changes fixed, then pin reviewed releases and require provenance evidence and repeat on independent examples. Review the approved inventory and loading policy without executing unfamiliar code. Validate a known safe fixture in an isolated worker. Compare the benefit against the cost — pinned versions require managed updates. Reject unexplained changes to provenance or execution privileges. Freeze a paired test set for both versions. Include a targeted check (compare the deployed artefact inventory with the approved manifest) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Model supply chain. What evidence could rule it out?",
+      "why": "Traceability binds a release to a reviewed origin and build. The proposed intervention needs both a direct check and a decision rule. Reject unexplained changes to provenance or execution privileges.",
+      "points": [
+        "compare the deployed artefact inventory with the approved manifest",
+        "Review the approved inventory and loading policy without executing unfamiliar code. Validate a known safe fixture in an isolated worker.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject unexplained changes to provenance or execution privileges.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare the deployed artefact inventory with the approved manifest) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an unreviewed upstream version replaces an approved model.",
+      "mistake": "Ignoring the operational constraint — pinned versions require managed updates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.021.0",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "choice"
+      ],
+      "objective": "Select a method · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to inspect weights without granting arbitrary program execution. Which option most directly addresses this requirement?",
+      "answer": [
+        "Safe model loading"
+      ],
+      "hint": "Data-only formats separate tensor data from executable logic.",
+      "why": "Data-only formats separate tensor data from executable logic. A loader implicitly permits untrusted custom code. To check, inspect loader policy and allowed artefact formats.",
+      "options": [
+        "Output handling",
+        "Dependency management",
+        "Agent least privilege",
+        "Safe model loading"
+      ]
+    },
+    {
+      "id": "sec.v2.021.1",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Safe model loading · Explain the central mechanism from memory.",
+      "answer": [
+        "Data-only formats separate tensor data from executable logic."
+      ],
+      "hint": "Start from the goal — inspect weights without granting arbitrary program execution.",
+      "why": "This helps you inspect weights without granting arbitrary program execution. A remaining limitation is that format restrictions do not prevent resource exhaustion."
+    },
+    {
+      "id": "sec.v2.021.2",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Safe model loading to inspect weights without granting arbitrary program execution. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a loader implicitly permits untrusted custom code"
+      ],
+      "hint": "Data-only formats separate tensor data from executable logic.",
+      "why": "A loader implicitly permits untrusted custom code. To investigate, inspect loader policy and allowed artefact formats. Then use a maintained restricted loader in an isolated worker.",
+      "options": [
+        "a read-only task inherits write authority",
+        "an obsolete transitive component remains after a top-level update",
+        "a loader implicitly permits untrusted custom code",
+        "generated text is treated as trusted executable markup"
+      ]
+    },
+    {
+      "id": "sec.v2.021.3",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a loader implicitly permits untrusted custom code. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect loader policy and allowed artefact formats"
+      ],
+      "hint": "Focus on the assumption behind Safe model loading.",
+      "why": "Inspect loader policy and allowed artefact formats. This targets the risk that a loader implicitly permits untrusted custom code. Data-only formats separate tensor data from executable logic.",
+      "options": [
+        "review the full resolved inventory against advisories",
+        "compare required actions with granted tool scopes",
+        "inspect loader policy and allowed artefact formats",
+        "inspect the renderer with inert markup fixtures"
+      ]
+    },
+    {
+      "id": "sec.v2.021.4",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "written"
+      ],
+      "objective": "Repair and verify · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Safe model loading issue and explain how to verify it.\nA loader implicitly permits untrusted custom code.",
+      "answer": [
+        "Use a maintained restricted loader in an isolated worker. Verify the result — inspect loader policy and allowed artefact formats. Data-only formats separate tensor data from executable logic."
+      ],
+      "hint": "Data-only formats separate tensor data from executable logic.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use a maintained restricted loader in an isolated worker",
+        "inspect loader policy and allowed artefact formats"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that format restrictions do not prevent resource exhaustion.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.021.5",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A loader implicitly permits untrusted custom code.\nB · Semantic similarity outranks current policy.",
+      "answer": [
+        "use a maintained restricted loader in an isolated worker",
+        "prefer authorised current versions and surface conflicts"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Safe model loading — use a maintained restricted loader in an isolated worker, since data-only formats separate tensor data from executable logic.\nB · Retrieval provenance — prefer authorised current versions and surface conflicts, since authority and freshness metadata qualify retrieved evidence.",
+      "options": [
+        "prefer authorised current versions and surface conflicts",
+        "use a maintained restricted loader in an isolated worker",
+        "render as plain text or use reviewed context-aware sanitisation",
+        "remove write access and separate execution identities"
+      ]
+    },
+    {
+      "id": "sec.v2.021.6",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to inspect weights without granting arbitrary program execution and to display generated content safely inside a local report. Match Safe model loading and Output handling to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Safe model loading can help inspect weights without granting arbitrary program execution because data-only formats separate tensor data from executable logic. Failure to watch for — a loader implicitly permits untrusted custom code. Output handling can help display generated content safely inside a local report because the destination context determines safe rendering. Failure to watch for — generated text is treated as trusted executable markup."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "data-only formats separate tensor data from executable logic",
+        "the destination context determines safe rendering",
+        "inspect weights without granting arbitrary program execution",
+        "display generated content safely inside a local report",
+        "a loader implicitly permits untrusted custom code",
+        "generated text is treated as trusted executable markup"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.021.7",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "binary"
+      ],
+      "objective": "Apply the concept · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A tensor-only model still needs dimension and allocation limits.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Even data without executable instructions can exhaust resources.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.021.8",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Safe model loading. The goal is to inspect weights without granting arbitrary program execution. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because data-only formats separate tensor data from executable logic. Budget for the possibility that format restrictions do not prevent resource exhaustion. Before wider use, inspect loader policy and allowed artefact formats. If the concern persists, use a maintained restricted loader in an isolated worker and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a loader implicitly permits untrusted custom code?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "format restrictions do not prevent resource exhaustion",
+        "inspect loader policy and allowed artefact formats",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if format restrictions do not prevent resource exhaustion. Explain which evidence would change the decision.",
+      "mistake": "Promising that Safe model loading alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.021.9",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Safe model loading",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Safe model loading",
+        "Supply chain & safe loading",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Safe model loading",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal team proposes importing a third-party model with a new loader and dependency bundle.\n\nYou own the Safe model loading review. A colleague proposes the following change — use a maintained restricted loader in an isolated worker. Design a falsifiable check of its value, address the constraint that format restrictions do not prevent resource exhaustion, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a loader implicitly permits untrusted custom code. In a controlled comparison, inspect loader policy and allowed artefact formats. Hold the other changes fixed, then use a maintained restricted loader in an isolated worker and repeat on independent examples. Review the approved inventory and loading policy without executing unfamiliar code. Validate a known safe fixture in an isolated worker. Compare the benefit against the cost — format restrictions do not prevent resource exhaustion. Reject unexplained changes to provenance or execution privileges. Reserve an independent set outside development. Vary the conditions surrounding this risk — a loader implicitly permits untrusted custom code. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Safe model loading. What evidence could rule it out?",
+      "why": "Data-only formats separate tensor data from executable logic. The proposed intervention needs both a direct check and a decision rule. Reject unexplained changes to provenance or execution privileges.",
+      "points": [
+        "inspect loader policy and allowed artefact formats",
+        "Review the approved inventory and loading policy without executing unfamiliar code. Validate a known safe fixture in an isolated worker.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject unexplained changes to provenance or execution privileges.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a loader implicitly permits untrusted custom code. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a loader implicitly permits untrusted custom code.",
+      "mistake": "Ignoring the operational constraint — format restrictions do not prevent resource exhaustion.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.022.0",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "choice"
+      ],
+      "objective": "Select a method · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to keep inference environments reproducible and maintainable. Which option most directly addresses this requirement?",
+      "answer": [
+        "Dependency management"
+      ],
+      "hint": "A lockfile resolves direct and transitive versions.",
+      "why": "A lockfile resolves direct and transitive versions. An obsolete transitive component remains after a top-level update. To check, review the full resolved inventory against advisories.",
+      "options": [
+        "Human confirmation",
+        "Agent least privilege",
+        "Dependency management",
+        "Federated update integrity"
+      ]
+    },
+    {
+      "id": "sec.v2.022.1",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Dependency management · Explain the central mechanism from memory.",
+      "answer": [
+        "A lockfile resolves direct and transitive versions."
+      ],
+      "hint": "Start from the goal — keep inference environments reproducible and maintainable.",
+      "why": "This helps you keep inference environments reproducible and maintainable. A remaining limitation is that patches can change numerical behaviour."
+    },
+    {
+      "id": "sec.v2.022.2",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Dependency management to keep inference environments reproducible and maintainable. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an obsolete transitive component remains after a top-level update"
+      ],
+      "hint": "A lockfile resolves direct and transitive versions.",
+      "why": "An obsolete transitive component remains after a top-level update. To investigate, review the full resolved inventory against advisories. Then update affected dependencies and rerun compatibility checks.",
+      "options": [
+        "a read-only task inherits write authority",
+        "an obsolete transitive component remains after a top-level update",
+        "rare legitimate clients are discarded as anomalies",
+        "parameters change after the confirmation screen"
+      ]
+    },
+    {
+      "id": "sec.v2.022.3",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — an obsolete transitive component remains after a top-level update. Which check would give the most direct evidence?",
+      "answer": [
+        "review the full resolved inventory against advisories"
+      ],
+      "hint": "Focus on the assumption behind Dependency management.",
+      "why": "Review the full resolved inventory against advisories. This targets the risk that an obsolete transitive component remains after a top-level update. A lockfile resolves direct and transitive versions.",
+      "options": [
+        "compare approved and executed action summaries",
+        "review the full resolved inventory against advisories",
+        "inspect acceptance rates by client cohort",
+        "compare required actions with granted tool scopes"
+      ]
+    },
+    {
+      "id": "sec.v2.022.4",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "written"
+      ],
+      "objective": "Repair and verify · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Dependency management issue and explain how to verify it.\nAn obsolete transitive component remains after a top-level update.",
+      "answer": [
+        "Update affected dependencies and rerun compatibility checks. Verify the result — review the full resolved inventory against advisories. A lockfile resolves direct and transitive versions."
+      ],
+      "hint": "A lockfile resolves direct and transitive versions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "update affected dependencies and rerun compatibility checks",
+        "review the full resolved inventory against advisories"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that patches can change numerical behaviour.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.022.5",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An obsolete transitive component remains after a top-level update.\nB · Parameters change after the confirmation screen.",
+      "answer": [
+        "update affected dependencies and rerun compatibility checks",
+        "invalidate approval when material fields change"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Dependency management — update affected dependencies and rerun compatibility checks, since a lockfile resolves direct and transitive versions.\nB · Human confirmation — invalidate approval when material fields change, since approval binds a person to specific action details.",
+      "options": [
+        "prefer authorised current versions and surface conflicts",
+        "update affected dependencies and rerun compatibility checks",
+        "enforce access filters during retrieval and recheck before use",
+        "invalidate approval when material fields change"
+      ]
+    },
+    {
+      "id": "sec.v2.022.6",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to answer questions only from documents the requester may read and to keep inference environments reproducible and maintainable. Match Dependency management and Retrieval authorisation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Dependency management can help keep inference environments reproducible and maintainable because a lockfile resolves direct and transitive versions. Diagnostic — review the full resolved inventory against advisories. Retrieval authorisation can help answer questions only from documents the requester may read because document permissions constrain retrieval before model exposure. Diagnostic — audit retrieved document IDs using synthetic user scopes."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a lockfile resolves direct and transitive versions",
+        "document permissions constrain retrieval before model exposure",
+        "keep inference environments reproducible and maintainable",
+        "answer questions only from documents the requester may read",
+        "review the full resolved inventory against advisories",
+        "audit retrieved document IDs using synthetic user scopes"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.022.7",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "binary"
+      ],
+      "objective": "Apply the concept · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A lockfile guarantees that all resolved components are free of known defects.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Pinning provides repeatability while a separate review addresses defects.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.022.8",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Dependency management. The goal is to keep inference environments reproducible and maintainable. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a lockfile resolves direct and transitive versions. Budget for the possibility that patches can change numerical behaviour. Before wider use, review the full resolved inventory against advisories. If the concern persists, update affected dependencies and rerun compatibility checks and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an obsolete transitive component remains after a top-level update?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "patches can change numerical behaviour",
+        "review the full resolved inventory against advisories",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if patches can change numerical behaviour. Explain which evidence would change the decision.",
+      "mistake": "Promising that Dependency management alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.022.9",
+      "subject": "sec",
+      "topic": "Supply chain & safe loading",
+      "subtopic": "Dependency management",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Dependency management",
+        "Supply chain & safe loading",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Dependency management",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An internal team proposes importing a third-party model with a new loader and dependency bundle.\n\nYou own the Dependency management review. A colleague proposes the following change — update affected dependencies and rerun compatibility checks. Design a falsifiable check of its value, address the constraint that patches can change numerical behaviour, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether an obsolete transitive component remains after a top-level update. In a controlled comparison, review the full resolved inventory against advisories. Hold the other changes fixed, then update affected dependencies and rerun compatibility checks and repeat on independent examples. Review the approved inventory and loading policy without executing unfamiliar code. Validate a known safe fixture in an isolated worker. Compare the benefit against the cost — patches can change numerical behaviour. Reject unexplained changes to provenance or execution privileges. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review the full resolved inventory against advisories. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Dependency management. What evidence could rule it out?",
+      "why": "A lockfile resolves direct and transitive versions. The proposed intervention needs both a direct check and a decision rule. Reject unexplained changes to provenance or execution privileges.",
+      "points": [
+        "review the full resolved inventory against advisories",
+        "Review the approved inventory and loading policy without executing unfamiliar code. Validate a known safe fixture in an isolated worker.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject unexplained changes to provenance or execution privileges.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review the full resolved inventory against advisories. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an obsolete transitive component remains after a top-level update.",
+      "mistake": "Ignoring the operational constraint — patches can change numerical behaviour.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

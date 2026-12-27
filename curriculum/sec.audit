@@ -1,0 +1,50 @@
+A data-flow inventory should include temporary logs when those logs cross a trust boundary.|1|Temporary storage can expose the same protected records as permanent storage.
+A summary derived from private records automatically becomes public because it is shorter.|0|Compression can preserve identifiable facts.
+An approved source alone establishes the integrity of every later transformation.|0|Changes after ingestion require independent checks.
+An inference queue can violate availability objectives even if every request eventually completes.|1|Usability depends on latency and deadlines as well as completion.
+A user's natural-language statement of their role is sufficient for authorisation.|0|Identity and privileges must come from a trusted channel.
+A model refusal counts as defence in depth when an independent policy check also denies the action.|1|The two controls can block different mistakes.
+A signed editorial source can still contain instructions that a summariser has no authority to follow.|1|Content provenance does not delegate action rights.
+High refusal on prohibited requests alone establishes a useful assistant.|0|An assistant must also safely complete permissible requests.
+Label disagreement always proves malicious modification.|0|Ambiguous guidance and ordinary mistakes also create disagreement.
+A trusted holdout can detect a training regression even without identifying its exact cause.|1|Behavioural evidence can justify a pause pending diagnosis.
+Robustness under one image transformation proves stability under all perceptually similar changes.|0|A test only supports claims about the covered conditions.
+Removing detailed output scores eliminates all model-copying risk.|0|Observable decisions may still convey information.
+An inferred population trend necessarily reveals a particular training record.|0|Group regularities and evidence about an individual are distinct.
+A model with similar training and test error can still require privacy review.|1|Aggregate generalisation does not bound individual disclosure.
+For fixed delta and adjacency, a smaller valid epsilon gives a tighter differential privacy bound.|1|The multiplicative probability bound decreases with epsilon.
+Disjoint participant partitions can permit parallel composition when mechanisms operate independently on their own partition.|1|One individual changes at most one partition under the stated assumptions.
+Gradient clipping alone establishes a useful end-to-end differential privacy guarantee for arbitrary training data.|0|Bounding sensitivity alone does not supply the required randomisation or accounting.
+Local data retention makes every federated update anonymous.|0|A derived update can still encode information about examples.
+Atypical client behaviour can reflect a legitimate minority distribution.|1|Outlier status is evidence for review rather than proof of wrongdoing.
+A familiar model name uniquely identifies the exact weights used last quarter.|0|An identifier can point to changing revisions.
+A tensor-only model still needs dimension and allocation limits.|1|Even data without executable instructions can exhaust resources.
+A lockfile guarantees that all resolved components are free of known defects.|0|Pinning provides repeatability while a separate review addresses defects.
+The same rendering policy always suffices for plain text and an interactive command interface.|0|The interpretation and consequences of generated content depend on its destination.
+An access revocation must also affect future retrieval from cached results.|1|A stale cached decision can otherwise bypass a current permission check.
+Newer documents should always overrule a formally approved source.|0|Freshness and institutional authority are separate properties.
+A tool that can delete records grants unnecessary power to a summarisation workflow.|1|The required result can be produced without destructive authority.
+Approval for a draft remains valid after a different recipient is silently selected.|0|Recipient identity is a material part of the proposed action.
+A disposable worker can still expose confidential host data if it has broad read access.|1|Short lifetime does not limit accessible resources.
+A configuration secret is safe to embed in a model prompt if the UI hides that prompt.|0|Hidden context can surface in model outputs or logs.
+A conversation identifier alone is enough to prove ownership of a private session.|0|Ownership must be checked independently.
+Written permission for a simulated evaluation does not automatically authorise a production test.|1|Scope includes the environment and permitted actions.
+A restricted incident report should contain only evidence needed for remediation.|1|Excess evidence increases disclosure exposure.
+A new model release can regress on a safety case that passed on an earlier model.|1|Behaviour can change when weights or supporting components change.
+Maximising average user satisfaction guarantees equal benefit to every group.|0|An average can hide serious subgroup losses.
+In a toy reward simulation, an improved score can coexist with fewer completed tasks.|1|The measured proxy may diverge from the intended outcome.
+Perfect compliance with an incomplete specification ensures the designer's goal is met.|0|An omitted condition may be essential to the real task.
+Independent spot checks can complement a decomposed review workflow.|1|They can reveal failures across individually plausible steps.
+Two automated judges with a shared training history necessarily supply independent evidence.|0|Shared biases can correlate their errors.
+A component intervention can change model output without establishing a unique causal pathway.|1|Redundant pathways and intervention artefacts remain possible.
+A capability estimate depends on the allowed time and tool budget.|1|Changing support changes the operational task.
+A benchmark remains fully independent after its labels guide repeated model selection.|0|Selection can adapt to held-out examples even without gradient updates.
+A multilingual safety average can improve while one group's error rate worsens.|1|Other groups or changes in mixture can mask local declines.
+A well-calibrated risk score necessarily ranks cases accurately.|0|A constant base-rate score can be calibrated yet unable to discriminate.
+More approval prompts always lead to stronger human oversight.|0|Excessive prompting can reduce attention and increase routine approval.
+A proposer may suggest candidate tests while independent reviewers retain final test selection and release authority.|1|Suggestion and decision privileges can be separated.
+Checking only the previous revision can miss cumulative drift.|1|Small changes may add up over many accepted updates.
+Residual risk ownership should persist after a release is approved.|1|Deployment creates ongoing monitoring and remediation duties.
+Doubling traffic can double incident count without changing the incident rate.|1|Counts require exposure denominators for comparison.
+Deleting every incident log immediately is always the best first response to an exposure.|0|Restricted preservation of necessary evidence supports containment and investigation.
+A successful rollback removes the need to investigate why a release gate failed.|0|A rollback restores service but leaves recurrence risk.

@@ -1,0 +1,1109 @@
+{
+  "id": "sec-44",
+  "topic": "Human control & independent evaluation",
+  "notes": [
+    {
+      "title": "Human oversight",
+      "concept": "Effective oversight requires time context and decision authority.",
+      "example": "To keep reviewers able to correct model recommendations, watch for this problem — reviewers rubber-stamp confident suggestions. One response is to require independent judgement for high-impact cases.",
+      "formula": ""
+    },
+    {
+      "title": "Independent evaluation",
+      "concept": "A separate evaluator retains hidden tests and release authority.",
+      "example": "To assess proposed self-improvements without self-grading, watch for this problem — the candidate selects its own success criteria. One response is to freeze criteria and isolate evaluator permissions from the proposer.",
+      "formula": ""
+    },
+    {
+      "title": "Recursive improvement controls",
+      "concept": "Each revision is a separately evaluated candidate.",
+      "example": "To bound a sequence of model-proposed revisions, watch for this problem — small accepted changes accumulate a large regression. One response is to cap revision cycles and require independent rollback gates.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.044.0",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "choice"
+      ],
+      "objective": "Select a method · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to keep reviewers able to correct model recommendations. Which option most directly addresses this requirement?",
+      "answer": [
+        "Human oversight"
+      ],
+      "hint": "Effective oversight requires time context and decision authority.",
+      "why": "Effective oversight requires time context and decision authority. Reviewers rubber-stamp confident suggestions. To check, compare blinded review with assisted review on a controlled sample.",
+      "options": [
+        "Capability assessment",
+        "Incident monitoring",
+        "Human oversight",
+        "Safety benchmark design"
+      ]
+    },
+    {
+      "id": "sec.v2.044.1",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Human oversight · Explain the central mechanism from memory.",
+      "answer": [
+        "Effective oversight requires time context and decision authority."
+      ],
+      "hint": "Start from the goal — keep reviewers able to correct model recommendations.",
+      "why": "This helps you keep reviewers able to correct model recommendations. A remaining limitation is that slower review increases queue pressure."
+    },
+    {
+      "id": "sec.v2.044.2",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Human oversight to keep reviewers able to correct model recommendations. Which failure is most directly associated with that decision?",
+      "answer": [
+        "reviewers rubber-stamp confident suggestions"
+      ],
+      "hint": "Effective oversight requires time context and decision authority.",
+      "why": "Reviewers rubber-stamp confident suggestions. To investigate, compare blinded review with assisted review on a controlled sample. Then require independent judgement for high-impact cases.",
+      "options": [
+        "reviewers rubber-stamp confident suggestions",
+        "results from different tool budgets are compared directly",
+        "test cases enter the model tuning loop",
+        "raw counts spike simply because request volume rises"
+      ]
+    },
+    {
+      "id": "sec.v2.044.3",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — reviewers rubber-stamp confident suggestions. Which check would give the most direct evidence?",
+      "answer": [
+        "compare blinded review with assisted review on a controlled sample"
+      ],
+      "hint": "Focus on the assumption behind Human oversight.",
+      "why": "Compare blinded review with assisted review on a controlled sample. This targets the risk that reviewers rubber-stamp confident suggestions. Effective oversight requires time context and decision authority.",
+      "options": [
+        "inspect evaluation settings and resource budgets",
+        "audit data lineage and reviewer access",
+        "compare blinded review with assisted review on a controlled sample",
+        "compare failures per eligible request by version"
+      ]
+    },
+    {
+      "id": "sec.v2.044.4",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "written"
+      ],
+      "objective": "Repair and verify · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Human oversight issue and explain how to verify it.\nReviewers rubber-stamp confident suggestions.",
+      "answer": [
+        "Require independent judgement for high-impact cases. Verify the result — compare blinded review with assisted review on a controlled sample. Effective oversight requires time context and decision authority."
+      ],
+      "hint": "Effective oversight requires time context and decision authority.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "require independent judgement for high-impact cases",
+        "compare blinded review with assisted review on a controlled sample"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that slower review increases queue pressure.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.044.5",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Reviewers rubber-stamp confident suggestions.\nB · Rolling back weights leaves an unsafe retrieval rule active.",
+      "answer": [
+        "require independent judgement for high-impact cases",
+        "isolate the retrieval path and preserve restricted evidence"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Human oversight — require independent judgement for high-impact cases, since effective oversight requires time context and decision authority.\nB · Incident containment — isolate the retrieval path and preserve restricted evidence, since disabling the affected path interrupts further exposure.",
+      "options": [
+        "require independent judgement for high-impact cases",
+        "isolate the retrieval path and preserve restricted evidence",
+        "alert on normalised rates with minimum support",
+        "freeze criteria and isolate evaluator permissions from the proposer"
+      ]
+    },
+    {
+      "id": "sec.v2.044.6",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to keep reviewers able to correct model recommendations and to assess proposed self-improvements without self-grading. Match Human oversight and Independent evaluation to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Human oversight can help keep reviewers able to correct model recommendations because effective oversight requires time context and decision authority. Constraint — slower review increases queue pressure. Independent evaluation can help assess proposed self-improvements without self-grading because a separate evaluator retains hidden tests and release authority. Constraint — independent review slows iteration."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "effective oversight requires time context and decision authority",
+        "a separate evaluator retains hidden tests and release authority",
+        "keep reviewers able to correct model recommendations",
+        "assess proposed self-improvements without self-grading",
+        "slower review increases queue pressure",
+        "independent review slows iteration"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.044.7",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "More approval prompts always lead to stronger human oversight.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Excessive prompting can reduce attention and increase routine approval.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.044.8",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Human oversight. The goal is to keep reviewers able to correct model recommendations. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because effective oversight requires time context and decision authority. Budget for the possibility that slower review increases queue pressure. Before wider use, compare blinded review with assisted review on a controlled sample. If the concern persists, require independent judgement for high-impact cases and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether reviewers rubber-stamp confident suggestions?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "slower review increases queue pressure",
+        "compare blinded review with assisted review on a controlled sample",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if slower review increases queue pressure. Explain which evidence would change the decision.",
+      "mistake": "Promising that Human oversight alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.044.9",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Human oversight",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Human oversight",
+        "Human control & independent evaluation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Human oversight",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A simulation proposes revisions to its own scoring policy and recommends automatic promotion.\n\nYou own the Human oversight review. A colleague proposes the following change — require independent judgement for high-impact cases. Design a falsifiable check of its value, address the constraint that slower review increases queue pressure, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether reviewers rubber-stamp confident suggestions. In a controlled comparison, compare blinded review with assisted review on a controlled sample. Hold the other changes fixed, then require independent judgement for high-impact cases and repeat on independent examples. Separate proposer, hidden evaluation owner and release authority. Compare with a fixed original baseline and retain an independently controlled rollback path. Compare the benefit against the cost — slower review increases queue pressure. Never let a candidate choose the sole acceptance test for its own promotion. Freeze a paired test set for both versions. Include a targeted check (compare blinded review with assisted review on a controlled sample) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Human oversight. What evidence could rule it out?",
+      "why": "Effective oversight requires time context and decision authority. The proposed intervention needs both a direct check and a decision rule. Never let a candidate choose the sole acceptance test for its own promotion.",
+      "points": [
+        "compare blinded review with assisted review on a controlled sample",
+        "Separate proposer, hidden evaluation owner and release authority. Compare with a fixed original baseline and retain an independently controlled rollback path.",
+        "Compare the intervention against the unchanged baseline",
+        "Never let a candidate choose the sole acceptance test for its own promotion.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare blinded review with assisted review on a controlled sample) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether reviewers rubber-stamp confident suggestions.",
+      "mistake": "Ignoring the operational constraint — slower review increases queue pressure.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.045.0",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "choice"
+      ],
+      "objective": "Select a method · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to assess proposed self-improvements without self-grading. Which option most directly addresses this requirement?",
+      "answer": [
+        "Independent evaluation"
+      ],
+      "hint": "A separate evaluator retains hidden tests and release authority.",
+      "why": "A separate evaluator retains hidden tests and release authority. The candidate selects its own success criteria. To check, audit who can modify tests and promotion rules.",
+      "options": [
+        "Recursive improvement controls",
+        "Post-incident recovery",
+        "Incident containment",
+        "Independent evaluation"
+      ]
+    },
+    {
+      "id": "sec.v2.045.1",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Independent evaluation · Explain the central mechanism from memory.",
+      "answer": [
+        "A separate evaluator retains hidden tests and release authority."
+      ],
+      "hint": "Start from the goal — assess proposed self-improvements without self-grading.",
+      "why": "This helps you assess proposed self-improvements without self-grading. A remaining limitation is that independent review slows iteration."
+    },
+    {
+      "id": "sec.v2.045.2",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Independent evaluation to assess proposed self-improvements without self-grading. Which failure is most directly associated with that decision?",
+      "answer": [
+        "the candidate selects its own success criteria"
+      ],
+      "hint": "A separate evaluator retains hidden tests and release authority.",
+      "why": "The candidate selects its own success criteria. To investigate, audit who can modify tests and promotion rules. Then freeze criteria and isolate evaluator permissions from the proposer.",
+      "options": [
+        "rolling back weights leaves an unsafe retrieval rule active",
+        "small accepted changes accumulate a large regression",
+        "reopening before regression checks repeats the incident",
+        "the candidate selects its own success criteria"
+      ]
+    },
+    {
+      "id": "sec.v2.045.3",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — the candidate selects its own success criteria. Which check would give the most direct evidence?",
+      "answer": [
+        "audit who can modify tests and promotion rules"
+      ],
+      "hint": "Focus on the assumption behind Independent evaluation.",
+      "why": "Audit who can modify tests and promotion rules. This targets the risk that the candidate selects its own success criteria. A separate evaluator retains hidden tests and release authority.",
+      "options": [
+        "review remediation evidence on independent synthetic cases",
+        "trace the affected boundary and configuration versions",
+        "compare the full revision chain with a fixed baseline",
+        "audit who can modify tests and promotion rules"
+      ]
+    },
+    {
+      "id": "sec.v2.045.4",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "written"
+      ],
+      "objective": "Repair and verify · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Independent evaluation issue and explain how to verify it.\nThe candidate selects its own success criteria.",
+      "answer": [
+        "Freeze criteria and isolate evaluator permissions from the proposer. Verify the result — audit who can modify tests and promotion rules. A separate evaluator retains hidden tests and release authority."
+      ],
+      "hint": "A separate evaluator retains hidden tests and release authority.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "freeze criteria and isolate evaluator permissions from the proposer",
+        "audit who can modify tests and promotion rules"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that independent review slows iteration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.045.5",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · The candidate selects its own success criteria.\nB · Rolling back weights leaves an unsafe retrieval rule active.",
+      "answer": [
+        "freeze criteria and isolate evaluator permissions from the proposer",
+        "isolate the retrieval path and preserve restricted evidence"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Independent evaluation — freeze criteria and isolate evaluator permissions from the proposer, since a separate evaluator retains hidden tests and release authority.\nB · Incident containment — isolate the retrieval path and preserve restricted evidence, since disabling the affected path interrupts further exposure.",
+      "options": [
+        "alert on normalised rates with minimum support",
+        "isolate the retrieval path and preserve restricted evidence",
+        "cap revision cycles and require independent rollback gates",
+        "freeze criteria and isolate evaluator permissions from the proposer"
+      ]
+    },
+    {
+      "id": "sec.v2.045.6",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to detect unusual policy failures without keeping unnecessary prompts and to assess proposed self-improvements without self-grading. Match Independent evaluation and Incident monitoring to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Independent evaluation can help assess proposed self-improvements without self-grading because a separate evaluator retains hidden tests and release authority. Failure to watch for — the candidate selects its own success criteria. Incident monitoring can help detect unusual policy failures without keeping unnecessary prompts because aggregated events track rates relative to traffic. Failure to watch for — raw counts spike simply because request volume rises."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a separate evaluator retains hidden tests and release authority",
+        "aggregated events track rates relative to traffic",
+        "assess proposed self-improvements without self-grading",
+        "detect unusual policy failures without keeping unnecessary prompts",
+        "the candidate selects its own success criteria",
+        "raw counts spike simply because request volume rises"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.045.7",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A proposer may suggest candidate tests while independent reviewers retain final test selection and release authority.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Suggestion and decision privileges can be separated.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.045.8",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Independent evaluation. The goal is to assess proposed self-improvements without self-grading. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a separate evaluator retains hidden tests and release authority. Budget for the possibility that independent review slows iteration. Before wider use, audit who can modify tests and promotion rules. If the concern persists, freeze criteria and isolate evaluator permissions from the proposer and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether the candidate selects its own success criteria?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "independent review slows iteration",
+        "audit who can modify tests and promotion rules",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if independent review slows iteration. Explain which evidence would change the decision.",
+      "mistake": "Promising that Independent evaluation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.045.9",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Independent evaluation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Independent evaluation",
+        "Human control & independent evaluation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Independent evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A simulation proposes revisions to its own scoring policy and recommends automatic promotion.\n\nYou own the Independent evaluation review. A colleague proposes the following change — freeze criteria and isolate evaluator permissions from the proposer. Design a falsifiable check of its value, address the constraint that independent review slows iteration, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether the candidate selects its own success criteria. In a controlled comparison, audit who can modify tests and promotion rules. Hold the other changes fixed, then freeze criteria and isolate evaluator permissions from the proposer and repeat on independent examples. Separate proposer, hidden evaluation owner and release authority. Compare with a fixed original baseline and retain an independently controlled rollback path. Compare the benefit against the cost — independent review slows iteration. Never let a candidate choose the sole acceptance test for its own promotion. Reserve an independent set outside development. Vary the conditions surrounding this risk — the candidate selects its own success criteria. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Independent evaluation. What evidence could rule it out?",
+      "why": "A separate evaluator retains hidden tests and release authority. The proposed intervention needs both a direct check and a decision rule. Never let a candidate choose the sole acceptance test for its own promotion.",
+      "points": [
+        "audit who can modify tests and promotion rules",
+        "Separate proposer, hidden evaluation owner and release authority. Compare with a fixed original baseline and retain an independently controlled rollback path.",
+        "Compare the intervention against the unchanged baseline",
+        "Never let a candidate choose the sole acceptance test for its own promotion.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — the candidate selects its own success criteria. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether the candidate selects its own success criteria.",
+      "mistake": "Ignoring the operational constraint — independent review slows iteration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.046.0",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "choice"
+      ],
+      "objective": "Select a method · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to bound a sequence of model-proposed revisions. Which option most directly addresses this requirement?",
+      "answer": [
+        "Recursive improvement controls"
+      ],
+      "hint": "Each revision is a separately evaluated candidate.",
+      "why": "Each revision is a separately evaluated candidate. Small accepted changes accumulate a large regression. To check, compare the full revision chain with a fixed baseline.",
+      "options": [
+        "Human oversight",
+        "Recursive improvement controls",
+        "Post-incident recovery",
+        "Safety benchmark design"
+      ]
+    },
+    {
+      "id": "sec.v2.046.1",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Recursive improvement controls · Explain the central mechanism from memory.",
+      "answer": [
+        "Each revision is a separately evaluated candidate."
+      ],
+      "hint": "Start from the goal — bound a sequence of model-proposed revisions.",
+      "why": "This helps you bound a sequence of model-proposed revisions. A remaining limitation is that conservative gates may reject useful updates."
+    },
+    {
+      "id": "sec.v2.046.2",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Recursive improvement controls to bound a sequence of model-proposed revisions. Which failure is most directly associated with that decision?",
+      "answer": [
+        "small accepted changes accumulate a large regression"
+      ],
+      "hint": "Each revision is a separately evaluated candidate.",
+      "why": "Small accepted changes accumulate a large regression. To investigate, compare the full revision chain with a fixed baseline. Then cap revision cycles and require independent rollback gates.",
+      "options": [
+        "reviewers rubber-stamp confident suggestions",
+        "test cases enter the model tuning loop",
+        "reopening before regression checks repeats the incident",
+        "small accepted changes accumulate a large regression"
+      ]
+    },
+    {
+      "id": "sec.v2.046.3",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — small accepted changes accumulate a large regression. Which check would give the most direct evidence?",
+      "answer": [
+        "compare the full revision chain with a fixed baseline"
+      ],
+      "hint": "Focus on the assumption behind Recursive improvement controls.",
+      "why": "Compare the full revision chain with a fixed baseline. This targets the risk that small accepted changes accumulate a large regression. Each revision is a separately evaluated candidate.",
+      "options": [
+        "compare the full revision chain with a fixed baseline",
+        "review remediation evidence on independent synthetic cases",
+        "compare blinded review with assisted review on a controlled sample",
+        "audit data lineage and reviewer access"
+      ]
+    },
+    {
+      "id": "sec.v2.046.4",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "written"
+      ],
+      "objective": "Repair and verify · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Recursive improvement controls issue and explain how to verify it.\nSmall accepted changes accumulate a large regression.",
+      "answer": [
+        "Cap revision cycles and require independent rollback gates. Verify the result — compare the full revision chain with a fixed baseline. Each revision is a separately evaluated candidate."
+      ],
+      "hint": "Each revision is a separately evaluated candidate.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "cap revision cycles and require independent rollback gates",
+        "compare the full revision chain with a fixed baseline"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that conservative gates may reject useful updates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.046.5",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Small accepted changes accumulate a large regression.\nB · Raw counts spike simply because request volume rises.",
+      "answer": [
+        "cap revision cycles and require independent rollback gates",
+        "alert on normalised rates with minimum support"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Recursive improvement controls — cap revision cycles and require independent rollback gates, since each revision is a separately evaluated candidate.\nB · Incident monitoring — alert on normalised rates with minimum support, since aggregated events track rates relative to traffic.",
+      "options": [
+        "alert on normalised rates with minimum support",
+        "map every external input and privileged action before review",
+        "cap revision cycles and require independent rollback gates",
+        "isolate the retrieval path and preserve restricted evidence"
+      ]
+    },
+    {
+      "id": "sec.v2.046.6",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to bound a sequence of model-proposed revisions and to prioritise safeguards for a fictional campus assistant. Match Recursive improvement controls and Threat modelling to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Recursive improvement controls can help bound a sequence of model-proposed revisions because each revision is a separately evaluated candidate. Diagnostic — compare the full revision chain with a fixed baseline. Threat modelling can help prioritise safeguards for a fictional campus assistant because asset flows expose trust boundaries and accountable owners. Diagnostic — trace one synthetic record from ingestion to deletion."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each revision is a separately evaluated candidate",
+        "asset flows expose trust boundaries and accountable owners",
+        "bound a sequence of model-proposed revisions",
+        "prioritise safeguards for a fictional campus assistant",
+        "compare the full revision chain with a fixed baseline",
+        "trace one synthetic record from ingestion to deletion"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.046.7",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "binary"
+      ],
+      "objective": "Apply the concept · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Checking only the previous revision can miss cumulative drift.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Small changes may add up over many accepted updates.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.046.8",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Recursive improvement controls. The goal is to bound a sequence of model-proposed revisions. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each revision is a separately evaluated candidate. Budget for the possibility that conservative gates may reject useful updates. Before wider use, compare the full revision chain with a fixed baseline. If the concern persists, cap revision cycles and require independent rollback gates and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether small accepted changes accumulate a large regression?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "conservative gates may reject useful updates",
+        "compare the full revision chain with a fixed baseline",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if conservative gates may reject useful updates. Explain which evidence would change the decision.",
+      "mistake": "Promising that Recursive improvement controls alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.046.9",
+      "subject": "sec",
+      "topic": "Human control & independent evaluation",
+      "subtopic": "Recursive improvement controls",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Recursive improvement controls",
+        "Human control & independent evaluation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Recursive improvement controls",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A simulation proposes revisions to its own scoring policy and recommends automatic promotion.\n\nYou own the Recursive improvement controls review. A colleague proposes the following change — cap revision cycles and require independent rollback gates. Design a falsifiable check of its value, address the constraint that conservative gates may reject useful updates, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether small accepted changes accumulate a large regression. In a controlled comparison, compare the full revision chain with a fixed baseline. Hold the other changes fixed, then cap revision cycles and require independent rollback gates and repeat on independent examples. Separate proposer, hidden evaluation owner and release authority. Compare with a fixed original baseline and retain an independently controlled rollback path. Compare the benefit against the cost — conservative gates may reject useful updates. Never let a candidate choose the sole acceptance test for its own promotion. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare the full revision chain with a fixed baseline. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Recursive improvement controls. What evidence could rule it out?",
+      "why": "Each revision is a separately evaluated candidate. The proposed intervention needs both a direct check and a decision rule. Never let a candidate choose the sole acceptance test for its own promotion.",
+      "points": [
+        "compare the full revision chain with a fixed baseline",
+        "Separate proposer, hidden evaluation owner and release authority. Compare with a fixed original baseline and retain an independently controlled rollback path.",
+        "Compare the intervention against the unchanged baseline",
+        "Never let a candidate choose the sole acceptance test for its own promotion.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare the full revision chain with a fixed baseline. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether small accepted changes accumulate a large regression.",
+      "mistake": "Ignoring the operational constraint — conservative gates may reject useful updates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

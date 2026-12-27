@@ -1,0 +1,1010 @@
+{
+  "id": "ai-58",
+  "topic": "Reliability, evaluation & MLOps",
+  "notes": [
+    {
+      "title": "Hallucination evaluation",
+      "concept": "Atomic claims are checked against source evidence.",
+      "example": "To estimate unsupported factual claims in summaries, watch for this problem — omitted facts raise apparent precision by shortening answers. One response is to report factual precision together with required-fact recall.",
+      "formula": "In 50 claims, 4 contradicted and 6 unsupported, disjoint. Fraction supported?\nCompute 1-(4+6)/50 = 0.8. Keep the units in the question."
+    },
+    {
+      "title": "Benchmark decontamination",
+      "concept": "Overlap checks separate likely training matches.",
+      "example": "To estimate generalisation beyond memorised test examples, watch for this problem — light rewrites bypass exact matching. One response is to combine similarity review with fresh holdouts.",
+      "formula": "A test of 800 has 50 exact overlaps and 70 near matches including 20 exact ones. Number retained after removing the union?\nCompute 800-(50+70-20) = 700. Keep the units in the question."
+    },
+    {
+      "title": "Model registry",
+      "concept": "A versioned bundle binds weights configuration and preprocessing.",
+      "example": "To deploy reproducible model and tokenizer pairs, watch for this problem — a new tokenizer silently reassigns token IDs. One response is to pin the full bundle and retain a rollback version.",
+      "formula": "Three weight releases, four tokenizers, two runtimes. Only two of twelve weight-tokenizer pairs are approved. How many triples must be excluded?\nCompute (3*4-2)*2 = 20. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.058.0",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "choice"
+      ],
+      "objective": "Select a method · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate unsupported factual claims in summaries. Which option most directly addresses this requirement?",
+      "answer": [
+        "Hallucination evaluation"
+      ],
+      "hint": "Atomic claims are checked against source evidence.",
+      "why": "Atomic claims are checked against source evidence. Omitted facts raise apparent precision by shortening answers. To check, compare coverage at matched summary lengths.",
+      "options": [
+        "Hallucination evaluation",
+        "Model registry",
+        "Knowledge distillation",
+        "Structured pruning"
+      ]
+    },
+    {
+      "id": "ai.v2.058.1",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Hallucination evaluation · Explain the central mechanism from memory.",
+      "answer": [
+        "Atomic claims are checked against source evidence."
+      ],
+      "hint": "Start from the goal — estimate unsupported factual claims in summaries.",
+      "why": "This helps you estimate unsupported factual claims in summaries. A remaining limitation is that claim annotation requires careful judgement."
+    },
+    {
+      "id": "ai.v2.058.2",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Hallucination evaluation to estimate unsupported factual claims in summaries. Which failure is most directly associated with that decision?",
+      "answer": [
+        "omitted facts raise apparent precision by shortening answers"
+      ],
+      "hint": "Atomic claims are checked against source evidence.",
+      "why": "Omitted facts raise apparent precision by shortening answers. To investigate, compare coverage at matched summary lengths. Then report factual precision together with required-fact recall.",
+      "options": [
+        "teacher errors propagate to the student",
+        "unadjusted residual branches become incompatible",
+        "omitted facts raise apparent precision by shortening answers",
+        "a new tokenizer silently reassigns token IDs"
+      ]
+    },
+    {
+      "id": "ai.v2.058.3",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — omitted facts raise apparent precision by shortening answers. Which check would give the most direct evidence?",
+      "answer": [
+        "compare coverage at matched summary lengths"
+      ],
+      "hint": "Focus on the assumption behind Hallucination evaluation.",
+      "why": "Compare coverage at matched summary lengths. This targets the risk that omitted facts raise apparent precision by shortening answers. Atomic claims are checked against source evidence.",
+      "options": [
+        "compare golden token sequences before promotion",
+        "compare coverage at matched summary lengths",
+        "verify dimensions after every structural edit",
+        "audit student errors where the teacher is wrong"
+      ]
+    },
+    {
+      "id": "ai.v2.058.4",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "written"
+      ],
+      "objective": "Repair and verify · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Hallucination evaluation issue and explain how to verify it.\nOmitted facts raise apparent precision by shortening answers.",
+      "answer": [
+        "Report factual precision together with required-fact recall. Verify the result — compare coverage at matched summary lengths. Atomic claims are checked against source evidence."
+      ],
+      "hint": "Atomic claims are checked against source evidence.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "report factual precision together with required-fact recall",
+        "compare coverage at matched summary lengths"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that claim annotation requires careful judgement.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.058.5",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Omitted facts raise apparent precision by shortening answers.\nB · Light rewrites bypass exact matching.",
+      "answer": [
+        "report factual precision together with required-fact recall",
+        "combine similarity review with fresh holdouts"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Hallucination evaluation — report factual precision together with required-fact recall, since atomic claims are checked against source evidence.\nB · Benchmark decontamination — combine similarity review with fresh holdouts, since overlap checks separate likely training matches.",
+      "options": [
+        "maintain an internal state when context matters",
+        "use a lower bound and reopen nodes if necessary",
+        "combine similarity review with fresh holdouts",
+        "report factual precision together with required-fact recall"
+      ]
+    },
+    {
+      "id": "ai.v2.058.6",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate unsupported factual claims in summaries and to guide a shortest-path planner toward a known destination. Match Hallucination evaluation and A-star search to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Hallucination evaluation can help estimate unsupported factual claims in summaries because atomic claims are checked against source evidence. Diagnostic — compare coverage at matched summary lengths. A-star search can help guide a shortest-path planner toward a known destination because priority combines travelled cost and estimated remaining cost. Diagnostic — compare heuristic values with exact small-graph distances."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "atomic claims are checked against source evidence",
+        "priority combines travelled cost and estimated remaining cost",
+        "estimate unsupported factual claims in summaries",
+        "guide a shortest-path planner toward a known destination",
+        "compare coverage at matched summary lengths",
+        "compare heuristic values with exact small-graph distances"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.058.7",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "calc"
+      ],
+      "objective": "Apply the concept · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "In 50 claims, 4 contradicted and 6 unsupported, disjoint. Fraction supported?",
+      "answer": [
+        "0.8"
+      ],
+      "why": "Compute 1-(4+6)/50 = 0.8. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1-(4+6)/50"
+    },
+    {
+      "id": "ai.v2.058.8",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Hallucination evaluation. The goal is to estimate unsupported factual claims in summaries. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because atomic claims are checked against source evidence. Budget for the possibility that claim annotation requires careful judgement. Before wider use, compare coverage at matched summary lengths. If the concern persists, report factual precision together with required-fact recall and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether omitted facts raise apparent precision by shortening answers?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "claim annotation requires careful judgement",
+        "compare coverage at matched summary lengths",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if claim annotation requires careful judgement. Explain which evidence would change the decision.",
+      "mistake": "Promising that Hallucination evaluation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.058.9",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Hallucination evaluation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Hallucination evaluation",
+        "Reliability, evaluation & MLOps",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Hallucination evaluation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A release claims improved factuality on a benchmark used repeatedly during development.\n\nYou own the Hallucination evaluation review. A colleague proposes the following change — report factual precision together with required-fact recall. Design a falsifiable check of its value, address the constraint that claim annotation requires careful judgement, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether omitted facts raise apparent precision by shortening answers. In a controlled comparison, compare coverage at matched summary lengths. Hold the other changes fixed, then report factual precision together with required-fact recall and repeat on independent examples. Reserve independent recent examples, freeze the complete serving bundle and score supported claims together with coverage. Compare the benefit against the cost — claim annotation requires careful judgement. Label old benchmark improvements as exploratory. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare coverage at matched summary lengths. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Hallucination evaluation. What evidence could rule it out?",
+      "why": "Atomic claims are checked against source evidence. The proposed intervention needs both a direct check and a decision rule. Label old benchmark improvements as exploratory.",
+      "points": [
+        "compare coverage at matched summary lengths",
+        "Reserve independent recent examples, freeze the complete serving bundle and score supported claims together with coverage.",
+        "Compare the intervention against the unchanged baseline",
+        "Label old benchmark improvements as exploratory.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare coverage at matched summary lengths. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether omitted facts raise apparent precision by shortening answers.",
+      "mistake": "Ignoring the operational constraint — claim annotation requires careful judgement.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.059.0",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "choice"
+      ],
+      "objective": "Select a method · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate generalisation beyond memorised test examples. Which option most directly addresses this requirement?",
+      "answer": [
+        "Benchmark decontamination"
+      ],
+      "hint": "Overlap checks separate likely training matches.",
+      "why": "Overlap checks separate likely training matches. Light rewrites bypass exact matching. To check, inspect semantic neighbours of held-out prompts.",
+      "options": [
+        "Hallucination evaluation",
+        "KV caching",
+        "Model registry",
+        "Benchmark decontamination"
+      ]
+    },
+    {
+      "id": "ai.v2.059.1",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Benchmark decontamination · Explain the central mechanism from memory.",
+      "answer": [
+        "Overlap checks separate likely training matches."
+      ],
+      "hint": "Start from the goal — estimate generalisation beyond memorised test examples.",
+      "why": "This helps you estimate generalisation beyond memorised test examples. A remaining limitation is that false matches can remove legitimate examples."
+    },
+    {
+      "id": "ai.v2.059.2",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Benchmark decontamination to estimate generalisation beyond memorised test examples. Which failure is most directly associated with that decision?",
+      "answer": [
+        "light rewrites bypass exact matching"
+      ],
+      "hint": "Overlap checks separate likely training matches.",
+      "why": "Light rewrites bypass exact matching. To investigate, inspect semantic neighbours of held-out prompts. Then combine similarity review with fresh holdouts.",
+      "options": [
+        "a new tokenizer silently reassigns token IDs",
+        "omitted facts raise apparent precision by shortening answers",
+        "long contexts exhaust device memory",
+        "light rewrites bypass exact matching"
+      ]
+    },
+    {
+      "id": "ai.v2.059.3",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — light rewrites bypass exact matching. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect semantic neighbours of held-out prompts"
+      ],
+      "hint": "Focus on the assumption behind Benchmark decontamination.",
+      "why": "Inspect semantic neighbours of held-out prompts. This targets the risk that light rewrites bypass exact matching. Overlap checks separate likely training matches.",
+      "options": [
+        "compare coverage at matched summary lengths",
+        "measure cache growth per generated token",
+        "compare golden token sequences before promotion",
+        "inspect semantic neighbours of held-out prompts"
+      ]
+    },
+    {
+      "id": "ai.v2.059.4",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "written"
+      ],
+      "objective": "Repair and verify · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Benchmark decontamination issue and explain how to verify it.\nLight rewrites bypass exact matching.",
+      "answer": [
+        "Combine similarity review with fresh holdouts. Verify the result — inspect semantic neighbours of held-out prompts. Overlap checks separate likely training matches."
+      ],
+      "hint": "Overlap checks separate likely training matches.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "combine similarity review with fresh holdouts",
+        "inspect semantic neighbours of held-out prompts"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that false matches can remove legitimate examples.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.059.5",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Light rewrites bypass exact matching.\nB · A new tokenizer silently reassigns token IDs.",
+      "answer": [
+        "combine similarity review with fresh holdouts",
+        "pin the full bundle and retain a rollback version"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Benchmark decontamination — combine similarity review with fresh holdouts, since overlap checks separate likely training matches.\nB · Model registry — pin the full bundle and retain a rollback version, since a versioned bundle binds weights configuration and preprocessing.",
+      "options": [
+        "use a lower bound and reopen nodes if necessary",
+        "combine similarity review with fresh holdouts",
+        "pin the full bundle and retain a rollback version",
+        "maintain an internal state when context matters"
+      ]
+    },
+    {
+      "id": "ai.v2.059.6",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to guide a shortest-path planner toward a known destination and to estimate generalisation beyond memorised test examples. Match Benchmark decontamination and A-star search to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Benchmark decontamination can help estimate generalisation beyond memorised test examples because overlap checks separate likely training matches. Constraint — false matches can remove legitimate examples. A-star search can help guide a shortest-path planner toward a known destination because priority combines travelled cost and estimated remaining cost. Constraint — weak bounds expand more nodes."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "overlap checks separate likely training matches",
+        "priority combines travelled cost and estimated remaining cost",
+        "estimate generalisation beyond memorised test examples",
+        "guide a shortest-path planner toward a known destination",
+        "false matches can remove legitimate examples",
+        "weak bounds expand more nodes"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.059.7",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "calc"
+      ],
+      "objective": "Apply the concept · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A test of 800 has 50 exact overlaps and 70 near matches including 20 exact ones. Number retained after removing the union?",
+      "answer": [
+        "700"
+      ],
+      "why": "Compute 800-(50+70-20) = 700. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "800-(50+70-20)"
+    },
+    {
+      "id": "ai.v2.059.8",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Benchmark decontamination. The goal is to estimate generalisation beyond memorised test examples. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because overlap checks separate likely training matches. Budget for the possibility that false matches can remove legitimate examples. Before wider use, inspect semantic neighbours of held-out prompts. If the concern persists, combine similarity review with fresh holdouts and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether light rewrites bypass exact matching?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "false matches can remove legitimate examples",
+        "inspect semantic neighbours of held-out prompts",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if false matches can remove legitimate examples. Explain which evidence would change the decision.",
+      "mistake": "Promising that Benchmark decontamination alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.059.9",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Benchmark decontamination",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Benchmark decontamination",
+        "Reliability, evaluation & MLOps",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Benchmark decontamination",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A release claims improved factuality on a benchmark used repeatedly during development.\n\nYou own the Benchmark decontamination review. A colleague proposes the following change — combine similarity review with fresh holdouts. Design a falsifiable check of its value, address the constraint that false matches can remove legitimate examples, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether light rewrites bypass exact matching. In a controlled comparison, inspect semantic neighbours of held-out prompts. Hold the other changes fixed, then combine similarity review with fresh holdouts and repeat on independent examples. Reserve independent recent examples, freeze the complete serving bundle and score supported claims together with coverage. Compare the benefit against the cost — false matches can remove legitimate examples. Label old benchmark improvements as exploratory. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — light rewrites bypass exact matching. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Benchmark decontamination. What evidence could rule it out?",
+      "why": "Overlap checks separate likely training matches. The proposed intervention needs both a direct check and a decision rule. Label old benchmark improvements as exploratory.",
+      "points": [
+        "inspect semantic neighbours of held-out prompts",
+        "Reserve independent recent examples, freeze the complete serving bundle and score supported claims together with coverage.",
+        "Compare the intervention against the unchanged baseline",
+        "Label old benchmark improvements as exploratory.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — light rewrites bypass exact matching. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether light rewrites bypass exact matching.",
+      "mistake": "Ignoring the operational constraint — false matches can remove legitimate examples.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.060.0",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "choice"
+      ],
+      "objective": "Select a method · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to deploy reproducible model and tokenizer pairs. Which option most directly addresses this requirement?",
+      "answer": [
+        "Model registry"
+      ],
+      "hint": "A versioned bundle binds weights configuration and preprocessing.",
+      "why": "A versioned bundle binds weights configuration and preprocessing. A new tokenizer silently reassigns token IDs. To check, compare golden token sequences before promotion.",
+      "options": [
+        "Model registry",
+        "Gradient checkpointing",
+        "KV caching",
+        "Continuous batching"
+      ]
+    },
+    {
+      "id": "ai.v2.060.1",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Model registry · Explain the central mechanism from memory.",
+      "answer": [
+        "A versioned bundle binds weights configuration and preprocessing."
+      ],
+      "hint": "Start from the goal — deploy reproducible model and tokenizer pairs.",
+      "why": "This helps you deploy reproducible model and tokenizer pairs. A remaining limitation is that additional versions require storage."
+    },
+    {
+      "id": "ai.v2.060.2",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Model registry to deploy reproducible model and tokenizer pairs. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a new tokenizer silently reassigns token IDs"
+      ],
+      "hint": "A versioned bundle binds weights configuration and preprocessing.",
+      "why": "A new tokenizer silently reassigns token IDs. To investigate, compare golden token sequences before promotion. Then pin the full bundle and retain a rollback version.",
+      "options": [
+        "nondeterministic recomputation changes gradients",
+        "long prompts delay active decodes",
+        "long contexts exhaust device memory",
+        "a new tokenizer silently reassigns token IDs"
+      ]
+    },
+    {
+      "id": "ai.v2.060.3",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a new tokenizer silently reassigns token IDs. Which check would give the most direct evidence?",
+      "answer": [
+        "compare golden token sequences before promotion"
+      ],
+      "hint": "Focus on the assumption behind Model registry.",
+      "why": "Compare golden token sequences before promotion. This targets the risk that a new tokenizer silently reassigns token IDs. A versioned bundle binds weights configuration and preprocessing.",
+      "options": [
+        "compare golden token sequences before promotion",
+        "compare gradients with a non-checkpointed seeded run",
+        "measure inter-token delay by concurrent prompt size",
+        "measure cache growth per generated token"
+      ]
+    },
+    {
+      "id": "ai.v2.060.4",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "written"
+      ],
+      "objective": "Repair and verify · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Model registry issue and explain how to verify it.\nA new tokenizer silently reassigns token IDs.",
+      "answer": [
+        "Pin the full bundle and retain a rollback version. Verify the result — compare golden token sequences before promotion. A versioned bundle binds weights configuration and preprocessing."
+      ],
+      "hint": "A versioned bundle binds weights configuration and preprocessing.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "pin the full bundle and retain a rollback version",
+        "compare golden token sequences before promotion"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that additional versions require storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.060.5",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A new tokenizer silently reassigns token IDs.\nB · Overestimating remaining cost can lose optimality.",
+      "answer": [
+        "pin the full bundle and retain a rollback version",
+        "use a lower bound and reopen nodes if necessary"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Model registry — pin the full bundle and retain a rollback version, since a versioned bundle binds weights configuration and preprocessing.\nB · A-star search — use a lower bound and reopen nodes if necessary, since priority combines travelled cost and estimated remaining cost.",
+      "options": [
+        "use a lower bound and reopen nodes if necessary",
+        "maintain an internal state when context matters",
+        "extend evaluation at unstable leaves",
+        "pin the full bundle and retain a rollback version"
+      ]
+    },
+    {
+      "id": "ai.v2.060.6",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to choose a move against a rational opponent and to deploy reproducible model and tokenizer pairs. Match Model registry and Minimax to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Model registry can help deploy reproducible model and tokenizer pairs because a versioned bundle binds weights configuration and preprocessing. Failure to watch for — a new tokenizer silently reassigns token IDs. Minimax can help choose a move against a rational opponent because alternating levels maximise and minimise a common score. Failure to watch for — a shallow cutoff hides an impending forced loss."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a versioned bundle binds weights configuration and preprocessing",
+        "alternating levels maximise and minimise a common score",
+        "deploy reproducible model and tokenizer pairs",
+        "choose a move against a rational opponent",
+        "a new tokenizer silently reassigns token IDs",
+        "a shallow cutoff hides an impending forced loss"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.060.7",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "calc"
+      ],
+      "objective": "Apply the concept · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Three weight releases, four tokenizers, two runtimes. Only two of twelve weight-tokenizer pairs are approved. How many triples must be excluded?",
+      "answer": [
+        "20"
+      ],
+      "why": "Compute (3*4-2)*2 = 20. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(3*4-2)*2"
+    },
+    {
+      "id": "ai.v2.060.8",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Model registry. The goal is to deploy reproducible model and tokenizer pairs. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a versioned bundle binds weights configuration and preprocessing. Budget for the possibility that additional versions require storage. Before wider use, compare golden token sequences before promotion. If the concern persists, pin the full bundle and retain a rollback version and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a new tokenizer silently reassigns token IDs?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "additional versions require storage",
+        "compare golden token sequences before promotion",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if additional versions require storage. Explain which evidence would change the decision.",
+      "mistake": "Promising that Model registry alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.060.9",
+      "subject": "ai",
+      "topic": "Reliability, evaluation & MLOps",
+      "subtopic": "Model registry",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Model registry",
+        "Reliability, evaluation & MLOps",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Model registry",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A release claims improved factuality on a benchmark used repeatedly during development.\n\nYou own the Model registry review. A colleague proposes the following change — pin the full bundle and retain a rollback version. Design a falsifiable check of its value, address the constraint that additional versions require storage, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a new tokenizer silently reassigns token IDs. In a controlled comparison, compare golden token sequences before promotion. Hold the other changes fixed, then pin the full bundle and retain a rollback version and repeat on independent examples. Reserve independent recent examples, freeze the complete serving bundle and score supported claims together with coverage. Compare the benefit against the cost — additional versions require storage. Label old benchmark improvements as exploratory. Freeze a paired test set for both versions. Include a targeted check (compare golden token sequences before promotion) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Model registry. What evidence could rule it out?",
+      "why": "A versioned bundle binds weights configuration and preprocessing. The proposed intervention needs both a direct check and a decision rule. Label old benchmark improvements as exploratory.",
+      "points": [
+        "compare golden token sequences before promotion",
+        "Reserve independent recent examples, freeze the complete serving bundle and score supported claims together with coverage.",
+        "Compare the intervention against the unchanged baseline",
+        "Label old benchmark improvements as exploratory.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare golden token sequences before promotion) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a new tokenizer silently reassigns token IDs.",
+      "mistake": "Ignoring the operational constraint — additional versions require storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

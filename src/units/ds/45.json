@@ -1,0 +1,1678 @@
+{
+  "id": "ds-45",
+  "topic": "Visualisation & time series",
+  "notes": [
+    {
+      "title": "Histogram design",
+      "concept": "Bin boundaries determine which observations count together.",
+      "example": "To show a distribution of delivery times, watch for this problem — wide bins conceal multiple modes. One response is to pair a histogram with an empirical cumulative plot.",
+      "formula": "Histogram bin of width 4 contains 30 of 150 observations. Probability density height?\nCompute 30/(150*4) = 0.05. Keep the units in the question."
+    },
+    {
+      "title": "Accessible charts",
+      "concept": "Position on a common scale supports accurate comparisons.",
+      "example": "To communicate a category comparison without relying on colour, watch for this problem — truncated bars exaggerate small changes. One response is to start magnitude bars at zero and label directly.",
+      "formula": "Bars 50 and 60 are drawn from 40. Ratio of longer displayed height to shorter?\nCompute (60-40)/(50-40) = 2. Keep the units in the question."
+    },
+    {
+      "title": "Autocorrelation",
+      "concept": "Lagged correlations compare a series with shifted copies.",
+      "example": "To detect persistent structure in forecast errors, watch for this problem — a shared trend produces misleading persistence. One response is to model trend and seasonality before checking residuals.",
+      "formula": "Series [1,2,1,2] has mean 1.5. Lag-one centred product sum divided by full squared deviation sum?\nCompute (-.25-.25-.25)/1 = -0.75. Keep the units in the question."
+    },
+    {
+      "title": "Exponential smoothing",
+      "concept": "Recent observations receive geometrically decaying weights.",
+      "example": "To update a local demand level online, watch for this problem — a high smoothing factor chases noise. One response is to select smoothing by rolling forecast loss.",
+      "formula": "Previous level 40, new observation 50 and smoothing coefficient .3. Next simple exponential level?\nCompute .3*50+.7*40 = 43. Keep the units in the question."
+    },
+    {
+      "title": "Prediction intervals",
+      "concept": "Future observation noise adds to estimation uncertainty.",
+      "example": "To plan stock against uncertain future demand, watch for this problem — intervals for the mean are used as stock bounds. One response is to calibrate forecast intervals on rolling errors.",
+      "formula": "Independent forecast estimation variance 9 and future noise variance 16. Prediction SD?\nCompute sqrt(9+16) = 5. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.045.0",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "choice"
+      ],
+      "objective": "Select a method · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to show a distribution of delivery times. Which option most directly addresses this requirement?",
+      "answer": [
+        "Histogram design"
+      ],
+      "hint": "Bin boundaries determine which observations count together.",
+      "why": "Bin boundaries determine which observations count together. Wide bins conceal multiple modes. To check, compare several defensible bin widths.",
+      "options": [
+        "Histogram design",
+        "Running totals",
+        "Exponential smoothing",
+        "Window ranking"
+      ]
+    },
+    {
+      "id": "ds.v2.045.1",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Histogram design · Explain the central mechanism from memory.",
+      "answer": [
+        "Bin boundaries determine which observations count together."
+      ],
+      "hint": "Start from the goal — show a distribution of delivery times.",
+      "why": "This helps you show a distribution of delivery times. A remaining limitation is that small bins create visual noise."
+    },
+    {
+      "id": "ds.v2.045.2",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Histogram design to show a distribution of delivery times. Which failure is most directly associated with that decision?",
+      "answer": [
+        "wide bins conceal multiple modes"
+      ],
+      "hint": "Bin boundaries determine which observations count together.",
+      "why": "Wide bins conceal multiple modes. To investigate, compare several defensible bin widths. Then pair a histogram with an empirical cumulative plot.",
+      "options": [
+        "a high smoothing factor chases noise",
+        "default peer handling jumps across tied timestamps",
+        "wide bins conceal multiple modes",
+        "ties create nondeterministic winners"
+      ]
+    },
+    {
+      "id": "ds.v2.045.3",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — wide bins conceal multiple modes. Which check would give the most direct evidence?",
+      "answer": [
+        "compare several defensible bin widths"
+      ],
+      "hint": "Focus on the assumption behind Histogram design.",
+      "why": "Compare several defensible bin widths. This targets the risk that wide bins conceal multiple modes. Bin boundaries determine which observations count together.",
+      "options": [
+        "repeat on equal timestamps with different insertion order",
+        "test two transactions at the same instant",
+        "backtest after stable and volatile periods",
+        "compare several defensible bin widths"
+      ]
+    },
+    {
+      "id": "ds.v2.045.4",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "written"
+      ],
+      "objective": "Repair and verify · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Histogram design issue and explain how to verify it.\nWide bins conceal multiple modes.",
+      "answer": [
+        "Pair a histogram with an empirical cumulative plot. Verify the result — compare several defensible bin widths. Bin boundaries determine which observations count together."
+      ],
+      "hint": "Bin boundaries determine which observations count together.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "pair a histogram with an empirical cumulative plot",
+        "compare several defensible bin widths"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that small bins create visual noise.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.045.5",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Wide bins conceal multiple modes.\nB · Recent cohorts lack a full observation window.",
+      "answer": [
+        "pair a histogram with an empirical cumulative plot",
+        "compare mature cohorts at equal ages"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Histogram design — pair a histogram with an empirical cumulative plot, since bin boundaries determine which observations count together.\nB · Retention cohorts — compare mature cohorts at equal ages, since each cohort is followed by age since signup.",
+      "options": [
+        "pair a histogram with an empirical cumulative plot",
+        "compare mature cohorts at equal ages",
+        "select smoothing by rolling forecast loss",
+        "calibrate forecast intervals on rolling errors"
+      ]
+    },
+    {
+      "id": "ds.v2.045.6",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to show a distribution of delivery times and to update a local demand level online. Match Histogram design and Exponential smoothing to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Histogram design can help show a distribution of delivery times because bin boundaries determine which observations count together. Failure to watch for — wide bins conceal multiple modes. Exponential smoothing can help update a local demand level online because recent observations receive geometrically decaying weights. Failure to watch for — a high smoothing factor chases noise."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "bin boundaries determine which observations count together",
+        "recent observations receive geometrically decaying weights",
+        "show a distribution of delivery times",
+        "update a local demand level online",
+        "wide bins conceal multiple modes",
+        "a high smoothing factor chases noise"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.045.7",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "calc"
+      ],
+      "objective": "Apply the concept · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Histogram bin of width 4 contains 30 of 150 observations. Probability density height?",
+      "answer": [
+        "0.05"
+      ],
+      "why": "Compute 30/(150*4) = 0.05. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "30/(150*4)"
+    },
+    {
+      "id": "ds.v2.045.8",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Histogram design. The goal is to show a distribution of delivery times. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because bin boundaries determine which observations count together. Budget for the possibility that small bins create visual noise. Before wider use, compare several defensible bin widths. If the concern persists, pair a histogram with an empirical cumulative plot and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether wide bins conceal multiple modes?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "small bins create visual noise",
+        "compare several defensible bin widths",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if small bins create visual noise. Explain which evidence would change the decision.",
+      "mistake": "Promising that Histogram design alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.045.9",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Histogram design",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Histogram design",
+        "Visualisation & time series",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Histogram design",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A sales dashboard shows a sharp improvement immediately after an axis and seasonal adjustment change.\n\nYou own the Histogram design review. A colleague proposes the following change — pair a histogram with an empirical cumulative plot. Design a falsifiable check of its value, address the constraint that small bins create visual noise, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether wide bins conceal multiple modes. In a controlled comparison, compare several defensible bin widths. Hold the other changes fixed, then pair a histogram with an empirical cumulative plot and repeat on independent examples. Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks. Compare the benefit against the cost — small bins create visual noise. A visual discontinuity should not become a business claim without a numerical check. Reserve an independent set outside development. Vary the conditions surrounding this risk — wide bins conceal multiple modes. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Histogram design. What evidence could rule it out?",
+      "why": "Bin boundaries determine which observations count together. The proposed intervention needs both a direct check and a decision rule. A visual discontinuity should not become a business claim without a numerical check.",
+      "points": [
+        "compare several defensible bin widths",
+        "Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks.",
+        "Compare the intervention against the unchanged baseline",
+        "A visual discontinuity should not become a business claim without a numerical check.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — wide bins conceal multiple modes. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether wide bins conceal multiple modes.",
+      "mistake": "Ignoring the operational constraint — small bins create visual noise.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.046.0",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "choice"
+      ],
+      "objective": "Select a method · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to communicate a category comparison without relying on colour. Which option most directly addresses this requirement?",
+      "answer": [
+        "Accessible charts"
+      ],
+      "hint": "Position on a common scale supports accurate comparisons.",
+      "why": "Position on a common scale supports accurate comparisons. Truncated bars exaggerate small changes. To check, inspect the axis origin and grayscale rendering.",
+      "options": [
+        "Lag features",
+        "Retention cohorts",
+        "Accessible charts",
+        "Histogram design"
+      ]
+    },
+    {
+      "id": "ds.v2.046.1",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Accessible charts · Explain the central mechanism from memory.",
+      "answer": [
+        "Position on a common scale supports accurate comparisons."
+      ],
+      "hint": "Start from the goal — communicate a category comparison without relying on colour.",
+      "why": "This helps you communicate a category comparison without relying on colour. A remaining limitation is that zero baselines can compress subtle differences."
+    },
+    {
+      "id": "ds.v2.046.2",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Accessible charts to communicate a category comparison without relying on colour. Which failure is most directly associated with that decision?",
+      "answer": [
+        "truncated bars exaggerate small changes"
+      ],
+      "hint": "Position on a common scale supports accurate comparisons.",
+      "why": "Truncated bars exaggerate small changes. To investigate, inspect the axis origin and grayscale rendering. Then start magnitude bars at zero and label directly.",
+      "options": [
+        "truncated bars exaggerate small changes",
+        "recent cohorts lack a full observation window",
+        "wide bins conceal multiple modes",
+        "missing months make the preceding row nonadjacent in time"
+      ]
+    },
+    {
+      "id": "ds.v2.046.3",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — truncated bars exaggerate small changes. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect the axis origin and grayscale rendering"
+      ],
+      "hint": "Focus on the assumption behind Accessible charts.",
+      "why": "Inspect the axis origin and grayscale rendering. This targets the risk that truncated bars exaggerate small changes. Position on a common scale supports accurate comparisons.",
+      "options": [
+        "identify the latest fully observed age",
+        "measure gaps between successive dates",
+        "compare several defensible bin widths",
+        "inspect the axis origin and grayscale rendering"
+      ]
+    },
+    {
+      "id": "ds.v2.046.4",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "written"
+      ],
+      "objective": "Repair and verify · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Accessible charts issue and explain how to verify it.\nTruncated bars exaggerate small changes.",
+      "answer": [
+        "Start magnitude bars at zero and label directly. Verify the result — inspect the axis origin and grayscale rendering. Position on a common scale supports accurate comparisons."
+      ],
+      "hint": "Position on a common scale supports accurate comparisons.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "start magnitude bars at zero and label directly",
+        "inspect the axis origin and grayscale rendering"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that zero baselines can compress subtle differences.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.046.5",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Truncated bars exaggerate small changes.\nB · Repeated clicks inflate step counts.",
+      "answer": [
+        "start magnitude bars at zero and label directly",
+        "deduplicate at the declared user or session grain"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Accessible charts — start magnitude bars at zero and label directly, since position on a common scale supports accurate comparisons.\nB · Conversion funnels — deduplicate at the declared user or session grain, since ordered events define stage eligibility.",
+      "options": [
+        "start magnitude bars at zero and label directly",
+        "deduplicate at the declared user or session grain",
+        "calibrate forecast intervals on rolling errors",
+        "select smoothing by rolling forecast loss"
+      ]
+    },
+    {
+      "id": "ds.v2.046.6",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to update a local demand level online and to communicate a category comparison without relying on colour. Match Accessible charts and Exponential smoothing to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Accessible charts can help communicate a category comparison without relying on colour because position on a common scale supports accurate comparisons. Diagnostic — inspect the axis origin and grayscale rendering. Exponential smoothing can help update a local demand level online because recent observations receive geometrically decaying weights. Diagnostic — backtest after stable and volatile periods."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "position on a common scale supports accurate comparisons",
+        "recent observations receive geometrically decaying weights",
+        "communicate a category comparison without relying on colour",
+        "update a local demand level online",
+        "inspect the axis origin and grayscale rendering",
+        "backtest after stable and volatile periods"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.046.7",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "calc"
+      ],
+      "objective": "Apply the concept · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Bars 50 and 60 are drawn from 40. Ratio of longer displayed height to shorter?",
+      "answer": [
+        "2"
+      ],
+      "why": "Compute (60-40)/(50-40) = 2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(60-40)/(50-40)"
+    },
+    {
+      "id": "ds.v2.046.8",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Accessible charts. The goal is to communicate a category comparison without relying on colour. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because position on a common scale supports accurate comparisons. Budget for the possibility that zero baselines can compress subtle differences. Before wider use, inspect the axis origin and grayscale rendering. If the concern persists, start magnitude bars at zero and label directly and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether truncated bars exaggerate small changes?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "zero baselines can compress subtle differences",
+        "inspect the axis origin and grayscale rendering",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if zero baselines can compress subtle differences. Explain which evidence would change the decision.",
+      "mistake": "Promising that Accessible charts alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.046.9",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Accessible charts",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Accessible charts",
+        "Visualisation & time series",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Accessible charts",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A sales dashboard shows a sharp improvement immediately after an axis and seasonal adjustment change.\n\nYou own the Accessible charts review. A colleague proposes the following change — start magnitude bars at zero and label directly. Design a falsifiable check of its value, address the constraint that zero baselines can compress subtle differences, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether truncated bars exaggerate small changes. In a controlled comparison, inspect the axis origin and grayscale rendering. Hold the other changes fixed, then start magnitude bars at zero and label directly and repeat on independent examples. Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks. Compare the benefit against the cost — zero baselines can compress subtle differences. A visual discontinuity should not become a business claim without a numerical check. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect the axis origin and grayscale rendering. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Accessible charts. What evidence could rule it out?",
+      "why": "Position on a common scale supports accurate comparisons. The proposed intervention needs both a direct check and a decision rule. A visual discontinuity should not become a business claim without a numerical check.",
+      "points": [
+        "inspect the axis origin and grayscale rendering",
+        "Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks.",
+        "Compare the intervention against the unchanged baseline",
+        "A visual discontinuity should not become a business claim without a numerical check.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect the axis origin and grayscale rendering. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether truncated bars exaggerate small changes.",
+      "mistake": "Ignoring the operational constraint — zero baselines can compress subtle differences.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.047.0",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "choice"
+      ],
+      "objective": "Select a method · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to detect persistent structure in forecast errors. Which option most directly addresses this requirement?",
+      "answer": [
+        "Autocorrelation"
+      ],
+      "hint": "Lagged correlations compare a series with shifted copies.",
+      "why": "Lagged correlations compare a series with shifted copies. A shared trend produces misleading persistence. To check, inspect correlations after detrending.",
+      "options": [
+        "Running totals",
+        "Lag features",
+        "Autocorrelation",
+        "Accessible charts"
+      ]
+    },
+    {
+      "id": "ds.v2.047.1",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Autocorrelation · Explain the central mechanism from memory.",
+      "answer": [
+        "Lagged correlations compare a series with shifted copies."
+      ],
+      "hint": "Start from the goal — detect persistent structure in forecast errors.",
+      "why": "This helps you detect persistent structure in forecast errors. A remaining limitation is that differencing can remove meaningful long-run signals."
+    },
+    {
+      "id": "ds.v2.047.2",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Autocorrelation to detect persistent structure in forecast errors. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a shared trend produces misleading persistence"
+      ],
+      "hint": "Lagged correlations compare a series with shifted copies.",
+      "why": "A shared trend produces misleading persistence. To investigate, inspect correlations after detrending. Then model trend and seasonality before checking residuals.",
+      "options": [
+        "truncated bars exaggerate small changes",
+        "a shared trend produces misleading persistence",
+        "missing months make the preceding row nonadjacent in time",
+        "default peer handling jumps across tied timestamps"
+      ]
+    },
+    {
+      "id": "ds.v2.047.3",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a shared trend produces misleading persistence. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect correlations after detrending"
+      ],
+      "hint": "Focus on the assumption behind Autocorrelation.",
+      "why": "Inspect correlations after detrending. This targets the risk that a shared trend produces misleading persistence. Lagged correlations compare a series with shifted copies.",
+      "options": [
+        "measure gaps between successive dates",
+        "inspect the axis origin and grayscale rendering",
+        "inspect correlations after detrending",
+        "test two transactions at the same instant"
+      ]
+    },
+    {
+      "id": "ds.v2.047.4",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "written"
+      ],
+      "objective": "Repair and verify · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Autocorrelation issue and explain how to verify it.\nA shared trend produces misleading persistence.",
+      "answer": [
+        "Model trend and seasonality before checking residuals. Verify the result — inspect correlations after detrending. Lagged correlations compare a series with shifted copies."
+      ],
+      "hint": "Lagged correlations compare a series with shifted copies.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "model trend and seasonality before checking residuals",
+        "inspect correlations after detrending"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that differencing can remove meaningful long-run signals.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.047.5",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A shared trend produces misleading persistence.\nB · Averaging store averages overweights small shops.",
+      "answer": [
+        "model trend and seasonality before checking residuals",
+        "aggregate numerators and denominators separately"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Autocorrelation — model trend and seasonality before checking residuals, since lagged correlations compare a series with shifted copies.\nB · Weighted average price — aggregate numerators and denominators separately, since total revenue divides by total units.",
+      "options": [
+        "model trend and seasonality before checking residuals",
+        "aggregate numerators and denominators separately",
+        "deduplicate at the declared user or session grain",
+        "calibrate forecast intervals on rolling errors"
+      ]
+    },
+    {
+      "id": "ds.v2.047.6",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to detect persistent structure in forecast errors and to plan stock against uncertain future demand. Match Autocorrelation and Prediction intervals to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Autocorrelation can help detect persistent structure in forecast errors because lagged correlations compare a series with shifted copies. Constraint — differencing can remove meaningful long-run signals. Prediction intervals can help plan stock against uncertain future demand because future observation noise adds to estimation uncertainty. Constraint — wide coverage can increase inventory costs."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "lagged correlations compare a series with shifted copies",
+        "future observation noise adds to estimation uncertainty",
+        "detect persistent structure in forecast errors",
+        "plan stock against uncertain future demand",
+        "differencing can remove meaningful long-run signals",
+        "wide coverage can increase inventory costs"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.047.7",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "calc"
+      ],
+      "objective": "Apply the concept · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Series [1,2,1,2] has mean 1.5. Lag-one centred product sum divided by full squared deviation sum?",
+      "answer": [
+        "-.75"
+      ],
+      "why": "Compute (-.25-.25-.25)/1 = -0.75. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(-.25-.25-.25)/1"
+    },
+    {
+      "id": "ds.v2.047.8",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Autocorrelation. The goal is to detect persistent structure in forecast errors. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because lagged correlations compare a series with shifted copies. Budget for the possibility that differencing can remove meaningful long-run signals. Before wider use, inspect correlations after detrending. If the concern persists, model trend and seasonality before checking residuals and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a shared trend produces misleading persistence?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "differencing can remove meaningful long-run signals",
+        "inspect correlations after detrending",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if differencing can remove meaningful long-run signals. Explain which evidence would change the decision.",
+      "mistake": "Promising that Autocorrelation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.047.9",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Autocorrelation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Autocorrelation",
+        "Visualisation & time series",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Autocorrelation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A sales dashboard shows a sharp improvement immediately after an axis and seasonal adjustment change.\n\nYou own the Autocorrelation review. A colleague proposes the following change — model trend and seasonality before checking residuals. Design a falsifiable check of its value, address the constraint that differencing can remove meaningful long-run signals, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a shared trend produces misleading persistence. In a controlled comparison, inspect correlations after detrending. Hold the other changes fixed, then model trend and seasonality before checking residuals and repeat on independent examples. Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks. Compare the benefit against the cost — differencing can remove meaningful long-run signals. A visual discontinuity should not become a business claim without a numerical check. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a shared trend produces misleading persistence. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Autocorrelation. What evidence could rule it out?",
+      "why": "Lagged correlations compare a series with shifted copies. The proposed intervention needs both a direct check and a decision rule. A visual discontinuity should not become a business claim without a numerical check.",
+      "points": [
+        "inspect correlations after detrending",
+        "Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks.",
+        "Compare the intervention against the unchanged baseline",
+        "A visual discontinuity should not become a business claim without a numerical check.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a shared trend produces misleading persistence. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a shared trend produces misleading persistence.",
+      "mistake": "Ignoring the operational constraint — differencing can remove meaningful long-run signals.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.048.0",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "choice"
+      ],
+      "objective": "Select a method · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to update a local demand level online. Which option most directly addresses this requirement?",
+      "answer": [
+        "Exponential smoothing"
+      ],
+      "hint": "Recent observations receive geometrically decaying weights.",
+      "why": "Recent observations receive geometrically decaying weights. A high smoothing factor chases noise. To check, backtest after stable and volatile periods.",
+      "options": [
+        "Prediction intervals",
+        "Weighted average price",
+        "Lag features",
+        "Exponential smoothing"
+      ]
+    },
+    {
+      "id": "ds.v2.048.1",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Exponential smoothing · Explain the central mechanism from memory.",
+      "answer": [
+        "Recent observations receive geometrically decaying weights."
+      ],
+      "hint": "Start from the goal — update a local demand level online.",
+      "why": "This helps you update a local demand level online. A remaining limitation is that strong smoothing reacts slowly to breaks."
+    },
+    {
+      "id": "ds.v2.048.2",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Exponential smoothing to update a local demand level online. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a high smoothing factor chases noise"
+      ],
+      "hint": "Recent observations receive geometrically decaying weights.",
+      "why": "A high smoothing factor chases noise. To investigate, backtest after stable and volatile periods. Then select smoothing by rolling forecast loss.",
+      "options": [
+        "a high smoothing factor chases noise",
+        "intervals for the mean are used as stock bounds",
+        "missing months make the preceding row nonadjacent in time",
+        "averaging store averages overweights small shops"
+      ]
+    },
+    {
+      "id": "ds.v2.048.3",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a high smoothing factor chases noise. Which check would give the most direct evidence?",
+      "answer": [
+        "backtest after stable and volatile periods"
+      ],
+      "hint": "Focus on the assumption behind Exponential smoothing.",
+      "why": "Backtest after stable and volatile periods. This targets the risk that a high smoothing factor chases noise. Recent observations receive geometrically decaying weights.",
+      "options": [
+        "compare stores with radically different volume",
+        "check observed coverage by horizon",
+        "measure gaps between successive dates",
+        "backtest after stable and volatile periods"
+      ]
+    },
+    {
+      "id": "ds.v2.048.4",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "written"
+      ],
+      "objective": "Repair and verify · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Exponential smoothing issue and explain how to verify it.\nA high smoothing factor chases noise.",
+      "answer": [
+        "Select smoothing by rolling forecast loss. Verify the result — backtest after stable and volatile periods. Recent observations receive geometrically decaying weights."
+      ],
+      "hint": "Recent observations receive geometrically decaying weights.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "select smoothing by rolling forecast loss",
+        "backtest after stable and volatile periods"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that strong smoothing reacts slowly to breaks.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.048.5",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A high smoothing factor chases noise.\nB · Recent cohorts lack a full observation window.",
+      "answer": [
+        "select smoothing by rolling forecast loss",
+        "compare mature cohorts at equal ages"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Exponential smoothing — select smoothing by rolling forecast loss, since recent observations receive geometrically decaying weights.\nB · Retention cohorts — compare mature cohorts at equal ages, since each cohort is followed by age since signup.",
+      "options": [
+        "aggregate numerators and denominators separately",
+        "compare mature cohorts at equal ages",
+        "select smoothing by rolling forecast loss",
+        "replay an overlap window with idempotent upserts"
+      ]
+    },
+    {
+      "id": "ds.v2.048.6",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to update a local demand level online and to estimate revenue per item across stores. Match Exponential smoothing and Weighted average price to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Exponential smoothing can help update a local demand level online because recent observations receive geometrically decaying weights. Failure to watch for — a high smoothing factor chases noise. Weighted average price can help estimate revenue per item across stores because total revenue divides by total units. Failure to watch for — averaging store averages overweights small shops."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "recent observations receive geometrically decaying weights",
+        "total revenue divides by total units",
+        "update a local demand level online",
+        "estimate revenue per item across stores",
+        "a high smoothing factor chases noise",
+        "averaging store averages overweights small shops"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.048.7",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "calc"
+      ],
+      "objective": "Apply the concept · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Previous level 40, new observation 50 and smoothing coefficient .3. Next simple exponential level?",
+      "answer": [
+        "43"
+      ],
+      "why": "Compute .3*50+.7*40 = 43. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".3*50+.7*40"
+    },
+    {
+      "id": "ds.v2.048.8",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Exponential smoothing. The goal is to update a local demand level online. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because recent observations receive geometrically decaying weights. Budget for the possibility that strong smoothing reacts slowly to breaks. Before wider use, backtest after stable and volatile periods. If the concern persists, select smoothing by rolling forecast loss and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a high smoothing factor chases noise?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "strong smoothing reacts slowly to breaks",
+        "backtest after stable and volatile periods",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if strong smoothing reacts slowly to breaks. Explain which evidence would change the decision.",
+      "mistake": "Promising that Exponential smoothing alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.048.9",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Exponential smoothing",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Exponential smoothing",
+        "Visualisation & time series",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Exponential smoothing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A sales dashboard shows a sharp improvement immediately after an axis and seasonal adjustment change.\n\nYou own the Exponential smoothing review. A colleague proposes the following change — select smoothing by rolling forecast loss. Design a falsifiable check of its value, address the constraint that strong smoothing reacts slowly to breaks, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a high smoothing factor chases noise. In a controlled comparison, backtest after stable and volatile periods. Hold the other changes fixed, then select smoothing by rolling forecast loss and repeat on independent examples. Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks. Compare the benefit against the cost — strong smoothing reacts slowly to breaks. A visual discontinuity should not become a business claim without a numerical check. Freeze a paired test set for both versions. Include a targeted check (backtest after stable and volatile periods) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Exponential smoothing. What evidence could rule it out?",
+      "why": "Recent observations receive geometrically decaying weights. The proposed intervention needs both a direct check and a decision rule. A visual discontinuity should not become a business claim without a numerical check.",
+      "points": [
+        "backtest after stable and volatile periods",
+        "Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks.",
+        "Compare the intervention against the unchanged baseline",
+        "A visual discontinuity should not become a business claim without a numerical check.",
+        "Freeze a paired test set for both versions. Include a targeted check (backtest after stable and volatile periods) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a high smoothing factor chases noise.",
+      "mistake": "Ignoring the operational constraint — strong smoothing reacts slowly to breaks.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.049.0",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "choice"
+      ],
+      "objective": "Select a method · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to plan stock against uncertain future demand. Which option most directly addresses this requirement?",
+      "answer": [
+        "Prediction intervals"
+      ],
+      "hint": "Future observation noise adds to estimation uncertainty.",
+      "why": "Future observation noise adds to estimation uncertainty. Intervals for the mean are used as stock bounds. To check, check observed coverage by horizon.",
+      "options": [
+        "Prediction intervals",
+        "Histogram design",
+        "Autocorrelation",
+        "Idempotent loads"
+      ]
+    },
+    {
+      "id": "ds.v2.049.1",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Prediction intervals · Explain the central mechanism from memory.",
+      "answer": [
+        "Future observation noise adds to estimation uncertainty."
+      ],
+      "hint": "Start from the goal — plan stock against uncertain future demand.",
+      "why": "This helps you plan stock against uncertain future demand. A remaining limitation is that wide coverage can increase inventory costs."
+    },
+    {
+      "id": "ds.v2.049.2",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Prediction intervals to plan stock against uncertain future demand. Which failure is most directly associated with that decision?",
+      "answer": [
+        "intervals for the mean are used as stock bounds"
+      ],
+      "hint": "Future observation noise adds to estimation uncertainty.",
+      "why": "Intervals for the mean are used as stock bounds. To investigate, check observed coverage by horizon. Then calibrate forecast intervals on rolling errors.",
+      "options": [
+        "replaying a batch double-counts sales",
+        "a shared trend produces misleading persistence",
+        "intervals for the mean are used as stock bounds",
+        "wide bins conceal multiple modes"
+      ]
+    },
+    {
+      "id": "ds.v2.049.3",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — intervals for the mean are used as stock bounds. Which check would give the most direct evidence?",
+      "answer": [
+        "check observed coverage by horizon"
+      ],
+      "hint": "Focus on the assumption behind Prediction intervals.",
+      "why": "Check observed coverage by horizon. This targets the risk that intervals for the mean are used as stock bounds. Future observation noise adds to estimation uncertainty.",
+      "options": [
+        "inspect correlations after detrending",
+        "compare several defensible bin widths",
+        "check observed coverage by horizon",
+        "load the same fixture twice and compare totals"
+      ]
+    },
+    {
+      "id": "ds.v2.049.4",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "written"
+      ],
+      "objective": "Repair and verify · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Prediction intervals issue and explain how to verify it.\nIntervals for the mean are used as stock bounds.",
+      "answer": [
+        "Calibrate forecast intervals on rolling errors. Verify the result — check observed coverage by horizon. Future observation noise adds to estimation uncertainty."
+      ],
+      "hint": "Future observation noise adds to estimation uncertainty.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "calibrate forecast intervals on rolling errors",
+        "check observed coverage by horizon"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that wide coverage can increase inventory costs.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.049.5",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Intervals for the mean are used as stock bounds.\nB · Repeated clicks inflate step counts.",
+      "answer": [
+        "calibrate forecast intervals on rolling errors",
+        "deduplicate at the declared user or session grain"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Prediction intervals — calibrate forecast intervals on rolling errors, since future observation noise adds to estimation uncertainty.\nB · Conversion funnels — deduplicate at the declared user or session grain, since ordered events define stage eligibility.",
+      "options": [
+        "calibrate forecast intervals on rolling errors",
+        "replay an overlap window with idempotent upserts",
+        "deduplicate at the declared user or session grain",
+        "compare mature cohorts at equal ages"
+      ]
+    },
+    {
+      "id": "ds.v2.049.6",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to plan stock against uncertain future demand and to refresh a warehouse without reloading all history. Match Prediction intervals and Incremental ETL to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Prediction intervals can help plan stock against uncertain future demand because future observation noise adds to estimation uncertainty. Diagnostic — check observed coverage by horizon. Incremental ETL can help refresh a warehouse without reloading all history because a watermark limits extraction to changed records. Diagnostic — compare incremental counts with a periodic full snapshot."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "future observation noise adds to estimation uncertainty",
+        "a watermark limits extraction to changed records",
+        "plan stock against uncertain future demand",
+        "refresh a warehouse without reloading all history",
+        "check observed coverage by horizon",
+        "compare incremental counts with a periodic full snapshot"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.049.7",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "calc"
+      ],
+      "objective": "Apply the concept · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Independent forecast estimation variance 9 and future noise variance 16. Prediction SD?",
+      "answer": [
+        "5"
+      ],
+      "why": "Compute sqrt(9+16) = 5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "sqrt(9+16)"
+    },
+    {
+      "id": "ds.v2.049.8",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Prediction intervals. The goal is to plan stock against uncertain future demand. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because future observation noise adds to estimation uncertainty. Budget for the possibility that wide coverage can increase inventory costs. Before wider use, check observed coverage by horizon. If the concern persists, calibrate forecast intervals on rolling errors and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether intervals for the mean are used as stock bounds?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "wide coverage can increase inventory costs",
+        "check observed coverage by horizon",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if wide coverage can increase inventory costs. Explain which evidence would change the decision.",
+      "mistake": "Promising that Prediction intervals alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.049.9",
+      "subject": "ds",
+      "topic": "Visualisation & time series",
+      "subtopic": "Prediction intervals",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Prediction intervals",
+        "Visualisation & time series",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Prediction intervals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A sales dashboard shows a sharp improvement immediately after an axis and seasonal adjustment change.\n\nYou own the Prediction intervals review. A colleague proposes the following change — calibrate forecast intervals on rolling errors. Design a falsifiable check of its value, address the constraint that wide coverage can increase inventory costs, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether intervals for the mean are used as stock bounds. In a controlled comparison, check observed coverage by horizon. Hold the other changes fixed, then calibrate forecast intervals on rolling errors and repeat on independent examples. Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks. Compare the benefit against the cost — wide coverage can increase inventory costs. A visual discontinuity should not become a business claim without a numerical check. Reserve an independent set outside development. Vary the conditions surrounding this risk — intervals for the mean are used as stock bounds. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Prediction intervals. What evidence could rule it out?",
+      "why": "Future observation noise adds to estimation uncertainty. The proposed intervention needs both a direct check and a decision rule. A visual discontinuity should not become a business claim without a numerical check.",
+      "points": [
+        "check observed coverage by horizon",
+        "Reconstruct the raw series, annotate changes to scales and evaluate forecast residuals on comparable weeks.",
+        "Compare the intervention against the unchanged baseline",
+        "A visual discontinuity should not become a business claim without a numerical check.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — intervals for the mean are used as stock bounds. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether intervals for the mean are used as stock bounds.",
+      "mistake": "Ignoring the operational constraint — wide coverage can increase inventory costs.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

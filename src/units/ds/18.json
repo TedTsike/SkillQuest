@@ -1,0 +1,1344 @@
+{
+  "id": "ds-18",
+  "topic": "Correlation & causality",
+  "notes": [
+    {
+      "title": "Pearson correlation",
+      "concept": "Covariance is normalised by both standard deviations.",
+      "example": "To summarise linear association of two continuous measures, watch for this problem — a strong curved relationship has near-zero correlation. One response is to report the shape alongside linear association.",
+      "formula": "Covariance −6 and marginal SDs 3 and 4. Pearson correlation?\nCompute -6/(3*4) = -0.5. Keep the units in the question."
+    },
+    {
+      "title": "Confounding",
+      "concept": "A common cause influences both participation and outcome.",
+      "example": "To assess whether training caused higher productivity, watch for this problem — motivated employees self-select into training. One response is to randomise access or justify an adjustment set.",
+      "formula": "Exposure-group risks .10 and .35 by stratum. Standardise to shares .4 and .6.\nCompute .4*.1+.6*.35 = 0.25. Keep the units in the question."
+    },
+    {
+      "title": "Collider bias",
+      "concept": "Conditioning on a common consequence opens a noncausal path.",
+      "example": "To explain an association appearing only among accepted applicants, watch for this problem — selection creates a spurious skill trade-off. One response is to avoid unnecessary conditioning on selection.",
+      "formula": "Two independent fair binary skills. Select if either is present. Among selected people with skill A, probability of skill B?\nCompute 1/2 = 0.5. Keep the units in the question."
+    },
+    {
+      "title": "Difference in differences",
+      "concept": "Changes in the control approximate the untreated trend for treated units.",
+      "example": "To estimate a policy change using an untreated comparison region, watch for this problem — a simultaneous local shock violates parallel trends. One response is to seek unaffected comparable controls and placebo periods.",
+      "formula": "Treatment rose 12 to 19 and control rose 9 to 13. Difference in differences?\nCompute (19-12)-(13-9) = 3. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.018.0",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "choice"
+      ],
+      "objective": "Select a method · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to summarise linear association of two continuous measures. Which option most directly addresses this requirement?",
+      "answer": [
+        "Pearson correlation"
+      ],
+      "hint": "Covariance is normalised by both standard deviations.",
+      "why": "Covariance is normalised by both standard deviations. A strong curved relationship has near-zero correlation. To check, inspect a scatter plot and nonlinear smooth.",
+      "options": [
+        "Effect size",
+        "Welch t-test",
+        "Pearson correlation",
+        "Collider bias"
+      ]
+    },
+    {
+      "id": "ds.v2.018.1",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Pearson correlation · Explain the central mechanism from memory.",
+      "answer": [
+        "Covariance is normalised by both standard deviations."
+      ],
+      "hint": "Start from the goal — summarise linear association of two continuous measures.",
+      "why": "This helps you summarise linear association of two continuous measures. A remaining limitation is that outliers can dominate the coefficient."
+    },
+    {
+      "id": "ds.v2.018.2",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Pearson correlation to summarise linear association of two continuous measures. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a strong curved relationship has near-zero correlation"
+      ],
+      "hint": "Covariance is normalised by both standard deviations.",
+      "why": "A strong curved relationship has near-zero correlation. To investigate, inspect a scatter plot and nonlinear smooth. Then report the shape alongside linear association.",
+      "options": [
+        "huge samples make negligible differences significant",
+        "selection creates a spurious skill trade-off",
+        "a strong curved relationship has near-zero correlation",
+        "paired measurements are treated as independent groups"
+      ]
+    },
+    {
+      "id": "ds.v2.018.3",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a strong curved relationship has near-zero correlation. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect a scatter plot and nonlinear smooth"
+      ],
+      "hint": "Focus on the assumption behind Pearson correlation.",
+      "why": "Inspect a scatter plot and nonlinear smooth. This targets the risk that a strong curved relationship has near-zero correlation. Covariance is normalised by both standard deviations.",
+      "options": [
+        "inspect a scatter plot and nonlinear smooth",
+        "compare applicant and admitted cohorts",
+        "check whether identifiers recur across conditions",
+        "compare the interval to a business relevance margin"
+      ]
+    },
+    {
+      "id": "ds.v2.018.4",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "written"
+      ],
+      "objective": "Repair and verify · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Pearson correlation issue and explain how to verify it.\nA strong curved relationship has near-zero correlation.",
+      "answer": [
+        "Report the shape alongside linear association. Verify the result — inspect a scatter plot and nonlinear smooth. Covariance is normalised by both standard deviations."
+      ],
+      "hint": "Covariance is normalised by both standard deviations.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "report the shape alongside linear association",
+        "inspect a scatter plot and nonlinear smooth"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that outliers can dominate the coefficient.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.018.5",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A strong curved relationship has near-zero correlation.\nB · A simultaneous local shock violates parallel trends.",
+      "answer": [
+        "report the shape alongside linear association",
+        "seek unaffected comparable controls and placebo periods"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Pearson correlation — report the shape alongside linear association, since covariance is normalised by both standard deviations.\nB · Difference in differences — seek unaffected comparable controls and placebo periods, since changes in the control approximate the untreated trend for treated units.",
+      "options": [
+        "report the shape alongside linear association",
+        "report conditional slopes at meaningful reference points",
+        "randomise access or justify an adjustment set",
+        "seek unaffected comparable controls and placebo periods"
+      ]
+    },
+    {
+      "id": "ds.v2.018.6",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to summarise linear association of two continuous measures and to model a discount effect that differs by region. Match Pearson correlation and Interaction terms to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Pearson correlation can help summarise linear association of two continuous measures because covariance is normalised by both standard deviations. Failure to watch for — a strong curved relationship has near-zero correlation. Interaction terms can help model a discount effect that differs by region because a product term modifies one slope with another predictor. Failure to watch for — a main effect is read as universal."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "covariance is normalised by both standard deviations",
+        "a product term modifies one slope with another predictor",
+        "summarise linear association of two continuous measures",
+        "model a discount effect that differs by region",
+        "a strong curved relationship has near-zero correlation",
+        "a main effect is read as universal"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.018.7",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "calc"
+      ],
+      "objective": "Apply the concept · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Covariance −6 and marginal SDs 3 and 4. Pearson correlation?",
+      "answer": [
+        "-0.5"
+      ],
+      "why": "Compute -6/(3*4) = -0.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "-6/(3*4)"
+    },
+    {
+      "id": "ds.v2.018.8",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Pearson correlation. The goal is to summarise linear association of two continuous measures. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because covariance is normalised by both standard deviations. Budget for the possibility that outliers can dominate the coefficient. Before wider use, inspect a scatter plot and nonlinear smooth. If the concern persists, report the shape alongside linear association and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a strong curved relationship has near-zero correlation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "outliers can dominate the coefficient",
+        "inspect a scatter plot and nonlinear smooth",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if outliers can dominate the coefficient. Explain which evidence would change the decision.",
+      "mistake": "Promising that Pearson correlation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.018.9",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Pearson correlation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Pearson correlation",
+        "Correlation & causality",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Pearson correlation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Employees who volunteered for a training course subsequently sold more per month.\n\nYou own the Pearson correlation review. A colleague proposes the following change — report the shape alongside linear association. Design a falsifiable check of its value, address the constraint that outliers can dominate the coefficient, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a strong curved relationship has near-zero correlation. In a controlled comparison, inspect a scatter plot and nonlinear smooth. Hold the other changes fixed, then report the shape alongside linear association and repeat on independent examples. Draw the timing of motivation, assignment and sales. Compare pre-trends and test a placebo date or propose a randomised offer. Compare the benefit against the cost — outliers can dominate the coefficient. Do not present a selected association as a treatment effect. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect a scatter plot and nonlinear smooth. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Pearson correlation. What evidence could rule it out?",
+      "why": "Covariance is normalised by both standard deviations. The proposed intervention needs both a direct check and a decision rule. Do not present a selected association as a treatment effect.",
+      "points": [
+        "inspect a scatter plot and nonlinear smooth",
+        "Draw the timing of motivation, assignment and sales. Compare pre-trends and test a placebo date or propose a randomised offer.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not present a selected association as a treatment effect.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect a scatter plot and nonlinear smooth. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a strong curved relationship has near-zero correlation.",
+      "mistake": "Ignoring the operational constraint — outliers can dominate the coefficient.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.019.0",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "choice"
+      ],
+      "objective": "Select a method · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to assess whether training caused higher productivity. Which option most directly addresses this requirement?",
+      "answer": [
+        "Confounding"
+      ],
+      "hint": "A common cause influences both participation and outcome.",
+      "why": "A common cause influences both participation and outcome. Motivated employees self-select into training. To check, draw a causal diagram of pre-treatment factors.",
+      "options": [
+        "Confounding",
+        "Pearson correlation",
+        "Singular value decomposition",
+        "Welch t-test"
+      ]
+    },
+    {
+      "id": "ds.v2.019.1",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Confounding · Explain the central mechanism from memory.",
+      "answer": [
+        "A common cause influences both participation and outcome."
+      ],
+      "hint": "Start from the goal — assess whether training caused higher productivity.",
+      "why": "This helps you assess whether training caused higher productivity. A remaining limitation is that unmeasured confounding remains possible observationally."
+    },
+    {
+      "id": "ds.v2.019.2",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Confounding to assess whether training caused higher productivity. Which failure is most directly associated with that decision?",
+      "answer": [
+        "motivated employees self-select into training"
+      ],
+      "hint": "A common cause influences both participation and outcome.",
+      "why": "Motivated employees self-select into training. To investigate, draw a causal diagram of pre-treatment factors. Then randomise access or justify an adjustment set.",
+      "options": [
+        "a strong curved relationship has near-zero correlation",
+        "inverting tiny singular values magnifies noise",
+        "paired measurements are treated as independent groups",
+        "motivated employees self-select into training"
+      ]
+    },
+    {
+      "id": "ds.v2.019.3",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — motivated employees self-select into training. Which check would give the most direct evidence?",
+      "answer": [
+        "draw a causal diagram of pre-treatment factors"
+      ],
+      "hint": "Focus on the assumption behind Confounding.",
+      "why": "Draw a causal diagram of pre-treatment factors. This targets the risk that motivated employees self-select into training. A common cause influences both participation and outcome.",
+      "options": [
+        "draw a causal diagram of pre-treatment factors",
+        "inspect a scatter plot and nonlinear smooth",
+        "check whether identifiers recur across conditions",
+        "inspect the singular spectrum and solution sensitivity"
+      ]
+    },
+    {
+      "id": "ds.v2.019.4",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "written"
+      ],
+      "objective": "Repair and verify · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Confounding issue and explain how to verify it.\nMotivated employees self-select into training.",
+      "answer": [
+        "Randomise access or justify an adjustment set. Verify the result — draw a causal diagram of pre-treatment factors. A common cause influences both participation and outcome."
+      ],
+      "hint": "A common cause influences both participation and outcome.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "randomise access or justify an adjustment set",
+        "draw a causal diagram of pre-treatment factors"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that unmeasured confounding remains possible observationally.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.019.5",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Motivated employees self-select into training.\nB · A main effect is read as universal.",
+      "answer": [
+        "randomise access or justify an adjustment set",
+        "report conditional slopes at meaningful reference points"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Confounding — randomise access or justify an adjustment set, since a common cause influences both participation and outcome.\nB · Interaction terms — report conditional slopes at meaningful reference points, since a product term modifies one slope with another predictor.",
+      "options": [
+        "randomise access or justify an adjustment set",
+        "truncate weak directions with a justified tolerance",
+        "report conditional slopes at meaningful reference points",
+        "avoid unnecessary conditioning on selection"
+      ]
+    },
+    {
+      "id": "ds.v2.019.6",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to solve a nearly rank-deficient least-squares problem and to assess whether training caused higher productivity. Match Confounding and Singular value decomposition to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Confounding can help assess whether training caused higher productivity because a common cause influences both participation and outcome. Diagnostic — draw a causal diagram of pre-treatment factors. Singular value decomposition can help solve a nearly rank-deficient least-squares problem because orthogonal factors isolate small singular directions. Diagnostic — inspect the singular spectrum and solution sensitivity."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a common cause influences both participation and outcome",
+        "orthogonal factors isolate small singular directions",
+        "assess whether training caused higher productivity",
+        "solve a nearly rank-deficient least-squares problem",
+        "draw a causal diagram of pre-treatment factors",
+        "inspect the singular spectrum and solution sensitivity"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.019.7",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "calc"
+      ],
+      "objective": "Apply the concept · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Exposure-group risks .10 and .35 by stratum. Standardise to shares .4 and .6.",
+      "answer": [
+        "0.25"
+      ],
+      "why": "Compute .4*.1+.6*.35 = 0.25. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".4*.1+.6*.35"
+    },
+    {
+      "id": "ds.v2.019.8",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Confounding. The goal is to assess whether training caused higher productivity. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a common cause influences both participation and outcome. Budget for the possibility that unmeasured confounding remains possible observationally. Before wider use, draw a causal diagram of pre-treatment factors. If the concern persists, randomise access or justify an adjustment set and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether motivated employees self-select into training?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "unmeasured confounding remains possible observationally",
+        "draw a causal diagram of pre-treatment factors",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if unmeasured confounding remains possible observationally. Explain which evidence would change the decision.",
+      "mistake": "Promising that Confounding alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.019.9",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Confounding",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Confounding",
+        "Correlation & causality",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Confounding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Employees who volunteered for a training course subsequently sold more per month.\n\nYou own the Confounding review. A colleague proposes the following change — randomise access or justify an adjustment set. Design a falsifiable check of its value, address the constraint that unmeasured confounding remains possible observationally, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether motivated employees self-select into training. In a controlled comparison, draw a causal diagram of pre-treatment factors. Hold the other changes fixed, then randomise access or justify an adjustment set and repeat on independent examples. Draw the timing of motivation, assignment and sales. Compare pre-trends and test a placebo date or propose a randomised offer. Compare the benefit against the cost — unmeasured confounding remains possible observationally. Do not present a selected association as a treatment effect. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — motivated employees self-select into training. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Confounding. What evidence could rule it out?",
+      "why": "A common cause influences both participation and outcome. The proposed intervention needs both a direct check and a decision rule. Do not present a selected association as a treatment effect.",
+      "points": [
+        "draw a causal diagram of pre-treatment factors",
+        "Draw the timing of motivation, assignment and sales. Compare pre-trends and test a placebo date or propose a randomised offer.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not present a selected association as a treatment effect.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — motivated employees self-select into training. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether motivated employees self-select into training.",
+      "mistake": "Ignoring the operational constraint — unmeasured confounding remains possible observationally.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.020.0",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "choice"
+      ],
+      "objective": "Select a method · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to explain an association appearing only among accepted applicants. Which option most directly addresses this requirement?",
+      "answer": [
+        "Collider bias"
+      ],
+      "hint": "Conditioning on a common consequence opens a noncausal path.",
+      "why": "Conditioning on a common consequence opens a noncausal path. Selection creates a spurious skill trade-off. To check, compare applicant and admitted cohorts.",
+      "options": [
+        "False discovery rate",
+        "Collider bias",
+        "Interaction terms",
+        "Difference in differences"
+      ]
+    },
+    {
+      "id": "ds.v2.020.1",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Collider bias · Explain the central mechanism from memory.",
+      "answer": [
+        "Conditioning on a common consequence opens a noncausal path."
+      ],
+      "hint": "Start from the goal — explain an association appearing only among accepted applicants.",
+      "why": "This helps you explain an association appearing only among accepted applicants. A remaining limitation is that the broader population may be unobserved."
+    },
+    {
+      "id": "ds.v2.020.2",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Collider bias to explain an association appearing only among accepted applicants. Which failure is most directly associated with that decision?",
+      "answer": [
+        "selection creates a spurious skill trade-off"
+      ],
+      "hint": "Conditioning on a common consequence opens a noncausal path.",
+      "why": "Selection creates a spurious skill trade-off. To investigate, compare applicant and admitted cohorts. Then avoid unnecessary conditioning on selection.",
+      "options": [
+        "a main effect is read as universal",
+        "a simultaneous local shock violates parallel trends",
+        "selective omission of tests shrinks the declared family",
+        "selection creates a spurious skill trade-off"
+      ]
+    },
+    {
+      "id": "ds.v2.020.3",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — selection creates a spurious skill trade-off. Which check would give the most direct evidence?",
+      "answer": [
+        "compare applicant and admitted cohorts"
+      ],
+      "hint": "Focus on the assumption behind Collider bias.",
+      "why": "Compare applicant and admitted cohorts. This targets the risk that selection creates a spurious skill trade-off. Conditioning on a common consequence opens a noncausal path.",
+      "options": [
+        "inspect pre-trends and policy timing",
+        "compute fitted marginal effects by region",
+        "match reported outcomes to the analysis plan",
+        "compare applicant and admitted cohorts"
+      ]
+    },
+    {
+      "id": "ds.v2.020.4",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "written"
+      ],
+      "objective": "Repair and verify · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Collider bias issue and explain how to verify it.\nSelection creates a spurious skill trade-off.",
+      "answer": [
+        "Avoid unnecessary conditioning on selection. Verify the result — compare applicant and admitted cohorts. Conditioning on a common consequence opens a noncausal path."
+      ],
+      "hint": "Conditioning on a common consequence opens a noncausal path.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "avoid unnecessary conditioning on selection",
+        "compare applicant and admitted cohorts"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that the broader population may be unobserved.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.020.5",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Selection creates a spurious skill trade-off.\nB · A main effect is read as universal.",
+      "answer": [
+        "avoid unnecessary conditioning on selection",
+        "report conditional slopes at meaningful reference points"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Collider bias — avoid unnecessary conditioning on selection, since conditioning on a common consequence opens a noncausal path.\nB · Interaction terms — report conditional slopes at meaningful reference points, since a product term modifies one slope with another predictor.",
+      "options": [
+        "report conditional slopes at meaningful reference points",
+        "truncate weak directions with a justified tolerance",
+        "avoid unnecessary conditioning on selection",
+        "assert named axis sizes and test nonsquare fixtures"
+      ]
+    },
+    {
+      "id": "ds.v2.020.6",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to explain an association appearing only among accepted applicants and to compute all user-item affinity scores. Match Collider bias and Matrix multiplication to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Collider bias can help explain an association appearing only among accepted applicants because conditioning on a common consequence opens a noncausal path. Constraint — the broader population may be unobserved. Matrix multiplication can help compute all user-item affinity scores because row-column dot products contract the shared latent dimension. Constraint — a full score matrix can be enormous."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "conditioning on a common consequence opens a noncausal path",
+        "row-column dot products contract the shared latent dimension",
+        "explain an association appearing only among accepted applicants",
+        "compute all user-item affinity scores",
+        "the broader population may be unobserved",
+        "a full score matrix can be enormous"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.020.7",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "calc"
+      ],
+      "objective": "Apply the concept · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Two independent fair binary skills. Select if either is present. Among selected people with skill A, probability of skill B?",
+      "answer": [
+        "0.5"
+      ],
+      "why": "Compute 1/2 = 0.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1/2"
+    },
+    {
+      "id": "ds.v2.020.8",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Collider bias. The goal is to explain an association appearing only among accepted applicants. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because conditioning on a common consequence opens a noncausal path. Budget for the possibility that the broader population may be unobserved. Before wider use, compare applicant and admitted cohorts. If the concern persists, avoid unnecessary conditioning on selection and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether selection creates a spurious skill trade-off?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "the broader population may be unobserved",
+        "compare applicant and admitted cohorts",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if the broader population may be unobserved. Explain which evidence would change the decision.",
+      "mistake": "Promising that Collider bias alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.020.9",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Collider bias",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Collider bias",
+        "Correlation & causality",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Collider bias",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Employees who volunteered for a training course subsequently sold more per month.\n\nYou own the Collider bias review. A colleague proposes the following change — avoid unnecessary conditioning on selection. Design a falsifiable check of its value, address the constraint that the broader population may be unobserved, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether selection creates a spurious skill trade-off. In a controlled comparison, compare applicant and admitted cohorts. Hold the other changes fixed, then avoid unnecessary conditioning on selection and repeat on independent examples. Draw the timing of motivation, assignment and sales. Compare pre-trends and test a placebo date or propose a randomised offer. Compare the benefit against the cost — the broader population may be unobserved. Do not present a selected association as a treatment effect. Freeze a paired test set for both versions. Include a targeted check (compare applicant and admitted cohorts) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Collider bias. What evidence could rule it out?",
+      "why": "Conditioning on a common consequence opens a noncausal path. The proposed intervention needs both a direct check and a decision rule. Do not present a selected association as a treatment effect.",
+      "points": [
+        "compare applicant and admitted cohorts",
+        "Draw the timing of motivation, assignment and sales. Compare pre-trends and test a placebo date or propose a randomised offer.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not present a selected association as a treatment effect.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare applicant and admitted cohorts) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether selection creates a spurious skill trade-off.",
+      "mistake": "Ignoring the operational constraint — the broader population may be unobserved.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.021.0",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "choice"
+      ],
+      "objective": "Select a method · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate a policy change using an untreated comparison region. Which option most directly addresses this requirement?",
+      "answer": [
+        "Difference in differences"
+      ],
+      "hint": "Changes in the control approximate the untreated trend for treated units.",
+      "why": "Changes in the control approximate the untreated trend for treated units. A simultaneous local shock violates parallel trends. To check, inspect pre-trends and policy timing.",
+      "options": [
+        "Difference in differences",
+        "Effect size",
+        "False discovery rate",
+        "Pearson correlation"
+      ]
+    },
+    {
+      "id": "ds.v2.021.1",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Difference in differences · Explain the central mechanism from memory.",
+      "answer": [
+        "Changes in the control approximate the untreated trend for treated units."
+      ],
+      "hint": "Start from the goal — estimate a policy change using an untreated comparison region.",
+      "why": "This helps you estimate a policy change using an untreated comparison region. A remaining limitation is that pre-trends cannot prove the counterfactual."
+    },
+    {
+      "id": "ds.v2.021.2",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Difference in differences to estimate a policy change using an untreated comparison region. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a simultaneous local shock violates parallel trends"
+      ],
+      "hint": "Changes in the control approximate the untreated trend for treated units.",
+      "why": "A simultaneous local shock violates parallel trends. To investigate, inspect pre-trends and policy timing. Then seek unaffected comparable controls and placebo periods.",
+      "options": [
+        "selective omission of tests shrinks the declared family",
+        "a simultaneous local shock violates parallel trends",
+        "a strong curved relationship has near-zero correlation",
+        "huge samples make negligible differences significant"
+      ]
+    },
+    {
+      "id": "ds.v2.021.3",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a simultaneous local shock violates parallel trends. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect pre-trends and policy timing"
+      ],
+      "hint": "Focus on the assumption behind Difference in differences.",
+      "why": "Inspect pre-trends and policy timing. This targets the risk that a simultaneous local shock violates parallel trends. Changes in the control approximate the untreated trend for treated units.",
+      "options": [
+        "compare the interval to a business relevance margin",
+        "inspect a scatter plot and nonlinear smooth",
+        "match reported outcomes to the analysis plan",
+        "inspect pre-trends and policy timing"
+      ]
+    },
+    {
+      "id": "ds.v2.021.4",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "written"
+      ],
+      "objective": "Repair and verify · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Difference in differences issue and explain how to verify it.\nA simultaneous local shock violates parallel trends.",
+      "answer": [
+        "Seek unaffected comparable controls and placebo periods. Verify the result — inspect pre-trends and policy timing. Changes in the control approximate the untreated trend for treated units."
+      ],
+      "hint": "Changes in the control approximate the untreated trend for treated units.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "seek unaffected comparable controls and placebo periods",
+        "inspect pre-trends and policy timing"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that pre-trends cannot prove the counterfactual.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.021.5",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A simultaneous local shock violates parallel trends.\nB · A main effect is read as universal.",
+      "answer": [
+        "seek unaffected comparable controls and placebo periods",
+        "report conditional slopes at meaningful reference points"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Difference in differences — seek unaffected comparable controls and placebo periods, since changes in the control approximate the untreated trend for treated units.\nB · Interaction terms — report conditional slopes at meaningful reference points, since a product term modifies one slope with another predictor.",
+      "options": [
+        "truncate weak directions with a justified tolerance",
+        "seek unaffected comparable controls and placebo periods",
+        "assert named axis sizes and test nonsquare fixtures",
+        "report conditional slopes at meaningful reference points"
+      ]
+    },
+    {
+      "id": "ds.v2.021.6",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate a policy change using an untreated comparison region and to solve a nearly rank-deficient least-squares problem. Match Difference in differences and Singular value decomposition to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Difference in differences can help estimate a policy change using an untreated comparison region because changes in the control approximate the untreated trend for treated units. Failure to watch for — a simultaneous local shock violates parallel trends. Singular value decomposition can help solve a nearly rank-deficient least-squares problem because orthogonal factors isolate small singular directions. Failure to watch for — inverting tiny singular values magnifies noise."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "changes in the control approximate the untreated trend for treated units",
+        "orthogonal factors isolate small singular directions",
+        "estimate a policy change using an untreated comparison region",
+        "solve a nearly rank-deficient least-squares problem",
+        "a simultaneous local shock violates parallel trends",
+        "inverting tiny singular values magnifies noise"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.021.7",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "calc"
+      ],
+      "objective": "Apply the concept · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Treatment rose 12 to 19 and control rose 9 to 13. Difference in differences?",
+      "answer": [
+        "3"
+      ],
+      "why": "Compute (19-12)-(13-9) = 3. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(19-12)-(13-9)"
+    },
+    {
+      "id": "ds.v2.021.8",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Difference in differences. The goal is to estimate a policy change using an untreated comparison region. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because changes in the control approximate the untreated trend for treated units. Budget for the possibility that pre-trends cannot prove the counterfactual. Before wider use, inspect pre-trends and policy timing. If the concern persists, seek unaffected comparable controls and placebo periods and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a simultaneous local shock violates parallel trends?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "pre-trends cannot prove the counterfactual",
+        "inspect pre-trends and policy timing",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if pre-trends cannot prove the counterfactual. Explain which evidence would change the decision.",
+      "mistake": "Promising that Difference in differences alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.021.9",
+      "subject": "ds",
+      "topic": "Correlation & causality",
+      "subtopic": "Difference in differences",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Difference in differences",
+        "Correlation & causality",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Difference in differences",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Employees who volunteered for a training course subsequently sold more per month.\n\nYou own the Difference in differences review. A colleague proposes the following change — seek unaffected comparable controls and placebo periods. Design a falsifiable check of its value, address the constraint that pre-trends cannot prove the counterfactual, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a simultaneous local shock violates parallel trends. In a controlled comparison, inspect pre-trends and policy timing. Hold the other changes fixed, then seek unaffected comparable controls and placebo periods and repeat on independent examples. Draw the timing of motivation, assignment and sales. Compare pre-trends and test a placebo date or propose a randomised offer. Compare the benefit against the cost — pre-trends cannot prove the counterfactual. Do not present a selected association as a treatment effect. Reserve an independent set outside development. Vary the conditions surrounding this risk — a simultaneous local shock violates parallel trends. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Difference in differences. What evidence could rule it out?",
+      "why": "Changes in the control approximate the untreated trend for treated units. The proposed intervention needs both a direct check and a decision rule. Do not present a selected association as a treatment effect.",
+      "points": [
+        "inspect pre-trends and policy timing",
+        "Draw the timing of motivation, assignment and sales. Compare pre-trends and test a placebo date or propose a randomised offer.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not present a selected association as a treatment effect.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a simultaneous local shock violates parallel trends. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a simultaneous local shock violates parallel trends.",
+      "mistake": "Ignoring the operational constraint — pre-trends cannot prove the counterfactual.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

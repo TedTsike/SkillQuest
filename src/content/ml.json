@@ -1,0 +1,174 @@
+{
+  "id": "ml",
+  "name": "Machine Learning",
+  "title": "Machine Learning",
+  "lessons": [
+    {
+      "topic": "Learning from Data",
+      "questions": [
+        {
+          "id": "ml-1-1",
+          "type": "choice",
+          "prompt": "Which task uses supervised learning?",
+          "options": [
+            "Grouping unlabeled photos",
+            "Predicting rent from past listings with known prices",
+            "Compressing unlabeled data",
+            "Finding clusters"
+          ],
+          "answer": [
+            "Predicting rent from past listings with known prices"
+          ],
+          "why": "Known prices provide targets. The model learns a mapping from listing features to rent."
+        },
+        {
+          "id": "ml-1-2",
+          "type": "flash",
+          "prompt": "What is a feature?",
+          "answer": [
+            "An input variable for a model."
+          ],
+          "why": "For example, floor area and location can be features when predicting rent."
+        },
+        {
+          "id": "ml-1-3",
+          "type": "multi",
+          "prompt": "Which tasks are classification problems?",
+          "options": [
+            "Detecting spam",
+            "Predicting tomorrow’s temperature in °C",
+            "Recognizing a handwritten digit",
+            "Estimating a delivery time in minutes"
+          ],
+          "answer": [
+            "Detecting spam",
+            "Recognizing a handwritten digit"
+          ],
+          "why": "Classification predicts categories. A digit is a category here, even though its name is a number."
+        },
+        {
+          "id": "ml-1-4",
+          "type": "blank",
+          "prompt": "Predicting a continuous value is called ___.",
+          "answer": [
+            "regression"
+          ],
+          "why": "Regression predicts a numeric quantity, such as price or distance."
+        }
+      ]
+    },
+    {
+      "topic": "Evaluating Models",
+      "questions": [
+        {
+          "id": "ml-2-1",
+          "type": "choice",
+          "prompt": "A classifier gets 45 out of 50 predictions right. What is its accuracy?",
+          "options": [
+            "45%",
+            "95%",
+            "90%",
+            "50%"
+          ],
+          "answer": [
+            "90%"
+          ],
+          "why": "Accuracy divides correct predictions by all predictions. 45 ÷ 50 = 0.9."
+        },
+        {
+          "id": "ml-2-2",
+          "type": "flash",
+          "prompt": "When is a validation set used?",
+          "answer": [
+            "During model selection and tuning."
+          ],
+          "why": "Keep a separate test set for the final evaluation after selecting a model."
+        },
+        {
+          "id": "ml-2-3",
+          "type": "choice",
+          "prompt": "Which metric asks what fraction of actual positives were detected?",
+          "options": [
+            "Precision",
+            "Recall",
+            "Accuracy",
+            "Mean absolute error"
+          ],
+          "answer": [
+            "Recall"
+          ],
+          "why": "Recall = true positives ÷ (true positives + false negatives)."
+        },
+        {
+          "id": "ml-2-4",
+          "type": "multi",
+          "prompt": "Which are signs of possible overfitting?",
+          "options": [
+            "Low training error but high validation error",
+            "Both errors are low",
+            "Validation error rises as training error falls",
+            "Both errors stay high"
+          ],
+          "answer": [
+            "Low training error but high validation error",
+            "Validation error rises as training error falls"
+          ],
+          "why": "A growing gap suggests the model is fitting details that do not generalize."
+        }
+      ]
+    },
+    {
+      "topic": "Generalization",
+      "questions": [
+        {
+          "id": "ml-3-1",
+          "type": "choice",
+          "prompt": "How should you scale features during cross-validation?",
+          "options": [
+            "Fit once on all data",
+            "Scale each test row separately",
+            "Fit only on each fold’s training rows",
+            "Fit on validation rows"
+          ],
+          "answer": [
+            "Fit only on each fold’s training rows"
+          ],
+          "why": "Fitting the scaler within each training fold prevents validation statistics from leaking into training."
+        },
+        {
+          "id": "ml-3-2",
+          "type": "blank",
+          "prompt": "Which penalty uses the sum of squared weights? Enter L1 or L2.",
+          "answer": [
+            "L2"
+          ],
+          "why": "L2 penalizes large weights quadratically. L1 sums absolute values."
+        },
+        {
+          "id": "ml-3-3",
+          "type": "choice",
+          "prompt": "A decision tree has high variance. What is likely to help?",
+          "options": [
+            "Increase maximum depth",
+            "Remove the validation set",
+            "Use an ID as a feature",
+            "Average many decorrelated trees"
+          ],
+          "answer": [
+            "Average many decorrelated trees"
+          ],
+          "why": "Averaging trees with different errors can reduce variance. Random forests use this idea."
+        },
+        {
+          "id": "ml-3-4",
+          "type": "flash",
+          "prompt": "Why use a chronological split to forecast demand?",
+          "answer": [
+            "To simulate predicting unseen future observations."
+          ],
+          "why": "Random splits may let later information influence predictions for earlier dates."
+        }
+      ]
+    }
+  ]
+}

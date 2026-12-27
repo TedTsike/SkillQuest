@@ -1,0 +1,1368 @@
+{
+  "id": "py-12",
+  "topic": "Functions, scope & closures",
+  "notes": [
+    {
+      "title": "Argument binding",
+      "concept": "A bare star makes following parameters keyword-only.",
+      "example": "To force callers to name a timeout, watch for this problem — old positional calls break. One response is to migrate callers to explicit keywords.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nCall a keyword-only multiplier.\nsolve([3,4]) → 12"
+    },
+    {
+      "title": "Lexical closures",
+      "concept": "Free variables resolve through enclosing bindings.",
+      "example": "To retain a configurable threshold in a callback, watch for this problem — callbacks created in a loop share its final binding. One response is to capture each threshold through a factory.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nCapture each multiplier and apply all functions to 2.\nsolve([1,3,5]) → [2, 6, 10]"
+    },
+    {
+      "title": "Nonlocal assignment",
+      "concept": "Nonlocal rebinds an existing enclosing function variable.",
+      "example": "To increment a private counter across calls, watch for this problem — plain assignment creates an uninitialised local read. One response is to declare nonlocal before updating.",
+      "formula": "Compute running totals. Implement solve(r) and justify its cost.\nsolve([2,-1,5]) → [2, 1, 6]"
+    },
+    {
+      "title": "Default arguments",
+      "concept": "Default expressions run when the function is defined.",
+      "example": "To make a fresh optional accumulator per call, watch for this problem — a default list carries entries between calls. One response is to allocate inside when the argument is None.",
+      "formula": "Append to a fresh copy of an optional list. Supply the missing name.\nsolve([None,9]) → [9]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.012.0",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "choice"
+      ],
+      "objective": "Select a method · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "Which Python function-signature mechanism enforces a keyword-only timeout without checking it inside the function?",
+      "answer": [
+        "Argument binding"
+      ],
+      "hint": "A bare star makes following parameters keyword-only.",
+      "why": "A bare star makes following parameters keyword-only. Old positional calls break. To check, call with a second positional value.",
+      "options": [
+        "Default arguments",
+        "Decorator metadata",
+        "Type annotation",
+        "Argument binding"
+      ]
+    },
+    {
+      "id": "py.v2.012.1",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Argument binding · Explain the central mechanism from memory.",
+      "answer": [
+        "A bare star makes following parameters keyword-only."
+      ],
+      "hint": "Start from the goal — force callers to name a timeout.",
+      "why": "This helps you force callers to name a timeout. A remaining limitation is that parameter names become part of the API."
+    },
+    {
+      "id": "py.v2.012.2",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Argument binding to force callers to name a timeout. Which failure is most directly associated with that decision?",
+      "answer": [
+        "old positional calls break"
+      ],
+      "hint": "A bare star makes following parameters keyword-only.",
+      "why": "Old positional calls break. To investigate, call with a second positional value. Then migrate callers to explicit keywords.",
+      "options": [
+        "empty suffix and absent separator look similar",
+        "a default list carries entries between calls",
+        "old positional calls break",
+        "truncation puts small negative offsets in bin zero"
+      ]
+    },
+    {
+      "id": "py.v2.012.3",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Argument binding · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "TypeError"
+      ],
+      "hint": "A bare star makes following parameters keyword-only.",
+      "why": "A bare star requires the following parameter to be supplied by name. Use price(3,tax=0.2).",
+      "options": [
+        "TypeError",
+        "NameError",
+        "KeyError",
+        "ValueError"
+      ],
+      "code": "def price(x,*,tax): return x*(1+tax)\nprice(3,0.2)",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.012.4",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "written"
+      ],
+      "objective": "Repair and verify · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Argument binding issue and explain how to verify it.\nOld positional calls break.",
+      "answer": [
+        "Migrate callers to explicit keywords. Verify the result — call with a second positional value. A bare star makes following parameters keyword-only."
+      ],
+      "hint": "A bare star makes following parameters keyword-only.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "migrate callers to explicit keywords",
+        "call with a second positional value"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that parameter names become part of the API.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.012.5",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Old positional calls break.\nB · Callbacks created in a loop share its final binding.",
+      "answer": [
+        "migrate callers to explicit keywords",
+        "capture each threshold through a factory"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Argument binding — migrate callers to explicit keywords, since a bare star makes following parameters keyword-only.\nB · Lexical closures — capture each threshold through a factory, since free variables resolve through enclosing bindings.",
+      "options": [
+        "capture each threshold through a factory",
+        "use compatible signatures and cooperative super calls",
+        "migrate callers to explicit keywords",
+        "allocate inside when the argument is None"
+      ]
+    },
+    {
+      "id": "py.v2.012.6",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to force callers to name a timeout and to make a fresh optional accumulator per call. Match Argument binding and Default arguments to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Argument binding can help force callers to name a timeout because a bare star makes following parameters keyword-only. Failure to watch for — old positional calls break. Default arguments can help make a fresh optional accumulator per call because default expressions run when the function is defined. Failure to watch for — a default list carries entries between calls."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a bare star makes following parameters keyword-only",
+        "default expressions run when the function is defined",
+        "force callers to name a timeout",
+        "make a fresh optional accumulator per call",
+        "old positional calls break",
+        "a default list carries entries between calls"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.012.7",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "output"
+      ],
+      "objective": "Apply the concept · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "k must bind by name.",
+      "hint": "k must bind by name",
+      "tests": "solve([3,4]) → 12\nsolve(['ab',2]) → 'abab'",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nCall a keyword-only multiplier.",
+      "code": "def solve(r):\n    return (lambda x,*,k:x*k)(r[0],k=r[1])\nprint(repr(solve([3,4])))",
+      "answer": [
+        "12"
+      ]
+    },
+    {
+      "id": "py.v2.012.8",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Argument binding. The goal is to force callers to name a timeout. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a bare star makes following parameters keyword-only. Budget for the possibility that parameter names become part of the API. Before wider use, call with a second positional value. If the concern persists, migrate callers to explicit keywords and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether old positional calls break?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "parameter names become part of the API",
+        "call with a second positional value",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if parameter names become part of the API. Explain which evidence would change the decision.",
+      "mistake": "Promising that Argument binding alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.012.9",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Argument binding",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Argument binding",
+        "Functions, scope & closures",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Argument binding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A callback factory serves several tenants within a long-running process. Tests pass in isolation but fail when reordered.\n\nYou own the Argument binding review. A colleague proposes the following change — migrate callers to explicit keywords. Design a falsifiable check of its value, address the constraint that parameter names become part of the API, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether old positional calls break. In a controlled comparison, call with a second positional value. Hold the other changes fixed, then migrate callers to explicit keywords and repeat on independent examples. Invoke two independently configured instances in alternating order, then replay in reverse. Verify that one instance cannot change the next result. Compare the benefit against the cost — parameter names become part of the API. Block a release if requests depend on unrelated prior calls. Freeze a paired test set for both versions. Include a targeted check (call with a second positional value) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Argument binding. What evidence could rule it out?",
+      "why": "A bare star makes following parameters keyword-only. The proposed intervention needs both a direct check and a decision rule. Block a release if requests depend on unrelated prior calls.",
+      "points": [
+        "call with a second positional value",
+        "Invoke two independently configured instances in alternating order, then replay in reverse. Verify that one instance cannot change the next result.",
+        "Compare the intervention against the unchanged baseline",
+        "Block a release if requests depend on unrelated prior calls.",
+        "Freeze a paired test set for both versions. Include a targeted check (call with a second positional value) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether old positional calls break.",
+      "mistake": "Ignoring the operational constraint — parameter names become part of the API.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.013.0",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "choice"
+      ],
+      "objective": "Select a method · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to retain a configurable threshold in a callback. Which option most directly addresses this requirement?",
+      "answer": [
+        "Lexical closures"
+      ],
+      "hint": "Free variables resolve through enclosing bindings.",
+      "why": "Free variables resolve through enclosing bindings. Callbacks created in a loop share its final binding. To check, invoke callbacks after the loop ends.",
+      "options": [
+        "Truth testing",
+        "Integer floor division",
+        "Nonlocal assignment",
+        "Lexical closures"
+      ]
+    },
+    {
+      "id": "py.v2.013.1",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Lexical closures · Explain the central mechanism from memory.",
+      "answer": [
+        "Free variables resolve through enclosing bindings."
+      ],
+      "hint": "Start from the goal — retain a configurable threshold in a callback.",
+      "why": "This helps you retain a configurable threshold in a callback. A remaining limitation is that captured objects stay alive."
+    },
+    {
+      "id": "py.v2.013.2",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Lexical closures to retain a configurable threshold in a callback. Which failure is most directly associated with that decision?",
+      "answer": [
+        "callbacks created in a loop share its final binding"
+      ],
+      "hint": "Free variables resolve through enclosing bindings.",
+      "why": "Callbacks created in a loop share its final binding. To investigate, invoke callbacks after the loop ends. Then capture each threshold through a factory.",
+      "options": [
+        "truncation puts small negative offsets in bin zero",
+        "callbacks created in a loop share its final binding",
+        "zero is mistaken for absent data",
+        "plain assignment creates an uninitialised local read"
+      ]
+    },
+    {
+      "id": "py.v2.013.3",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — callbacks created in a loop share its final binding. Which check would give the most direct evidence?",
+      "answer": [
+        "invoke callbacks after the loop ends"
+      ],
+      "hint": "Focus on the assumption behind Lexical closures.",
+      "why": "Invoke callbacks after the loop ends. This targets the risk that callbacks created in a loop share its final binding. Free variables resolve through enclosing bindings.",
+      "options": [
+        "invoke an increment closure twice",
+        "pass a valid zero",
+        "evaluate minus one divided by the bin width",
+        "invoke callbacks after the loop ends"
+      ]
+    },
+    {
+      "id": "py.v2.013.4",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "written"
+      ],
+      "objective": "Repair and verify · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Lexical closures issue and explain how to verify it.\nCallbacks created in a loop share its final binding.",
+      "answer": [
+        "Capture each threshold through a factory. Verify the result — invoke callbacks after the loop ends. Free variables resolve through enclosing bindings."
+      ],
+      "hint": "Free variables resolve through enclosing bindings.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "capture each threshold through a factory",
+        "invoke callbacks after the loop ends"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that captured objects stay alive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.013.5",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Callbacks created in a loop share its final binding.\nB · Plain assignment creates an uninitialised local read.",
+      "answer": [
+        "capture each threshold through a factory",
+        "declare nonlocal before updating"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Lexical closures — capture each threshold through a factory, since free variables resolve through enclosing bindings.\nB · Nonlocal assignment — declare nonlocal before updating, since nonlocal rebinds an existing enclosing function variable.",
+      "options": [
+        "write to a distinct backing field",
+        "capture each threshold through a factory",
+        "allocate inside when the argument is None",
+        "declare nonlocal before updating"
+      ]
+    },
+    {
+      "id": "py.v2.013.6",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to retain a configurable threshold in a callback and to make a fresh optional accumulator per call. Match Lexical closures and Default arguments to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Lexical closures can help retain a configurable threshold in a callback because free variables resolve through enclosing bindings. Diagnostic — invoke callbacks after the loop ends. Default arguments can help make a fresh optional accumulator per call because default expressions run when the function is defined. Diagnostic — call twice without passing a list."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "free variables resolve through enclosing bindings",
+        "default expressions run when the function is defined",
+        "retain a configurable threshold in a callback",
+        "make a fresh optional accumulator per call",
+        "invoke callbacks after the loop ends",
+        "call twice without passing a list"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.013.7",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "output"
+      ],
+      "objective": "Apply the concept · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Defaults capture values during definition.",
+      "hint": "Defaults capture values during definition",
+      "tests": "solve([1,3,5]) → [2, 6, 10]\nsolve([0,7]) → [0, 14]",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nCapture each multiplier and apply all functions to 2.",
+      "code": "def solve(r):\n    return [f(2) for f in [lambda x,i=i:x*i for i in r]]\nprint(repr(solve([1,3,5])))",
+      "answer": [
+        "[2, 6, 10]"
+      ]
+    },
+    {
+      "id": "py.v2.013.8",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Lexical closures. The goal is to retain a configurable threshold in a callback. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because free variables resolve through enclosing bindings. Budget for the possibility that captured objects stay alive. Before wider use, invoke callbacks after the loop ends. If the concern persists, capture each threshold through a factory and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether callbacks created in a loop share its final binding?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "captured objects stay alive",
+        "invoke callbacks after the loop ends",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if captured objects stay alive. Explain which evidence would change the decision.",
+      "mistake": "Promising that Lexical closures alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.013.9",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Lexical closures",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Lexical closures",
+        "Functions, scope & closures",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Lexical closures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A callback factory serves several tenants within a long-running process. Tests pass in isolation but fail when reordered.\n\nYou own the Lexical closures review. A colleague proposes the following change — capture each threshold through a factory. Design a falsifiable check of its value, address the constraint that captured objects stay alive, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether callbacks created in a loop share its final binding. In a controlled comparison, invoke callbacks after the loop ends. Hold the other changes fixed, then capture each threshold through a factory and repeat on independent examples. Invoke two independently configured instances in alternating order, then replay in reverse. Verify that one instance cannot change the next result. Compare the benefit against the cost — captured objects stay alive. Block a release if requests depend on unrelated prior calls. Reserve an independent set outside development. Vary the conditions surrounding this risk — callbacks created in a loop share its final binding. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Lexical closures. What evidence could rule it out?",
+      "why": "Free variables resolve through enclosing bindings. The proposed intervention needs both a direct check and a decision rule. Block a release if requests depend on unrelated prior calls.",
+      "points": [
+        "invoke callbacks after the loop ends",
+        "Invoke two independently configured instances in alternating order, then replay in reverse. Verify that one instance cannot change the next result.",
+        "Compare the intervention against the unchanged baseline",
+        "Block a release if requests depend on unrelated prior calls.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — callbacks created in a loop share its final binding. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether callbacks created in a loop share its final binding.",
+      "mistake": "Ignoring the operational constraint — captured objects stay alive.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.014.0",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "choice"
+      ],
+      "objective": "Select a method · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to increment a private counter across calls. Which option most directly addresses this requirement?",
+      "answer": [
+        "Nonlocal assignment"
+      ],
+      "hint": "Nonlocal rebinds an existing enclosing function variable.",
+      "why": "Nonlocal rebinds an existing enclosing function variable. Plain assignment creates an uninitialised local read. To check, invoke an increment closure twice.",
+      "options": [
+        "Argument binding",
+        "Nonlocal assignment",
+        "Truth testing",
+        "Formatted strings"
+      ]
+    },
+    {
+      "id": "py.v2.014.1",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Nonlocal assignment · Explain the central mechanism from memory.",
+      "answer": [
+        "Nonlocal rebinds an existing enclosing function variable."
+      ],
+      "hint": "Start from the goal — increment a private counter across calls.",
+      "why": "This helps you increment a private counter across calls. A remaining limitation is that shared closure state complicates concurrent calls."
+    },
+    {
+      "id": "py.v2.014.2",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Nonlocal assignment to increment a private counter across calls. Which failure is most directly associated with that decision?",
+      "answer": [
+        "plain assignment creates an uninitialised local read"
+      ],
+      "hint": "Nonlocal rebinds an existing enclosing function variable.",
+      "why": "Plain assignment creates an uninitialised local read. To investigate, invoke an increment closure twice. Then declare nonlocal before updating.",
+      "options": [
+        "zero is mistaken for absent data",
+        "plain assignment creates an uninitialised local read",
+        "old positional calls break",
+        "pre-scaled inputs inflate the display"
+      ]
+    },
+    {
+      "id": "py.v2.014.3",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Nonlocal assignment · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "UnboundLocalError"
+      ],
+      "hint": "Nonlocal rebinds an existing enclosing function variable.",
+      "why": "The assignment makes n local to step. Declare nonlocal n before incrementing the enclosing counter.",
+      "options": [
+        "UnboundLocalError",
+        "AttributeError",
+        "SyntaxError",
+        "TypeError"
+      ],
+      "code": "def outer():\n    n=0\n    def step():\n        n+=1\n    step()\nouter()",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.014.4",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "written"
+      ],
+      "objective": "Repair and verify · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Nonlocal assignment issue and explain how to verify it.\nPlain assignment creates an uninitialised local read.",
+      "answer": [
+        "Declare nonlocal before updating. Verify the result — invoke an increment closure twice. Nonlocal rebinds an existing enclosing function variable."
+      ],
+      "hint": "Nonlocal rebinds an existing enclosing function variable.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "declare nonlocal before updating",
+        "invoke an increment closure twice"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that shared closure state complicates concurrent calls.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.014.5",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Plain assignment creates an uninitialised local read.\nB · Direct parent calls can initialise a base twice.",
+      "answer": [
+        "declare nonlocal before updating",
+        "use compatible signatures and cooperative super calls"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Nonlocal assignment — declare nonlocal before updating, since nonlocal rebinds an existing enclosing function variable.\nB · Cooperative inheritance — use compatible signatures and cooperative super calls, since super follows the method resolution order.",
+      "options": [
+        "return a fresh iterator from the iterable",
+        "declare nonlocal before updating",
+        "use compatible signatures and cooperative super calls",
+        "write to a distinct backing field"
+      ]
+    },
+    {
+      "id": "py.v2.014.6",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to expose a custom stream to a for loop and to increment a private counter across calls. Match Nonlocal assignment and Iterator protocol to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Nonlocal assignment can help increment a private counter across calls because nonlocal rebinds an existing enclosing function variable. Constraint — shared closure state complicates concurrent calls. Iterator protocol can help expose a custom stream to a for loop because next requests items until StopIteration. Constraint — fresh traversal may reopen the data source."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "nonlocal rebinds an existing enclosing function variable",
+        "next requests items until StopIteration",
+        "increment a private counter across calls",
+        "expose a custom stream to a for loop",
+        "shared closure state complicates concurrent calls",
+        "fresh traversal may reopen the data source"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.014.7",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "coding"
+      ],
+      "objective": "Apply the concept · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Each step adds to the last total.",
+      "hint": "Each step adds to the last total",
+      "tests": "solve([2,-1,5]) → [2, 1, 6]\nsolve([]) → []",
+      "type": "coding",
+      "prompt": "Compute running totals. Implement solve(r) and justify its cost.",
+      "code": "solve([2,-1,5]) → [2, 1, 6]\nsolve([]) → []\nAvailable modules or aliases · itertools",
+      "answer": [
+        "def solve(r):\n    return list(itertools.accumulate(r))"
+      ],
+      "points": [
+        "Each step adds to the last total",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.014.8",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Nonlocal assignment. The goal is to increment a private counter across calls. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because nonlocal rebinds an existing enclosing function variable. Budget for the possibility that shared closure state complicates concurrent calls. Before wider use, invoke an increment closure twice. If the concern persists, declare nonlocal before updating and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether plain assignment creates an uninitialised local read?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "shared closure state complicates concurrent calls",
+        "invoke an increment closure twice",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if shared closure state complicates concurrent calls. Explain which evidence would change the decision.",
+      "mistake": "Promising that Nonlocal assignment alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.014.9",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Nonlocal assignment",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Nonlocal assignment",
+        "Functions, scope & closures",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Nonlocal assignment",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A callback factory serves several tenants within a long-running process. Tests pass in isolation but fail when reordered.\n\nYou own the Nonlocal assignment review. A colleague proposes the following change — declare nonlocal before updating. Design a falsifiable check of its value, address the constraint that shared closure state complicates concurrent calls, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether plain assignment creates an uninitialised local read. In a controlled comparison, invoke an increment closure twice. Hold the other changes fixed, then declare nonlocal before updating and repeat on independent examples. Invoke two independently configured instances in alternating order, then replay in reverse. Verify that one instance cannot change the next result. Compare the benefit against the cost — shared closure state complicates concurrent calls. Block a release if requests depend on unrelated prior calls. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, invoke an increment closure twice. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Nonlocal assignment. What evidence could rule it out?",
+      "why": "Nonlocal rebinds an existing enclosing function variable. The proposed intervention needs both a direct check and a decision rule. Block a release if requests depend on unrelated prior calls.",
+      "points": [
+        "invoke an increment closure twice",
+        "Invoke two independently configured instances in alternating order, then replay in reverse. Verify that one instance cannot change the next result.",
+        "Compare the intervention against the unchanged baseline",
+        "Block a release if requests depend on unrelated prior calls.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, invoke an increment closure twice. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether plain assignment creates an uninitialised local read.",
+      "mistake": "Ignoring the operational constraint — shared closure state complicates concurrent calls.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.015.0",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "choice"
+      ],
+      "objective": "Select a method · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to make a fresh optional accumulator per call. Which option most directly addresses this requirement?",
+      "answer": [
+        "Default arguments"
+      ],
+      "hint": "Default expressions run when the function is defined.",
+      "why": "Default expressions run when the function is defined. A default list carries entries between calls. To check, call twice without passing a list.",
+      "options": [
+        "Iterator protocol",
+        "Generator expressions",
+        "Cooperative inheritance",
+        "Default arguments"
+      ]
+    },
+    {
+      "id": "py.v2.015.1",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Default arguments · Explain the central mechanism from memory.",
+      "answer": [
+        "Default expressions run when the function is defined."
+      ],
+      "hint": "Start from the goal — make a fresh optional accumulator per call.",
+      "why": "This helps you make a fresh optional accumulator per call. A remaining limitation is that a sentinel is needed if None itself is meaningful."
+    },
+    {
+      "id": "py.v2.015.2",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Default arguments to make a fresh optional accumulator per call. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a default list carries entries between calls"
+      ],
+      "hint": "Default expressions run when the function is defined.",
+      "why": "A default list carries entries between calls. To investigate, call twice without passing a list. Then allocate inside when the argument is None.",
+      "options": [
+        "a closed source fails during later iteration",
+        "a default list carries entries between calls",
+        "direct parent calls can initialise a base twice",
+        "a consumed iterator produces no second pass"
+      ]
+    },
+    {
+      "id": "py.v2.015.3",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a default list carries entries between calls. Which check would give the most direct evidence?",
+      "answer": [
+        "call twice without passing a list"
+      ],
+      "hint": "Focus on the assumption behind Default arguments.",
+      "why": "Call twice without passing a list. This targets the risk that a default list carries entries between calls. Default expressions run when the function is defined.",
+      "options": [
+        "consume after leaving the file context",
+        "iterate twice over the same object",
+        "call twice without passing a list",
+        "trace constructor names against the MRO"
+      ]
+    },
+    {
+      "id": "py.v2.015.4",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "written"
+      ],
+      "objective": "Repair and verify · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Default arguments issue and explain how to verify it.\nA default list carries entries between calls.",
+      "answer": [
+        "Allocate inside when the argument is None. Verify the result — call twice without passing a list. Default expressions run when the function is defined."
+      ],
+      "hint": "Default expressions run when the function is defined.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "allocate inside when the argument is None",
+        "call twice without passing a list"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a sentinel is needed if None itself is meaningful.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.015.5",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A default list carries entries between calls.\nB · A closed source fails during later iteration.",
+      "answer": [
+        "allocate inside when the argument is None",
+        "finish reduction inside the context"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Default arguments — allocate inside when the argument is None, since default expressions run when the function is defined.\nB · Generator expressions — finish reduction inside the context, since values are computed on demand.",
+      "options": [
+        "finish reduction inside the context",
+        "pass list itself as the factory",
+        "allocate inside when the argument is None",
+        "return a fresh iterator from the iterable"
+      ]
+    },
+    {
+      "id": "py.v2.015.6",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to expose a custom stream to a for loop and to make a fresh optional accumulator per call. Match Default arguments and Iterator protocol to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Default arguments can help make a fresh optional accumulator per call because default expressions run when the function is defined. Failure to watch for — a default list carries entries between calls. Iterator protocol can help expose a custom stream to a for loop because next requests items until StopIteration. Failure to watch for — a consumed iterator produces no second pass."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "default expressions run when the function is defined",
+        "next requests items until StopIteration",
+        "make a fresh optional accumulator per call",
+        "expose a custom stream to a for loop",
+        "a default list carries entries between calls",
+        "a consumed iterator produces no second pass"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.015.7",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "completion"
+      ],
+      "objective": "Apply the concept · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "A fresh list prevents aliasing.",
+      "hint": "A fresh list prevents aliasing",
+      "tests": "solve([None,9]) → [9]\nsolve([[1],3]) → [1, 3]",
+      "type": "completion",
+      "prompt": "Append to a fresh copy of an optional list. Supply the missing name.",
+      "code": "def solve(r):\n    return [*(r[0] if r[0] is not ___ else []),r[1]]\nsolve([None,9]) → [9]\nsolve([[1],3]) → [1, 3]",
+      "answer": [
+        "None"
+      ]
+    },
+    {
+      "id": "py.v2.015.8",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Default arguments. The goal is to make a fresh optional accumulator per call. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because default expressions run when the function is defined. Budget for the possibility that a sentinel is needed if None itself is meaningful. Before wider use, call twice without passing a list. If the concern persists, allocate inside when the argument is None and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a default list carries entries between calls?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a sentinel is needed if None itself is meaningful",
+        "call twice without passing a list",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a sentinel is needed if None itself is meaningful. Explain which evidence would change the decision.",
+      "mistake": "Promising that Default arguments alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.015.9",
+      "subject": "py",
+      "topic": "Functions, scope & closures",
+      "subtopic": "Default arguments",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Default arguments",
+        "Functions, scope & closures",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Default arguments",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A callback factory serves several tenants within a long-running process. Tests pass in isolation but fail when reordered.\n\nYou own the Default arguments review. A colleague proposes the following change — allocate inside when the argument is None. Design a falsifiable check of its value, address the constraint that a sentinel is needed if None itself is meaningful, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a default list carries entries between calls. In a controlled comparison, call twice without passing a list. Hold the other changes fixed, then allocate inside when the argument is None and repeat on independent examples. Invoke two independently configured instances in alternating order, then replay in reverse. Verify that one instance cannot change the next result. Compare the benefit against the cost — a sentinel is needed if None itself is meaningful. Block a release if requests depend on unrelated prior calls. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a default list carries entries between calls. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Default arguments. What evidence could rule it out?",
+      "why": "Default expressions run when the function is defined. The proposed intervention needs both a direct check and a decision rule. Block a release if requests depend on unrelated prior calls.",
+      "points": [
+        "call twice without passing a list",
+        "Invoke two independently configured instances in alternating order, then replay in reverse. Verify that one instance cannot change the next result.",
+        "Compare the intervention against the unchanged baseline",
+        "Block a release if requests depend on unrelated prior calls.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a default list carries entries between calls. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a default list carries entries between calls.",
+      "mistake": "Ignoring the operational constraint — a sentinel is needed if None itself is meaningful.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

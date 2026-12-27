@@ -1,0 +1,1344 @@
+{
+  "id": "ds-14",
+  "topic": "Testing & effect sizes",
+  "notes": [
+    {
+      "title": "Welch t-test",
+      "concept": "Separate variance estimates determine the standard error.",
+      "example": "To compare means of two independent groups with unequal variances, watch for this problem — paired measurements are treated as independent groups. One response is to analyse paired differences for a matched design.",
+      "formula": "Independent group sizes 16 and 25 with SDs 4 and 5 respectively. Welch standard error?\nCompute sqrt(16/16+25/25) = 1.41421. Round only at the end."
+    },
+    {
+      "title": "Permutation test",
+      "concept": "Assignments are permuted according to the design under a sharp null.",
+      "example": "To evaluate a treatment contrast under random assignment, watch for this problem — unrestricted shuffling violates blocked allocation. One response is to permute labels within legal blocks.",
+      "formula": "Assign exactly two of five units to treatment. Distinct random allocations?\nCompute comb(5,2) = 10. Keep the units in the question."
+    },
+    {
+      "title": "False discovery rate",
+      "concept": "Benjamini–Hochberg compares ranked p-values with increasing thresholds.",
+      "example": "To screen many outcomes while controlling expected false discovery proportion, watch for this problem — selective omission of tests shrinks the declared family. One response is to include the prespecified family and check dependence assumptions.",
+      "formula": "Sorted p-values .01,.02,.05,.2. BH procedure at q=.05. Number rejected?\nCompute max(i for i,p in enumerate([.01,.02,.05,.2],1) if p<=i*.05/4) = 2. Keep the units in the question."
+    },
+    {
+      "title": "Effect size",
+      "concept": "An absolute or standardised contrast measures magnitude.",
+      "example": "To decide whether a statistically detectable change matters, watch for this problem — huge samples make negligible differences significant. One response is to report absolute lift and operational impact.",
+      "formula": "Means 17 and 12 with pooled SD 4. Standardised difference?\nCompute (17-12)/4 = 1.25. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.014.0",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "choice"
+      ],
+      "objective": "Select a method · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compare means of two independent groups with unequal variances. Which option most directly addresses this requirement?",
+      "answer": [
+        "Welch t-test"
+      ],
+      "hint": "Separate variance estimates determine the standard error.",
+      "why": "Separate variance estimates determine the standard error. Paired measurements are treated as independent groups. To check, check whether identifiers recur across conditions.",
+      "options": [
+        "Pearson correlation",
+        "Welch t-test",
+        "Confounding",
+        "Permutation test"
+      ]
+    },
+    {
+      "id": "ds.v2.014.1",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Welch t-test · Explain the central mechanism from memory.",
+      "answer": [
+        "Separate variance estimates determine the standard error."
+      ],
+      "hint": "Start from the goal — compare means of two independent groups with unequal variances.",
+      "why": "This helps you compare means of two independent groups with unequal variances. A remaining limitation is that very small skewed groups challenge calibration."
+    },
+    {
+      "id": "ds.v2.014.2",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Welch t-test to compare means of two independent groups with unequal variances. Which failure is most directly associated with that decision?",
+      "answer": [
+        "paired measurements are treated as independent groups"
+      ],
+      "hint": "Separate variance estimates determine the standard error.",
+      "why": "Paired measurements are treated as independent groups. To investigate, check whether identifiers recur across conditions. Then analyse paired differences for a matched design.",
+      "options": [
+        "a strong curved relationship has near-zero correlation",
+        "unrestricted shuffling violates blocked allocation",
+        "paired measurements are treated as independent groups",
+        "motivated employees self-select into training"
+      ]
+    },
+    {
+      "id": "ds.v2.014.3",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — paired measurements are treated as independent groups. Which check would give the most direct evidence?",
+      "answer": [
+        "check whether identifiers recur across conditions"
+      ],
+      "hint": "Focus on the assumption behind Welch t-test.",
+      "why": "Check whether identifiers recur across conditions. This targets the risk that paired measurements are treated as independent groups. Separate variance estimates determine the standard error.",
+      "options": [
+        "inspect a scatter plot and nonlinear smooth",
+        "draw a causal diagram of pre-treatment factors",
+        "check whether identifiers recur across conditions",
+        "reconstruct randomisation strata from the protocol"
+      ]
+    },
+    {
+      "id": "ds.v2.014.4",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "written"
+      ],
+      "objective": "Repair and verify · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Welch t-test issue and explain how to verify it.\nPaired measurements are treated as independent groups.",
+      "answer": [
+        "Analyse paired differences for a matched design. Verify the result — check whether identifiers recur across conditions. Separate variance estimates determine the standard error."
+      ],
+      "hint": "Separate variance estimates determine the standard error.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "analyse paired differences for a matched design",
+        "check whether identifiers recur across conditions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that very small skewed groups challenge calibration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.014.5",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Paired measurements are treated as independent groups.\nB · A strong curved relationship has near-zero correlation.",
+      "answer": [
+        "analyse paired differences for a matched design",
+        "report the shape alongside linear association"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Welch t-test — analyse paired differences for a matched design, since separate variance estimates determine the standard error.\nB · Pearson correlation — report the shape alongside linear association, since covariance is normalised by both standard deviations.",
+      "options": [
+        "analyse paired differences for a matched design",
+        "randomise access or justify an adjustment set",
+        "permute labels within legal blocks",
+        "report the shape alongside linear association"
+      ]
+    },
+    {
+      "id": "ds.v2.014.6",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to evaluate a treatment contrast under random assignment and to compare means of two independent groups with unequal variances. Match Welch t-test and Permutation test to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Welch t-test can help compare means of two independent groups with unequal variances because separate variance estimates determine the standard error. Constraint — very small skewed groups challenge calibration. Permutation test can help evaluate a treatment contrast under random assignment because assignments are permuted according to the design under a sharp null. Constraint — few assignments limit p-value resolution."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "separate variance estimates determine the standard error",
+        "assignments are permuted according to the design under a sharp null",
+        "compare means of two independent groups with unequal variances",
+        "evaluate a treatment contrast under random assignment",
+        "very small skewed groups challenge calibration",
+        "few assignments limit p-value resolution"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.014.7",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "calc"
+      ],
+      "objective": "Apply the concept · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Independent group sizes 16 and 25 with SDs 4 and 5 respectively. Welch standard error?",
+      "answer": [
+        "1.4142"
+      ],
+      "why": "Compute sqrt(16/16+25/25) = 1.41421. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "sqrt(16/16+25/25)"
+    },
+    {
+      "id": "ds.v2.014.8",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Welch t-test. The goal is to compare means of two independent groups with unequal variances. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because separate variance estimates determine the standard error. Budget for the possibility that very small skewed groups challenge calibration. Before wider use, check whether identifiers recur across conditions. If the concern persists, analyse paired differences for a matched design and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether paired measurements are treated as independent groups?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "very small skewed groups challenge calibration",
+        "check whether identifiers recur across conditions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if very small skewed groups challenge calibration. Explain which evidence would change the decision.",
+      "mistake": "Promising that Welch t-test alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.014.9",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Welch t-test",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Welch t-test",
+        "Testing & effect sizes",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Welch t-test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A team examined 40 conversion metrics after a trial and reports the smallest p-value.\n\nYou own the Welch t-test review. A colleague proposes the following change — analyse paired differences for a matched design. Design a falsifiable check of its value, address the constraint that very small skewed groups challenge calibration, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether paired measurements are treated as independent groups. In a controlled comparison, check whether identifiers recur across conditions. Hold the other changes fixed, then analyse paired differences for a matched design and repeat on independent examples. Recover the complete analysis family and assignment mechanism. Present adjusted evidence, absolute lift and an uncertainty interval. Compare the benefit against the cost — very small skewed groups challenge calibration. Treat a newly selected metric as exploratory until replicated. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, check whether identifiers recur across conditions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Welch t-test. What evidence could rule it out?",
+      "why": "Separate variance estimates determine the standard error. The proposed intervention needs both a direct check and a decision rule. Treat a newly selected metric as exploratory until replicated.",
+      "points": [
+        "check whether identifiers recur across conditions",
+        "Recover the complete analysis family and assignment mechanism. Present adjusted evidence, absolute lift and an uncertainty interval.",
+        "Compare the intervention against the unchanged baseline",
+        "Treat a newly selected metric as exploratory until replicated.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, check whether identifiers recur across conditions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether paired measurements are treated as independent groups.",
+      "mistake": "Ignoring the operational constraint — very small skewed groups challenge calibration.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.015.0",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "choice"
+      ],
+      "objective": "Select a method · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to evaluate a treatment contrast under random assignment. Which option most directly addresses this requirement?",
+      "answer": [
+        "Permutation test"
+      ],
+      "hint": "Assignments are permuted according to the design under a sharp null.",
+      "why": "Assignments are permuted according to the design under a sharp null. Unrestricted shuffling violates blocked allocation. To check, reconstruct randomisation strata from the protocol.",
+      "options": [
+        "Cluster sampling",
+        "Confidence intervals",
+        "Bootstrap intervals",
+        "Permutation test"
+      ]
+    },
+    {
+      "id": "ds.v2.015.1",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Permutation test · Explain the central mechanism from memory.",
+      "answer": [
+        "Assignments are permuted according to the design under a sharp null."
+      ],
+      "hint": "Start from the goal — evaluate a treatment contrast under random assignment.",
+      "why": "This helps you evaluate a treatment contrast under random assignment. A remaining limitation is that few assignments limit p-value resolution."
+    },
+    {
+      "id": "ds.v2.015.2",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Permutation test to evaluate a treatment contrast under random assignment. Which failure is most directly associated with that decision?",
+      "answer": [
+        "unrestricted shuffling violates blocked allocation"
+      ],
+      "hint": "Assignments are permuted according to the design under a sharp null.",
+      "why": "Unrestricted shuffling violates blocked allocation. To investigate, reconstruct randomisation strata from the protocol. Then permute labels within legal blocks.",
+      "options": [
+        "a reader treats the interval as a prediction range for individuals",
+        "unrestricted shuffling violates blocked allocation",
+        "independent row resampling breaks time dependence",
+        "ordinary independent standard errors are too small with positive intracluster correlation"
+      ]
+    },
+    {
+      "id": "ds.v2.015.3",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — unrestricted shuffling violates blocked allocation. Which check would give the most direct evidence?",
+      "answer": [
+        "reconstruct randomisation strata from the protocol"
+      ],
+      "hint": "Focus on the assumption behind Permutation test.",
+      "why": "Reconstruct randomisation strata from the protocol. This targets the risk that unrestricted shuffling violates blocked allocation. Assignments are permuted according to the design under a sharp null.",
+      "options": [
+        "compare within-district and between-district variation",
+        "compare standard deviation with standard error",
+        "reconstruct randomisation strata from the protocol",
+        "compare lag dependence in observed and resampled data"
+      ]
+    },
+    {
+      "id": "ds.v2.015.4",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "written"
+      ],
+      "objective": "Repair and verify · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Permutation test issue and explain how to verify it.\nUnrestricted shuffling violates blocked allocation.",
+      "answer": [
+        "Permute labels within legal blocks. Verify the result — reconstruct randomisation strata from the protocol. Assignments are permuted according to the design under a sharp null."
+      ],
+      "hint": "Assignments are permuted according to the design under a sharp null.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "permute labels within legal blocks",
+        "reconstruct randomisation strata from the protocol"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that few assignments limit p-value resolution.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.015.5",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Unrestricted shuffling violates blocked allocation.\nB · Selection creates a spurious skill trade-off.",
+      "answer": [
+        "permute labels within legal blocks",
+        "avoid unnecessary conditioning on selection"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Permutation test — permute labels within legal blocks, since assignments are permuted according to the design under a sharp null.\nB · Collider bias — avoid unnecessary conditioning on selection, since conditioning on a common consequence opens a noncausal path.",
+      "options": [
+        "randomise access or justify an adjustment set",
+        "include the prespecified family and check dependence assumptions",
+        "avoid unnecessary conditioning on selection",
+        "permute labels within legal blocks"
+      ]
+    },
+    {
+      "id": "ds.v2.015.6",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to screen many outcomes while controlling expected false discovery proportion and to evaluate a treatment contrast under random assignment. Match Permutation test and False discovery rate to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Permutation test can help evaluate a treatment contrast under random assignment because assignments are permuted according to the design under a sharp null. Failure to watch for — unrestricted shuffling violates blocked allocation. False discovery rate can help screen many outcomes while controlling expected false discovery proportion because Benjamini–Hochberg compares ranked p-values with increasing thresholds. Failure to watch for — selective omission of tests shrinks the declared family."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "assignments are permuted according to the design under a sharp null",
+        "Benjamini–Hochberg compares ranked p-values with increasing thresholds",
+        "evaluate a treatment contrast under random assignment",
+        "screen many outcomes while controlling expected false discovery proportion",
+        "unrestricted shuffling violates blocked allocation",
+        "selective omission of tests shrinks the declared family"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.015.7",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "calc"
+      ],
+      "objective": "Apply the concept · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Assign exactly two of five units to treatment. Distinct random allocations?",
+      "answer": [
+        "10"
+      ],
+      "why": "Compute comb(5,2) = 10. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "comb(5,2)"
+    },
+    {
+      "id": "ds.v2.015.8",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Permutation test. The goal is to evaluate a treatment contrast under random assignment. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because assignments are permuted according to the design under a sharp null. Budget for the possibility that few assignments limit p-value resolution. Before wider use, reconstruct randomisation strata from the protocol. If the concern persists, permute labels within legal blocks and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether unrestricted shuffling violates blocked allocation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "few assignments limit p-value resolution",
+        "reconstruct randomisation strata from the protocol",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if few assignments limit p-value resolution. Explain which evidence would change the decision.",
+      "mistake": "Promising that Permutation test alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.015.9",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Permutation test",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Permutation test",
+        "Testing & effect sizes",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Permutation test",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A team examined 40 conversion metrics after a trial and reports the smallest p-value.\n\nYou own the Permutation test review. A colleague proposes the following change — permute labels within legal blocks. Design a falsifiable check of its value, address the constraint that few assignments limit p-value resolution, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether unrestricted shuffling violates blocked allocation. In a controlled comparison, reconstruct randomisation strata from the protocol. Hold the other changes fixed, then permute labels within legal blocks and repeat on independent examples. Recover the complete analysis family and assignment mechanism. Present adjusted evidence, absolute lift and an uncertainty interval. Compare the benefit against the cost — few assignments limit p-value resolution. Treat a newly selected metric as exploratory until replicated. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — unrestricted shuffling violates blocked allocation. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Permutation test. What evidence could rule it out?",
+      "why": "Assignments are permuted according to the design under a sharp null. The proposed intervention needs both a direct check and a decision rule. Treat a newly selected metric as exploratory until replicated.",
+      "points": [
+        "reconstruct randomisation strata from the protocol",
+        "Recover the complete analysis family and assignment mechanism. Present adjusted evidence, absolute lift and an uncertainty interval.",
+        "Compare the intervention against the unchanged baseline",
+        "Treat a newly selected metric as exploratory until replicated.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — unrestricted shuffling violates blocked allocation. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether unrestricted shuffling violates blocked allocation.",
+      "mistake": "Ignoring the operational constraint — few assignments limit p-value resolution.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.016.0",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "choice"
+      ],
+      "objective": "Select a method · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to screen many outcomes while controlling expected false discovery proportion. Which option most directly addresses this requirement?",
+      "answer": [
+        "False discovery rate"
+      ],
+      "hint": "Benjamini–Hochberg compares ranked p-values with increasing thresholds.",
+      "why": "Benjamini–Hochberg compares ranked p-values with increasing thresholds. Selective omission of tests shrinks the declared family. To check, match reported outcomes to the analysis plan.",
+      "options": [
+        "Bootstrap intervals",
+        "False discovery rate",
+        "Effect size",
+        "Difference in differences"
+      ]
+    },
+    {
+      "id": "ds.v2.016.1",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "False discovery rate · Explain the central mechanism from memory.",
+      "answer": [
+        "Benjamini–Hochberg compares ranked p-values with increasing thresholds."
+      ],
+      "hint": "Start from the goal — screen many outcomes while controlling expected false discovery proportion.",
+      "why": "This helps you screen many outcomes while controlling expected false discovery proportion. A remaining limitation is that some true effects will be missed."
+    },
+    {
+      "id": "ds.v2.016.2",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses False discovery rate to screen many outcomes while controlling expected false discovery proportion. Which failure is most directly associated with that decision?",
+      "answer": [
+        "selective omission of tests shrinks the declared family"
+      ],
+      "hint": "Benjamini–Hochberg compares ranked p-values with increasing thresholds.",
+      "why": "Selective omission of tests shrinks the declared family. To investigate, match reported outcomes to the analysis plan. Then include the prespecified family and check dependence assumptions.",
+      "options": [
+        "independent row resampling breaks time dependence",
+        "selective omission of tests shrinks the declared family",
+        "huge samples make negligible differences significant",
+        "a simultaneous local shock violates parallel trends"
+      ]
+    },
+    {
+      "id": "ds.v2.016.3",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — selective omission of tests shrinks the declared family. Which check would give the most direct evidence?",
+      "answer": [
+        "match reported outcomes to the analysis plan"
+      ],
+      "hint": "Focus on the assumption behind False discovery rate.",
+      "why": "Match reported outcomes to the analysis plan. This targets the risk that selective omission of tests shrinks the declared family. Benjamini–Hochberg compares ranked p-values with increasing thresholds.",
+      "options": [
+        "match reported outcomes to the analysis plan",
+        "compare the interval to a business relevance margin",
+        "inspect pre-trends and policy timing",
+        "compare lag dependence in observed and resampled data"
+      ]
+    },
+    {
+      "id": "ds.v2.016.4",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "written"
+      ],
+      "objective": "Repair and verify · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this False discovery rate issue and explain how to verify it.\nSelective omission of tests shrinks the declared family.",
+      "answer": [
+        "Include the prespecified family and check dependence assumptions. Verify the result — match reported outcomes to the analysis plan. Benjamini–Hochberg compares ranked p-values with increasing thresholds."
+      ],
+      "hint": "Benjamini–Hochberg compares ranked p-values with increasing thresholds.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "include the prespecified family and check dependence assumptions",
+        "match reported outcomes to the analysis plan"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that some true effects will be missed.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.016.5",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Selective omission of tests shrinks the declared family.\nB · A strong curved relationship has near-zero correlation.",
+      "answer": [
+        "include the prespecified family and check dependence assumptions",
+        "report the shape alongside linear association"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · False discovery rate — include the prespecified family and check dependence assumptions, since Benjamini–Hochberg compares ranked p-values with increasing thresholds.\nB · Pearson correlation — report the shape alongside linear association, since covariance is normalised by both standard deviations.",
+      "options": [
+        "seek unaffected comparable controls and placebo periods",
+        "report absolute lift and operational impact",
+        "report the shape alongside linear association",
+        "include the prespecified family and check dependence assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.016.6",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to decide whether a statistically detectable change matters and to screen many outcomes while controlling expected false discovery proportion. Match False discovery rate and Effect size to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "False discovery rate can help screen many outcomes while controlling expected false discovery proportion because Benjamini–Hochberg compares ranked p-values with increasing thresholds. Diagnostic — match reported outcomes to the analysis plan. Effect size can help decide whether a statistically detectable change matters because an absolute or standardised contrast measures magnitude. Diagnostic — compare the interval to a business relevance margin."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "Benjamini–Hochberg compares ranked p-values with increasing thresholds",
+        "an absolute or standardised contrast measures magnitude",
+        "screen many outcomes while controlling expected false discovery proportion",
+        "decide whether a statistically detectable change matters",
+        "match reported outcomes to the analysis plan",
+        "compare the interval to a business relevance margin"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.016.7",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "calc"
+      ],
+      "objective": "Apply the concept · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Sorted p-values .01,.02,.05,.2. BH procedure at q=.05. Number rejected?",
+      "answer": [
+        "2"
+      ],
+      "why": "Compute max(i for i,p in enumerate([.01,.02,.05,.2],1) if p<=i*.05/4) = 2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "max(i for i,p in enumerate([.01,.02,.05,.2],1) if p<=i*.05/4)"
+    },
+    {
+      "id": "ds.v2.016.8",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering False discovery rate. The goal is to screen many outcomes while controlling expected false discovery proportion. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because Benjamini–Hochberg compares ranked p-values with increasing thresholds. Budget for the possibility that some true effects will be missed. Before wider use, match reported outcomes to the analysis plan. If the concern persists, include the prespecified family and check dependence assumptions and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether selective omission of tests shrinks the declared family?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "some true effects will be missed",
+        "match reported outcomes to the analysis plan",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if some true effects will be missed. Explain which evidence would change the decision.",
+      "mistake": "Promising that False discovery rate alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.016.9",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "False discovery rate",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "False discovery rate",
+        "Testing & effect sizes",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · False discovery rate",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A team examined 40 conversion metrics after a trial and reports the smallest p-value.\n\nYou own the False discovery rate review. A colleague proposes the following change — include the prespecified family and check dependence assumptions. Design a falsifiable check of its value, address the constraint that some true effects will be missed, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether selective omission of tests shrinks the declared family. In a controlled comparison, match reported outcomes to the analysis plan. Hold the other changes fixed, then include the prespecified family and check dependence assumptions and repeat on independent examples. Recover the complete analysis family and assignment mechanism. Present adjusted evidence, absolute lift and an uncertainty interval. Compare the benefit against the cost — some true effects will be missed. Treat a newly selected metric as exploratory until replicated. Freeze a paired test set for both versions. Include a targeted check (match reported outcomes to the analysis plan) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about False discovery rate. What evidence could rule it out?",
+      "why": "Benjamini–Hochberg compares ranked p-values with increasing thresholds. The proposed intervention needs both a direct check and a decision rule. Treat a newly selected metric as exploratory until replicated.",
+      "points": [
+        "match reported outcomes to the analysis plan",
+        "Recover the complete analysis family and assignment mechanism. Present adjusted evidence, absolute lift and an uncertainty interval.",
+        "Compare the intervention against the unchanged baseline",
+        "Treat a newly selected metric as exploratory until replicated.",
+        "Freeze a paired test set for both versions. Include a targeted check (match reported outcomes to the analysis plan) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether selective omission of tests shrinks the declared family.",
+      "mistake": "Ignoring the operational constraint — some true effects will be missed.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.017.0",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "choice"
+      ],
+      "objective": "Select a method · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to decide whether a statistically detectable change matters. Which option most directly addresses this requirement?",
+      "answer": [
+        "Effect size"
+      ],
+      "hint": "An absolute or standardised contrast measures magnitude.",
+      "why": "An absolute or standardised contrast measures magnitude. Huge samples make negligible differences significant. To check, compare the interval to a business relevance margin.",
+      "options": [
+        "Confounding",
+        "Bootstrap intervals",
+        "Confidence intervals",
+        "Effect size"
+      ]
+    },
+    {
+      "id": "ds.v2.017.1",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Effect size · Explain the central mechanism from memory.",
+      "answer": [
+        "An absolute or standardised contrast measures magnitude."
+      ],
+      "hint": "Start from the goal — decide whether a statistically detectable change matters.",
+      "why": "This helps you decide whether a statistically detectable change matters. A remaining limitation is that practical thresholds require stakeholder input."
+    },
+    {
+      "id": "ds.v2.017.2",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Effect size to decide whether a statistically detectable change matters. Which failure is most directly associated with that decision?",
+      "answer": [
+        "huge samples make negligible differences significant"
+      ],
+      "hint": "An absolute or standardised contrast measures magnitude.",
+      "why": "Huge samples make negligible differences significant. To investigate, compare the interval to a business relevance margin. Then report absolute lift and operational impact.",
+      "options": [
+        "huge samples make negligible differences significant",
+        "motivated employees self-select into training",
+        "independent row resampling breaks time dependence",
+        "a reader treats the interval as a prediction range for individuals"
+      ]
+    },
+    {
+      "id": "ds.v2.017.3",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — huge samples make negligible differences significant. Which check would give the most direct evidence?",
+      "answer": [
+        "compare the interval to a business relevance margin"
+      ],
+      "hint": "Focus on the assumption behind Effect size.",
+      "why": "Compare the interval to a business relevance margin. This targets the risk that huge samples make negligible differences significant. An absolute or standardised contrast measures magnitude.",
+      "options": [
+        "draw a causal diagram of pre-treatment factors",
+        "compare the interval to a business relevance margin",
+        "compare standard deviation with standard error",
+        "compare lag dependence in observed and resampled data"
+      ]
+    },
+    {
+      "id": "ds.v2.017.4",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "written"
+      ],
+      "objective": "Repair and verify · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Effect size issue and explain how to verify it.\nHuge samples make negligible differences significant.",
+      "answer": [
+        "Report absolute lift and operational impact. Verify the result — compare the interval to a business relevance margin. An absolute or standardised contrast measures magnitude."
+      ],
+      "hint": "An absolute or standardised contrast measures magnitude.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "report absolute lift and operational impact",
+        "compare the interval to a business relevance margin"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that practical thresholds require stakeholder input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.017.5",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Huge samples make negligible differences significant.\nB · Motivated employees self-select into training.",
+      "answer": [
+        "report absolute lift and operational impact",
+        "randomise access or justify an adjustment set"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Effect size — report absolute lift and operational impact, since an absolute or standardised contrast measures magnitude.\nB · Confounding — randomise access or justify an adjustment set, since a common cause influences both participation and outcome.",
+      "options": [
+        "report absolute lift and operational impact",
+        "seek unaffected comparable controls and placebo periods",
+        "use suitable robust standard errors for coefficient inference",
+        "randomise access or justify an adjustment set"
+      ]
+    },
+    {
+      "id": "ds.v2.017.6",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to decide whether a statistically detectable change matters and to estimate a policy change using an untreated comparison region. Match Effect size and Difference in differences to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Effect size can help decide whether a statistically detectable change matters because an absolute or standardised contrast measures magnitude. Constraint — practical thresholds require stakeholder input. Difference in differences can help estimate a policy change using an untreated comparison region because changes in the control approximate the untreated trend for treated units. Constraint — pre-trends cannot prove the counterfactual."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "an absolute or standardised contrast measures magnitude",
+        "changes in the control approximate the untreated trend for treated units",
+        "decide whether a statistically detectable change matters",
+        "estimate a policy change using an untreated comparison region",
+        "practical thresholds require stakeholder input",
+        "pre-trends cannot prove the counterfactual"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.017.7",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "calc"
+      ],
+      "objective": "Apply the concept · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Means 17 and 12 with pooled SD 4. Standardised difference?",
+      "answer": [
+        "1.25"
+      ],
+      "why": "Compute (17-12)/4 = 1.25. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(17-12)/4"
+    },
+    {
+      "id": "ds.v2.017.8",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Effect size. The goal is to decide whether a statistically detectable change matters. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because an absolute or standardised contrast measures magnitude. Budget for the possibility that practical thresholds require stakeholder input. Before wider use, compare the interval to a business relevance margin. If the concern persists, report absolute lift and operational impact and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether huge samples make negligible differences significant?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "practical thresholds require stakeholder input",
+        "compare the interval to a business relevance margin",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if practical thresholds require stakeholder input. Explain which evidence would change the decision.",
+      "mistake": "Promising that Effect size alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.017.9",
+      "subject": "ds",
+      "topic": "Testing & effect sizes",
+      "subtopic": "Effect size",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Effect size",
+        "Testing & effect sizes",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Effect size",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A team examined 40 conversion metrics after a trial and reports the smallest p-value.\n\nYou own the Effect size review. A colleague proposes the following change — report absolute lift and operational impact. Design a falsifiable check of its value, address the constraint that practical thresholds require stakeholder input, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether huge samples make negligible differences significant. In a controlled comparison, compare the interval to a business relevance margin. Hold the other changes fixed, then report absolute lift and operational impact and repeat on independent examples. Recover the complete analysis family and assignment mechanism. Present adjusted evidence, absolute lift and an uncertainty interval. Compare the benefit against the cost — practical thresholds require stakeholder input. Treat a newly selected metric as exploratory until replicated. Reserve an independent set outside development. Vary the conditions surrounding this risk — huge samples make negligible differences significant. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Effect size. What evidence could rule it out?",
+      "why": "An absolute or standardised contrast measures magnitude. The proposed intervention needs both a direct check and a decision rule. Treat a newly selected metric as exploratory until replicated.",
+      "points": [
+        "compare the interval to a business relevance margin",
+        "Recover the complete analysis family and assignment mechanism. Present adjusted evidence, absolute lift and an uncertainty interval.",
+        "Compare the intervention against the unchanged baseline",
+        "Treat a newly selected metric as exploratory until replicated.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — huge samples make negligible differences significant. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether huge samples make negligible differences significant.",
+      "mistake": "Ignoring the operational constraint — practical thresholds require stakeholder input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

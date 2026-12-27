@@ -1,0 +1,60 @@
+Four binary sensors feed a deterministic rule table. How many distinct input rows?|2**4|16
+Edges start→A 4, start→B 1, B→A 1, A→goal 3, B→goal 8. Cheapest cost?|min(4+3,1+1+3,1+8)|5
+A frontier node has distance 8 and admissible lower bound 6. What is the maximum possible saving over a known solution costing 19?|19-(8+6)|5
+MAX chooses between MIN nodes with leaves [3,9] and [4,5]. Backed-up value?|max(min(3,9),min(4,5))|4
+MAX first gets 7. At its second MIN child, ordered leaves are 6,4,2,9. How many leaves can be skipped there after a cutoff?|4-1|3
+For cost increase 3 and temperature 2, compute Metropolis acceptance probability.|exp(-3/2)|0.2231
+Loss is (2w)²+(3w)². What gradient reaches shared w at w=2?|2*(4+9)*2|52
+Inputs −2,0,3 receive unit upstream gradients. With zero derivative at the kink, sum input gradients.|sum(x>0 for x in [-2,0,3])|1
+Fan in 8, fan out 24. Xavier normal variance with unit gain?|2/(8+24)|0.0625
+He normal standard deviation for 32 inputs and ReLU?|sqrt(2/32)|0.25
+Inference uses population mean 4, variance 9, scale 2, bias 1. Output for x=10 ignoring epsilon?|2*(10-4)/sqrt(9)+1|5
+For one token [1,3,5], compute layer-normalised first coordinate using population variance and no affine transform or epsilon.|(1-3)/sqrt(8/3)|-1.2247
+Weight 5, learning rate .02, decay .1, zero adaptive update. AdamW weight after one step?|5*(1-.02*.1)|4.99
+Linear warmup from zero to .008 over 400 optimiser steps. LR after 600 microbatches accumulated in fours?|.008*(600/4)/400|0.003
+A scalar residual block computes x+0.2x². At x=3, derivative with respect to x?|1+.4*3|2.2
+A convolution has 16 filters of size 3×3 on 4 input channels with one bias per filter. Parameters?|(3*3*4+1)*16|592
+Width 5, dilation 3. Effective kernel width?|1+(5-1)*3|13
+Softmax logits are 0, ln 2, ln 5. Largest probability?|5/(1+2+5)|0.625
+Two boxes each have area 12 and overlap area 6. Intersection over union?|6/(12+12-6)|0.3333
+Three boxes in descending score. IoU AB=.7, AC=.2, BC=.6. Suppress above .5 greedily. How many survive?|1+int(.2<=.5)|2
+Predicted mask has 30 pixels, true mask 50, overlap 20. Dice score?|2*20/(30+50)|0.5
+Skip connection concatenates 64 and 48 channels at 32×32. Number of resulting scalar features?|(64+48)*32*32|114688
+Frozen backbone emits 128 features. How many trainable values in a biased 5-way linear head?|128*5+5|645
+Scalar recurrent derivative is .5 at each of eight steps. Magnitude of total derivative?|.5**8|0.0039
+Previous cell 4, forget gate .75, input gate .5 and candidate −.6. New cell?|.75*4+.5*(-.6)|2.7
+Under h=z·old+(1−z)·candidate, z=.8, old=2 and candidate=−3. Updated GRU state?|.8*2+.2*(-3)|1
+Query [1,2,0,1], key [2,3,1,0]. Scaled dot product before softmax?|(1*2+2*3)/sqrt(4)|4
+Width 768 splits evenly into 12 heads. What is each head's width?|768/12|64
+For length 16 with diagonal allowed, how many attention positions are masked by causality?|16*15/2|120
+Learned absolute position table for 512 positions of dimension 96. Trainable values?|512*96|49152
+Input requires 780 subwords and each chunk holds 126 content tokens. Minimum chunks with no overlap?|ceil(780/126)|7
+Vectors [1,2],[5,4],[99,99] with mask [1,1,0]. Second coordinate after masked mean?|(2+4)/2|3
+Source length 40, target length 15, eight heads. Cross-attention scores per example per layer?|40*15*8|4800
+Mean negative log likelihood equals ln 12 in natural units. Perplexity?|exp(log(12))|12
+A padded batch has 4 sequences of length 128. Each contains 64 ignored prompt and 14 ignored padding positions. Count supervised targets.|4*(128-64-14)|200
+Chosen log-prob improvement over reference .6, rejected −.4 and beta .2. DPO pairwise logit?|.2*(.6-(-.4))|0.2
+A 512 by 256 projection receives rank-8 factors, without bias. New trainable scalars?|8*(512+256)|6144
+Evidence recall .8 and answer success conditional on evidence .75. Success without evidence .1. Total success probability?|.8*.75+.2*.1|0.62
+1000 tokens, chunks of 200 with overlap 50. Count chunks needed, allowing a short final one.|1+ceil((1000-200)/150)|7
+Exact top five [A,B,C,D,E], approximate [C,A,F,B,G]. Recall at five?|3/5|0.6
+Ranks 2 and 4 with reciprocal rank fusion constant 10. Combined score?|1/12+1/14|0.1548
+Rerank 45 candidates at 8 pairs per batch with 12 ms per batch. Serial latency in ms?|ceil(45/8)*12|72
+With xₜ=√a x₀+√(1−a)ε, a=.36, x₀=5 and ε=−1, compute xₜ.|sqrt(.36)*5-sqrt(.64)|2.2
+Use unconditioned + scale × (conditioned−unconditioned). Values 2 and 5 respectively, scale 3. Guided estimate?|2+3*(5-2)|11
+Q=2, reward=1, discount=.9, next max=4, learning rate=.5, nonterminal. New Q?|2+.5*(1+.9*4-2)|3.3
+Log-policy derivative −.4, return 7, baseline 2. Scalar ascent direction?|-.4*(7-2)|-2
+Reward 3, next value 4, current value 5, discount .75. One-step nonterminal TD error?|3+.75*4-5|1
+A batch contains 32 matched image-caption pairs. Number of off-diagonal image-to-text scores?|32*31|992
+A 224×224 image split into nonoverlapping 16×16 patches joins 60 text tokens. Sequence length without specials?|(224/16)**2+60|256
+Independent parser and tool success rates .95 and .8. Chance both work?|.95*.8|0.76
+Three independent action steps each succeed with .9 probability. Probability at least one fails?|1-.9**3|0.271
+Signed symmetric INT8 uses maximum code 127 with scale .04. Largest represented positive value?|127*.04|5.08
+A 3×3 layer with 32 input and 64 output channels loses 16 output filters. Remaining weights excluding biases?|3*3*32*(64-16)|13824
+Hard loss .8, soft loss .1 before temperature scaling. Soft weight .75, T=2, multiply soft term by T². Total?|(1-.75)*.8+.75*4*.1|0.5
+KV cache in MiB for one 1024-token sequence, 12 layers, 8 KV heads, width 64, FP16. Ignore overhead.|2*1024*12*8*64*2/2**20|24
+An ordinary step costs 30 ms forward and 60 backward. Recompute half a forward pass. Relative overhead as a fraction?|15/(30+60)|0.1667
+Three active sequences produce one token each per 20 ms iteration. Aggregate decode tokens per second?|3/.02|150
+In 50 claims, 4 contradicted and 6 unsupported, disjoint. Fraction supported?|1-(4+6)/50|0.8
+A test of 800 has 50 exact overlaps and 70 near matches including 20 exact ones. Number retained after removing the union?|800-(50+70-20)|700
+Three weight releases, four tokenizers, two runtimes. Only two of twelve weight-tokenizer pairs are approved. How many triples must be excluded?|(3*4-2)*2|20

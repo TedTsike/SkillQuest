@@ -1,0 +1,176 @@
+{
+  "id": "ds",
+  "name": "Data Science",
+  "title": "Data Science",
+  "lessons": [
+    {
+      "topic": "Descriptive Statistics",
+      "questions": [
+        {
+          "id": "ds-1-1",
+          "type": "choice",
+          "prompt": "What is the median of 2, 3, 9, 10, 80?",
+          "options": [
+            "9",
+            "10",
+            "20.8",
+            "3"
+          ],
+          "answer": [
+            "9"
+          ],
+          "why": "The median is the middle value in sorted order. The outlier 80 does not move it away from 9."
+        },
+        {
+          "id": "ds-1-2",
+          "type": "blank",
+          "prompt": "Find the arithmetic mean of 4, 6 and 8.",
+          "answer": [
+            "6"
+          ],
+          "why": "Add all three values to get 18, then divide by 3."
+        },
+        {
+          "id": "ds-1-3",
+          "type": "flash",
+          "prompt": "What is the mode of a dataset?",
+          "answer": [
+            "The most frequent value or values."
+          ],
+          "why": "In 2, 2, 3, 4, the mode is 2 because it appears twice."
+        },
+        {
+          "id": "ds-1-4",
+          "type": "multi",
+          "prompt": "Which measures describe spread?",
+          "options": [
+            "Range",
+            "Mean",
+            "Standard deviation",
+            "Median"
+          ],
+          "answer": [
+            "Range",
+            "Standard deviation"
+          ],
+          "why": "Range measures the distance between extremes. Standard deviation describes variation around the mean."
+        }
+      ]
+    },
+    {
+      "topic": "Exploring Tables",
+      "questions": [
+        {
+          "id": "ds-2-1",
+          "type": "choice",
+          "prompt": "Which chart shows how two numeric variables relate?",
+          "options": [
+            "Pie chart",
+            "Scatter plot",
+            "Single histogram",
+            "Stacked counts"
+          ],
+          "answer": [
+            "Scatter plot"
+          ],
+          "why": "Each point places one observation on two numeric axes, making trends visible."
+        },
+        {
+          "id": "ds-2-2",
+          "type": "blank",
+          "prompt": "Fill in the pandas method that groups rows before aggregation.",
+          "code": "df.___('city')['sales'].mean()",
+          "answer": [
+            "groupby"
+          ],
+          "why": "groupby splits rows into groups. The mean is then computed separately for each city."
+        },
+        {
+          "id": "ds-2-3",
+          "type": "debug",
+          "prompt": "Why does this pandas code leave df unchanged?",
+          "code": "df.dropna()\nprint(df)",
+          "options": [
+            "dropna always sorts",
+            "dropna needs a column",
+            "The returned table is discarded",
+            "print restores missing rows"
+          ],
+          "answer": [
+            "The returned table is discarded"
+          ],
+          "why": "By default dropna returns a new DataFrame. Assign it with df = df.dropna()."
+        },
+        {
+          "id": "ds-2-4",
+          "type": "flash",
+          "prompt": "What does a left join retain?",
+          "answer": [
+            "Every row of the left table."
+          ],
+          "why": "Matching right rows are attached. Missing matches yield nulls, and multiple matches can multiply rows."
+        }
+      ]
+    },
+    {
+      "topic": "Statistical Reasoning",
+      "questions": [
+        {
+          "id": "ds-3-1",
+          "type": "choice",
+          "prompt": "What does a small p-value suggest under the assumed model?",
+          "options": [
+            "The null is certainly false",
+            "The effect is large",
+            "The sample is unbiased",
+            "Results this extreme are unusual under the null"
+          ],
+          "answer": [
+            "Results this extreme are unusual under the null"
+          ],
+          "why": "A p-value measures extremeness assuming the null hypothesis. It does not give the probability that the null is true."
+        },
+        {
+          "id": "ds-3-2",
+          "type": "multi",
+          "prompt": "What can reduce the standard error of a sample mean for independent observations?",
+          "options": [
+            "Larger sample size",
+            "Higher population variance",
+            "Lower population variance",
+            "Rounding the mean"
+          ],
+          "answer": [
+            "Larger sample size",
+            "Lower population variance"
+          ],
+          "why": "Standard error is the population standard deviation divided by the square root of the sample size."
+        },
+        {
+          "id": "ds-3-3",
+          "type": "flash",
+          "prompt": "What is a confounder?",
+          "answer": [
+            "A common cause of both the exposure and outcome."
+          ],
+          "why": "It can produce an association that does not reflect the causal effect of the exposure."
+        },
+        {
+          "id": "ds-3-4",
+          "type": "choice",
+          "prompt": "How does an ordinary nonparametric bootstrap create samples?",
+          "options": [
+            "Without replacement",
+            "With replacement from observed data",
+            "Using the mean only",
+            "By deleting outliers"
+          ],
+          "answer": [
+            "With replacement from observed data"
+          ],
+          "why": "Resampling observations with replacement approximates sampling variability."
+        }
+      ]
+    }
+  ]
+}

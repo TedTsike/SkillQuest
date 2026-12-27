@@ -1,0 +1,4344 @@
+[
+  {
+    "unit": "Agents & search",
+    "subject": "ai",
+    "file": "src\\units\\ai\\01.json",
+    "concepts": [
+      "Reflex agents",
+      "Uniform-cost search",
+      "A-star search",
+      "Minimax",
+      "Alpha-beta pruning",
+      "Simulated annealing"
+    ],
+    "generated": 60,
+    "types": {
+      "choice": 6,
+      "flash": 6,
+      "scenario": 6,
+      "debug": 6,
+      "written": 6,
+      "multi": 6,
+      "compare": 6,
+      "calc": 6,
+      "interview": 6,
+      "design": 6
+    },
+    "difficulty": {
+      "0": 12,
+      "1": 24,
+      "2": 18,
+      "3": 6
+    },
+    "validated": 60,
+    "validation": {
+      "Reasoning-reviewed": 54,
+      "Calculation-verified": 6
+    }
+  },
+  {
+    "unit": "Backpropagation & initialisation",
+    "subject": "ai",
+    "file": "src\\units\\ai\\07.json",
+    "concepts": [
+      "Backpropagation",
+      "ReLU",
+      "Xavier initialisation",
+      "He initialisation"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Normalisation & optimisers",
+    "subject": "ai",
+    "file": "src\\units\\ai\\11.json",
+    "concepts": [
+      "Batch normalisation",
+      "Layer normalisation",
+      "AdamW",
+      "Learning-rate warmup"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Convolutional networks",
+    "subject": "ai",
+    "file": "src\\units\\ai\\15.json",
+    "concepts": [
+      "Residual connections",
+      "Convolution",
+      "Dilated convolution"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Detection & segmentation",
+    "subject": "ai",
+    "file": "src\\units\\ai\\18.json",
+    "concepts": [
+      "Image classification",
+      "Object detection",
+      "Nonmaximum suppression",
+      "Semantic segmentation",
+      "U-Net"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "calc": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 45,
+      "Calculation-verified": 5
+    }
+  },
+  {
+    "unit": "Transfer & recurrent networks",
+    "subject": "ai",
+    "file": "src\\units\\ai\\23.json",
+    "concepts": [
+      "Transfer learning",
+      "Vanilla RNN",
+      "LSTM",
+      "GRU"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Transformer attention",
+    "subject": "ai",
+    "file": "src\\units\\ai\\27.json",
+    "concepts": [
+      "Scaled dot-product attention",
+      "Multi-head attention",
+      "Causal masking",
+      "Positional encoding"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Tokens, embeddings & pretraining",
+    "subject": "ai",
+    "file": "src\\units\\ai\\31.json",
+    "concepts": [
+      "Subword tokenisation",
+      "Embedding pooling",
+      "Encoder–decoder transformers",
+      "Autoregressive pretraining"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Instruction tuning & adapters",
+    "subject": "ai",
+    "file": "src\\units\\ai\\35.json",
+    "concepts": [
+      "Instruction tuning",
+      "Direct preference optimisation",
+      "LoRA"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "RAG & semantic search",
+    "subject": "ai",
+    "file": "src\\units\\ai\\38.json",
+    "concepts": [
+      "Retrieval-augmented generation",
+      "Chunking",
+      "Approximate nearest neighbours",
+      "Hybrid retrieval",
+      "Cross-encoder reranking"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "calc": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 45,
+      "Calculation-verified": 5
+    }
+  },
+  {
+    "unit": "Diffusion models",
+    "subject": "ai",
+    "file": "src\\units\\ai\\43.json",
+    "concepts": [
+      "Diffusion training",
+      "Classifier-free guidance"
+    ],
+    "generated": 20,
+    "types": {
+      "choice": 2,
+      "flash": 2,
+      "scenario": 2,
+      "debug": 2,
+      "written": 2,
+      "multi": 2,
+      "compare": 2,
+      "calc": 2,
+      "interview": 2,
+      "design": 2
+    },
+    "difficulty": {
+      "0": 4,
+      "1": 8,
+      "2": 6,
+      "3": 2
+    },
+    "validated": 20,
+    "validation": {
+      "Reasoning-reviewed": 18,
+      "Calculation-verified": 2
+    }
+  },
+  {
+    "unit": "Reinforcement learning",
+    "subject": "ai",
+    "file": "src\\units\\ai\\45.json",
+    "concepts": [
+      "Q-learning",
+      "Policy gradients",
+      "Actor–critic methods"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Multimodal AI & agent tools",
+    "subject": "ai",
+    "file": "src\\units\\ai\\48.json",
+    "concepts": [
+      "Contrastive multimodal learning",
+      "Visual question answering",
+      "Tool calling",
+      "Agent planning"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Compression & distillation",
+    "subject": "ai",
+    "file": "src\\units\\ai\\52.json",
+    "concepts": [
+      "Post-training quantisation",
+      "Structured pruning",
+      "Knowledge distillation"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Inference & GPU memory",
+    "subject": "ai",
+    "file": "src\\units\\ai\\55.json",
+    "concepts": [
+      "KV caching",
+      "Gradient checkpointing",
+      "Continuous batching"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Reliability, evaluation & MLOps",
+    "subject": "ai",
+    "file": "src\\units\\ai\\58.json",
+    "concepts": [
+      "Hallucination evaluation",
+      "Benchmark decontamination",
+      "Model registry"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Statistics & probability",
+    "subject": "ds",
+    "file": "src\\units\\ds\\01.json",
+    "concepts": [
+      "Median",
+      "Sample variance",
+      "Conditional probability",
+      "Bayes rule"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Distributions",
+    "subject": "ds",
+    "file": "src\\units\\ds\\05.json",
+    "concepts": [
+      "Binomial model",
+      "Poisson model",
+      "Normal approximation",
+      "Exponential waiting times"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Sampling & uncertainty",
+    "subject": "ds",
+    "file": "src\\units\\ds\\09.json",
+    "concepts": [
+      "Stratified sampling",
+      "Cluster sampling",
+      "Nonresponse bias",
+      "Bootstrap intervals",
+      "Confidence intervals"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "calc": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 45,
+      "Calculation-verified": 5
+    }
+  },
+  {
+    "unit": "Testing & effect sizes",
+    "subject": "ds",
+    "file": "src\\units\\ds\\14.json",
+    "concepts": [
+      "Welch t-test",
+      "Permutation test",
+      "False discovery rate",
+      "Effect size"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Correlation & causality",
+    "subject": "ds",
+    "file": "src\\units\\ds\\18.json",
+    "concepts": [
+      "Pearson correlation",
+      "Confounding",
+      "Collider bias",
+      "Difference in differences"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Regression & linear algebra",
+    "subject": "ds",
+    "file": "src\\units\\ds\\22.json",
+    "concepts": [
+      "Regression residuals",
+      "Interaction terms",
+      "Singular value decomposition",
+      "Matrix multiplication",
+      "Chain rule"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "calc": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 45,
+      "Calculation-verified": 5
+    }
+  },
+  {
+    "unit": "Experiments & power",
+    "subject": "ds",
+    "file": "src\\units\\ds\\27.json",
+    "concepts": [
+      "Randomised A/B testing",
+      "Sample ratio mismatch",
+      "Statistical power",
+      "Sequential monitoring"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Cleaning & missingness",
+    "subject": "ds",
+    "file": "src\\units\\ds\\31.json",
+    "concepts": [
+      "Exploratory profiling",
+      "Missingness indicators",
+      "Multiple imputation",
+      "IQR screening",
+      "Log transformation"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "calc": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 45,
+      "Calculation-verified": 5
+    }
+  },
+  {
+    "unit": "Pandas, NumPy & joins",
+    "subject": "ds",
+    "file": "src\\units\\ds\\36.json",
+    "concepts": [
+      "Pandas merge validation",
+      "NumPy aggregation",
+      "Inner join",
+      "Left join"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 2,
+      "interview": 4,
+      "design": 4,
+      "coding": 2
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 2,
+      "Execution-verified": 2
+    }
+  },
+  {
+    "unit": "SQL analytics",
+    "subject": "ds",
+    "file": "src\\units\\ds\\40.json",
+    "concepts": [
+      "Correlated subquery",
+      "Common table expressions",
+      "Window ranking",
+      "Running totals",
+      "Lag features"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "coding": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 45,
+      "Execution-verified": 5
+    }
+  },
+  {
+    "unit": "Visualisation & time series",
+    "subject": "ds",
+    "file": "src\\units\\ds\\45.json",
+    "concepts": [
+      "Histogram design",
+      "Accessible charts",
+      "Autocorrelation",
+      "Exponential smoothing",
+      "Prediction intervals"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "calc": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 45,
+      "Calculation-verified": 5
+    }
+  },
+  {
+    "unit": "Product metrics",
+    "subject": "ds",
+    "file": "src\\units\\ds\\50.json",
+    "concepts": [
+      "Retention cohorts",
+      "Conversion funnels",
+      "Weighted average price"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "ETL & validation",
+    "subject": "ds",
+    "file": "src\\units\\ds\\53.json",
+    "concepts": [
+      "Incremental ETL",
+      "Idempotent loads",
+      "Schema contracts",
+      "Reconciliation"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "coding": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Execution-verified": 4
+    }
+  },
+  {
+    "unit": "Business decisions",
+    "subject": "ds",
+    "file": "src\\units\\ds\\57.json",
+    "concepts": [
+      "Simpson reversal",
+      "Survival analysis",
+      "Decision communication",
+      "Sensitivity analysis"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Supervised learning & regularisation",
+    "subject": "ml",
+    "file": "src\\units\\ml\\01.json",
+    "concepts": [
+      "Supervised regression",
+      "Logistic regression",
+      "Ordinary least squares",
+      "Ridge regression",
+      "Lasso",
+      "Elastic Net"
+    ],
+    "generated": 60,
+    "types": {
+      "choice": 6,
+      "flash": 6,
+      "scenario": 6,
+      "debug": 6,
+      "written": 6,
+      "multi": 6,
+      "compare": 6,
+      "calc": 6,
+      "interview": 6,
+      "design": 6
+    },
+    "difficulty": {
+      "0": 12,
+      "1": 24,
+      "2": 18,
+      "3": 6
+    },
+    "validated": 60,
+    "validation": {
+      "Reasoning-reviewed": 54,
+      "Calculation-verified": 6
+    }
+  },
+  {
+    "unit": "Trees, forests & boosting",
+    "subject": "ml",
+    "file": "src\\units\\ml\\07.json",
+    "concepts": [
+      "Classification trees",
+      "Random forests",
+      "Gradient boosting",
+      "XGBoost",
+      "LightGBM",
+      "CatBoost"
+    ],
+    "generated": 60,
+    "types": {
+      "choice": 6,
+      "flash": 6,
+      "scenario": 6,
+      "debug": 6,
+      "written": 6,
+      "multi": 6,
+      "compare": 6,
+      "calc": 6,
+      "interview": 6,
+      "design": 6
+    },
+    "difficulty": {
+      "0": 12,
+      "1": 24,
+      "2": 18,
+      "3": 6
+    },
+    "validated": 60,
+    "validation": {
+      "Reasoning-reviewed": 54,
+      "Calculation-verified": 6
+    }
+  },
+  {
+    "unit": "Margins & neighbourhoods",
+    "subject": "ml",
+    "file": "src\\units\\ml\\13.json",
+    "concepts": [
+      "Linear SVM",
+      "RBF kernel",
+      "K-nearest neighbours",
+      "Multinomial naive Bayes"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Clustering & density",
+    "subject": "ml",
+    "file": "src\\units\\ml\\17.json",
+    "concepts": [
+      "K-means",
+      "DBSCAN",
+      "Gaussian mixtures",
+      "Hierarchical clustering"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Reduction & label efficiency",
+    "subject": "ml",
+    "file": "src\\units\\ml\\21.json",
+    "concepts": [
+      "PCA",
+      "Truncated SVD",
+      "Semi-supervised pseudo-labelling",
+      "Active learning"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Features & selection",
+    "subject": "ml",
+    "file": "src\\units\\ml\\25.json",
+    "concepts": [
+      "One-hot encoding",
+      "Target encoding",
+      "Recursive feature elimination"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Bias, variance & losses",
+    "subject": "ml",
+    "file": "src\\units\\ml\\28.json",
+    "concepts": [
+      "Bias–variance decomposition",
+      "Huber loss",
+      "Quantile regression",
+      "Binary cross-entropy"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Optimisation & model selection",
+    "subject": "ml",
+    "file": "src\\units\\ml\\32.json",
+    "concepts": [
+      "Gradient descent",
+      "Stochastic gradient descent",
+      "Nested cross-validation",
+      "Grouped cross-validation",
+      "Rolling-origin evaluation",
+      "Random search"
+    ],
+    "generated": 60,
+    "types": {
+      "choice": 6,
+      "flash": 6,
+      "scenario": 6,
+      "debug": 6,
+      "written": 6,
+      "multi": 6,
+      "compare": 6,
+      "calc": 6,
+      "interview": 6,
+      "design": 6
+    },
+    "difficulty": {
+      "0": 12,
+      "1": 24,
+      "2": 18,
+      "3": 6
+    },
+    "validated": 60,
+    "validation": {
+      "Reasoning-reviewed": 54,
+      "Calculation-verified": 6
+    }
+  },
+  {
+    "unit": "Evaluation metrics",
+    "subject": "ml",
+    "file": "src\\units\\ml\\38.json",
+    "concepts": [
+      "Precision–recall analysis",
+      "ROC AUC",
+      "Macro F1",
+      "RMSE"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Imbalance & leakage",
+    "subject": "ml",
+    "file": "src\\units\\ml\\42.json",
+    "concepts": [
+      "Class weighting",
+      "Synthetic oversampling",
+      "Point-in-time joins"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Forecasting & ensembles",
+    "subject": "ml",
+    "file": "src\\units\\ml\\45.json",
+    "concepts": [
+      "Seasonal naive forecasting",
+      "Stacking",
+      "Soft voting"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Model interpretation",
+    "subject": "ml",
+    "file": "src\\units\\ml\\48.json",
+    "concepts": [
+      "Permutation importance",
+      "SHAP attribution",
+      "Partial dependence"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Calibration & uncertainty",
+    "subject": "ml",
+    "file": "src\\units\\ml\\51.json",
+    "concepts": [
+      "Platt scaling",
+      "Isotonic calibration",
+      "Split conformal prediction"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Shift & cross-dataset transfer",
+    "subject": "ml",
+    "file": "src\\units\\ml\\54.json",
+    "concepts": [
+      "Covariate shift weighting",
+      "Label shift correction",
+      "Cross-dataset validation"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "calc": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 27,
+      "Calculation-verified": 3
+    }
+  },
+  {
+    "unit": "Vision research & ablations",
+    "subject": "ml",
+    "file": "src\\units\\ml\\57.json",
+    "concepts": [
+      "Corruption robustness",
+      "Ablation studies",
+      "Paired bootstrap",
+      "Benchmark reproducibility"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Deployment & drift",
+    "subject": "ml",
+    "file": "src\\units\\ml\\61.json",
+    "concepts": [
+      "Shadow deployment",
+      "Canary rollout",
+      "Feature drift monitoring",
+      "Concept drift"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "ML system design",
+    "subject": "ml",
+    "file": "src\\units\\ml\\65.json",
+    "concepts": [
+      "Training-serving parity",
+      "Cold-start ranking",
+      "Cost-sensitive decisions",
+      "Selective prediction"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "calc": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Calculation-verified": 4
+    }
+  },
+  {
+    "unit": "Shared representations & generalisation",
+    "subject": "ml",
+    "file": "src\\units\\ml\\69.json",
+    "concepts": [
+      "Multi-task learning",
+      "Domain generalisation"
+    ],
+    "generated": 20,
+    "types": {
+      "choice": 2,
+      "flash": 2,
+      "scenario": 2,
+      "debug": 2,
+      "written": 2,
+      "multi": 2,
+      "compare": 2,
+      "calc": 2,
+      "interview": 2,
+      "design": 2
+    },
+    "difficulty": {
+      "0": 4,
+      "1": 8,
+      "2": 6,
+      "3": 2
+    },
+    "validated": 20,
+    "validation": {
+      "Reasoning-reviewed": 18,
+      "Calculation-verified": 2
+    }
+  },
+  {
+    "unit": "Sequences & collections",
+    "subject": "py",
+    "file": "src\\units\\py\\01.json",
+    "concepts": [
+      "Sequence unpacking",
+      "Slice notation",
+      "Tuple keys",
+      "Set intersection",
+      "Dictionary lookup",
+      "List comprehension",
+      "Dictionary comprehension"
+    ],
+    "generated": 70,
+    "types": {
+      "choice": 7,
+      "flash": 7,
+      "scenario": 7,
+      "debug": 7,
+      "written": 7,
+      "multi": 7,
+      "compare": 7,
+      "coding": 3,
+      "interview": 7,
+      "design": 7,
+      "output": 3,
+      "completion": 1
+    },
+    "difficulty": {
+      "0": 14,
+      "1": 28,
+      "2": 21,
+      "3": 7
+    },
+    "validated": 70,
+    "validation": {
+      "Reasoning-reviewed": 60,
+      "Execution-verified": 10
+    }
+  },
+  {
+    "unit": "Syntax & numeric semantics",
+    "subject": "py",
+    "file": "src\\units\\py\\08.json",
+    "concepts": [
+      "String partition",
+      "Integer floor division",
+      "Truth testing",
+      "Formatted strings"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "completion": 1,
+      "interview": 4,
+      "design": 4,
+      "output": 1,
+      "coding": 2
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Execution-verified": 4
+    }
+  },
+  {
+    "unit": "Functions, scope & closures",
+    "subject": "py",
+    "file": "src\\units\\py\\12.json",
+    "concepts": [
+      "Argument binding",
+      "Lexical closures",
+      "Nonlocal assignment",
+      "Default arguments"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "output": 2,
+      "interview": 4,
+      "design": 4,
+      "coding": 1,
+      "completion": 1
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 34,
+      "Execution-verified": 6
+    }
+  },
+  {
+    "unit": "Object-oriented design",
+    "subject": "py",
+    "file": "src\\units\\py\\16.json",
+    "concepts": [
+      "Property descriptors",
+      "Cooperative inheritance",
+      "Dataclass factories"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "coding": 2,
+      "interview": 3,
+      "design": 3,
+      "output": 1
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 26,
+      "Execution-verified": 4
+    }
+  },
+  {
+    "unit": "Iterators, generators & decorators",
+    "subject": "py",
+    "file": "src\\units\\py\\19.json",
+    "concepts": [
+      "Iterator protocol",
+      "Generator expressions",
+      "Generator delegation",
+      "Function decorators"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "completion": 2,
+      "interview": 4,
+      "design": 4,
+      "coding": 1,
+      "output": 1
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 34,
+      "Execution-verified": 6
+    }
+  },
+  {
+    "unit": "Errors, files & patterns",
+    "subject": "py",
+    "file": "src\\units\\py\\23.json",
+    "concepts": [
+      "Exception chaining",
+      "Context managers",
+      "Text decoding",
+      "Regular expressions"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "output": 2,
+      "interview": 4,
+      "design": 4,
+      "coding": 1,
+      "completion": 1
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 33,
+      "Execution-verified": 7
+    }
+  },
+  {
+    "unit": "Functional programming & search",
+    "subject": "py",
+    "file": "src\\units\\py\\27.json",
+    "concepts": [
+      "Higher-order mapping",
+      "Stable sorting",
+      "Binary search"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "coding": 1,
+      "interview": 3,
+      "design": 3,
+      "output": 1,
+      "completion": 1
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 26,
+      "Execution-verified": 4
+    }
+  },
+  {
+    "unit": "Queues, heaps & traversal",
+    "subject": "py",
+    "file": "src\\units\\py\\30.json",
+    "concepts": [
+      "Deque",
+      "Min heap",
+      "Graph BFS",
+      "Depth-first traversal"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "coding": 3,
+      "interview": 4,
+      "design": 4,
+      "completion": 1
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 34,
+      "Execution-verified": 6
+    }
+  },
+  {
+    "unit": "Dynamic programming & windows",
+    "subject": "py",
+    "file": "src\\units\\py\\34.json",
+    "concepts": [
+      "Memoised recursion",
+      "Bottom-up dynamic programming",
+      "Two pointers",
+      "Sliding window"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "coding": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 35,
+      "Execution-verified": 5
+    }
+  },
+  {
+    "unit": "Memory & mutability",
+    "subject": "py",
+    "file": "src\\units\\py\\38.json",
+    "concepts": [
+      "Shallow copy",
+      "Weak references"
+    ],
+    "generated": 20,
+    "types": {
+      "choice": 2,
+      "flash": 2,
+      "scenario": 2,
+      "debug": 2,
+      "written": 2,
+      "multi": 2,
+      "compare": 2,
+      "output": 2,
+      "interview": 2,
+      "design": 2
+    },
+    "difficulty": {
+      "0": 4,
+      "1": 8,
+      "2": 6,
+      "3": 2
+    },
+    "validated": 20,
+    "validation": {
+      "Reasoning-reviewed": 18,
+      "Execution-verified": 2
+    }
+  },
+  {
+    "unit": "Concurrency & asyncio",
+    "subject": "py",
+    "file": "src\\units\\py\\40.json",
+    "concepts": [
+      "Thread locks",
+      "Process pools",
+      "Asyncio scheduling",
+      "Structured concurrency"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "coding": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Execution-verified": 4
+    }
+  },
+  {
+    "unit": "NumPy & Pandas",
+    "subject": "py",
+    "file": "src\\units\\py\\44.json",
+    "concepts": [
+      "NumPy broadcasting",
+      "NumPy views",
+      "Pandas alignment",
+      "Pandas grouping"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "completion": 2,
+      "interview": 4,
+      "design": 4,
+      "output": 1,
+      "coding": 1
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 33,
+      "Execution-verified": 7
+    }
+  },
+  {
+    "unit": "Testing, APIs & JSON",
+    "subject": "py",
+    "file": "src\\units\\py\\48.json",
+    "concepts": [
+      "Parametrised testing",
+      "Mock boundaries",
+      "JSON serialisation",
+      "Paginated APIs"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "completion": 2,
+      "interview": 4,
+      "design": 4,
+      "output": 2
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 35,
+      "Execution-verified": 5
+    }
+  },
+  {
+    "unit": "Performance & complexity",
+    "subject": "py",
+    "file": "src\\units\\py\\52.json",
+    "concepts": [
+      "Profiling",
+      "String assembly",
+      "Hash table complexity",
+      "LRU caching"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "coding": 3,
+      "interview": 4,
+      "design": 4,
+      "output": 1
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 36,
+      "Execution-verified": 4
+    }
+  },
+  {
+    "unit": "Clean interfaces & algorithms",
+    "subject": "py",
+    "file": "src\\units\\py\\56.json",
+    "concepts": [
+      "Protocol typing",
+      "Dependency injection",
+      "Streaming JSON lines",
+      "Topological sorting",
+      "Prefix sums"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "output": 1,
+      "interview": 5,
+      "design": 5,
+      "coding": 4
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 45,
+      "Execution-verified": 5
+    }
+  },
+  {
+    "unit": "Threat modelling & architecture",
+    "subject": "sec",
+    "file": "src\\units\\sec\\01.json",
+    "concepts": [
+      "Threat modelling",
+      "Confidentiality",
+      "Integrity",
+      "Availability",
+      "Trust boundaries"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "binary": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 50
+    }
+  },
+  {
+    "unit": "Prompt injection & policy evaluation",
+    "subject": "sec",
+    "file": "src\\units\\sec\\06.json",
+    "concepts": [
+      "Direct prompt injection defence",
+      "Indirect prompt injection defence",
+      "Jailbreak resilience evaluation"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "binary": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "Training integrity & robustness",
+    "subject": "sec",
+    "file": "src\\units\\sec\\09.json",
+    "concepts": [
+      "Training-data integrity",
+      "Poisoning resilience",
+      "Adversarial robustness"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "binary": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "Model and membership privacy",
+    "subject": "sec",
+    "file": "src\\units\\sec\\12.json",
+    "concepts": [
+      "Model extraction risk",
+      "Model inversion risk",
+      "Membership privacy"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "binary": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "Differential privacy & federation",
+    "subject": "sec",
+    "file": "src\\units\\sec\\15.json",
+    "concepts": [
+      "Differential privacy",
+      "Privacy composition",
+      "DP-SGD",
+      "Federated learning",
+      "Federated update integrity"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "binary": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 50
+    }
+  },
+  {
+    "unit": "Supply chain & safe loading",
+    "subject": "sec",
+    "file": "src\\units\\sec\\20.json",
+    "concepts": [
+      "Model supply chain",
+      "Safe model loading",
+      "Dependency management"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "binary": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "LLM and RAG boundaries",
+    "subject": "sec",
+    "file": "src\\units\\sec\\23.json",
+    "concepts": [
+      "Output handling",
+      "Retrieval authorisation",
+      "Retrieval provenance"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "binary": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "Agent permissions & isolation",
+    "subject": "sec",
+    "file": "src\\units\\sec\\26.json",
+    "concepts": [
+      "Agent least privilege",
+      "Human confirmation",
+      "Sandboxing",
+      "Secret minimisation",
+      "Session isolation"
+    ],
+    "generated": 50,
+    "types": {
+      "choice": 5,
+      "flash": 5,
+      "scenario": 5,
+      "debug": 5,
+      "written": 5,
+      "multi": 5,
+      "compare": 5,
+      "binary": 5,
+      "interview": 5,
+      "design": 5
+    },
+    "difficulty": {
+      "0": 10,
+      "1": 20,
+      "2": 15,
+      "3": 5
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 50
+    }
+  },
+  {
+    "unit": "Authorised evaluation & disclosure",
+    "subject": "sec",
+    "file": "src\\units\\sec\\31.json",
+    "concepts": [
+      "Responsible red teaming",
+      "Coordinated disclosure",
+      "Regression testing"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "binary": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "Alignment & specification gaming",
+    "subject": "sec",
+    "file": "src\\units\\sec\\34.json",
+    "concepts": [
+      "Alignment objectives",
+      "Reward hacking",
+      "Specification gaming"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "binary": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "Oversight & interpretability",
+    "subject": "sec",
+    "file": "src\\units\\sec\\37.json",
+    "concepts": [
+      "Scalable oversight",
+      "Automated judges",
+      "Mechanistic interpretability"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "binary": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "Capability, shift & calibration",
+    "subject": "sec",
+    "file": "src\\units\\sec\\40.json",
+    "concepts": [
+      "Capability assessment",
+      "Safety benchmark design",
+      "Distribution shift safety",
+      "Confidence calibration"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "binary": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 40
+    }
+  },
+  {
+    "unit": "Human control & independent evaluation",
+    "subject": "sec",
+    "file": "src\\units\\sec\\44.json",
+    "concepts": [
+      "Human oversight",
+      "Independent evaluation",
+      "Recursive improvement controls"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 3,
+      "flash": 3,
+      "scenario": 3,
+      "debug": 3,
+      "written": 3,
+      "multi": 3,
+      "compare": 3,
+      "binary": 3,
+      "interview": 3,
+      "design": 3
+    },
+    "difficulty": {
+      "0": 6,
+      "1": 12,
+      "2": 9,
+      "3": 3
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "Governance & response",
+    "subject": "sec",
+    "file": "src\\units\\sec\\47.json",
+    "concepts": [
+      "Release governance",
+      "Incident monitoring",
+      "Incident containment",
+      "Post-incident recovery"
+    ],
+    "generated": 40,
+    "types": {
+      "choice": 4,
+      "flash": 4,
+      "scenario": 4,
+      "debug": 4,
+      "written": 4,
+      "multi": 4,
+      "compare": 4,
+      "binary": 4,
+      "interview": 4,
+      "design": 4
+    },
+    "difficulty": {
+      "0": 8,
+      "1": 16,
+      "2": 12,
+      "3": 4
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 40
+    }
+  },
+  {
+    "unit": "HSK 1 · Time & numbers",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.0.json",
+    "concepts": [
+      "一",
+      "七",
+      "三",
+      "上午",
+      "下午",
+      "中午",
+      "九",
+      "二",
+      "五",
+      "今天",
+      "八",
+      "六",
+      "几",
+      "分钟",
+      "十",
+      "号",
+      "岁",
+      "年",
+      "时候",
+      "明天",
+      "星期",
+      "昨天",
+      "月",
+      "点",
+      "现在"
+    ],
+    "generated": 25,
+    "types": {
+      "choice": 8,
+      "flash": 17
+    },
+    "difficulty": {
+      "0": 25
+    },
+    "validated": 25,
+    "validation": {
+      "Linguistic-reference-checked": 25
+    }
+  },
+  {
+    "unit": "HSK 1 · Actions & descriptions",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.1.json",
+    "concepts": [
+      "一点儿",
+      "不客气",
+      "买",
+      "做",
+      "再见",
+      "冷",
+      "叫",
+      "喂",
+      "喜欢",
+      "四",
+      "坐",
+      "块",
+      "大",
+      "好",
+      "对不起",
+      "小",
+      "小姐",
+      "少",
+      "开",
+      "想",
+      "打电话",
+      "有",
+      "没关系",
+      "漂亮",
+      "热",
+      "爱",
+      "电影",
+      "看见",
+      "睡觉",
+      "认识",
+      "谢谢",
+      "这",
+      "那",
+      "钱",
+      "高兴"
+    ],
+    "generated": 35,
+    "types": {
+      "flash": 14,
+      "choice": 21
+    },
+    "difficulty": {
+      "0": 35
+    },
+    "validated": 35,
+    "validation": {
+      "Linguistic-reference-checked": 35
+    }
+  },
+  {
+    "unit": "HSK 1 · Reading & dialogue",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.10.json",
+    "concepts": [
+      "你女儿多大了？七岁了。",
+      "对不起！没关系。",
+      "这是谁的书？是我的。",
+      "我想买三本书。",
+      "你想喝什么？我想喝茶。",
+      "今天是星期五。昨天是星期几？",
+      "我家有爸爸、妈妈、姐姐和我。我们家有几口人？",
+      "他不是老师，是学生。他是做什么的？",
+      "妈妈在家看电视，爸爸在医院工作。谁在家？",
+      "一杯茶三块钱，两杯茶多少钱？",
+      "你什么时候来？今天下午。",
+      "小王的电脑在桌子上，书在桌子下。什么在桌子下？"
+    ],
+    "generated": 12,
+    "types": {
+      "reading": 12
+    },
+    "difficulty": {
+      "0": 12
+    },
+    "validated": 12,
+    "validation": {
+      "Reasoning-reviewed": 12
+    }
+  },
+  {
+    "unit": "HSK 1 · Places & transport",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.2.json",
+    "concepts": [
+      "上",
+      "下",
+      "中国",
+      "住",
+      "出租车",
+      "前面",
+      "北京",
+      "医院",
+      "去",
+      "后面",
+      "哪儿",
+      "商店",
+      "回",
+      "家",
+      "来",
+      "里",
+      "飞机",
+      "饭店"
+    ],
+    "generated": 18,
+    "types": {
+      "choice": 8,
+      "flash": 10
+    },
+    "difficulty": {
+      "0": 18
+    },
+    "validated": 18,
+    "validation": {
+      "Linguistic-reference-checked": 18
+    }
+  },
+  {
+    "unit": "HSK 1 · Food, objects & nature",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.3.json",
+    "concepts": [
+      "下雨",
+      "东西",
+      "吃",
+      "喝",
+      "天气",
+      "杯子",
+      "桌子",
+      "椅子",
+      "水",
+      "水果",
+      "狗",
+      "猫",
+      "电脑",
+      "电视",
+      "米饭",
+      "苹果",
+      "茶",
+      "菜",
+      "衣服"
+    ],
+    "generated": 19,
+    "types": {
+      "choice": 10,
+      "flash": 9
+    },
+    "difficulty": {
+      "0": 19
+    },
+    "validated": 19,
+    "validation": {
+      "Linguistic-reference-checked": 19
+    }
+  },
+  {
+    "unit": "HSK 1 · Grammar & classifiers",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.4.json",
+    "concepts": [
+      "不",
+      "个",
+      "了",
+      "些",
+      "什么",
+      "会",
+      "吗",
+      "呢",
+      "和",
+      "哪",
+      "在",
+      "多",
+      "多少",
+      "太",
+      "很",
+      "怎么",
+      "怎么样",
+      "是",
+      "本",
+      "没有",
+      "的",
+      "能",
+      "请",
+      "都"
+    ],
+    "generated": 24,
+    "types": {
+      "flash": 11,
+      "choice": 13
+    },
+    "difficulty": {
+      "0": 24
+    },
+    "validated": 24,
+    "validation": {
+      "Linguistic-reference-checked": 24
+    }
+  },
+  {
+    "unit": "HSK 1 · Study & work",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.5.json",
+    "concepts": [
+      "书",
+      "写",
+      "听",
+      "字",
+      "学习",
+      "学校",
+      "工作",
+      "汉语",
+      "看",
+      "说",
+      "读"
+    ],
+    "generated": 11,
+    "types": {
+      "choice": 5,
+      "flash": 6
+    },
+    "difficulty": {
+      "0": 11
+    },
+    "validated": 11,
+    "validation": {
+      "Linguistic-reference-checked": 11
+    }
+  },
+  {
+    "unit": "HSK 1 · People & relationships",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.6.json",
+    "concepts": [
+      "人",
+      "他",
+      "你",
+      "儿子",
+      "先生",
+      "医生",
+      "同学",
+      "名字",
+      "女儿",
+      "她",
+      "妈妈",
+      "学生",
+      "我",
+      "我们",
+      "朋友",
+      "爸爸",
+      "老师",
+      "谁"
+    ],
+    "generated": 18,
+    "types": {
+      "choice": 10,
+      "flash": 8
+    },
+    "difficulty": {
+      "0": 18
+    },
+    "validated": 18,
+    "validation": {
+      "Linguistic-reference-checked": 18
+    }
+  },
+  {
+    "unit": "HSK 1 · Listening",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.7.json",
+    "concepts": [
+      "喜欢",
+      "上",
+      "电视",
+      "昨天",
+      "不",
+      "谁",
+      "漂亮",
+      "现在",
+      "学习",
+      "吗",
+      "六",
+      "哪",
+      "做",
+      "狗",
+      "号",
+      "年",
+      "茶",
+      "爸爸",
+      "再见",
+      "下雨",
+      "杯子",
+      "说",
+      "四",
+      "九",
+      "出租车",
+      "学生",
+      "我",
+      "钱",
+      "下",
+      "来",
+      "没有",
+      "住",
+      "喂",
+      "想",
+      "这"
+    ],
+    "generated": 35,
+    "types": {
+      "listening": 35
+    },
+    "difficulty": {
+      "0": 35
+    },
+    "validated": 35,
+    "validation": {
+      "Linguistic-reference-checked": 35
+    }
+  },
+  {
+    "unit": "HSK 1 · Tones & pinyin",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.8.json",
+    "concepts": [
+      "爱",
+      "个",
+      "下午",
+      "家",
+      "水果",
+      "叫",
+      "北京",
+      "打电话",
+      "朋友",
+      "医院",
+      "看",
+      "呢",
+      "睡觉",
+      "有",
+      "天气",
+      "热",
+      "好",
+      "怎么样",
+      "多",
+      "同学",
+      "飞机",
+      "里",
+      "坐",
+      "猫",
+      "人",
+      "多少",
+      "后面",
+      "开",
+      "汉语",
+      "会",
+      "医生",
+      "电脑",
+      "商店",
+      "都",
+      "苹果"
+    ],
+    "generated": 35,
+    "types": {
+      "choice": 35
+    },
+    "difficulty": {
+      "0": 35
+    },
+    "validated": 35,
+    "validation": {
+      "Linguistic-reference-checked": 35
+    }
+  },
+  {
+    "unit": "HSK 1 · Sentence building",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.1.9.json",
+    "concepts": [
+      "你叫什么名字",
+      "我是老师",
+      "她会说汉语",
+      "他在医院工作",
+      "我想喝茶",
+      "你有几本书",
+      "妈妈喜欢吃苹果",
+      "小猫在桌子下",
+      "请坐这儿",
+      "我们都爱中国",
+      "你买了什么",
+      "我不认识他",
+      "这是谁的杯子",
+      "你家有几口人",
+      "今天星期几",
+      "现在几点",
+      "爸爸去了北京",
+      "那个人是医生",
+      "我没有电脑",
+      "你喜欢看电影吗",
+      "明天会下雨吗",
+      "这个字怎么读",
+      "我想坐飞机",
+      "她的女儿五岁了",
+      "你住在哪儿",
+      "我看见了小狗",
+      "他能来吗",
+      "这本书多少钱",
+      "天气太热了",
+      "他在打电话"
+    ],
+    "generated": 30,
+    "types": {
+      "arrange": 30
+    },
+    "difficulty": {
+      "0": 30
+    },
+    "validated": 30,
+    "validation": {
+      "Reasoning-reviewed": 30
+    }
+  },
+  {
+    "unit": "HSK 2 · Time & numbers",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.0.json",
+    "concepts": [
+      "一下",
+      "两",
+      "千",
+      "去年",
+      "小时",
+      "已经",
+      "日",
+      "早上",
+      "时间",
+      "晚上",
+      "次",
+      "每",
+      "百",
+      "第一",
+      "零"
+    ],
+    "generated": 15,
+    "types": {
+      "choice": 8,
+      "flash": 7
+    },
+    "difficulty": {
+      "1": 15
+    },
+    "validated": 15,
+    "validation": {
+      "Linguistic-reference-checked": 15
+    }
+  },
+  {
+    "unit": "HSK 2 · Grammar & classifiers",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.1.json",
+    "concepts": [
+      "一起",
+      "为什么",
+      "也",
+      "从",
+      "件",
+      "吧",
+      "因为",
+      "所以",
+      "它",
+      "就",
+      "得",
+      "正在",
+      "比",
+      "着",
+      "离",
+      "虽然……但是……",
+      "要",
+      "让",
+      "过",
+      "还"
+    ],
+    "generated": 20,
+    "types": {
+      "flash": 11,
+      "choice": 9
+    },
+    "difficulty": {
+      "1": 20
+    },
+    "validated": 20,
+    "validation": {
+      "Linguistic-reference-checked": 20
+    }
+  },
+  {
+    "unit": "HSK 2 · Reading & dialogue",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.10.json",
+    "concepts": [
+      "你为什么不吃了？我不想吃了。",
+      "老师说八点开始上课。我七点五十到教室。我早到了几分钟？",
+      "今天比昨天冷。",
+      "我没去过北京。",
+      "你看，门开着呢。",
+      "这个多少钱？八十。太贵了，能便宜一点儿吗？",
+      "小李要去学校。学校在医院的右边，商店在医院的左边。小李要去医院的哪边？",
+      "虽然下雨了，但是我们还想去。",
+      "你吃完了吗？没有，还在吃。",
+      "姐姐去年去过中国，今年想再去。她以前去过中国吗？",
+      "请给我一件白色的衣服。",
+      "爸爸从公司到家要三十分钟。他下午五点走，几点到家？"
+    ],
+    "generated": 12,
+    "types": {
+      "reading": 12
+    },
+    "difficulty": {
+      "1": 12
+    },
+    "validated": 12,
+    "validation": {
+      "Reasoning-reviewed": 12
+    }
+  },
+  {
+    "unit": "HSK 2 · People & relationships",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.2.json",
+    "concepts": [
+      "丈夫",
+      "哥哥",
+      "大家",
+      "女",
+      "妹妹",
+      "妻子",
+      "姐姐",
+      "姓",
+      "孩子",
+      "弟弟",
+      "您",
+      "服务员",
+      "男"
+    ],
+    "generated": 13,
+    "types": {
+      "choice": 5,
+      "flash": 8
+    },
+    "difficulty": {
+      "1": 13
+    },
+    "validated": 13,
+    "validation": {
+      "Linguistic-reference-checked": 13
+    }
+  },
+  {
+    "unit": "HSK 2 · Study & work",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.3.json",
+    "concepts": [
+      "上班",
+      "报纸",
+      "教室",
+      "考试",
+      "课",
+      "铅笔",
+      "问题",
+      "题"
+    ],
+    "generated": 8,
+    "types": {
+      "flash": 5,
+      "choice": 3
+    },
+    "difficulty": {
+      "1": 8
+    },
+    "validated": 8,
+    "validation": {
+      "Linguistic-reference-checked": 8
+    }
+  },
+  {
+    "unit": "HSK 2 · Actions & descriptions",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.4.json",
+    "concepts": [
+      "事情",
+      "介绍",
+      "休息",
+      "便宜",
+      "再",
+      "准备",
+      "出",
+      "别",
+      "到",
+      "卖",
+      "可以",
+      "可能",
+      "告诉",
+      "唱歌",
+      "完",
+      "对",
+      "希望",
+      "帮助",
+      "开始",
+      "往",
+      "忙",
+      "快",
+      "快乐",
+      "意思",
+      "慢",
+      "懂",
+      "打篮球",
+      "找",
+      "新",
+      "旅游",
+      "晴",
+      "最",
+      "洗",
+      "游泳",
+      "玩",
+      "生日",
+      "生病",
+      "白",
+      "真",
+      "眼睛",
+      "知道",
+      "票",
+      "穿",
+      "笑",
+      "等",
+      "累",
+      "红",
+      "给",
+      "觉得",
+      "说话",
+      "贵",
+      "起床",
+      "跑步",
+      "跳舞",
+      "踢足球",
+      "身体",
+      "运动",
+      "送",
+      "错",
+      "长",
+      "问",
+      "阴",
+      "非常",
+      "颜色",
+      "高",
+      "黑"
+    ],
+    "generated": 67,
+    "types": {
+      "flash": 34,
+      "choice": 33
+    },
+    "difficulty": {
+      "1": 67
+    },
+    "validated": 67,
+    "validation": {
+      "Linguistic-reference-checked": 67
+    }
+  },
+  {
+    "unit": "HSK 2 · Places & transport",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.5.json",
+    "concepts": [
+      "公共汽车",
+      "公司",
+      "右边",
+      "外",
+      "宾馆",
+      "左边",
+      "房间",
+      "旁边",
+      "机场",
+      "火车站",
+      "走",
+      "路",
+      "近",
+      "进",
+      "远",
+      "门"
+    ],
+    "generated": 16,
+    "types": {
+      "flash": 8,
+      "choice": 8
+    },
+    "difficulty": {
+      "1": 16
+    },
+    "validated": 16,
+    "validation": {
+      "Linguistic-reference-checked": 16
+    }
+  },
+  {
+    "unit": "HSK 2 · Food, objects & nature",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.6.json",
+    "concepts": [
+      "咖啡",
+      "好吃",
+      "手机",
+      "手表",
+      "牛奶",
+      "羊肉",
+      "药",
+      "西瓜",
+      "雪",
+      "面条",
+      "鱼",
+      "鸡蛋"
+    ],
+    "generated": 12,
+    "types": {
+      "choice": 9,
+      "flash": 3
+    },
+    "difficulty": {
+      "1": 12
+    },
+    "validated": 12,
+    "validation": {
+      "Linguistic-reference-checked": 12
+    }
+  },
+  {
+    "unit": "HSK 2 · Listening",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.7.json",
+    "concepts": [
+      "咖啡",
+      "房间",
+      "往",
+      "跑步",
+      "高",
+      "意思",
+      "晴",
+      "教室",
+      "就",
+      "忙",
+      "女",
+      "问",
+      "贵",
+      "右边",
+      "妹妹",
+      "穿",
+      "吧",
+      "百",
+      "真",
+      "孩子",
+      "说话",
+      "哥哥",
+      "所以",
+      "再",
+      "告诉",
+      "外",
+      "新",
+      "弟弟",
+      "卖",
+      "别",
+      "零",
+      "唱歌",
+      "从",
+      "打篮球",
+      "出",
+      "报纸",
+      "晚上",
+      "找",
+      "走",
+      "红",
+      "药",
+      "给",
+      "休息",
+      "姐姐",
+      "大家",
+      "每",
+      "介绍",
+      "等",
+      "慢",
+      "服务员",
+      "非常",
+      "事情",
+      "课",
+      "可能",
+      "早上"
+    ],
+    "generated": 55,
+    "types": {
+      "listening": 55
+    },
+    "difficulty": {
+      "1": 55
+    },
+    "validated": 55,
+    "validation": {
+      "Linguistic-reference-checked": 55
+    }
+  },
+  {
+    "unit": "HSK 2 · Tones & pinyin",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.8.json",
+    "concepts": [
+      "起床",
+      "面条",
+      "正在",
+      "日",
+      "眼睛",
+      "运动",
+      "机场",
+      "送",
+      "要",
+      "知道",
+      "进",
+      "男",
+      "也",
+      "准备",
+      "手表",
+      "第一",
+      "鸡蛋",
+      "近",
+      "已经",
+      "去年",
+      "希望",
+      "手机",
+      "阴",
+      "开始",
+      "一起",
+      "好吃",
+      "它",
+      "火车站",
+      "到",
+      "快",
+      "离",
+      "小时",
+      "因为",
+      "颜色",
+      "觉得",
+      "鱼",
+      "次",
+      "票",
+      "跳舞",
+      "完",
+      "黑",
+      "便宜",
+      "铅笔",
+      "玩",
+      "生日",
+      "千",
+      "最",
+      "您",
+      "洗",
+      "身体",
+      "快乐",
+      "西瓜",
+      "懂",
+      "白"
+    ],
+    "generated": 54,
+    "types": {
+      "choice": 54
+    },
+    "difficulty": {
+      "1": 54
+    },
+    "validated": 54,
+    "validation": {
+      "Linguistic-reference-checked": 54
+    }
+  },
+  {
+    "unit": "HSK 2 · Sentence building",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.2.9.json",
+    "concepts": [
+      "他比我高",
+      "我们一起去游泳吧",
+      "姐姐已经起床了",
+      "你为什么不吃羊肉",
+      "我正在找手机",
+      "她唱歌唱得很好",
+      "他去过上海吗",
+      "门开着",
+      "你姓什么",
+      "这件衣服很贵",
+      "我要两张票",
+      "你觉得怎么样",
+      "我想休息一下",
+      "别说话了",
+      "教室里有很多学生",
+      "你每天几点上班",
+      "他离学校很远",
+      "弟弟在打篮球",
+      "我最喜欢红色",
+      "她的眼睛很大",
+      "请往左边走",
+      "他从北京来",
+      "我还没吃饭",
+      "你可以帮助我吗",
+      "这杯咖啡真好喝",
+      "他让我等一下",
+      "你知道她的生日吗",
+      "我希望去中国旅游",
+      "外面在下雪",
+      "她正在洗衣服",
+      "我已经看完了",
+      "他的手表是黑色的",
+      "我给妹妹买了牛奶",
+      "你怎么去机场",
+      "我不会做这道题",
+      "她快到了",
+      "我想再看一次",
+      "哥哥送我一本书",
+      "他会踢足球",
+      "我对你说谢谢"
+    ],
+    "generated": 40,
+    "types": {
+      "arrange": 40
+    },
+    "difficulty": {
+      "1": 40
+    },
+    "validated": 40,
+    "validation": {
+      "Reasoning-reviewed": 40
+    }
+  },
+  {
+    "unit": "HSK 3 · Time & numbers",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.0.json",
+    "concepts": [
+      "一会儿",
+      "一共",
+      "万",
+      "久",
+      "以前",
+      "冬",
+      "分",
+      "刚才",
+      "刻",
+      "半",
+      "后来",
+      "周末",
+      "夏",
+      "季节",
+      "春",
+      "最后",
+      "最近",
+      "秋",
+      "突然",
+      "终于",
+      "经常",
+      "过去",
+      "马上"
+    ],
+    "generated": 23,
+    "types": {
+      "choice": 13,
+      "flash": 10
+    },
+    "difficulty": {
+      "2": 23
+    },
+    "validated": 23,
+    "validation": {
+      "Linguistic-reference-checked": 23
+    }
+  },
+  {
+    "unit": "HSK 3 · Actions & descriptions",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.1.json",
+    "concepts": [
+      "一定",
+      "一样",
+      "一直",
+      "一般",
+      "一边",
+      "上网",
+      "个子",
+      "主要",
+      "习惯",
+      "了解",
+      "信用卡",
+      "借",
+      "健康",
+      "像",
+      "元",
+      "先",
+      "公斤",
+      "关",
+      "关于",
+      "关心",
+      "关系",
+      "其实",
+      "决定",
+      "几乎",
+      "刮风",
+      "刷牙",
+      "办法",
+      "努力",
+      "参加",
+      "又",
+      "发",
+      "发烧",
+      "发现",
+      "变化",
+      "口",
+      "可爱",
+      "同意",
+      "向",
+      "哭",
+      "啊",
+      "嘴",
+      "回答",
+      "国家",
+      "坏",
+      "声音",
+      "多么",
+      "头发",
+      "奇怪",
+      "安静",
+      "完成",
+      "害怕",
+      "容易",
+      "小心",
+      "差",
+      "带",
+      "帮忙",
+      "帽子",
+      "干净",
+      "年轻",
+      "应该",
+      "当然",
+      "影响",
+      "必须",
+      "忘记",
+      "总是",
+      "感兴趣",
+      "感冒",
+      "愿意",
+      "打扫",
+      "打算",
+      "护照",
+      "担心",
+      "拿",
+      "换",
+      "接",
+      "提高",
+      "搬",
+      "放",
+      "放心",
+      "故事",
+      "新鲜",
+      "方便",
+      "旧",
+      "明白",
+      "有名",
+      "机会",
+      "极",
+      "根据",
+      "检查",
+      "欢迎",
+      "段",
+      "比赛",
+      "比较",
+      "注意",
+      "洗澡",
+      "清楚",
+      "渴",
+      "游戏",
+      "满意",
+      "热情",
+      "然后",
+      "照片",
+      "照相机",
+      "照顾",
+      "爬山",
+      "爱好",
+      "特别",
+      "环境",
+      "甜",
+      "生气",
+      "用",
+      "画",
+      "疼",
+      "瘦",
+      "相信",
+      "着急",
+      "短",
+      "矮",
+      "离开",
+      "种",
+      "空调",
+      "简单",
+      "米",
+      "经过",
+      "结婚",
+      "结束",
+      "绿",
+      "老",
+      "耳朵",
+      "聊天",
+      "聪明",
+      "胖",
+      "脸",
+      "腿",
+      "舒服",
+      "节日",
+      "节目",
+      "蓝",
+      "行李箱",
+      "衬衫",
+      "要求",
+      "见面",
+      "角",
+      "解决",
+      "认为",
+      "认真",
+      "记得",
+      "试",
+      "请假",
+      "起来",
+      "超市",
+      "迟到",
+      "选择",
+      "遇到",
+      "重要",
+      "锻炼",
+      "长",
+      "难",
+      "难过",
+      "需要",
+      "饱",
+      "饿",
+      "黄河"
+    ],
+    "generated": 163,
+    "types": {
+      "choice": 80,
+      "flash": 83
+    },
+    "difficulty": {
+      "2": 163
+    },
+    "validated": 163,
+    "validation": {
+      "Linguistic-reference-checked": 163
+    }
+  },
+  {
+    "unit": "HSK 3 · Reading & dialogue",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.10.json",
+    "concepts": [
+      "你把词典还给谁了？还给同学了。",
+      "我想请两天假，因为我感冒了。",
+      "只有认真复习，才能考好。",
+      "你会用筷子吗？会，请给我一双。",
+      "他一边听音乐，一边打扫房间。",
+      "除了数学，他还喜欢历史。他喜欢什么？",
+      "以前我每天骑车去学校要二十分钟。现在坐地铁只要十二分钟。每天去学校少用几分钟？",
+      "小陈先把作业交给老师，然后去食堂吃饭。他吃饭前做了什么？",
+      "你怎么没带照相机？我忘了。",
+      "我想买一张去北京的火车票。",
+      "如果明天不下雨，我们就去爬山。",
+      "图书馆以前晚上八点关门，现在早一个小时关门。现在几点关门？"
+    ],
+    "generated": 12,
+    "types": {
+      "reading": 12
+    },
+    "difficulty": {
+      "2": 12
+    },
+    "validated": 12,
+    "validation": {
+      "Reasoning-reviewed": 12
+    }
+  },
+  {
+    "unit": "HSK 3 · Grammar & classifiers",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.2.json",
+    "concepts": [
+      "不但",
+      "而且",
+      "为",
+      "为了",
+      "位",
+      "其他",
+      "双",
+      "只",
+      "只有",
+      "才",
+      "地",
+      "如果",
+      "张",
+      "或者",
+      "把",
+      "更",
+      "条",
+      "被",
+      "越",
+      "跟",
+      "辆",
+      "过",
+      "还",
+      "还是",
+      "除了"
+    ],
+    "generated": 26,
+    "types": {
+      "flash": 13,
+      "choice": 13
+    },
+    "difficulty": {
+      "2": 26
+    },
+    "validated": 26,
+    "validation": {
+      "Linguistic-reference-checked": 26
+    }
+  },
+  {
+    "unit": "HSK 3 · Places & transport",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.3.json",
+    "concepts": [
+      "世界",
+      "东",
+      "中间",
+      "公园",
+      "办公室",
+      "北方",
+      "南",
+      "图书馆",
+      "地图",
+      "地方",
+      "地铁",
+      "城市",
+      "层",
+      "楼",
+      "洗手间",
+      "电梯",
+      "站",
+      "自行车",
+      "船",
+      "街道",
+      "西",
+      "起飞",
+      "银行",
+      "附近",
+      "骑"
+    ],
+    "generated": 25,
+    "types": {
+      "flash": 15,
+      "choice": 10
+    },
+    "difficulty": {
+      "2": 25
+    },
+    "validated": 25,
+    "validation": {
+      "Linguistic-reference-checked": 25
+    }
+  },
+  {
+    "unit": "HSK 3 · Study & work",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.4.json",
+    "concepts": [
+      "中文",
+      "会议",
+      "体育",
+      "作业",
+      "历史",
+      "句子",
+      "复习",
+      "年级",
+      "成绩",
+      "教",
+      "数学",
+      "文化",
+      "新闻",
+      "水平",
+      "班",
+      "电子邮件",
+      "留学",
+      "笔记本",
+      "练习",
+      "讲",
+      "词典",
+      "音乐",
+      "黑板"
+    ],
+    "generated": 23,
+    "types": {
+      "choice": 14,
+      "flash": 9
+    },
+    "difficulty": {
+      "2": 23
+    },
+    "validated": 23,
+    "validation": {
+      "Linguistic-reference-checked": 23
+    }
+  },
+  {
+    "unit": "HSK 3 · Food, objects & nature",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.5.json",
+    "concepts": [
+      "伞",
+      "冰箱",
+      "动物",
+      "包",
+      "啤酒",
+      "太阳",
+      "月亮",
+      "树",
+      "灯",
+      "熊猫",
+      "瓶子",
+      "皮鞋",
+      "盘子",
+      "碗",
+      "礼物",
+      "筷子",
+      "脚",
+      "花",
+      "草",
+      "菜单",
+      "蛋糕",
+      "裙子",
+      "裤子",
+      "面包",
+      "饮料",
+      "香蕉",
+      "马",
+      "鸟",
+      "鼻子"
+    ],
+    "generated": 30,
+    "types": {
+      "choice": 14,
+      "flash": 16
+    },
+    "difficulty": {
+      "2": 30
+    },
+    "validated": 30,
+    "validation": {
+      "Linguistic-reference-checked": 30
+    }
+  },
+  {
+    "unit": "HSK 3 · People & relationships",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.6.json",
+    "concepts": [
+      "别人",
+      "叔叔",
+      "司机",
+      "同事",
+      "奶奶",
+      "客人",
+      "校长",
+      "爷爷",
+      "经理",
+      "自己",
+      "邻居",
+      "阿姨"
+    ],
+    "generated": 12,
+    "types": {
+      "choice": 6,
+      "flash": 6
+    },
+    "difficulty": {
+      "2": 12
+    },
+    "validated": 12,
+    "validation": {
+      "Linguistic-reference-checked": 12
+    }
+  },
+  {
+    "unit": "HSK 3 · Listening",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.7.json",
+    "concepts": [
+      "认真",
+      "头发",
+      "熊猫",
+      "辆",
+      "游戏",
+      "迟到",
+      "其实",
+      "句子",
+      "然后",
+      "词典",
+      "同事",
+      "关系",
+      "欢迎",
+      "角",
+      "动物",
+      "发烧",
+      "先",
+      "经理",
+      "记得",
+      "后来",
+      "以前",
+      "刮风",
+      "电梯",
+      "叔叔",
+      "注意",
+      "干净",
+      "起飞",
+      "啤酒",
+      "灯",
+      "被",
+      "一直",
+      "拿",
+      "新鲜",
+      "才",
+      "重要",
+      "脸",
+      "机会",
+      "难",
+      "条",
+      "会议",
+      "一定",
+      "故事",
+      "西",
+      "米",
+      "见面",
+      "容易",
+      "双",
+      "刷牙",
+      "奇怪"
+    ],
+    "generated": 49,
+    "types": {
+      "listening": 49
+    },
+    "difficulty": {
+      "2": 49
+    },
+    "validated": 49,
+    "validation": {
+      "Linguistic-reference-checked": 49
+    }
+  },
+  {
+    "unit": "HSK 3 · Tones & pinyin",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.8.json",
+    "concepts": [
+      "菜单",
+      "公园",
+      "分",
+      "图书馆",
+      "层",
+      "特别",
+      "坏",
+      "冬",
+      "信用卡",
+      "像",
+      "饮料",
+      "聪明",
+      "除了",
+      "面包",
+      "空调",
+      "洗手间",
+      "照相机",
+      "花",
+      "中文",
+      "节目",
+      "选择",
+      "元",
+      "离开",
+      "地图",
+      "声音",
+      "提高",
+      "体育",
+      "马",
+      "成绩",
+      "哭",
+      "一边",
+      "碗",
+      "渴",
+      "复习",
+      "自己",
+      "礼物",
+      "历史",
+      "啊",
+      "东",
+      "张",
+      "关于",
+      "用",
+      "新闻",
+      "瓶子",
+      "国家",
+      "练习",
+      "伞",
+      "上网",
+      "主要"
+    ],
+    "generated": 49,
+    "types": {
+      "choice": 49
+    },
+    "difficulty": {
+      "2": 49
+    },
+    "validated": 49,
+    "validation": {
+      "Linguistic-reference-checked": 49
+    }
+  },
+  {
+    "unit": "HSK 3 · Sentence building",
+    "subject": "zh",
+    "file": "src\\units\\zh\\zh.v2.3.9.json",
+    "concepts": [
+      "请把门关上",
+      "我的自行车被他骑走了",
+      "他对历史感兴趣",
+      "她比以前更忙了",
+      "我们应该保护环境",
+      "请给我一双筷子",
+      "他正在图书馆复习",
+      "我想换一件衬衫",
+      "这条裙子太短了",
+      "她忘记带护照了",
+      "请把照片发给我",
+      "你对结果满意吗",
+      "我已经习惯这里的生活了",
+      "他终于解决了问题",
+      "我不知道怎么回答",
+      "这是一个重要的机会",
+      "你愿意参加比赛吗",
+      "我们决定坐地铁去",
+      "她正在打扫房间",
+      "我要去银行换钱",
+      "他的中文水平很高",
+      "我想提高汉语水平",
+      "爸爸经常骑自行车上班",
+      "你觉得哪个更方便",
+      "我害怕一个人爬山",
+      "请把行李箱放在这里",
+      "这辆车是谁的",
+      "我想买一张地图",
+      "经理正在开会",
+      "她总是认真地学习",
+      "你还记得那个地方吗",
+      "他刚才给我打电话了",
+      "我把作业写完了",
+      "请注意安全",
+      "我需要一本词典",
+      "他在办公室等你",
+      "你想喝茶还是咖啡",
+      "我们打算周末见面",
+      "我不喜欢太甜的蛋糕",
+      "她把书还给老师了",
+      "我想请一天假",
+      "我们班有三十个学生",
+      "你应该多锻炼身体",
+      "他已经搬到附近了",
+      "我对这件事没有意见",
+      "天气越来越冷了",
+      "我想了解中国文化",
+      "他把灯打开了",
+      "你可以用信用卡付款",
+      "我觉得数学比历史难"
+    ],
+    "generated": 50,
+    "types": {
+      "arrange": 50
+    },
+    "difficulty": {
+      "2": 50
+    },
+    "validated": 50,
+    "validation": {
+      "Reasoning-reviewed": 50
+    }
+  }
+]

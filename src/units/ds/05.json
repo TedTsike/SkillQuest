@@ -1,0 +1,1344 @@
+{
+  "id": "ds-05",
+  "topic": "Distributions",
+  "notes": [
+    {
+      "title": "Binomial model",
+      "concept": "Probabilities combine success counts with combinatorial multiplicity.",
+      "example": "To count conversions in a fixed number of independent equal-probability trials, watch for this problem — multiple events from one user violate independence. One response is to aggregate to users or model clustering.",
+      "formula": "Probability of exactly two successes in four independent trials with p=.3?\nCompute comb(4,2)*.3**2*.7**2 = 0.2646. Keep the units in the question."
+    },
+    {
+      "title": "Poisson model",
+      "concept": "Expected count scales with exposure duration.",
+      "example": "To model independent arrivals at a constant rate over an interval, watch for this problem — bursty traffic creates overdispersion. One response is to evaluate a negative binomial alternative.",
+      "formula": "Three arrivals per hour in a homogeneous Poisson process. Probability of zero in 30 minutes?\nCompute exp(-3*.5) = 0.22313. Round only at the end."
+    },
+    {
+      "title": "Normal approximation",
+      "concept": "Finite-variance sample averages approach normality after standardisation.",
+      "example": "To approximate the sampling distribution of an independent sample mean, watch for this problem — strong skew slows convergence in small samples. One response is to use an appropriate finite-sample or resampling method.",
+      "formula": "Population SD 14 and sample size 49. Standard error of an independent mean?\nCompute 14/sqrt(49) = 2. Keep the units in the question."
+    },
+    {
+      "title": "Exponential waiting times",
+      "concept": "Memorylessness makes remaining wait independent of elapsed wait.",
+      "example": "To model gaps between constant-rate independent arrivals, watch for this problem — changing hazard contradicts memorylessness. One response is to allow time-varying hazards where needed.",
+      "formula": "Mean gap 4 minutes under an exponential law. Chance of waiting more than 6 minutes?\nCompute exp(-6/4) = 0.22313. Round only at the end."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.005.0",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "choice"
+      ],
+      "objective": "Select a method · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to count conversions in a fixed number of independent equal-probability trials. Which option most directly addresses this requirement?",
+      "answer": [
+        "Binomial model"
+      ],
+      "hint": "Probabilities combine success counts with combinatorial multiplicity.",
+      "why": "Probabilities combine success counts with combinatorial multiplicity. Multiple events from one user violate independence. To check, measure within-user outcome correlation.",
+      "options": [
+        "Exponential waiting times",
+        "Binomial model",
+        "Poisson model",
+        "Bayes rule"
+      ]
+    },
+    {
+      "id": "ds.v2.005.1",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Binomial model · Explain the central mechanism from memory.",
+      "answer": [
+        "Probabilities combine success counts with combinatorial multiplicity."
+      ],
+      "hint": "Start from the goal — count conversions in a fixed number of independent equal-probability trials.",
+      "why": "This helps you count conversions in a fixed number of independent equal-probability trials. A remaining limitation is that aggregation changes the unit of inference."
+    },
+    {
+      "id": "ds.v2.005.2",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Binomial model to count conversions in a fixed number of independent equal-probability trials. Which failure is most directly associated with that decision?",
+      "answer": [
+        "multiple events from one user violate independence"
+      ],
+      "hint": "Probabilities combine success counts with combinatorial multiplicity.",
+      "why": "Multiple events from one user violate independence. To investigate, measure within-user outcome correlation. Then aggregate to users or model clustering.",
+      "options": [
+        "bursty traffic creates overdispersion",
+        "ignoring prevalence exaggerates positive predictive value",
+        "changing hazard contradicts memorylessness",
+        "multiple events from one user violate independence"
+      ]
+    },
+    {
+      "id": "ds.v2.005.3",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — multiple events from one user violate independence. Which check would give the most direct evidence?",
+      "answer": [
+        "measure within-user outcome correlation"
+      ],
+      "hint": "Focus on the assumption behind Binomial model.",
+      "why": "Measure within-user outcome correlation. This targets the risk that multiple events from one user violate independence. Probabilities combine success counts with combinatorial multiplicity.",
+      "options": [
+        "measure within-user outcome correlation",
+        "plot empirical remaining time by elapsed duration",
+        "calculate expected false alerts in a representative batch",
+        "compare mean and variance across equal windows"
+      ]
+    },
+    {
+      "id": "ds.v2.005.4",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "written"
+      ],
+      "objective": "Repair and verify · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Binomial model issue and explain how to verify it.\nMultiple events from one user violate independence.",
+      "answer": [
+        "Aggregate to users or model clustering. Verify the result — measure within-user outcome correlation. Probabilities combine success counts with combinatorial multiplicity."
+      ],
+      "hint": "Probabilities combine success counts with combinatorial multiplicity.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "aggregate to users or model clustering",
+        "measure within-user outcome correlation"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that aggregation changes the unit of inference.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.005.5",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Multiple events from one user violate independence.\nB · Oversampled regions dominate an unweighted mean.",
+      "answer": [
+        "aggregate to users or model clustering",
+        "weight stratum estimates by population proportions"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Binomial model — aggregate to users or model clustering, since probabilities combine success counts with combinatorial multiplicity.\nB · Stratified sampling — weight stratum estimates by population proportions, since sampling occurs separately within predefined groups.",
+      "options": [
+        "weight stratum estimates by population proportions",
+        "aggregate to users or model clustering",
+        "allow time-varying hazards where needed",
+        "use design-aware cluster variance estimates"
+      ]
+    },
+    {
+      "id": "ds.v2.005.6",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to survey shops by sampling whole districts and to count conversions in a fixed number of independent equal-probability trials. Match Binomial model and Cluster sampling to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Binomial model can help count conversions in a fixed number of independent equal-probability trials because probabilities combine success counts with combinatorial multiplicity. Constraint — aggregation changes the unit of inference. Cluster sampling can help survey shops by sampling whole districts because observations share a first-stage sampling unit. Constraint — precision depends on independent district count."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "probabilities combine success counts with combinatorial multiplicity",
+        "observations share a first-stage sampling unit",
+        "count conversions in a fixed number of independent equal-probability trials",
+        "survey shops by sampling whole districts",
+        "aggregation changes the unit of inference",
+        "precision depends on independent district count"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.005.7",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "calc"
+      ],
+      "objective": "Apply the concept · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Probability of exactly two successes in four independent trials with p=.3?",
+      "answer": [
+        "0.2646"
+      ],
+      "why": "Compute comb(4,2)*.3**2*.7**2 = 0.2646. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "comb(4,2)*.3**2*.7**2"
+    },
+    {
+      "id": "ds.v2.005.8",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Binomial model. The goal is to count conversions in a fixed number of independent equal-probability trials. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because probabilities combine success counts with combinatorial multiplicity. Budget for the possibility that aggregation changes the unit of inference. Before wider use, measure within-user outcome correlation. If the concern persists, aggregate to users or model clustering and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether multiple events from one user violate independence?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "aggregation changes the unit of inference",
+        "measure within-user outcome correlation",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if aggregation changes the unit of inference. Explain which evidence would change the decision.",
+      "mistake": "Promising that Binomial model alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.005.9",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Binomial model",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Binomial model",
+        "Distributions",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Binomial model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Hourly demand at a station is clustered around train arrivals and weekday schedules.\n\nYou own the Binomial model review. A colleague proposes the following change — aggregate to users or model clustering. Design a falsifiable check of its value, address the constraint that aggregation changes the unit of inference, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether multiple events from one user violate independence. In a controlled comparison, measure within-user outcome correlation. Hold the other changes fixed, then aggregate to users or model clustering and repeat on independent examples. Estimate rates by comparable periods. Examine within-period variance and waiting times against simulated model predictions. Compare the benefit against the cost — aggregation changes the unit of inference. Do not infer a constant rate from the overall daily mean. Reserve an independent set outside development. Vary the conditions surrounding this risk — multiple events from one user violate independence. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Binomial model. What evidence could rule it out?",
+      "why": "Probabilities combine success counts with combinatorial multiplicity. The proposed intervention needs both a direct check and a decision rule. Do not infer a constant rate from the overall daily mean.",
+      "points": [
+        "measure within-user outcome correlation",
+        "Estimate rates by comparable periods. Examine within-period variance and waiting times against simulated model predictions.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not infer a constant rate from the overall daily mean.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — multiple events from one user violate independence. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether multiple events from one user violate independence.",
+      "mistake": "Ignoring the operational constraint — aggregation changes the unit of inference.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.006.0",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "choice"
+      ],
+      "objective": "Select a method · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to model independent arrivals at a constant rate over an interval. Which option most directly addresses this requirement?",
+      "answer": [
+        "Poisson model"
+      ],
+      "hint": "Expected count scales with exposure duration.",
+      "why": "Expected count scales with exposure duration. Bursty traffic creates overdispersion. To check, compare mean and variance across equal windows.",
+      "options": [
+        "Bayes rule",
+        "Normal approximation",
+        "Poisson model",
+        "Nonresponse bias"
+      ]
+    },
+    {
+      "id": "ds.v2.006.1",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Poisson model · Explain the central mechanism from memory.",
+      "answer": [
+        "Expected count scales with exposure duration."
+      ],
+      "hint": "Start from the goal — model independent arrivals at a constant rate over an interval.",
+      "why": "This helps you model independent arrivals at a constant rate over an interval. A remaining limitation is that extra dispersion needs estimation."
+    },
+    {
+      "id": "ds.v2.006.2",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Poisson model to model independent arrivals at a constant rate over an interval. Which failure is most directly associated with that decision?",
+      "answer": [
+        "bursty traffic creates overdispersion"
+      ],
+      "hint": "Expected count scales with exposure duration.",
+      "why": "Bursty traffic creates overdispersion. To investigate, compare mean and variance across equal windows. Then evaluate a negative binomial alternative.",
+      "options": [
+        "only enthusiastic customers reply",
+        "ignoring prevalence exaggerates positive predictive value",
+        "bursty traffic creates overdispersion",
+        "strong skew slows convergence in small samples"
+      ]
+    },
+    {
+      "id": "ds.v2.006.3",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — bursty traffic creates overdispersion. Which check would give the most direct evidence?",
+      "answer": [
+        "compare mean and variance across equal windows"
+      ],
+      "hint": "Focus on the assumption behind Poisson model.",
+      "why": "Compare mean and variance across equal windows. This targets the risk that bursty traffic creates overdispersion. Expected count scales with exposure duration.",
+      "options": [
+        "compare mean and variance across equal windows",
+        "compare respondents with the sampling frame on known fields",
+        "simulate repeated samples under a plausible skewed model",
+        "calculate expected false alerts in a representative batch"
+      ]
+    },
+    {
+      "id": "ds.v2.006.4",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "written"
+      ],
+      "objective": "Repair and verify · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Poisson model issue and explain how to verify it.\nBursty traffic creates overdispersion.",
+      "answer": [
+        "Evaluate a negative binomial alternative. Verify the result — compare mean and variance across equal windows. Expected count scales with exposure duration."
+      ],
+      "hint": "Expected count scales with exposure duration.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "evaluate a negative binomial alternative",
+        "compare mean and variance across equal windows"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that extra dispersion needs estimation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.006.5",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Bursty traffic creates overdispersion.\nB · Oversampled regions dominate an unweighted mean.",
+      "answer": [
+        "evaluate a negative binomial alternative",
+        "weight stratum estimates by population proportions"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Poisson model — evaluate a negative binomial alternative, since expected count scales with exposure duration.\nB · Stratified sampling — weight stratum estimates by population proportions, since sampling occurs separately within predefined groups.",
+      "options": [
+        "evaluate a negative binomial alternative",
+        "use design-aware cluster variance estimates",
+        "follow up a random subset of nonrespondents",
+        "weight stratum estimates by population proportions"
+      ]
+    },
+    {
+      "id": "ds.v2.006.6",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate satisfaction when many customers ignore a survey and to model independent arrivals at a constant rate over an interval. Match Poisson model and Nonresponse bias to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Poisson model can help model independent arrivals at a constant rate over an interval because expected count scales with exposure duration. Failure to watch for — bursty traffic creates overdispersion. Nonresponse bias can help estimate satisfaction when many customers ignore a survey because response propensity changes the observed composition. Failure to watch for — only enthusiastic customers reply."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "expected count scales with exposure duration",
+        "response propensity changes the observed composition",
+        "model independent arrivals at a constant rate over an interval",
+        "estimate satisfaction when many customers ignore a survey",
+        "bursty traffic creates overdispersion",
+        "only enthusiastic customers reply"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.006.7",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "calc"
+      ],
+      "objective": "Apply the concept · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Three arrivals per hour in a homogeneous Poisson process. Probability of zero in 30 minutes?",
+      "answer": [
+        "0.2231"
+      ],
+      "why": "Compute exp(-3*.5) = 0.22313. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "exp(-3*.5)"
+    },
+    {
+      "id": "ds.v2.006.8",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Poisson model. The goal is to model independent arrivals at a constant rate over an interval. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because expected count scales with exposure duration. Budget for the possibility that extra dispersion needs estimation. Before wider use, compare mean and variance across equal windows. If the concern persists, evaluate a negative binomial alternative and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether bursty traffic creates overdispersion?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "extra dispersion needs estimation",
+        "compare mean and variance across equal windows",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if extra dispersion needs estimation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Poisson model alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.006.9",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Poisson model",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Poisson model",
+        "Distributions",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Poisson model",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Hourly demand at a station is clustered around train arrivals and weekday schedules.\n\nYou own the Poisson model review. A colleague proposes the following change — evaluate a negative binomial alternative. Design a falsifiable check of its value, address the constraint that extra dispersion needs estimation, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether bursty traffic creates overdispersion. In a controlled comparison, compare mean and variance across equal windows. Hold the other changes fixed, then evaluate a negative binomial alternative and repeat on independent examples. Estimate rates by comparable periods. Examine within-period variance and waiting times against simulated model predictions. Compare the benefit against the cost — extra dispersion needs estimation. Do not infer a constant rate from the overall daily mean. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare mean and variance across equal windows. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Poisson model. What evidence could rule it out?",
+      "why": "Expected count scales with exposure duration. The proposed intervention needs both a direct check and a decision rule. Do not infer a constant rate from the overall daily mean.",
+      "points": [
+        "compare mean and variance across equal windows",
+        "Estimate rates by comparable periods. Examine within-period variance and waiting times against simulated model predictions.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not infer a constant rate from the overall daily mean.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare mean and variance across equal windows. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether bursty traffic creates overdispersion.",
+      "mistake": "Ignoring the operational constraint — extra dispersion needs estimation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.007.0",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "choice"
+      ],
+      "objective": "Select a method · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to approximate the sampling distribution of an independent sample mean. Which option most directly addresses this requirement?",
+      "answer": [
+        "Normal approximation"
+      ],
+      "hint": "Finite-variance sample averages approach normality after standardisation.",
+      "why": "Finite-variance sample averages approach normality after standardisation. Strong skew slows convergence in small samples. To check, simulate repeated samples under a plausible skewed model.",
+      "options": [
+        "Poisson model",
+        "Normal approximation",
+        "Binomial model",
+        "Sample variance"
+      ]
+    },
+    {
+      "id": "ds.v2.007.1",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Normal approximation · Explain the central mechanism from memory.",
+      "answer": [
+        "Finite-variance sample averages approach normality after standardisation."
+      ],
+      "hint": "Start from the goal — approximate the sampling distribution of an independent sample mean.",
+      "why": "This helps you approximate the sampling distribution of an independent sample mean. A remaining limitation is that asymptotic accuracy depends on the population."
+    },
+    {
+      "id": "ds.v2.007.2",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Normal approximation to approximate the sampling distribution of an independent sample mean. Which failure is most directly associated with that decision?",
+      "answer": [
+        "strong skew slows convergence in small samples"
+      ],
+      "hint": "Finite-variance sample averages approach normality after standardisation.",
+      "why": "Strong skew slows convergence in small samples. To investigate, simulate repeated samples under a plausible skewed model. Then use an appropriate finite-sample or resampling method.",
+      "options": [
+        "bursty traffic creates overdispersion",
+        "strong skew slows convergence in small samples",
+        "using n biases the estimate downward",
+        "multiple events from one user violate independence"
+      ]
+    },
+    {
+      "id": "ds.v2.007.3",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — strong skew slows convergence in small samples. Which check would give the most direct evidence?",
+      "answer": [
+        "simulate repeated samples under a plausible skewed model"
+      ],
+      "hint": "Focus on the assumption behind Normal approximation.",
+      "why": "Simulate repeated samples under a plausible skewed model. This targets the risk that strong skew slows convergence in small samples. Finite-variance sample averages approach normality after standardisation.",
+      "options": [
+        "compare both denominators on small simulated samples",
+        "compare mean and variance across equal windows",
+        "measure within-user outcome correlation",
+        "simulate repeated samples under a plausible skewed model"
+      ]
+    },
+    {
+      "id": "ds.v2.007.4",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "written"
+      ],
+      "objective": "Repair and verify · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Normal approximation issue and explain how to verify it.\nStrong skew slows convergence in small samples.",
+      "answer": [
+        "Use an appropriate finite-sample or resampling method. Verify the result — simulate repeated samples under a plausible skewed model. Finite-variance sample averages approach normality after standardisation."
+      ],
+      "hint": "Finite-variance sample averages approach normality after standardisation.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use an appropriate finite-sample or resampling method",
+        "simulate repeated samples under a plausible skewed model"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that asymptotic accuracy depends on the population.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.007.5",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Strong skew slows convergence in small samples.\nB · Oversampled regions dominate an unweighted mean.",
+      "answer": [
+        "use an appropriate finite-sample or resampling method",
+        "weight stratum estimates by population proportions"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Normal approximation — use an appropriate finite-sample or resampling method, since finite-variance sample averages approach normality after standardisation.\nB · Stratified sampling — weight stratum estimates by population proportions, since sampling occurs separately within predefined groups.",
+      "options": [
+        "weight stratum estimates by population proportions",
+        "use design-aware cluster variance estimates",
+        "use an appropriate finite-sample or resampling method",
+        "follow up a random subset of nonrespondents"
+      ]
+    },
+    {
+      "id": "ds.v2.007.6",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to approximate the sampling distribution of an independent sample mean and to survey shops by sampling whole districts. Match Normal approximation and Cluster sampling to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Normal approximation can help approximate the sampling distribution of an independent sample mean because finite-variance sample averages approach normality after standardisation. Diagnostic — simulate repeated samples under a plausible skewed model. Cluster sampling can help survey shops by sampling whole districts because observations share a first-stage sampling unit. Diagnostic — compare within-district and between-district variation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "finite-variance sample averages approach normality after standardisation",
+        "observations share a first-stage sampling unit",
+        "approximate the sampling distribution of an independent sample mean",
+        "survey shops by sampling whole districts",
+        "simulate repeated samples under a plausible skewed model",
+        "compare within-district and between-district variation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.007.7",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "calc"
+      ],
+      "objective": "Apply the concept · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Population SD 14 and sample size 49. Standard error of an independent mean?",
+      "answer": [
+        "2"
+      ],
+      "why": "Compute 14/sqrt(49) = 2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "14/sqrt(49)"
+    },
+    {
+      "id": "ds.v2.007.8",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Normal approximation. The goal is to approximate the sampling distribution of an independent sample mean. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because finite-variance sample averages approach normality after standardisation. Budget for the possibility that asymptotic accuracy depends on the population. Before wider use, simulate repeated samples under a plausible skewed model. If the concern persists, use an appropriate finite-sample or resampling method and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether strong skew slows convergence in small samples?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "asymptotic accuracy depends on the population",
+        "simulate repeated samples under a plausible skewed model",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if asymptotic accuracy depends on the population. Explain which evidence would change the decision.",
+      "mistake": "Promising that Normal approximation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.007.9",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Normal approximation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Normal approximation",
+        "Distributions",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Normal approximation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Hourly demand at a station is clustered around train arrivals and weekday schedules.\n\nYou own the Normal approximation review. A colleague proposes the following change — use an appropriate finite-sample or resampling method. Design a falsifiable check of its value, address the constraint that asymptotic accuracy depends on the population, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether strong skew slows convergence in small samples. In a controlled comparison, simulate repeated samples under a plausible skewed model. Hold the other changes fixed, then use an appropriate finite-sample or resampling method and repeat on independent examples. Estimate rates by comparable periods. Examine within-period variance and waiting times against simulated model predictions. Compare the benefit against the cost — asymptotic accuracy depends on the population. Do not infer a constant rate from the overall daily mean. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — strong skew slows convergence in small samples. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Normal approximation. What evidence could rule it out?",
+      "why": "Finite-variance sample averages approach normality after standardisation. The proposed intervention needs both a direct check and a decision rule. Do not infer a constant rate from the overall daily mean.",
+      "points": [
+        "simulate repeated samples under a plausible skewed model",
+        "Estimate rates by comparable periods. Examine within-period variance and waiting times against simulated model predictions.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not infer a constant rate from the overall daily mean.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — strong skew slows convergence in small samples. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether strong skew slows convergence in small samples.",
+      "mistake": "Ignoring the operational constraint — asymptotic accuracy depends on the population.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.008.0",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "choice"
+      ],
+      "objective": "Select a method · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to model gaps between constant-rate independent arrivals. Which option most directly addresses this requirement?",
+      "answer": [
+        "Exponential waiting times"
+      ],
+      "hint": "Memorylessness makes remaining wait independent of elapsed wait.",
+      "why": "Memorylessness makes remaining wait independent of elapsed wait. Changing hazard contradicts memorylessness. To check, plot empirical remaining time by elapsed duration.",
+      "options": [
+        "Stratified sampling",
+        "Exponential waiting times",
+        "Conditional probability",
+        "Confidence intervals"
+      ]
+    },
+    {
+      "id": "ds.v2.008.1",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Exponential waiting times · Explain the central mechanism from memory.",
+      "answer": [
+        "Memorylessness makes remaining wait independent of elapsed wait."
+      ],
+      "hint": "Start from the goal — model gaps between constant-rate independent arrivals.",
+      "why": "This helps you model gaps between constant-rate independent arrivals. A remaining limitation is that more flexible models need more observations."
+    },
+    {
+      "id": "ds.v2.008.2",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Exponential waiting times to model gaps between constant-rate independent arrivals. Which failure is most directly associated with that decision?",
+      "answer": [
+        "changing hazard contradicts memorylessness"
+      ],
+      "hint": "Memorylessness makes remaining wait independent of elapsed wait.",
+      "why": "Changing hazard contradicts memorylessness. To investigate, plot empirical remaining time by elapsed duration. Then allow time-varying hazards where needed.",
+      "options": [
+        "reversing the condition changes the population",
+        "a reader treats the interval as a prediction range for individuals",
+        "oversampled regions dominate an unweighted mean",
+        "changing hazard contradicts memorylessness"
+      ]
+    },
+    {
+      "id": "ds.v2.008.3",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — changing hazard contradicts memorylessness. Which check would give the most direct evidence?",
+      "answer": [
+        "plot empirical remaining time by elapsed duration"
+      ],
+      "hint": "Focus on the assumption behind Exponential waiting times.",
+      "why": "Plot empirical remaining time by elapsed duration. This targets the risk that changing hazard contradicts memorylessness. Memorylessness makes remaining wait independent of elapsed wait.",
+      "options": [
+        "rebuild the two-way count table",
+        "compare standard deviation with standard error",
+        "compare sample shares to population shares",
+        "plot empirical remaining time by elapsed duration"
+      ]
+    },
+    {
+      "id": "ds.v2.008.4",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "written"
+      ],
+      "objective": "Repair and verify · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Exponential waiting times issue and explain how to verify it.\nChanging hazard contradicts memorylessness.",
+      "answer": [
+        "Allow time-varying hazards where needed. Verify the result — plot empirical remaining time by elapsed duration. Memorylessness makes remaining wait independent of elapsed wait."
+      ],
+      "hint": "Memorylessness makes remaining wait independent of elapsed wait.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "allow time-varying hazards where needed",
+        "plot empirical remaining time by elapsed duration"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that more flexible models need more observations.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.008.5",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Changing hazard contradicts memorylessness.\nB · Only enthusiastic customers reply.",
+      "answer": [
+        "allow time-varying hazards where needed",
+        "follow up a random subset of nonrespondents"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Exponential waiting times — allow time-varying hazards where needed, since memorylessness makes remaining wait independent of elapsed wait.\nB · Nonresponse bias — follow up a random subset of nonrespondents, since response propensity changes the observed composition.",
+      "options": [
+        "use design-aware cluster variance estimates",
+        "allow time-varying hazards where needed",
+        "follow up a random subset of nonrespondents",
+        "resample suitable time blocks"
+      ]
+    },
+    {
+      "id": "ds.v2.008.6",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to quantify uncertainty in a sample median and to model gaps between constant-rate independent arrivals. Match Exponential waiting times and Bootstrap intervals to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Exponential waiting times can help model gaps between constant-rate independent arrivals because memorylessness makes remaining wait independent of elapsed wait. Constraint — more flexible models need more observations. Bootstrap intervals can help quantify uncertainty in a sample median because resampling observations with replacement approximates repeated sampling. Constraint — interval quality depends on block length."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "memorylessness makes remaining wait independent of elapsed wait",
+        "resampling observations with replacement approximates repeated sampling",
+        "model gaps between constant-rate independent arrivals",
+        "quantify uncertainty in a sample median",
+        "more flexible models need more observations",
+        "interval quality depends on block length"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.008.7",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "calc"
+      ],
+      "objective": "Apply the concept · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Mean gap 4 minutes under an exponential law. Chance of waiting more than 6 minutes?",
+      "answer": [
+        "0.2231"
+      ],
+      "why": "Compute exp(-6/4) = 0.22313. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "exp(-6/4)"
+    },
+    {
+      "id": "ds.v2.008.8",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Exponential waiting times. The goal is to model gaps between constant-rate independent arrivals. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because memorylessness makes remaining wait independent of elapsed wait. Budget for the possibility that more flexible models need more observations. Before wider use, plot empirical remaining time by elapsed duration. If the concern persists, allow time-varying hazards where needed and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether changing hazard contradicts memorylessness?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "more flexible models need more observations",
+        "plot empirical remaining time by elapsed duration",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if more flexible models need more observations. Explain which evidence would change the decision.",
+      "mistake": "Promising that Exponential waiting times alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.008.9",
+      "subject": "ds",
+      "topic": "Distributions",
+      "subtopic": "Exponential waiting times",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Exponential waiting times",
+        "Distributions",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Exponential waiting times",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "Hourly demand at a station is clustered around train arrivals and weekday schedules.\n\nYou own the Exponential waiting times review. A colleague proposes the following change — allow time-varying hazards where needed. Design a falsifiable check of its value, address the constraint that more flexible models need more observations, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether changing hazard contradicts memorylessness. In a controlled comparison, plot empirical remaining time by elapsed duration. Hold the other changes fixed, then allow time-varying hazards where needed and repeat on independent examples. Estimate rates by comparable periods. Examine within-period variance and waiting times against simulated model predictions. Compare the benefit against the cost — more flexible models need more observations. Do not infer a constant rate from the overall daily mean. Freeze a paired test set for both versions. Include a targeted check (plot empirical remaining time by elapsed duration) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Exponential waiting times. What evidence could rule it out?",
+      "why": "Memorylessness makes remaining wait independent of elapsed wait. The proposed intervention needs both a direct check and a decision rule. Do not infer a constant rate from the overall daily mean.",
+      "points": [
+        "plot empirical remaining time by elapsed duration",
+        "Estimate rates by comparable periods. Examine within-period variance and waiting times against simulated model predictions.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not infer a constant rate from the overall daily mean.",
+        "Freeze a paired test set for both versions. Include a targeted check (plot empirical remaining time by elapsed duration) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether changing hazard contradicts memorylessness.",
+      "mistake": "Ignoring the operational constraint — more flexible models need more observations.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1678 @@
+{
+  "id": "ds-22",
+  "topic": "Regression & linear algebra",
+  "notes": [
+    {
+      "title": "Regression residuals",
+      "concept": "Conditional residual spread reveals heteroscedasticity.",
+      "example": "To diagnose errors growing with predicted revenue, watch for this problem — ordinary homoscedastic intervals misstate uncertainty. One response is to use suitable robust standard errors for coefficient inference.",
+      "formula": "Observed value 6, fitted line 3+2x at x=4. Signed residual?\nCompute 6-(3+2*4) = -5. Keep the units in the question."
+    },
+    {
+      "title": "Interaction terms",
+      "concept": "A product term modifies one slope with another predictor.",
+      "example": "To model a discount effect that differs by region, watch for this problem — a main effect is read as universal. One response is to report conditional slopes at meaningful reference points.",
+      "formula": "For y=2+3x+4z−2xz, slope in x at z=1?\nCompute 3-2*1 = 1. Keep the units in the question."
+    },
+    {
+      "title": "Singular value decomposition",
+      "concept": "Orthogonal factors isolate small singular directions.",
+      "example": "To solve a nearly rank-deficient least-squares problem, watch for this problem — inverting tiny singular values magnifies noise. One response is to truncate weak directions with a justified tolerance.",
+      "formula": "Nonzero singular values 12,4,.5 for an invertible square matrix. Spectral condition number?\nCompute 12/.5 = 24. Keep the units in the question."
+    },
+    {
+      "title": "Matrix multiplication",
+      "concept": "Row-column dot products contract the shared latent dimension.",
+      "example": "To compute all user-item affinity scores, watch for this problem — a transposed matrix silently mixes entities when dimensions coincide. One response is to assert named axis sizes and test nonsquare fixtures.",
+      "formula": "User [2,−1,3], item [4,2,1]. Affinity by dot product?\nCompute 2*4-2+3 = 9. Keep the units in the question."
+    },
+    {
+      "title": "Chain rule",
+      "concept": "Local derivatives multiply along composed operations.",
+      "example": "To differentiate a loss through a transformed parameter, watch for this problem — omitting the inner derivative changes gradient scale. One response is to write each intermediate variable and its derivative.",
+      "formula": "Derivative of ln(1+x²) at x=2?\nCompute 2*2/(1+4) = 0.8. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.022.0",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "choice"
+      ],
+      "objective": "Select a method · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to diagnose errors growing with predicted revenue. Which option most directly addresses this requirement?",
+      "answer": [
+        "Regression residuals"
+      ],
+      "hint": "Conditional residual spread reveals heteroscedasticity.",
+      "why": "Conditional residual spread reveals heteroscedasticity. Ordinary homoscedastic intervals misstate uncertainty. To check, plot residual magnitude against fitted values.",
+      "options": [
+        "Randomised A/B testing",
+        "Regression residuals",
+        "Effect size",
+        "Matrix multiplication"
+      ]
+    },
+    {
+      "id": "ds.v2.022.1",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Regression residuals · Explain the central mechanism from memory.",
+      "answer": [
+        "Conditional residual spread reveals heteroscedasticity."
+      ],
+      "hint": "Start from the goal — diagnose errors growing with predicted revenue.",
+      "why": "This helps you diagnose errors growing with predicted revenue. A remaining limitation is that robust errors do not fix a wrong mean model."
+    },
+    {
+      "id": "ds.v2.022.2",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Regression residuals to diagnose errors growing with predicted revenue. Which failure is most directly associated with that decision?",
+      "answer": [
+        "ordinary homoscedastic intervals misstate uncertainty"
+      ],
+      "hint": "Conditional residual spread reveals heteroscedasticity.",
+      "why": "Ordinary homoscedastic intervals misstate uncertainty. To investigate, plot residual magnitude against fitted values. Then use suitable robust standard errors for coefficient inference.",
+      "options": [
+        "session-level switching contaminates both groups",
+        "huge samples make negligible differences significant",
+        "a transposed matrix silently mixes entities when dimensions coincide",
+        "ordinary homoscedastic intervals misstate uncertainty"
+      ]
+    },
+    {
+      "id": "ds.v2.022.3",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — ordinary homoscedastic intervals misstate uncertainty. Which check would give the most direct evidence?",
+      "answer": [
+        "plot residual magnitude against fitted values"
+      ],
+      "hint": "Focus on the assumption behind Regression residuals.",
+      "why": "Plot residual magnitude against fitted values. This targets the risk that ordinary homoscedastic intervals misstate uncertainty. Conditional residual spread reveals heteroscedasticity.",
+      "options": [
+        "compare one entry with a hand-computed dot product",
+        "count users exposed to both variants",
+        "plot residual magnitude against fitted values",
+        "compare the interval to a business relevance margin"
+      ]
+    },
+    {
+      "id": "ds.v2.022.4",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "written"
+      ],
+      "objective": "Repair and verify · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Regression residuals issue and explain how to verify it.\nOrdinary homoscedastic intervals misstate uncertainty.",
+      "answer": [
+        "Use suitable robust standard errors for coefficient inference. Verify the result — plot residual magnitude against fitted values. Conditional residual spread reveals heteroscedasticity."
+      ],
+      "hint": "Conditional residual spread reveals heteroscedasticity.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use suitable robust standard errors for coefficient inference",
+        "plot residual magnitude against fitted values"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that robust errors do not fix a wrong mean model.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.022.5",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Ordinary homoscedastic intervals misstate uncertainty.\nB · Inverting tiny singular values magnifies noise.",
+      "answer": [
+        "use suitable robust standard errors for coefficient inference",
+        "truncate weak directions with a justified tolerance"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Regression residuals — use suitable robust standard errors for coefficient inference, since conditional residual spread reveals heteroscedasticity.\nB · Singular value decomposition — truncate weak directions with a justified tolerance, since orthogonal factors isolate small singular directions.",
+      "options": [
+        "write each intermediate variable and its derivative",
+        "use suitable robust standard errors for coefficient inference",
+        "report conditional slopes at meaningful reference points",
+        "truncate weak directions with a justified tolerance"
+      ]
+    },
+    {
+      "id": "ds.v2.022.6",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to model a discount effect that differs by region and to diagnose errors growing with predicted revenue. Match Regression residuals and Interaction terms to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Regression residuals can help diagnose errors growing with predicted revenue because conditional residual spread reveals heteroscedasticity. Diagnostic — plot residual magnitude against fitted values. Interaction terms can help model a discount effect that differs by region because a product term modifies one slope with another predictor. Diagnostic — compute fitted marginal effects by region."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "conditional residual spread reveals heteroscedasticity",
+        "a product term modifies one slope with another predictor",
+        "diagnose errors growing with predicted revenue",
+        "model a discount effect that differs by region",
+        "plot residual magnitude against fitted values",
+        "compute fitted marginal effects by region"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.022.7",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "calc"
+      ],
+      "objective": "Apply the concept · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Observed value 6, fitted line 3+2x at x=4. Signed residual?",
+      "answer": [
+        "-5"
+      ],
+      "why": "Compute 6-(3+2*4) = -5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "6-(3+2*4)"
+    },
+    {
+      "id": "ds.v2.022.8",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Regression residuals. The goal is to diagnose errors growing with predicted revenue. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because conditional residual spread reveals heteroscedasticity. Budget for the possibility that robust errors do not fix a wrong mean model. Before wider use, plot residual magnitude against fitted values. If the concern persists, use suitable robust standard errors for coefficient inference and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether ordinary homoscedastic intervals misstate uncertainty?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "robust errors do not fix a wrong mean model",
+        "plot residual magnitude against fitted values",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if robust errors do not fix a wrong mean model. Explain which evidence would change the decision.",
+      "mistake": "Promising that Regression residuals alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.022.9",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Regression residuals",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Regression residuals",
+        "Regression & linear algebra",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Regression residuals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An analyst models price response using correlated features measured in different units.\n\nYou own the Regression residuals review. A colleague proposes the following change — use suitable robust standard errors for coefficient inference. Design a falsifiable check of its value, address the constraint that robust errors do not fix a wrong mean model, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether ordinary homoscedastic intervals misstate uncertainty. In a controlled comparison, plot residual magnitude against fitted values. Hold the other changes fixed, then use suitable robust standard errors for coefficient inference and repeat on independent examples. Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients. Compare the benefit against the cost — robust errors do not fix a wrong mean model. A stable prediction need not imply identifiable individual slopes. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot residual magnitude against fitted values. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Regression residuals. What evidence could rule it out?",
+      "why": "Conditional residual spread reveals heteroscedasticity. The proposed intervention needs both a direct check and a decision rule. A stable prediction need not imply identifiable individual slopes.",
+      "points": [
+        "plot residual magnitude against fitted values",
+        "Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients.",
+        "Compare the intervention against the unchanged baseline",
+        "A stable prediction need not imply identifiable individual slopes.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot residual magnitude against fitted values. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether ordinary homoscedastic intervals misstate uncertainty.",
+      "mistake": "Ignoring the operational constraint — robust errors do not fix a wrong mean model.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.023.0",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "choice"
+      ],
+      "objective": "Select a method · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to model a discount effect that differs by region. Which option most directly addresses this requirement?",
+      "answer": [
+        "Interaction terms"
+      ],
+      "hint": "A product term modifies one slope with another predictor.",
+      "why": "A product term modifies one slope with another predictor. A main effect is read as universal. To check, compute fitted marginal effects by region.",
+      "options": [
+        "Regression residuals",
+        "Pearson correlation",
+        "Difference in differences",
+        "Interaction terms"
+      ]
+    },
+    {
+      "id": "ds.v2.023.1",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Interaction terms · Explain the central mechanism from memory.",
+      "answer": [
+        "A product term modifies one slope with another predictor."
+      ],
+      "hint": "Start from the goal — model a discount effect that differs by region.",
+      "why": "This helps you model a discount effect that differs by region. A remaining limitation is that sparse combinations make interactions unstable."
+    },
+    {
+      "id": "ds.v2.023.2",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Interaction terms to model a discount effect that differs by region. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a main effect is read as universal"
+      ],
+      "hint": "A product term modifies one slope with another predictor.",
+      "why": "A main effect is read as universal. To investigate, compute fitted marginal effects by region. Then report conditional slopes at meaningful reference points.",
+      "options": [
+        "a main effect is read as universal",
+        "ordinary homoscedastic intervals misstate uncertainty",
+        "a simultaneous local shock violates parallel trends",
+        "a strong curved relationship has near-zero correlation"
+      ]
+    },
+    {
+      "id": "ds.v2.023.3",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a main effect is read as universal. Which check would give the most direct evidence?",
+      "answer": [
+        "compute fitted marginal effects by region"
+      ],
+      "hint": "Focus on the assumption behind Interaction terms.",
+      "why": "Compute fitted marginal effects by region. This targets the risk that a main effect is read as universal. A product term modifies one slope with another predictor.",
+      "options": [
+        "compute fitted marginal effects by region",
+        "inspect a scatter plot and nonlinear smooth",
+        "plot residual magnitude against fitted values",
+        "inspect pre-trends and policy timing"
+      ]
+    },
+    {
+      "id": "ds.v2.023.4",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "written"
+      ],
+      "objective": "Repair and verify · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Interaction terms issue and explain how to verify it.\nA main effect is read as universal.",
+      "answer": [
+        "Report conditional slopes at meaningful reference points. Verify the result — compute fitted marginal effects by region. A product term modifies one slope with another predictor."
+      ],
+      "hint": "A product term modifies one slope with another predictor.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "report conditional slopes at meaningful reference points",
+        "compute fitted marginal effects by region"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that sparse combinations make interactions unstable.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.023.5",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A main effect is read as universal.\nB · A transposed matrix silently mixes entities when dimensions coincide.",
+      "answer": [
+        "report conditional slopes at meaningful reference points",
+        "assert named axis sizes and test nonsquare fixtures"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Interaction terms — report conditional slopes at meaningful reference points, since a product term modifies one slope with another predictor.\nB · Matrix multiplication — assert named axis sizes and test nonsquare fixtures, since row-column dot products contract the shared latent dimension.",
+      "options": [
+        "assert named axis sizes and test nonsquare fixtures",
+        "repair exposure logging before interpreting the effect",
+        "report conditional slopes at meaningful reference points",
+        "truncate weak directions with a justified tolerance"
+      ]
+    },
+    {
+      "id": "ds.v2.023.6",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to solve a nearly rank-deficient least-squares problem and to model a discount effect that differs by region. Match Interaction terms and Singular value decomposition to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Interaction terms can help model a discount effect that differs by region because a product term modifies one slope with another predictor. Constraint — sparse combinations make interactions unstable. Singular value decomposition can help solve a nearly rank-deficient least-squares problem because orthogonal factors isolate small singular directions. Constraint — truncation discards information."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a product term modifies one slope with another predictor",
+        "orthogonal factors isolate small singular directions",
+        "model a discount effect that differs by region",
+        "solve a nearly rank-deficient least-squares problem",
+        "sparse combinations make interactions unstable",
+        "truncation discards information"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.023.7",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "calc"
+      ],
+      "objective": "Apply the concept · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For y=2+3x+4z−2xz, slope in x at z=1?",
+      "answer": [
+        "1"
+      ],
+      "why": "Compute 3-2*1 = 1. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "3-2*1"
+    },
+    {
+      "id": "ds.v2.023.8",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Interaction terms. The goal is to model a discount effect that differs by region. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a product term modifies one slope with another predictor. Budget for the possibility that sparse combinations make interactions unstable. Before wider use, compute fitted marginal effects by region. If the concern persists, report conditional slopes at meaningful reference points and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a main effect is read as universal?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "sparse combinations make interactions unstable",
+        "compute fitted marginal effects by region",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if sparse combinations make interactions unstable. Explain which evidence would change the decision.",
+      "mistake": "Promising that Interaction terms alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.023.9",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Interaction terms",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Interaction terms",
+        "Regression & linear algebra",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Interaction terms",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An analyst models price response using correlated features measured in different units.\n\nYou own the Interaction terms review. A colleague proposes the following change — report conditional slopes at meaningful reference points. Design a falsifiable check of its value, address the constraint that sparse combinations make interactions unstable, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a main effect is read as universal. In a controlled comparison, compute fitted marginal effects by region. Hold the other changes fixed, then report conditional slopes at meaningful reference points and repeat on independent examples. Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients. Compare the benefit against the cost — sparse combinations make interactions unstable. A stable prediction need not imply identifiable individual slopes. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a main effect is read as universal. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Interaction terms. What evidence could rule it out?",
+      "why": "A product term modifies one slope with another predictor. The proposed intervention needs both a direct check and a decision rule. A stable prediction need not imply identifiable individual slopes.",
+      "points": [
+        "compute fitted marginal effects by region",
+        "Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients.",
+        "Compare the intervention against the unchanged baseline",
+        "A stable prediction need not imply identifiable individual slopes.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a main effect is read as universal. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a main effect is read as universal.",
+      "mistake": "Ignoring the operational constraint — sparse combinations make interactions unstable.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.024.0",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "choice"
+      ],
+      "objective": "Select a method · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to solve a nearly rank-deficient least-squares problem. Which option most directly addresses this requirement?",
+      "answer": [
+        "Singular value decomposition"
+      ],
+      "hint": "Orthogonal factors isolate small singular directions.",
+      "why": "Orthogonal factors isolate small singular directions. Inverting tiny singular values magnifies noise. To check, inspect the singular spectrum and solution sensitivity.",
+      "options": [
+        "Confounding",
+        "Chain rule",
+        "Singular value decomposition",
+        "Difference in differences"
+      ]
+    },
+    {
+      "id": "ds.v2.024.1",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Singular value decomposition · Explain the central mechanism from memory.",
+      "answer": [
+        "Orthogonal factors isolate small singular directions."
+      ],
+      "hint": "Start from the goal — solve a nearly rank-deficient least-squares problem.",
+      "why": "This helps you solve a nearly rank-deficient least-squares problem. A remaining limitation is that truncation discards information."
+    },
+    {
+      "id": "ds.v2.024.2",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Singular value decomposition to solve a nearly rank-deficient least-squares problem. Which failure is most directly associated with that decision?",
+      "answer": [
+        "inverting tiny singular values magnifies noise"
+      ],
+      "hint": "Orthogonal factors isolate small singular directions.",
+      "why": "Inverting tiny singular values magnifies noise. To investigate, inspect the singular spectrum and solution sensitivity. Then truncate weak directions with a justified tolerance.",
+      "options": [
+        "omitting the inner derivative changes gradient scale",
+        "motivated employees self-select into training",
+        "a simultaneous local shock violates parallel trends",
+        "inverting tiny singular values magnifies noise"
+      ]
+    },
+    {
+      "id": "ds.v2.024.3",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — inverting tiny singular values magnifies noise. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect the singular spectrum and solution sensitivity"
+      ],
+      "hint": "Focus on the assumption behind Singular value decomposition.",
+      "why": "Inspect the singular spectrum and solution sensitivity. This targets the risk that inverting tiny singular values magnifies noise. Orthogonal factors isolate small singular directions.",
+      "options": [
+        "inspect the singular spectrum and solution sensitivity",
+        "draw a causal diagram of pre-treatment factors",
+        "compare a directional derivative with symmetric finite differences",
+        "inspect pre-trends and policy timing"
+      ]
+    },
+    {
+      "id": "ds.v2.024.4",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "written"
+      ],
+      "objective": "Repair and verify · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Singular value decomposition issue and explain how to verify it.\nInverting tiny singular values magnifies noise.",
+      "answer": [
+        "Truncate weak directions with a justified tolerance. Verify the result — inspect the singular spectrum and solution sensitivity. Orthogonal factors isolate small singular directions."
+      ],
+      "hint": "Orthogonal factors isolate small singular directions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "truncate weak directions with a justified tolerance",
+        "inspect the singular spectrum and solution sensitivity"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that truncation discards information.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.024.5",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Inverting tiny singular values magnifies noise.\nB · Optimistic baseline variance underestimates required traffic.",
+      "answer": [
+        "truncate weak directions with a justified tolerance",
+        "choose a sample size for a defensible effect and power"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Singular value decomposition — truncate weak directions with a justified tolerance, since orthogonal factors isolate small singular directions.\nB · Statistical power — choose a sample size for a defensible effect and power, since signal relative to standard error determines rejection probability.",
+      "options": [
+        "truncate weak directions with a justified tolerance",
+        "assign once per user and analyse at that unit",
+        "assert named axis sizes and test nonsquare fixtures",
+        "choose a sample size for a defensible effect and power"
+      ]
+    },
+    {
+      "id": "ds.v2.024.6",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to solve a nearly rank-deficient least-squares problem and to compute all user-item affinity scores. Match Singular value decomposition and Matrix multiplication to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Singular value decomposition can help solve a nearly rank-deficient least-squares problem because orthogonal factors isolate small singular directions. Failure to watch for — inverting tiny singular values magnifies noise. Matrix multiplication can help compute all user-item affinity scores because row-column dot products contract the shared latent dimension. Failure to watch for — a transposed matrix silently mixes entities when dimensions coincide."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "orthogonal factors isolate small singular directions",
+        "row-column dot products contract the shared latent dimension",
+        "solve a nearly rank-deficient least-squares problem",
+        "compute all user-item affinity scores",
+        "inverting tiny singular values magnifies noise",
+        "a transposed matrix silently mixes entities when dimensions coincide"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.024.7",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "calc"
+      ],
+      "objective": "Apply the concept · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Nonzero singular values 12,4,.5 for an invertible square matrix. Spectral condition number?",
+      "answer": [
+        "24"
+      ],
+      "why": "Compute 12/.5 = 24. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "12/.5"
+    },
+    {
+      "id": "ds.v2.024.8",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Singular value decomposition. The goal is to solve a nearly rank-deficient least-squares problem. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because orthogonal factors isolate small singular directions. Budget for the possibility that truncation discards information. Before wider use, inspect the singular spectrum and solution sensitivity. If the concern persists, truncate weak directions with a justified tolerance and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether inverting tiny singular values magnifies noise?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "truncation discards information",
+        "inspect the singular spectrum and solution sensitivity",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if truncation discards information. Explain which evidence would change the decision.",
+      "mistake": "Promising that Singular value decomposition alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.024.9",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Singular value decomposition",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Singular value decomposition",
+        "Regression & linear algebra",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Singular value decomposition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An analyst models price response using correlated features measured in different units.\n\nYou own the Singular value decomposition review. A colleague proposes the following change — truncate weak directions with a justified tolerance. Design a falsifiable check of its value, address the constraint that truncation discards information, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether inverting tiny singular values magnifies noise. In a controlled comparison, inspect the singular spectrum and solution sensitivity. Hold the other changes fixed, then truncate weak directions with a justified tolerance and repeat on independent examples. Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients. Compare the benefit against the cost — truncation discards information. A stable prediction need not imply identifiable individual slopes. Freeze a paired test set for both versions. Include a targeted check (inspect the singular spectrum and solution sensitivity) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Singular value decomposition. What evidence could rule it out?",
+      "why": "Orthogonal factors isolate small singular directions. The proposed intervention needs both a direct check and a decision rule. A stable prediction need not imply identifiable individual slopes.",
+      "points": [
+        "inspect the singular spectrum and solution sensitivity",
+        "Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients.",
+        "Compare the intervention against the unchanged baseline",
+        "A stable prediction need not imply identifiable individual slopes.",
+        "Freeze a paired test set for both versions. Include a targeted check (inspect the singular spectrum and solution sensitivity) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether inverting tiny singular values magnifies noise.",
+      "mistake": "Ignoring the operational constraint — truncation discards information.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.025.0",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "choice"
+      ],
+      "objective": "Select a method · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compute all user-item affinity scores. Which option most directly addresses this requirement?",
+      "answer": [
+        "Matrix multiplication"
+      ],
+      "hint": "Row-column dot products contract the shared latent dimension.",
+      "why": "Row-column dot products contract the shared latent dimension. A transposed matrix silently mixes entities when dimensions coincide. To check, compare one entry with a hand-computed dot product.",
+      "options": [
+        "Sequential monitoring",
+        "Statistical power",
+        "Chain rule",
+        "Matrix multiplication"
+      ]
+    },
+    {
+      "id": "ds.v2.025.1",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Matrix multiplication · Explain the central mechanism from memory.",
+      "answer": [
+        "Row-column dot products contract the shared latent dimension."
+      ],
+      "hint": "Start from the goal — compute all user-item affinity scores.",
+      "why": "This helps you compute all user-item affinity scores. A remaining limitation is that a full score matrix can be enormous."
+    },
+    {
+      "id": "ds.v2.025.2",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Matrix multiplication to compute all user-item affinity scores. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a transposed matrix silently mixes entities when dimensions coincide"
+      ],
+      "hint": "Row-column dot products contract the shared latent dimension.",
+      "why": "A transposed matrix silently mixes entities when dimensions coincide. To investigate, compare one entry with a hand-computed dot product. Then assert named axis sizes and test nonsquare fixtures.",
+      "options": [
+        "stopping at the first nominal significance inflates false positives",
+        "optimistic baseline variance underestimates required traffic",
+        "a transposed matrix silently mixes entities when dimensions coincide",
+        "omitting the inner derivative changes gradient scale"
+      ]
+    },
+    {
+      "id": "ds.v2.025.3",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a transposed matrix silently mixes entities when dimensions coincide. Which check would give the most direct evidence?",
+      "answer": [
+        "compare one entry with a hand-computed dot product"
+      ],
+      "hint": "Focus on the assumption behind Matrix multiplication.",
+      "why": "Compare one entry with a hand-computed dot product. This targets the risk that a transposed matrix silently mixes entities when dimensions coincide. Row-column dot products contract the shared latent dimension.",
+      "options": [
+        "compare one entry with a hand-computed dot product",
+        "simulate repeated looks under the null",
+        "run a sensitivity grid over plausible baselines",
+        "compare a directional derivative with symmetric finite differences"
+      ]
+    },
+    {
+      "id": "ds.v2.025.4",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "written"
+      ],
+      "objective": "Repair and verify · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Matrix multiplication issue and explain how to verify it.\nA transposed matrix silently mixes entities when dimensions coincide.",
+      "answer": [
+        "Assert named axis sizes and test nonsquare fixtures. Verify the result — compare one entry with a hand-computed dot product. Row-column dot products contract the shared latent dimension."
+      ],
+      "hint": "Row-column dot products contract the shared latent dimension.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "assert named axis sizes and test nonsquare fixtures",
+        "compare one entry with a hand-computed dot product"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a full score matrix can be enormous.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.025.5",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A transposed matrix silently mixes entities when dimensions coincide.\nB · A tracking bug drops one variant disproportionately.",
+      "answer": [
+        "assert named axis sizes and test nonsquare fixtures",
+        "repair exposure logging before interpreting the effect"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Matrix multiplication — assert named axis sizes and test nonsquare fixtures, since row-column dot products contract the shared latent dimension.\nB · Sample ratio mismatch — repair exposure logging before interpreting the effect, since observed allocation is compared with planned proportions.",
+      "options": [
+        "assert named axis sizes and test nonsquare fixtures",
+        "use a validated sequential boundary",
+        "repair exposure logging before interpreting the effect",
+        "assign once per user and analyse at that unit"
+      ]
+    },
+    {
+      "id": "ds.v2.025.6",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to make valid decisions while checking an experiment repeatedly and to compute all user-item affinity scores. Match Matrix multiplication and Sequential monitoring to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Matrix multiplication can help compute all user-item affinity scores because row-column dot products contract the shared latent dimension. Diagnostic — compare one entry with a hand-computed dot product. Sequential monitoring can help make valid decisions while checking an experiment repeatedly because a prespecified error budget controls multiple looks. Diagnostic — simulate repeated looks under the null."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "row-column dot products contract the shared latent dimension",
+        "a prespecified error budget controls multiple looks",
+        "compute all user-item affinity scores",
+        "make valid decisions while checking an experiment repeatedly",
+        "compare one entry with a hand-computed dot product",
+        "simulate repeated looks under the null"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.025.7",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "calc"
+      ],
+      "objective": "Apply the concept · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "User [2,−1,3], item [4,2,1]. Affinity by dot product?",
+      "answer": [
+        "9"
+      ],
+      "why": "Compute 2*4-2+3 = 9. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2*4-2+3"
+    },
+    {
+      "id": "ds.v2.025.8",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Matrix multiplication. The goal is to compute all user-item affinity scores. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because row-column dot products contract the shared latent dimension. Budget for the possibility that a full score matrix can be enormous. Before wider use, compare one entry with a hand-computed dot product. If the concern persists, assert named axis sizes and test nonsquare fixtures and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a transposed matrix silently mixes entities when dimensions coincide?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a full score matrix can be enormous",
+        "compare one entry with a hand-computed dot product",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a full score matrix can be enormous. Explain which evidence would change the decision.",
+      "mistake": "Promising that Matrix multiplication alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.025.9",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Matrix multiplication",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Matrix multiplication",
+        "Regression & linear algebra",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Matrix multiplication",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An analyst models price response using correlated features measured in different units.\n\nYou own the Matrix multiplication review. A colleague proposes the following change — assert named axis sizes and test nonsquare fixtures. Design a falsifiable check of its value, address the constraint that a full score matrix can be enormous, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a transposed matrix silently mixes entities when dimensions coincide. In a controlled comparison, compare one entry with a hand-computed dot product. Hold the other changes fixed, then assert named axis sizes and test nonsquare fixtures and repeat on independent examples. Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients. Compare the benefit against the cost — a full score matrix can be enormous. A stable prediction need not imply identifiable individual slopes. Reserve an independent set outside development. Vary the conditions surrounding this risk — a transposed matrix silently mixes entities when dimensions coincide. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Matrix multiplication. What evidence could rule it out?",
+      "why": "Row-column dot products contract the shared latent dimension. The proposed intervention needs both a direct check and a decision rule. A stable prediction need not imply identifiable individual slopes.",
+      "points": [
+        "compare one entry with a hand-computed dot product",
+        "Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients.",
+        "Compare the intervention against the unchanged baseline",
+        "A stable prediction need not imply identifiable individual slopes.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a transposed matrix silently mixes entities when dimensions coincide. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a transposed matrix silently mixes entities when dimensions coincide.",
+      "mistake": "Ignoring the operational constraint — a full score matrix can be enormous.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.026.0",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "choice"
+      ],
+      "objective": "Select a method · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to differentiate a loss through a transformed parameter. Which option most directly addresses this requirement?",
+      "answer": [
+        "Chain rule"
+      ],
+      "hint": "Local derivatives multiply along composed operations.",
+      "why": "Local derivatives multiply along composed operations. Omitting the inner derivative changes gradient scale. To check, compare a directional derivative with symmetric finite differences.",
+      "options": [
+        "Interaction terms",
+        "Statistical power",
+        "Chain rule",
+        "Exploratory profiling"
+      ]
+    },
+    {
+      "id": "ds.v2.026.1",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Chain rule · Explain the central mechanism from memory.",
+      "answer": [
+        "Local derivatives multiply along composed operations."
+      ],
+      "hint": "Start from the goal — differentiate a loss through a transformed parameter.",
+      "why": "This helps you differentiate a loss through a transformed parameter. A remaining limitation is that finite differences suffer rounding at tiny steps."
+    },
+    {
+      "id": "ds.v2.026.2",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Chain rule to differentiate a loss through a transformed parameter. Which failure is most directly associated with that decision?",
+      "answer": [
+        "omitting the inner derivative changes gradient scale"
+      ],
+      "hint": "Local derivatives multiply along composed operations.",
+      "why": "Omitting the inner derivative changes gradient scale. To investigate, compare a directional derivative with symmetric finite differences. Then write each intermediate variable and its derivative.",
+      "options": [
+        "a plausible average hides mixed currencies",
+        "optimistic baseline variance underestimates required traffic",
+        "omitting the inner derivative changes gradient scale",
+        "a main effect is read as universal"
+      ]
+    },
+    {
+      "id": "ds.v2.026.3",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — omitting the inner derivative changes gradient scale. Which check would give the most direct evidence?",
+      "answer": [
+        "compare a directional derivative with symmetric finite differences"
+      ],
+      "hint": "Focus on the assumption behind Chain rule.",
+      "why": "Compare a directional derivative with symmetric finite differences. This targets the risk that omitting the inner derivative changes gradient scale. Local derivatives multiply along composed operations.",
+      "options": [
+        "compare a directional derivative with symmetric finite differences",
+        "run a sensitivity grid over plausible baselines",
+        "compute fitted marginal effects by region",
+        "cross-tab currency codes with order values"
+      ]
+    },
+    {
+      "id": "ds.v2.026.4",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "written"
+      ],
+      "objective": "Repair and verify · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Chain rule issue and explain how to verify it.\nOmitting the inner derivative changes gradient scale.",
+      "answer": [
+        "Write each intermediate variable and its derivative. Verify the result — compare a directional derivative with symmetric finite differences. Local derivatives multiply along composed operations."
+      ],
+      "hint": "Local derivatives multiply along composed operations.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "write each intermediate variable and its derivative",
+        "compare a directional derivative with symmetric finite differences"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that finite differences suffer rounding at tiny steps.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.026.5",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Omitting the inner derivative changes gradient scale.\nB · Optimistic baseline variance underestimates required traffic.",
+      "answer": [
+        "write each intermediate variable and its derivative",
+        "choose a sample size for a defensible effect and power"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Chain rule — write each intermediate variable and its derivative, since local derivatives multiply along composed operations.\nB · Statistical power — choose a sample size for a defensible effect and power, since signal relative to standard error determines rejection probability.",
+      "options": [
+        "choose a sample size for a defensible effect and power",
+        "write each intermediate variable and its derivative",
+        "convert with dated rates before aggregating",
+        "repair exposure logging before interpreting the effect"
+      ]
+    },
+    {
+      "id": "ds.v2.026.6",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to differentiate a loss through a transformed parameter and to detect implementation failures in an online experiment. Match Chain rule and Sample ratio mismatch to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Chain rule can help differentiate a loss through a transformed parameter because local derivatives multiply along composed operations. Constraint — finite differences suffer rounding at tiny steps. Sample ratio mismatch can help detect implementation failures in an online experiment because observed allocation is compared with planned proportions. Constraint — diagnosis can delay the decision."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "local derivatives multiply along composed operations",
+        "observed allocation is compared with planned proportions",
+        "differentiate a loss through a transformed parameter",
+        "detect implementation failures in an online experiment",
+        "finite differences suffer rounding at tiny steps",
+        "diagnosis can delay the decision"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.026.7",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "calc"
+      ],
+      "objective": "Apply the concept · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Derivative of ln(1+x²) at x=2?",
+      "answer": [
+        "0.8"
+      ],
+      "why": "Compute 2*2/(1+4) = 0.8. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2*2/(1+4)"
+    },
+    {
+      "id": "ds.v2.026.8",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Chain rule. The goal is to differentiate a loss through a transformed parameter. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because local derivatives multiply along composed operations. Budget for the possibility that finite differences suffer rounding at tiny steps. Before wider use, compare a directional derivative with symmetric finite differences. If the concern persists, write each intermediate variable and its derivative and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether omitting the inner derivative changes gradient scale?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "finite differences suffer rounding at tiny steps",
+        "compare a directional derivative with symmetric finite differences",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if finite differences suffer rounding at tiny steps. Explain which evidence would change the decision.",
+      "mistake": "Promising that Chain rule alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.026.9",
+      "subject": "ds",
+      "topic": "Regression & linear algebra",
+      "subtopic": "Chain rule",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Chain rule",
+        "Regression & linear algebra",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Chain rule",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An analyst models price response using correlated features measured in different units.\n\nYou own the Chain rule review. A colleague proposes the following change — write each intermediate variable and its derivative. Design a falsifiable check of its value, address the constraint that finite differences suffer rounding at tiny steps, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether omitting the inner derivative changes gradient scale. In a controlled comparison, compare a directional derivative with symmetric finite differences. Hold the other changes fixed, then write each intermediate variable and its derivative and repeat on independent examples. Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients. Compare the benefit against the cost — finite differences suffer rounding at tiny steps. A stable prediction need not imply identifiable individual slopes. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare a directional derivative with symmetric finite differences. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Chain rule. What evidence could rule it out?",
+      "why": "Local derivatives multiply along composed operations. The proposed intervention needs both a direct check and a decision rule. A stable prediction need not imply identifiable individual slopes.",
+      "points": [
+        "compare a directional derivative with symmetric finite differences",
+        "Check rank, residuals and prediction stability under rescaling. Verify a hand-calculated small case before reporting coefficients.",
+        "Compare the intervention against the unchanged baseline",
+        "A stable prediction need not imply identifiable individual slopes.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare a directional derivative with symmetric finite differences. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether omitting the inner derivative changes gradient scale.",
+      "mistake": "Ignoring the operational constraint — finite differences suffer rounding at tiny steps.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

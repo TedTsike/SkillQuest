@@ -1,0 +1,1392 @@
+{
+  "id": "py-30",
+  "topic": "Queues, heaps & traversal",
+  "notes": [
+    {
+      "title": "Deque",
+      "concept": "Popleft avoids shifting the remaining items.",
+      "example": "To process queued events in arrival order, watch for this problem — a bounded queue silently drops old entries. One response is to use backpressure when loss is unacceptable.",
+      "formula": "Retain the last three events in order. Implement solve(r) and justify its cost.\nsolve([1,2,3,4,5]) → [3, 4, 5]"
+    },
+    {
+      "title": "Min heap",
+      "concept": "The root tracks the smallest retained score.",
+      "example": "To retain the largest k scores online, watch for this problem — unconditional replacement admits worse scores. One response is to replace only above the current minimum.",
+      "formula": "Return the two largest values descending with duplicates. Supply the missing name.\nsolve([2,5,1,5]) → [5, 5]"
+    },
+    {
+      "title": "Graph BFS",
+      "concept": "A FIFO frontier visits increasing distances.",
+      "example": "To find minimum hops in an unweighted graph, watch for this problem — late marking enqueues duplicates in cycles. One response is to mark nodes when enqueued.",
+      "formula": "Find sorted vertices at shortest distance two from vertex 0. Implement solve(r) and justify its cost.\nsolve({0:[1],1:[0,2]}) → [2]"
+    },
+    {
+      "title": "Depth-first traversal",
+      "concept": "A stack stores deferred branches.",
+      "example": "To explore all reachable descendants before siblings, watch for this problem — deep recursive traversal reaches the call limit. One response is to use an explicit stack and visited set.",
+      "formula": "Return preorder of a tree encoded as value followed by child trees. Implement solve(r) and justify its cost.\nsolve([1,[2,[4]],[3]]) → [1, 2, 4, 3]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.030.0",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "choice"
+      ],
+      "objective": "Select a method · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to process queued events in arrival order. Which option most directly addresses this requirement?",
+      "answer": [
+        "Deque"
+      ],
+      "hint": "Popleft avoids shifting the remaining items.",
+      "why": "Popleft avoids shifting the remaining items. A bounded queue silently drops old entries. To check, append past maxlen.",
+      "options": [
+        "Higher-order mapping",
+        "Depth-first traversal",
+        "Deque",
+        "Graph BFS"
+      ]
+    },
+    {
+      "id": "py.v2.030.1",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Deque · Explain the central mechanism from memory.",
+      "answer": [
+        "Popleft avoids shifting the remaining items."
+      ],
+      "hint": "Start from the goal — process queued events in arrival order.",
+      "why": "This helps you process queued events in arrival order. A remaining limitation is that middle indexing is linear."
+    },
+    {
+      "id": "py.v2.030.2",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Deque to process queued events in arrival order. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a bounded queue silently drops old entries"
+      ],
+      "hint": "Popleft avoids shifting the remaining items.",
+      "why": "A bounded queue silently drops old entries. To investigate, append past maxlen. Then use backpressure when loss is unacceptable.",
+      "options": [
+        "exceptions surface outside the creation site",
+        "a bounded queue silently drops old entries",
+        "late marking enqueues duplicates in cycles",
+        "deep recursive traversal reaches the call limit"
+      ]
+    },
+    {
+      "id": "py.v2.030.3",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Deque · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "IndexError"
+      ],
+      "hint": "Popleft avoids shifting the remaining items.",
+      "why": "An empty deque has no first element. Establish a nonempty invariant before removal.",
+      "options": [
+        "StopIteration",
+        "IndexError",
+        "KeyError",
+        "AttributeError"
+      ],
+      "code": "queue=collections.deque()\nqueue.popleft()",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.030.4",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "written"
+      ],
+      "objective": "Repair and verify · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Deque issue and explain how to verify it.\nA bounded queue silently drops old entries.",
+      "answer": [
+        "Use backpressure when loss is unacceptable. Verify the result — append past maxlen. Popleft avoids shifting the remaining items."
+      ],
+      "hint": "Popleft avoids shifting the remaining items.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use backpressure when loss is unacceptable",
+        "append past maxlen"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that middle indexing is linear.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.030.5",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A bounded queue silently drops old entries.\nB · Mutable ambient state leaves stale entries.",
+      "answer": [
+        "use backpressure when loss is unacceptable",
+        "include all relevant state in cache keys"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Deque — use backpressure when loss is unacceptable, since popleft avoids shifting the remaining items.\nB · Memoised recursion — include all relevant state in cache keys, since a cache maps argument states to results.",
+      "options": [
+        "use backpressure when loss is unacceptable",
+        "mark nodes when enqueued",
+        "replace only above the current minimum",
+        "include all relevant state in cache keys"
+      ]
+    },
+    {
+      "id": "py.v2.030.6",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to find minimum hops in an unweighted graph and to process queued events in arrival order. Match Deque and Graph BFS to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Deque can help process queued events in arrival order because popleft avoids shifting the remaining items. Failure to watch for — a bounded queue silently drops old entries. Graph BFS can help find minimum hops in an unweighted graph because a FIFO frontier visits increasing distances. Failure to watch for — late marking enqueues duplicates in cycles."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "popleft avoids shifting the remaining items",
+        "a FIFO frontier visits increasing distances",
+        "process queued events in arrival order",
+        "find minimum hops in an unweighted graph",
+        "a bounded queue silently drops old entries",
+        "late marking enqueues duplicates in cycles"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.030.7",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "coding"
+      ],
+      "objective": "Apply the concept · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Bounded queues discard oldest entries.",
+      "hint": "Bounded queues discard oldest entries",
+      "tests": "solve([1,2,3,4,5]) → [3, 4, 5]\nsolve([8]) → [8]",
+      "type": "coding",
+      "prompt": "Retain the last three events in order. Implement solve(r) and justify its cost.",
+      "code": "solve([1,2,3,4,5]) → [3, 4, 5]\nsolve([8]) → [8]\nAvailable modules or aliases · collections",
+      "answer": [
+        "def solve(r):\n    return list(collections.deque(r,maxlen=3))"
+      ],
+      "points": [
+        "Bounded queues discard oldest entries",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.030.8",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Deque. The goal is to process queued events in arrival order. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because popleft avoids shifting the remaining items. Budget for the possibility that middle indexing is linear. Before wider use, append past maxlen. If the concern persists, use backpressure when loss is unacceptable and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a bounded queue silently drops old entries?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "middle indexing is linear",
+        "append past maxlen",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if middle indexing is linear. Explain which evidence would change the decision.",
+      "mistake": "Promising that Deque alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.030.9",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Deque",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Deque",
+        "Queues, heaps & traversal",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Deque",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A parcel system alternates between large bursts of arrivals and route queries on cyclic road maps.\n\nYou own the Deque review. A colleague proposes the following change — use backpressure when loss is unacceptable. Design a falsifiable check of its value, address the constraint that middle indexing is linear, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a bounded queue silently drops old entries. In a controlled comparison, append past maxlen. Hold the other changes fixed, then use backpressure when loss is unacceptable and repeat on independent examples. Use small exhaustive traces as an oracle. Track peak frontier size, item order and operations per request as the graph grows. Compare the benefit against the cost — middle indexing is linear. A fast average cannot compensate for skipped reachable stops. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, append past maxlen. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Deque. What evidence could rule it out?",
+      "why": "Popleft avoids shifting the remaining items. The proposed intervention needs both a direct check and a decision rule. A fast average cannot compensate for skipped reachable stops.",
+      "points": [
+        "append past maxlen",
+        "Use small exhaustive traces as an oracle. Track peak frontier size, item order and operations per request as the graph grows.",
+        "Compare the intervention against the unchanged baseline",
+        "A fast average cannot compensate for skipped reachable stops.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, append past maxlen. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a bounded queue silently drops old entries.",
+      "mistake": "Ignoring the operational constraint — middle indexing is linear.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.031.0",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "choice"
+      ],
+      "objective": "Select a method · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to retain the largest k scores online. Which option most directly addresses this requirement?",
+      "answer": [
+        "Min heap"
+      ],
+      "hint": "The root tracks the smallest retained score.",
+      "why": "The root tracks the smallest retained score. Unconditional replacement admits worse scores. To check, feed a low value after filling the heap.",
+      "options": [
+        "Deque",
+        "Two pointers",
+        "Bottom-up dynamic programming",
+        "Min heap"
+      ]
+    },
+    {
+      "id": "py.v2.031.1",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Min heap · Explain the central mechanism from memory.",
+      "answer": [
+        "The root tracks the smallest retained score."
+      ],
+      "hint": "Start from the goal — retain the largest k scores online.",
+      "why": "This helps you retain the largest k scores online. A remaining limitation is that output still needs sorting."
+    },
+    {
+      "id": "py.v2.031.2",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Min heap to retain the largest k scores online. Which failure is most directly associated with that decision?",
+      "answer": [
+        "unconditional replacement admits worse scores"
+      ],
+      "hint": "The root tracks the smallest retained score.",
+      "why": "Unconditional replacement admits worse scores. To investigate, feed a low value after filling the heap. Then replace only above the current minimum.",
+      "options": [
+        "unconditional replacement admits worse scores",
+        "a bounded queue silently drops old entries",
+        "a blocked origin incorrectly seeds paths",
+        "the same index can be reused accidentally"
+      ]
+    },
+    {
+      "id": "py.v2.031.3",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Min heap · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "TypeError"
+      ],
+      "hint": "The root tracks the smallest retained score.",
+      "why": "Equal priorities force comparison of unordered dictionaries. Insert a unique counter before each payload.",
+      "options": [
+        "IndexError",
+        "ValueError",
+        "TypeError",
+        "KeyError"
+      ],
+      "code": "h=[(1,{'a':1})]\nheapq.heappush(h,(1,{'b':2}))",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.031.4",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "written"
+      ],
+      "objective": "Repair and verify · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Min heap issue and explain how to verify it.\nUnconditional replacement admits worse scores.",
+      "answer": [
+        "Replace only above the current minimum. Verify the result — feed a low value after filling the heap. The root tracks the smallest retained score."
+      ],
+      "hint": "The root tracks the smallest retained score.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "replace only above the current minimum",
+        "feed a low value after filling the heap"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that output still needs sorting.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.031.5",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Unconditional replacement admits worse scores.\nB · Mutable ambient state leaves stale entries.",
+      "answer": [
+        "replace only above the current minimum",
+        "include all relevant state in cache keys"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Min heap — replace only above the current minimum, since the root tracks the smallest retained score.\nB · Memoised recursion — include all relevant state in cache keys, since a cache maps argument states to results.",
+      "options": [
+        "zero blocked states before applying the recurrence",
+        "replace only above the current minimum",
+        "use an explicit stack and visited set",
+        "include all relevant state in cache keys"
+      ]
+    },
+    {
+      "id": "py.v2.031.6",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to retain the largest k scores online and to count paths across a grid with obstacles. Match Min heap and Bottom-up dynamic programming to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Min heap can help retain the largest k scores online because the root tracks the smallest retained score. Diagnostic — feed a low value after filling the heap. Bottom-up dynamic programming can help count paths across a grid with obstacles because each reachable cell adds counts from valid predecessors. Diagnostic — test a grid with a blocked start."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the root tracks the smallest retained score",
+        "each reachable cell adds counts from valid predecessors",
+        "retain the largest k scores online",
+        "count paths across a grid with obstacles",
+        "feed a low value after filling the heap",
+        "test a grid with a blocked start"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.031.7",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "completion"
+      ],
+      "objective": "Apply the concept · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "A bounded heap avoids a full sort for small k.",
+      "hint": "A bounded heap avoids a full sort for small k",
+      "tests": "solve([2,5,1,5]) → [5, 5]\nsolve([1]) → [1]",
+      "type": "completion",
+      "prompt": "Return the two largest values descending with duplicates. Supply the missing name.",
+      "code": "def solve(r):\n    return heapq.___(2,r)\nsolve([2,5,1,5]) → [5, 5]\nsolve([1]) → [1]\nAvailable modules or aliases · heapq",
+      "answer": [
+        "nlargest"
+      ]
+    },
+    {
+      "id": "py.v2.031.8",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Min heap. The goal is to retain the largest k scores online. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the root tracks the smallest retained score. Budget for the possibility that output still needs sorting. Before wider use, feed a low value after filling the heap. If the concern persists, replace only above the current minimum and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether unconditional replacement admits worse scores?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "output still needs sorting",
+        "feed a low value after filling the heap",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if output still needs sorting. Explain which evidence would change the decision.",
+      "mistake": "Promising that Min heap alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.031.9",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Min heap",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Min heap",
+        "Queues, heaps & traversal",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Min heap",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A parcel system alternates between large bursts of arrivals and route queries on cyclic road maps.\n\nYou own the Min heap review. A colleague proposes the following change — replace only above the current minimum. Design a falsifiable check of its value, address the constraint that output still needs sorting, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether unconditional replacement admits worse scores. In a controlled comparison, feed a low value after filling the heap. Hold the other changes fixed, then replace only above the current minimum and repeat on independent examples. Use small exhaustive traces as an oracle. Track peak frontier size, item order and operations per request as the graph grows. Compare the benefit against the cost — output still needs sorting. A fast average cannot compensate for skipped reachable stops. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — unconditional replacement admits worse scores. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Min heap. What evidence could rule it out?",
+      "why": "The root tracks the smallest retained score. The proposed intervention needs both a direct check and a decision rule. A fast average cannot compensate for skipped reachable stops.",
+      "points": [
+        "feed a low value after filling the heap",
+        "Use small exhaustive traces as an oracle. Track peak frontier size, item order and operations per request as the graph grows.",
+        "Compare the intervention against the unchanged baseline",
+        "A fast average cannot compensate for skipped reachable stops.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — unconditional replacement admits worse scores. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether unconditional replacement admits worse scores.",
+      "mistake": "Ignoring the operational constraint — output still needs sorting.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.032.0",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "choice"
+      ],
+      "objective": "Select a method · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to find minimum hops in an unweighted graph. Which option most directly addresses this requirement?",
+      "answer": [
+        "Graph BFS"
+      ],
+      "hint": "A FIFO frontier visits increasing distances.",
+      "why": "A FIFO frontier visits increasing distances. Late marking enqueues duplicates in cycles. To check, trace a diamond with a back edge.",
+      "options": [
+        "Depth-first traversal",
+        "Sliding window",
+        "Graph BFS",
+        "Two pointers"
+      ]
+    },
+    {
+      "id": "py.v2.032.1",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Graph BFS · Explain the central mechanism from memory.",
+      "answer": [
+        "A FIFO frontier visits increasing distances."
+      ],
+      "hint": "Start from the goal — find minimum hops in an unweighted graph.",
+      "why": "This helps you find minimum hops in an unweighted graph. A remaining limitation is that wide frontiers consume memory."
+    },
+    {
+      "id": "py.v2.032.2",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Graph BFS to find minimum hops in an unweighted graph. Which failure is most directly associated with that decision?",
+      "answer": [
+        "late marking enqueues duplicates in cycles"
+      ],
+      "hint": "A FIFO frontier visits increasing distances.",
+      "why": "Late marking enqueues duplicates in cycles. To investigate, trace a diamond with a back edge. Then mark nodes when enqueued.",
+      "options": [
+        "an old duplicate moves the boundary backwards",
+        "late marking enqueues duplicates in cycles",
+        "the same index can be reused accidentally",
+        "deep recursive traversal reaches the call limit"
+      ]
+    },
+    {
+      "id": "py.v2.032.3",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — late marking enqueues duplicates in cycles. Which check would give the most direct evidence?",
+      "answer": [
+        "trace a diamond with a back edge"
+      ],
+      "hint": "Focus on the assumption behind Graph BFS.",
+      "why": "Trace a diamond with a back edge. This targets the risk that late marking enqueues duplicates in cycles. A FIFO frontier visits increasing distances.",
+      "options": [
+        "trace a diamond with a back edge",
+        "test a singleton equal to half the target",
+        "trace abba character by character",
+        "walk a long chain"
+      ]
+    },
+    {
+      "id": "py.v2.032.4",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "written"
+      ],
+      "objective": "Repair and verify · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Graph BFS issue and explain how to verify it.\nLate marking enqueues duplicates in cycles.",
+      "answer": [
+        "Mark nodes when enqueued. Verify the result — trace a diamond with a back edge. A FIFO frontier visits increasing distances."
+      ],
+      "hint": "A FIFO frontier visits increasing distances.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "mark nodes when enqueued",
+        "trace a diamond with a back edge"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that wide frontiers consume memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.032.5",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Late marking enqueues duplicates in cycles.\nB · A blocked origin incorrectly seeds paths.",
+      "answer": [
+        "mark nodes when enqueued",
+        "zero blocked states before applying the recurrence"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Graph BFS — mark nodes when enqueued, since a FIFO frontier visits increasing distances.\nB · Bottom-up dynamic programming — zero blocked states before applying the recurrence, since each reachable cell adds counts from valid predecessors.",
+      "options": [
+        "mark nodes when enqueued",
+        "include all relevant state in cache keys",
+        "zero blocked states before applying the recurrence",
+        "require left to be strictly below right"
+      ]
+    },
+    {
+      "id": "py.v2.032.6",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to find minimum hops in an unweighted graph and to find a target sum in a sorted array without extra storage. Match Graph BFS and Two pointers to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Graph BFS can help find minimum hops in an unweighted graph because a FIFO frontier visits increasing distances. Constraint — wide frontiers consume memory. Two pointers can help find a target sum in a sorted array without extra storage because moving one endpoint eliminates impossible pairs. Constraint — sorting unsorted input adds cost."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a FIFO frontier visits increasing distances",
+        "moving one endpoint eliminates impossible pairs",
+        "find minimum hops in an unweighted graph",
+        "find a target sum in a sorted array without extra storage",
+        "wide frontiers consume memory",
+        "sorting unsorted input adds cost"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.032.7",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "coding"
+      ],
+      "objective": "Apply the concept · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Exclude direct neighbours and origin.",
+      "hint": "Exclude direct neighbours and origin",
+      "tests": "solve({0:[1],1:[0,2]}) → [2]\nsolve({0:[1,2],1:[2]}) → []",
+      "type": "coding",
+      "prompt": "Find sorted vertices at shortest distance two from vertex 0. Implement solve(r) and justify its cost.",
+      "code": "solve({0:[1],1:[0,2]}) → [2]\nsolve({0:[1,2],1:[2]}) → []",
+      "answer": [
+        "def solve(r):\n    return sorted({v for u in r.get(0,[]) for v in r.get(u,[])}-set(r.get(0,[]))-{0})"
+      ],
+      "points": [
+        "Exclude direct neighbours and origin",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.032.8",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Graph BFS. The goal is to find minimum hops in an unweighted graph. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a FIFO frontier visits increasing distances. Budget for the possibility that wide frontiers consume memory. Before wider use, trace a diamond with a back edge. If the concern persists, mark nodes when enqueued and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether late marking enqueues duplicates in cycles?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "wide frontiers consume memory",
+        "trace a diamond with a back edge",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if wide frontiers consume memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that Graph BFS alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.032.9",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Graph BFS",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Graph BFS",
+        "Queues, heaps & traversal",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Graph BFS",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A parcel system alternates between large bursts of arrivals and route queries on cyclic road maps.\n\nYou own the Graph BFS review. A colleague proposes the following change — mark nodes when enqueued. Design a falsifiable check of its value, address the constraint that wide frontiers consume memory, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether late marking enqueues duplicates in cycles. In a controlled comparison, trace a diamond with a back edge. Hold the other changes fixed, then mark nodes when enqueued and repeat on independent examples. Use small exhaustive traces as an oracle. Track peak frontier size, item order and operations per request as the graph grows. Compare the benefit against the cost — wide frontiers consume memory. A fast average cannot compensate for skipped reachable stops. Freeze a paired test set for both versions. Include a targeted check (trace a diamond with a back edge) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Graph BFS. What evidence could rule it out?",
+      "why": "A FIFO frontier visits increasing distances. The proposed intervention needs both a direct check and a decision rule. A fast average cannot compensate for skipped reachable stops.",
+      "points": [
+        "trace a diamond with a back edge",
+        "Use small exhaustive traces as an oracle. Track peak frontier size, item order and operations per request as the graph grows.",
+        "Compare the intervention against the unchanged baseline",
+        "A fast average cannot compensate for skipped reachable stops.",
+        "Freeze a paired test set for both versions. Include a targeted check (trace a diamond with a back edge) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether late marking enqueues duplicates in cycles.",
+      "mistake": "Ignoring the operational constraint — wide frontiers consume memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.033.0",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "choice"
+      ],
+      "objective": "Select a method · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to explore all reachable descendants before siblings. Which option most directly addresses this requirement?",
+      "answer": [
+        "Depth-first traversal"
+      ],
+      "hint": "A stack stores deferred branches.",
+      "why": "A stack stores deferred branches. Deep recursive traversal reaches the call limit. To check, walk a long chain.",
+      "options": [
+        "Shallow copy",
+        "Memoised recursion",
+        "Graph BFS",
+        "Depth-first traversal"
+      ]
+    },
+    {
+      "id": "py.v2.033.1",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Depth-first traversal · Explain the central mechanism from memory.",
+      "answer": [
+        "A stack stores deferred branches."
+      ],
+      "hint": "Start from the goal — explore all reachable descendants before siblings.",
+      "why": "This helps you explore all reachable descendants before siblings. A remaining limitation is that the first path may be longer."
+    },
+    {
+      "id": "py.v2.033.2",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Depth-first traversal to explore all reachable descendants before siblings. Which failure is most directly associated with that decision?",
+      "answer": [
+        "deep recursive traversal reaches the call limit"
+      ],
+      "hint": "A stack stores deferred branches.",
+      "why": "Deep recursive traversal reaches the call limit. To investigate, walk a long chain. Then use an explicit stack and visited set.",
+      "options": [
+        "nested mutations leak to the original",
+        "late marking enqueues duplicates in cycles",
+        "deep recursive traversal reaches the call limit",
+        "mutable ambient state leaves stale entries"
+      ]
+    },
+    {
+      "id": "py.v2.033.3",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — deep recursive traversal reaches the call limit. Which check would give the most direct evidence?",
+      "answer": [
+        "walk a long chain"
+      ],
+      "hint": "Focus on the assumption behind Depth-first traversal.",
+      "why": "Walk a long chain. This targets the risk that deep recursive traversal reaches the call limit. A stack stores deferred branches.",
+      "options": [
+        "trace a diamond with a back edge",
+        "walk a long chain",
+        "change a dependency and repeat an input",
+        "mutate a child and inspect both parents"
+      ]
+    },
+    {
+      "id": "py.v2.033.4",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "written"
+      ],
+      "objective": "Repair and verify · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Depth-first traversal issue and explain how to verify it.\nDeep recursive traversal reaches the call limit.",
+      "answer": [
+        "Use an explicit stack and visited set. Verify the result — walk a long chain. A stack stores deferred branches."
+      ],
+      "hint": "A stack stores deferred branches.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use an explicit stack and visited set",
+        "walk a long chain"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that the first path may be longer.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.033.5",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Deep recursive traversal reaches the call limit.\nB · A blocked origin incorrectly seeds paths.",
+      "answer": [
+        "use an explicit stack and visited set",
+        "zero blocked states before applying the recurrence"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Depth-first traversal — use an explicit stack and visited set, since a stack stores deferred branches.\nB · Bottom-up dynamic programming — zero blocked states before applying the recurrence, since each reachable cell adds counts from valid predecessors.",
+      "options": [
+        "take the maximum of old and proposed left bounds",
+        "zero blocked states before applying the recurrence",
+        "use an explicit stack and visited set",
+        "include all relevant state in cache keys"
+      ]
+    },
+    {
+      "id": "py.v2.033.6",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to find the longest substring without repeated characters and to explore all reachable descendants before siblings. Match Depth-first traversal and Sliding window to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Depth-first traversal can help explore all reachable descendants before siblings because a stack stores deferred branches. Failure to watch for — deep recursive traversal reaches the call limit. Sliding window can help find the longest substring without repeated characters because the left boundary advances beyond prior occurrences. Failure to watch for — an old duplicate moves the boundary backwards."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a stack stores deferred branches",
+        "the left boundary advances beyond prior occurrences",
+        "explore all reachable descendants before siblings",
+        "find the longest substring without repeated characters",
+        "deep recursive traversal reaches the call limit",
+        "an old duplicate moves the boundary backwards"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.033.7",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "coding"
+      ],
+      "objective": "Apply the concept · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Visit each root before descendants.",
+      "hint": "Visit each root before descendants",
+      "tests": "solve([1,[2,[4]],[3]]) → [1, 2, 4, 3]\nsolve([8]) → [8]",
+      "type": "coding",
+      "prompt": "Return preorder of a tree encoded as value followed by child trees. Implement solve(r) and justify its cost.",
+      "code": "solve([1,[2,[4]],[3]]) → [1, 2, 4, 3]\nsolve([8]) → [8]",
+      "answer": [
+        "def solve(r):\n    return [r[0]]+[v for child in r[1:] for v in solve(child)]"
+      ],
+      "points": [
+        "Visit each root before descendants",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.033.8",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Depth-first traversal. The goal is to explore all reachable descendants before siblings. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a stack stores deferred branches. Budget for the possibility that the first path may be longer. Before wider use, walk a long chain. If the concern persists, use an explicit stack and visited set and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether deep recursive traversal reaches the call limit?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "the first path may be longer",
+        "walk a long chain",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if the first path may be longer. Explain which evidence would change the decision.",
+      "mistake": "Promising that Depth-first traversal alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.033.9",
+      "subject": "py",
+      "topic": "Queues, heaps & traversal",
+      "subtopic": "Depth-first traversal",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Depth-first traversal",
+        "Queues, heaps & traversal",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Depth-first traversal",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A parcel system alternates between large bursts of arrivals and route queries on cyclic road maps.\n\nYou own the Depth-first traversal review. A colleague proposes the following change — use an explicit stack and visited set. Design a falsifiable check of its value, address the constraint that the first path may be longer, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether deep recursive traversal reaches the call limit. In a controlled comparison, walk a long chain. Hold the other changes fixed, then use an explicit stack and visited set and repeat on independent examples. Use small exhaustive traces as an oracle. Track peak frontier size, item order and operations per request as the graph grows. Compare the benefit against the cost — the first path may be longer. A fast average cannot compensate for skipped reachable stops. Reserve an independent set outside development. Vary the conditions surrounding this risk — deep recursive traversal reaches the call limit. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Depth-first traversal. What evidence could rule it out?",
+      "why": "A stack stores deferred branches. The proposed intervention needs both a direct check and a decision rule. A fast average cannot compensate for skipped reachable stops.",
+      "points": [
+        "walk a long chain",
+        "Use small exhaustive traces as an oracle. Track peak frontier size, item order and operations per request as the graph grows.",
+        "Compare the intervention against the unchanged baseline",
+        "A fast average cannot compensate for skipped reachable stops.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — deep recursive traversal reaches the call limit. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether deep recursive traversal reaches the call limit.",
+      "mistake": "Ignoring the operational constraint — the first path may be longer.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

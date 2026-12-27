@@ -1,0 +1,928 @@
+{
+  "topic": "HSK 3 · Study & work",
+  "id": "zh.v2.3.4",
+  "questions": [
+    {
+      "id": "zh.v2.3.word14",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "中文",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "中文",
+      "english": "Chinese (language)",
+      "pinyin": "zhōng wén",
+      "pronunciation": "中文",
+      "audio": "m0438",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 中文",
+      "hint": "Think about study & work. The reading starts with z.",
+      "why": "中文 · zhōng wén · Chinese (language)",
+      "type": "choice",
+      "prompt": "Find the characters meaning “Chinese (language)”.",
+      "options": [
+        "新闻",
+        "句子",
+        "中文",
+        "水平"
+      ],
+      "answer": [
+        "中文"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word23",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "会议",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "会议",
+      "english": "meeting",
+      "pinyin": "huì yì",
+      "pronunciation": "会议",
+      "audio": "m0447",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 会议",
+      "hint": "Think about study & work. The reading starts with h.",
+      "why": "会议 · huì yì · meeting",
+      "type": "flash",
+      "prompt": "Read 会议 aloud and explain its meaning.",
+      "answer": [
+        "huì yì · meeting"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word26",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "体育",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "体育",
+      "english": "physical education",
+      "pinyin": "tǐ yù",
+      "pronunciation": "体育",
+      "audio": "m0450",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 体育",
+      "hint": "Think about study & work. The reading starts with t.",
+      "why": "体育 · tǐ yù · physical education",
+      "type": "choice",
+      "prompt": "Find the characters meaning “physical education”.",
+      "options": [
+        "句子",
+        "体育",
+        "数学",
+        "历史"
+      ],
+      "answer": [
+        "体育"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word27",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "作业",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "作业",
+      "english": "homework",
+      "pinyin": "zuò yè",
+      "pronunciation": "作业",
+      "audio": "m0451",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 作业",
+      "hint": "Think about study & work. The reading starts with z.",
+      "why": "作业 · zuò yè · homework",
+      "type": "flash",
+      "prompt": "Read 作业 aloud and explain its meaning.",
+      "answer": [
+        "zuò yè · homework"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word60",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "历史",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "历史",
+      "english": "history",
+      "pinyin": "lì shǐ",
+      "pronunciation": "历史",
+      "audio": "m0484",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 历史",
+      "hint": "Think about study & work. The reading starts with l.",
+      "why": "历史 · lì shǐ · history",
+      "type": "choice",
+      "prompt": "Which meaning matches 历史?",
+      "answer": [
+        "history"
+      ],
+      "options": [
+        "news",
+        "to practise",
+        "history",
+        "homework"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word70",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "句子",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "句子",
+      "english": "sentence",
+      "pinyin": "jù zi",
+      "pronunciation": "句子",
+      "audio": "m0494",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 句子",
+      "hint": "Think about study & work. The reading starts with j.",
+      "why": "句子 · jù zi · sentence",
+      "type": "choice",
+      "prompt": "Find the characters meaning “sentence”.",
+      "options": [
+        "句子",
+        "练习",
+        "文化",
+        "复习"
+      ],
+      "answer": [
+        "句子"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word95",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "复习",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "复习",
+      "english": "to review",
+      "pinyin": "fù xí",
+      "pronunciation": "复习",
+      "audio": "m0519",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 复习",
+      "hint": "Think about study & work. The reading starts with f.",
+      "why": "复习 · fù xí · to review",
+      "type": "flash",
+      "prompt": "Read 复习 aloud and explain its meaning.",
+      "answer": [
+        "fù xí · to review"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word116",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "年级",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "年级",
+      "english": "school grade",
+      "pinyin": "nián jí",
+      "pronunciation": "年级",
+      "audio": "m0540",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 年级",
+      "hint": "Think about study & work. The reading starts with n.",
+      "why": "年级 · nián jí · school grade",
+      "type": "choice",
+      "prompt": "Which meaning matches 年级?",
+      "answer": [
+        "school grade"
+      ],
+      "options": [
+        "school grade",
+        "email",
+        "meeting",
+        "class group"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word128",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "成绩",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "成绩",
+      "english": "academic result",
+      "pinyin": "chéng jì",
+      "pronunciation": "成绩",
+      "audio": "m0552",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 成绩",
+      "hint": "Think about study & work. The reading starts with c.",
+      "why": "成绩 · chéng jì · academic result",
+      "type": "choice",
+      "prompt": "Which meaning matches 成绩?",
+      "answer": [
+        "academic result"
+      ],
+      "options": [
+        "blackboard",
+        "academic result",
+        "to practise",
+        "culture"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word143",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "教",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "教",
+      "english": "to teach",
+      "pinyin": "jiāo",
+      "example": [
+        "王老师教我们汉语。",
+        "Wáng lǎoshī jiāo wǒmen Hànyǔ.",
+        "Teacher Wang teaches us Chinese.",
+        "教 can take two objects. The learner comes first, followed by the subject."
+      ],
+      "pronunciation": "王老师教我们汉语。",
+      "audio": "m1035",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 教",
+      "hint": "Think about study & work. The reading starts with j.",
+      "why": "教 · jiāo · to teach",
+      "type": "flash",
+      "prompt": "Read 教 aloud and explain its meaning.",
+      "answer": [
+        "jiāo · to teach"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word144",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "数学",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "数学",
+      "english": "mathematics",
+      "pinyin": "shù xué",
+      "pronunciation": "数学",
+      "audio": "m0568",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 数学",
+      "hint": "Think about study & work. The reading starts with s.",
+      "why": "数学 · shù xué · mathematics",
+      "type": "choice",
+      "prompt": "Which meaning matches 数学?",
+      "answer": [
+        "mathematics"
+      ],
+      "options": [
+        "mathematics",
+        "dictionary",
+        "sentence",
+        "music"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word145",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "文化",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "文化",
+      "english": "culture",
+      "pinyin": "wén huà",
+      "pronunciation": "文化",
+      "audio": "m0569",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 文化",
+      "hint": "Think about study & work. The reading starts with w.",
+      "why": "文化 · wén huà · culture",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “culture”.",
+      "answer": [
+        "文化 · wén huà"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word146",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "新闻",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "新闻",
+      "english": "news",
+      "pinyin": "xīn wén",
+      "pronunciation": "新闻",
+      "audio": "m0570",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 新闻",
+      "hint": "Think about study & work. The reading starts with x.",
+      "why": "新闻 · xīn wén · news",
+      "type": "choice",
+      "prompt": "Find the characters meaning “news”.",
+      "options": [
+        "年级",
+        "新闻",
+        "历史",
+        "体育"
+      ],
+      "answer": [
+        "新闻"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word169",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "水平",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "水平",
+      "english": "level of ability",
+      "pinyin": "shuǐ píng",
+      "pronunciation": "水平",
+      "audio": "m0593",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 水平",
+      "hint": "Think about study & work. The reading starts with s.",
+      "why": "水平 · shuǐ píng · level of ability",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “level of ability”.",
+      "answer": [
+        "水平 · shuǐ píng"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word189",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "班",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "班",
+      "english": "class group",
+      "pinyin": "bān",
+      "pronunciation": "班",
+      "audio": "m0613",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 班",
+      "hint": "Think about study & work. The reading starts with b.",
+      "why": "班 · bān · class group",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “class group”.",
+      "answer": [
+        "班 · bān"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word194",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "电子邮件",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "电子邮件",
+      "english": "email",
+      "pinyin": "diàn zǐ yóu jiàn",
+      "pronunciation": "电子邮件",
+      "audio": "m0618",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 电子邮件",
+      "hint": "Think about study & work. The reading starts with d.",
+      "why": "电子邮件 · diàn zǐ yóu jiàn · email",
+      "type": "choice",
+      "prompt": "Find the characters meaning “email”.",
+      "options": [
+        "电子邮件",
+        "练习",
+        "黑板",
+        "笔记本"
+      ],
+      "answer": [
+        "电子邮件"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word197",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "留学",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "留学",
+      "english": "study abroad",
+      "pinyin": "liú xué",
+      "pronunciation": "留学",
+      "audio": "m0621",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 留学",
+      "hint": "Think about study & work. The reading starts with l.",
+      "why": "留学 · liú xué · study abroad",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “study abroad”.",
+      "answer": [
+        "留学 · liú xué"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word214",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "笔记本",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "笔记本",
+      "english": "notebook",
+      "pinyin": "bǐ jì běn",
+      "pronunciation": "笔记本",
+      "audio": "m0638",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 笔记本",
+      "hint": "Think about study & work. The reading starts with b.",
+      "why": "笔记本 · bǐ jì běn · notebook",
+      "type": "choice",
+      "prompt": "Find the characters meaning “notebook”.",
+      "options": [
+        "笔记本",
+        "班",
+        "数学",
+        "年级"
+      ],
+      "answer": [
+        "笔记本"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word218",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "练习",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "练习",
+      "english": "to practise",
+      "pinyin": "liàn xí",
+      "pronunciation": "练习",
+      "audio": "m0642",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 练习",
+      "hint": "Think about study & work. The reading starts with l.",
+      "why": "练习 · liàn xí · to practise",
+      "type": "choice",
+      "prompt": "Find the characters meaning “to practise”.",
+      "options": [
+        "数学",
+        "练习",
+        "电子邮件",
+        "句子"
+      ],
+      "answer": [
+        "练习"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word259",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "讲",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "讲",
+      "english": "to tell or lecture",
+      "pinyin": "jiǎng",
+      "pronunciation": "讲",
+      "audio": "m0683",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "flash"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 讲",
+      "hint": "Think about study & work. The reading starts with j.",
+      "why": "讲 · jiǎng · to tell or lecture",
+      "type": "flash",
+      "prompt": "Read 讲 aloud and explain its meaning.",
+      "answer": [
+        "jiǎng · to tell or lecture"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word260",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "词典",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "词典",
+      "english": "dictionary",
+      "pinyin": "cí diǎn",
+      "pronunciation": "词典",
+      "audio": "m0684",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 词典",
+      "hint": "Think about study & work. The reading starts with c.",
+      "why": "词典 · cí diǎn · dictionary",
+      "type": "choice",
+      "prompt": "Which meaning matches 词典?",
+      "answer": [
+        "dictionary"
+      ],
+      "options": [
+        "dictionary",
+        "mathematics",
+        "school grade",
+        "homework"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word288",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "音乐",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "音乐",
+      "english": "music",
+      "pinyin": "yīn yuè",
+      "pronunciation": "音乐",
+      "audio": "m0709",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 音乐",
+      "hint": "Think about study & work. The reading starts with y.",
+      "why": "音乐 · yīn yuè · music",
+      "type": "choice",
+      "prompt": "Which meaning matches 音乐?",
+      "answer": [
+        "music"
+      ],
+      "options": [
+        "music",
+        "sentence",
+        "physical education",
+        "to review"
+      ]
+    },
+    {
+      "id": "zh.v2.3.word298",
+      "subject": "zh",
+      "topic": "HSK 3 · Study & work",
+      "subtopic": "黑板",
+      "difficulty": 2,
+      "hsk": 3,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "黑板",
+      "english": "blackboard",
+      "pinyin": "hēi bǎn",
+      "pronunciation": "黑板",
+      "audio": "m0719",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 3 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-3-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 3",
+        "Study & work",
+        "choice"
+      ],
+      "relevance": "HSK 3 practice",
+      "objective": "Study & work · 黑板",
+      "hint": "Think about study & work. The reading starts with h.",
+      "why": "黑板 · hēi bǎn · blackboard",
+      "type": "choice",
+      "prompt": "Find the characters meaning “blackboard”.",
+      "options": [
+        "体育",
+        "会议",
+        "水平",
+        "黑板"
+      ],
+      "answer": [
+        "黑板"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Study & work",
+      "concept": "Find the activity and its object. 看书 means to read a book and 写字 means to write characters.",
+      "example": "这条裙子太短了 · zhè tiáo qún zi tài duǎn le · This skirt is too short."
+    },
+    {
+      "title": "中文",
+      "concept": "zhōng wén",
+      "example": "Chinese (language)"
+    },
+    {
+      "title": "会议",
+      "concept": "huì yì",
+      "example": "meeting"
+    },
+    {
+      "title": "体育",
+      "concept": "tǐ yù",
+      "example": "physical education"
+    },
+    {
+      "title": "作业",
+      "concept": "zuò yè",
+      "example": "homework"
+    }
+  ]
+}

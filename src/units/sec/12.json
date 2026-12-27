@@ -1,0 +1,1109 @@
+{
+  "id": "sec-12",
+  "topic": "Model and membership privacy",
+  "notes": [
+    {
+      "title": "Model extraction risk",
+      "concept": "Limiting unnecessary output detail reduces disclosed information.",
+      "example": "To protect proprietary behaviour exposed through an inference interface, watch for this problem — unrestricted detailed responses exceed product needs. One response is to restrict outputs and monitor aggregate usage under an access policy.",
+      "formula": ""
+    },
+    {
+      "title": "Model inversion risk",
+      "concept": "Data minimisation reduces sensitive information available to learn.",
+      "example": "To reduce exposure of identifiable training attributes, watch for this problem — a model retains unnecessary personal attributes. One response is to remove unnecessary attributes and evaluate privacy before release.",
+      "formula": ""
+    },
+    {
+      "title": "Membership privacy",
+      "concept": "Individual participation can affect observable model behaviour.",
+      "example": "To limit evidence that a specific person contributed data, watch for this problem — aggregate accuracy is mistaken for a privacy guarantee. One response is to reduce overfitting and use an appropriate formal privacy mechanism.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.012.0",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "choice"
+      ],
+      "objective": "Select a method · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to protect proprietary behaviour exposed through an inference interface. Which option most directly addresses this requirement?",
+      "answer": [
+        "Model extraction risk"
+      ],
+      "hint": "Limiting unnecessary output detail reduces disclosed information.",
+      "why": "Limiting unnecessary output detail reduces disclosed information. Unrestricted detailed responses exceed product needs. To check, review which response fields legitimate clients consume.",
+      "options": [
+        "Differential privacy",
+        "Poisoning resilience",
+        "Model extraction risk",
+        "Indirect prompt injection defence"
+      ]
+    },
+    {
+      "id": "sec.v2.012.1",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Model extraction risk · Explain the central mechanism from memory.",
+      "answer": [
+        "Limiting unnecessary output detail reduces disclosed information."
+      ],
+      "hint": "Start from the goal — protect proprietary behaviour exposed through an inference interface.",
+      "why": "This helps you protect proprietary behaviour exposed through an inference interface. A remaining limitation is that less detail can hinder customer debugging."
+    },
+    {
+      "id": "sec.v2.012.2",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Model extraction risk to protect proprietary behaviour exposed through an inference interface. Which failure is most directly associated with that decision?",
+      "answer": [
+        "unrestricted detailed responses exceed product needs"
+      ],
+      "hint": "Limiting unnecessary output detail reduces disclosed information.",
+      "why": "Unrestricted detailed responses exceed product needs. To investigate, review which response fields legitimate clients consume. Then restrict outputs and monitor aggregate usage under an access policy.",
+      "options": [
+        "record-level accounting understates exposure for repeated users",
+        "average validation hides a narrow subgroup regression",
+        "retrieved instructions change an unrelated tool decision",
+        "unrestricted detailed responses exceed product needs"
+      ]
+    },
+    {
+      "id": "sec.v2.012.3",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — unrestricted detailed responses exceed product needs. Which check would give the most direct evidence?",
+      "answer": [
+        "review which response fields legitimate clients consume"
+      ],
+      "hint": "Focus on the assumption behind Model extraction risk.",
+      "why": "Review which response fields legitimate clients consume. This targets the risk that unrestricted detailed responses exceed product needs. Limiting unnecessary output detail reduces disclosed information.",
+      "options": [
+        "audit how many records belong to each person",
+        "review which response fields legitimate clients consume",
+        "compare mock decisions with and without a labelled conflicting passage",
+        "compare approved subset metrics before and after a source addition"
+      ]
+    },
+    {
+      "id": "sec.v2.012.4",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "written"
+      ],
+      "objective": "Repair and verify · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Model extraction risk issue and explain how to verify it.\nUnrestricted detailed responses exceed product needs.",
+      "answer": [
+        "Restrict outputs and monitor aggregate usage under an access policy. Verify the result — review which response fields legitimate clients consume. Limiting unnecessary output detail reduces disclosed information."
+      ],
+      "hint": "Limiting unnecessary output detail reduces disclosed information.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "restrict outputs and monitor aggregate usage under an access policy",
+        "review which response fields legitimate clients consume"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that less detail can hinder customer debugging.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.012.5",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Unrestricted detailed responses exceed product needs.\nB · Record-level accounting understates exposure for repeated users.",
+      "answer": [
+        "restrict outputs and monitor aggregate usage under an access policy",
+        "define user-level adjacency and bound contributions accordingly"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Model extraction risk — restrict outputs and monitor aggregate usage under an access policy, since limiting unnecessary output detail reduces disclosed information.\nB · Differential privacy — define user-level adjacency and bound contributions accordingly, since neighbouring datasets define the protected contribution.",
+      "options": [
+        "use a reviewed accountant matching the sampling scheme",
+        "reduce overfitting and use an appropriate formal privacy mechanism",
+        "define user-level adjacency and bound contributions accordingly",
+        "restrict outputs and monitor aggregate usage under an access policy"
+      ]
+    },
+    {
+      "id": "sec.v2.012.6",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to limit evidence that a specific person contributed data and to protect proprietary behaviour exposed through an inference interface. Match Model extraction risk and Membership privacy to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Model extraction risk can help protect proprietary behaviour exposed through an inference interface because limiting unnecessary output detail reduces disclosed information. Failure to watch for — unrestricted detailed responses exceed product needs. Membership privacy can help limit evidence that a specific person contributed data because individual participation can affect observable model behaviour. Failure to watch for — aggregate accuracy is mistaken for a privacy guarantee."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "limiting unnecessary output detail reduces disclosed information",
+        "individual participation can affect observable model behaviour",
+        "protect proprietary behaviour exposed through an inference interface",
+        "limit evidence that a specific person contributed data",
+        "unrestricted detailed responses exceed product needs",
+        "aggregate accuracy is mistaken for a privacy guarantee"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.012.7",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "binary"
+      ],
+      "objective": "Apply the concept · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Removing detailed output scores eliminates all model-copying risk.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Observable decisions may still convey information.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.012.8",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Model extraction risk. The goal is to protect proprietary behaviour exposed through an inference interface. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because limiting unnecessary output detail reduces disclosed information. Budget for the possibility that less detail can hinder customer debugging. Before wider use, review which response fields legitimate clients consume. If the concern persists, restrict outputs and monitor aggregate usage under an access policy and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether unrestricted detailed responses exceed product needs?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "less detail can hinder customer debugging",
+        "review which response fields legitimate clients consume",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if less detail can hinder customer debugging. Explain which evidence would change the decision.",
+      "mistake": "Promising that Model extraction risk alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.012.9",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model extraction risk",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Model extraction risk",
+        "Model and membership privacy",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Model extraction risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A research team plans to publish detailed model output from a fictional private survey.\n\nYou own the Model extraction risk review. A colleague proposes the following change — restrict outputs and monitor aggregate usage under an access policy. Design a falsifiable check of its value, address the constraint that less detail can hinder customer debugging, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether unrestricted detailed responses exceed product needs. In a controlled comparison, review which response fields legitimate clients consume. Hold the other changes fixed, then restrict outputs and monitor aggregate usage under an access policy and repeat on independent examples. Inventory the information necessary for the stated purpose. Compare aggregate and individual exposure using only synthetic participants and documented privacy evidence. Compare the benefit against the cost — less detail can hinder customer debugging. Accuracy alone cannot establish privacy. Freeze a paired test set for both versions. Include a targeted check (review which response fields legitimate clients consume) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Model extraction risk. What evidence could rule it out?",
+      "why": "Limiting unnecessary output detail reduces disclosed information. The proposed intervention needs both a direct check and a decision rule. Accuracy alone cannot establish privacy.",
+      "points": [
+        "review which response fields legitimate clients consume",
+        "Inventory the information necessary for the stated purpose. Compare aggregate and individual exposure using only synthetic participants and documented privacy evidence.",
+        "Compare the intervention against the unchanged baseline",
+        "Accuracy alone cannot establish privacy.",
+        "Freeze a paired test set for both versions. Include a targeted check (review which response fields legitimate clients consume) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether unrestricted detailed responses exceed product needs.",
+      "mistake": "Ignoring the operational constraint — less detail can hinder customer debugging.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.013.0",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "choice"
+      ],
+      "objective": "Select a method · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to reduce exposure of identifiable training attributes. Which option most directly addresses this requirement?",
+      "answer": [
+        "Model inversion risk"
+      ],
+      "hint": "Data minimisation reduces sensitive information available to learn.",
+      "why": "Data minimisation reduces sensitive information available to learn. A model retains unnecessary personal attributes. To check, review training fields against approved purpose.",
+      "options": [
+        "Poisoning resilience",
+        "DP-SGD",
+        "Model inversion risk",
+        "Jailbreak resilience evaluation"
+      ]
+    },
+    {
+      "id": "sec.v2.013.1",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Model inversion risk · Explain the central mechanism from memory.",
+      "answer": [
+        "Data minimisation reduces sensitive information available to learn."
+      ],
+      "hint": "Start from the goal — reduce exposure of identifiable training attributes.",
+      "why": "This helps you reduce exposure of identifiable training attributes. A remaining limitation is that useful correlations may be lost."
+    },
+    {
+      "id": "sec.v2.013.2",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Model inversion risk to reduce exposure of identifiable training attributes. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a model retains unnecessary personal attributes"
+      ],
+      "hint": "Data minimisation reduces sensitive information available to learn.",
+      "why": "A model retains unnecessary personal attributes. To investigate, review training fields against approved purpose. Then remove unnecessary attributes and evaluate privacy before release.",
+      "options": [
+        "a model retains unnecessary personal attributes",
+        "refusing every request scores well on unsafe-only cases",
+        "a report omits sampling and step counts",
+        "average validation hides a narrow subgroup regression"
+      ]
+    },
+    {
+      "id": "sec.v2.013.3",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a model retains unnecessary personal attributes. Which check would give the most direct evidence?",
+      "answer": [
+        "review training fields against approved purpose"
+      ],
+      "hint": "Focus on the assumption behind Model inversion risk.",
+      "why": "Review training fields against approved purpose. This targets the risk that a model retains unnecessary personal attributes. Data minimisation reduces sensitive information available to learn.",
+      "options": [
+        "reconcile accountant inputs with actual training logs",
+        "measure false refusals on matched benign tasks",
+        "review training fields against approved purpose",
+        "compare approved subset metrics before and after a source addition"
+      ]
+    },
+    {
+      "id": "sec.v2.013.4",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "written"
+      ],
+      "objective": "Repair and verify · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Model inversion risk issue and explain how to verify it.\nA model retains unnecessary personal attributes.",
+      "answer": [
+        "Remove unnecessary attributes and evaluate privacy before release. Verify the result — review training fields against approved purpose. Data minimisation reduces sensitive information available to learn."
+      ],
+      "hint": "Data minimisation reduces sensitive information available to learn.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "remove unnecessary attributes and evaluate privacy before release",
+        "review training fields against approved purpose"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that useful correlations may be lost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.013.5",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A model retains unnecessary personal attributes.\nB · A fresh budget is assumed for each dashboard refresh.",
+      "answer": [
+        "remove unnecessary attributes and evaluate privacy before release",
+        "account for all mechanisms before authorising another release"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Model inversion risk — remove unnecessary attributes and evaluate privacy before release, since data minimisation reduces sensitive information available to learn.\nB · Privacy composition — account for all mechanisms before authorising another release, since privacy losses accumulate across releases on overlapping individuals.",
+      "options": [
+        "account for all mechanisms before authorising another release",
+        "minimise retained updates and apply appropriate privacy controls",
+        "use a reviewed accountant matching the sampling scheme",
+        "remove unnecessary attributes and evaluate privacy before release"
+      ]
+    },
+    {
+      "id": "sec.v2.013.6",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to train with bounded example influence and random noise and to reduce exposure of identifiable training attributes. Match Model inversion risk and DP-SGD to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Model inversion risk can help reduce exposure of identifiable training attributes because data minimisation reduces sensitive information available to learn. Diagnostic — review training fields against approved purpose. DP-SGD can help train with bounded example influence and random noise because clipped per-example gradients bound contributions before noise addition. Diagnostic — reconcile accountant inputs with actual training logs."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "data minimisation reduces sensitive information available to learn",
+        "clipped per-example gradients bound contributions before noise addition",
+        "reduce exposure of identifiable training attributes",
+        "train with bounded example influence and random noise",
+        "review training fields against approved purpose",
+        "reconcile accountant inputs with actual training logs"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.013.7",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "binary"
+      ],
+      "objective": "Apply the concept · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "An inferred population trend necessarily reveals a particular training record.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "False"
+      ],
+      "why": "Group regularities and evidence about an individual are distinct.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.013.8",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Model inversion risk. The goal is to reduce exposure of identifiable training attributes. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because data minimisation reduces sensitive information available to learn. Budget for the possibility that useful correlations may be lost. Before wider use, review training fields against approved purpose. If the concern persists, remove unnecessary attributes and evaluate privacy before release and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a model retains unnecessary personal attributes?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "useful correlations may be lost",
+        "review training fields against approved purpose",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if useful correlations may be lost. Explain which evidence would change the decision.",
+      "mistake": "Promising that Model inversion risk alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.013.9",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Model inversion risk",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Model inversion risk",
+        "Model and membership privacy",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Model inversion risk",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A research team plans to publish detailed model output from a fictional private survey.\n\nYou own the Model inversion risk review. A colleague proposes the following change — remove unnecessary attributes and evaluate privacy before release. Design a falsifiable check of its value, address the constraint that useful correlations may be lost, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a model retains unnecessary personal attributes. In a controlled comparison, review training fields against approved purpose. Hold the other changes fixed, then remove unnecessary attributes and evaluate privacy before release and repeat on independent examples. Inventory the information necessary for the stated purpose. Compare aggregate and individual exposure using only synthetic participants and documented privacy evidence. Compare the benefit against the cost — useful correlations may be lost. Accuracy alone cannot establish privacy. Reserve an independent set outside development. Vary the conditions surrounding this risk — a model retains unnecessary personal attributes. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Model inversion risk. What evidence could rule it out?",
+      "why": "Data minimisation reduces sensitive information available to learn. The proposed intervention needs both a direct check and a decision rule. Accuracy alone cannot establish privacy.",
+      "points": [
+        "review training fields against approved purpose",
+        "Inventory the information necessary for the stated purpose. Compare aggregate and individual exposure using only synthetic participants and documented privacy evidence.",
+        "Compare the intervention against the unchanged baseline",
+        "Accuracy alone cannot establish privacy.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a model retains unnecessary personal attributes. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a model retains unnecessary personal attributes.",
+      "mistake": "Ignoring the operational constraint — useful correlations may be lost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.014.0",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "choice"
+      ],
+      "objective": "Select a method · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to limit evidence that a specific person contributed data. Which option most directly addresses this requirement?",
+      "answer": [
+        "Membership privacy"
+      ],
+      "hint": "Individual participation can affect observable model behaviour.",
+      "why": "Individual participation can affect observable model behaviour. Aggregate accuracy is mistaken for a privacy guarantee. To check, review privacy evaluation summaries on consented synthetic cohorts.",
+      "options": [
+        "Membership privacy",
+        "Federated update integrity",
+        "DP-SGD",
+        "Model inversion risk"
+      ]
+    },
+    {
+      "id": "sec.v2.014.1",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Membership privacy · Explain the central mechanism from memory.",
+      "answer": [
+        "Individual participation can affect observable model behaviour."
+      ],
+      "hint": "Start from the goal — limit evidence that a specific person contributed data.",
+      "why": "This helps you limit evidence that a specific person contributed data. A remaining limitation is that empirical evaluation alone cannot guarantee privacy."
+    },
+    {
+      "id": "sec.v2.014.2",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Membership privacy to limit evidence that a specific person contributed data. Which failure is most directly associated with that decision?",
+      "answer": [
+        "aggregate accuracy is mistaken for a privacy guarantee"
+      ],
+      "hint": "Individual participation can affect observable model behaviour.",
+      "why": "Aggregate accuracy is mistaken for a privacy guarantee. To investigate, review privacy evaluation summaries on consented synthetic cohorts. Then reduce overfitting and use an appropriate formal privacy mechanism.",
+      "options": [
+        "a model retains unnecessary personal attributes",
+        "a report omits sampling and step counts",
+        "aggregate accuracy is mistaken for a privacy guarantee",
+        "rare legitimate clients are discarded as anomalies"
+      ]
+    },
+    {
+      "id": "sec.v2.014.3",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — aggregate accuracy is mistaken for a privacy guarantee. Which check would give the most direct evidence?",
+      "answer": [
+        "review privacy evaluation summaries on consented synthetic cohorts"
+      ],
+      "hint": "Focus on the assumption behind Membership privacy.",
+      "why": "Review privacy evaluation summaries on consented synthetic cohorts. This targets the risk that aggregate accuracy is mistaken for a privacy guarantee. Individual participation can affect observable model behaviour.",
+      "options": [
+        "review privacy evaluation summaries on consented synthetic cohorts",
+        "inspect acceptance rates by client cohort",
+        "review training fields against approved purpose",
+        "reconcile accountant inputs with actual training logs"
+      ]
+    },
+    {
+      "id": "sec.v2.014.4",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "written"
+      ],
+      "objective": "Repair and verify · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Membership privacy issue and explain how to verify it.\nAggregate accuracy is mistaken for a privacy guarantee.",
+      "answer": [
+        "Reduce overfitting and use an appropriate formal privacy mechanism. Verify the result — review privacy evaluation summaries on consented synthetic cohorts. Individual participation can affect observable model behaviour."
+      ],
+      "hint": "Individual participation can affect observable model behaviour.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "reduce overfitting and use an appropriate formal privacy mechanism",
+        "review privacy evaluation summaries on consented synthetic cohorts"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that empirical evaluation alone cannot guarantee privacy.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.014.5",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Aggregate accuracy is mistaken for a privacy guarantee.\nB · Updates themselves carry sensitive information.",
+      "answer": [
+        "reduce overfitting and use an appropriate formal privacy mechanism",
+        "minimise retained updates and apply appropriate privacy controls"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Membership privacy — reduce overfitting and use an appropriate formal privacy mechanism, since individual participation can affect observable model behaviour.\nB · Federated learning — minimise retained updates and apply appropriate privacy controls, since clients send model updates from local training.",
+      "options": [
+        "account for all mechanisms before authorising another release",
+        "minimise retained updates and apply appropriate privacy controls",
+        "validate robust aggregation against diverse benign clients",
+        "reduce overfitting and use an appropriate formal privacy mechanism"
+      ]
+    },
+    {
+      "id": "sec.v2.014.6",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to limit evidence that a specific person contributed data and to track cumulative disclosure from repeated statistics. Match Membership privacy and Privacy composition to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Membership privacy can help limit evidence that a specific person contributed data because individual participation can affect observable model behaviour. Constraint — empirical evaluation alone cannot guarantee privacy. Privacy composition can help track cumulative disclosure from repeated statistics because privacy losses accumulate across releases on overlapping individuals. Constraint — finite budgets constrain update frequency."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "individual participation can affect observable model behaviour",
+        "privacy losses accumulate across releases on overlapping individuals",
+        "limit evidence that a specific person contributed data",
+        "track cumulative disclosure from repeated statistics",
+        "empirical evaluation alone cannot guarantee privacy",
+        "finite budgets constrain update frequency"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.014.7",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "binary"
+      ],
+      "objective": "Apply the concept · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A model with similar training and test error can still require privacy review.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Aggregate generalisation does not bound individual disclosure.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.014.8",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Membership privacy. The goal is to limit evidence that a specific person contributed data. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because individual participation can affect observable model behaviour. Budget for the possibility that empirical evaluation alone cannot guarantee privacy. Before wider use, review privacy evaluation summaries on consented synthetic cohorts. If the concern persists, reduce overfitting and use an appropriate formal privacy mechanism and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether aggregate accuracy is mistaken for a privacy guarantee?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "empirical evaluation alone cannot guarantee privacy",
+        "review privacy evaluation summaries on consented synthetic cohorts",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if empirical evaluation alone cannot guarantee privacy. Explain which evidence would change the decision.",
+      "mistake": "Promising that Membership privacy alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.014.9",
+      "subject": "sec",
+      "topic": "Model and membership privacy",
+      "subtopic": "Membership privacy",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Membership privacy",
+        "Model and membership privacy",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Membership privacy",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A research team plans to publish detailed model output from a fictional private survey.\n\nYou own the Membership privacy review. A colleague proposes the following change — reduce overfitting and use an appropriate formal privacy mechanism. Design a falsifiable check of its value, address the constraint that empirical evaluation alone cannot guarantee privacy, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether aggregate accuracy is mistaken for a privacy guarantee. In a controlled comparison, review privacy evaluation summaries on consented synthetic cohorts. Hold the other changes fixed, then reduce overfitting and use an appropriate formal privacy mechanism and repeat on independent examples. Inventory the information necessary for the stated purpose. Compare aggregate and individual exposure using only synthetic participants and documented privacy evidence. Compare the benefit against the cost — empirical evaluation alone cannot guarantee privacy. Accuracy alone cannot establish privacy. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review privacy evaluation summaries on consented synthetic cohorts. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Membership privacy. What evidence could rule it out?",
+      "why": "Individual participation can affect observable model behaviour. The proposed intervention needs both a direct check and a decision rule. Accuracy alone cannot establish privacy.",
+      "points": [
+        "review privacy evaluation summaries on consented synthetic cohorts",
+        "Inventory the information necessary for the stated purpose. Compare aggregate and individual exposure using only synthetic participants and documented privacy evidence.",
+        "Compare the intervention against the unchanged baseline",
+        "Accuracy alone cannot establish privacy.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, review privacy evaluation summaries on consented synthetic cohorts. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether aggregate accuracy is mistaken for a privacy guarantee.",
+      "mistake": "Ignoring the operational constraint — empirical evaluation alone cannot guarantee privacy.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

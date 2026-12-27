@@ -1,0 +1,1434 @@
+{
+  "id": "ai-27",
+  "topic": "Transformer attention",
+  "notes": [
+    {
+      "title": "Scaled dot-product attention",
+      "concept": "Scores divide dot products by the square root of key width before softmax.",
+      "example": "To mix token values by query-key similarity, watch for this problem — unscaled logits saturate attention at large widths. One response is to scale before normalising along key positions.",
+      "formula": "Query [1,2,0,1], key [2,3,1,0]. Scaled dot product before softmax?\nCompute (1*2+2*3)/sqrt(4) = 4. Keep the units in the question."
+    },
+    {
+      "title": "Multi-head attention",
+      "concept": "Projected heads attend separately before output mixing.",
+      "example": "To learn several simultaneous token relations, watch for this problem — a bad reshape interleaves examples and heads. One response is to test explicit axis permutations and shapes.",
+      "formula": "Width 768 splits evenly into 12 heads. What is each head's width?\nCompute 768/12 = 64. Keep the units in the question."
+    },
+    {
+      "title": "Causal masking",
+      "concept": "Future scores are excluded before softmax.",
+      "example": "To predict a next token without seeing future context, watch for this problem — an inverted mask leaks later labels. One response is to test a hand-built lower triangular allowance matrix.",
+      "formula": "For length 16 with diagonal allowed, how many attention positions are masked by causality?\nCompute 16*15/2 = 120. Keep the units in the question."
+    },
+    {
+      "title": "Positional encoding",
+      "concept": "Order information augments permutation-equivariant attention.",
+      "example": "To distinguish sequences with identical token multisets, watch for this problem — positions beyond training length degrade predictions. One response is to validate a length-extension scheme before deployment.",
+      "formula": "Learned absolute position table for 512 positions of dimension 96. Trainable values?\nCompute 512*96 = 49152. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.027.0",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "choice"
+      ],
+      "objective": "Select a method · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "Which operation divides query–key scores by the square root of the key dimension before softmax?",
+      "answer": [
+        "Scaled dot-product attention"
+      ],
+      "hint": "Scores divide dot products by the square root of key width before softmax.",
+      "why": "Scores divide dot products by the square root of key width before softmax. Unscaled logits saturate attention at large widths. To check, compare entropy across head dimensions.",
+      "options": [
+        "Additive attention",
+        "Mean pooling",
+        "Scaled dot-product attention",
+        "Layer normalisation"
+      ]
+    },
+    {
+      "id": "ai.v2.027.1",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Scaled dot-product attention · Explain the central mechanism from memory.",
+      "answer": [
+        "Scores divide dot products by the square root of key width before softmax."
+      ],
+      "hint": "Start from the goal — mix token values by query-key similarity.",
+      "why": "This helps you mix token values by query-key similarity. A remaining limitation is that dense attention has quadratic pair interactions."
+    },
+    {
+      "id": "ai.v2.027.2",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Scaled dot-product attention to mix token values by query-key similarity. Which failure is most directly associated with that decision?",
+      "answer": [
+        "unscaled logits saturate attention at large widths"
+      ],
+      "hint": "Scores divide dot products by the square root of key width before softmax.",
+      "why": "Unscaled logits saturate attention at large widths. To investigate, compare entropy across head dimensions. Then scale before normalising along key positions.",
+      "options": [
+        "a bad reshape interleaves examples and heads",
+        "padding updates alter the final representation",
+        "unscaled logits saturate attention at large widths",
+        "long Jacobian products shrink distant gradients"
+      ]
+    },
+    {
+      "id": "ai.v2.027.3",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — unscaled logits saturate attention at large widths. Which check would give the most direct evidence?",
+      "answer": [
+        "compare entropy across head dimensions"
+      ],
+      "hint": "Focus on the assumption behind Scaled dot-product attention.",
+      "why": "Compare entropy across head dimensions. This targets the risk that unscaled logits saturate attention at large widths. Scores divide dot products by the square root of key width before softmax.",
+      "options": [
+        "check batched output against one-example evaluation",
+        "plot gradient norm by time lag",
+        "append padding and compare predictions",
+        "compare entropy across head dimensions"
+      ]
+    },
+    {
+      "id": "ai.v2.027.4",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "written"
+      ],
+      "objective": "Repair and verify · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Scaled dot-product attention issue and explain how to verify it.\nUnscaled logits saturate attention at large widths.",
+      "answer": [
+        "Scale before normalising along key positions. Verify the result — compare entropy across head dimensions. Scores divide dot products by the square root of key width before softmax."
+      ],
+      "hint": "Scores divide dot products by the square root of key width before softmax.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "scale before normalising along key positions",
+        "compare entropy across head dimensions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that dense attention has quadratic pair interactions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.027.5",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Unscaled logits saturate attention at large widths.\nB · Some scripts require far more tokens per sentence.",
+      "answer": [
+        "scale before normalising along key positions",
+        "budget context using language-specific measurements"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Scaled dot-product attention — scale before normalising along key positions, since scores divide dot products by the square root of key width before softmax.\nB · Subword tokenisation — budget context using language-specific measurements, since frequent fragments compose less common strings.",
+      "options": [
+        "validate a length-extension scheme before deployment",
+        "budget context using language-specific measurements",
+        "test explicit axis permutations and shapes",
+        "scale before normalising along key positions"
+      ]
+    },
+    {
+      "id": "ai.v2.027.6",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to mix token values by query-key similarity and to distinguish sequences with identical token multisets. Match Scaled dot-product attention and Positional encoding to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Scaled dot-product attention can help mix token values by query-key similarity because scores divide dot products by the square root of key width before softmax. Failure to watch for — unscaled logits saturate attention at large widths. Positional encoding can help distinguish sequences with identical token multisets because order information augments permutation-equivariant attention. Failure to watch for — positions beyond training length degrade predictions."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "scores divide dot products by the square root of key width before softmax",
+        "order information augments permutation-equivariant attention",
+        "mix token values by query-key similarity",
+        "distinguish sequences with identical token multisets",
+        "unscaled logits saturate attention at large widths",
+        "positions beyond training length degrade predictions"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.027.7",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "calc"
+      ],
+      "objective": "Apply the concept · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Query [1,2,0,1], key [2,3,1,0]. Scaled dot product before softmax?",
+      "answer": [
+        "4"
+      ],
+      "why": "Compute (1*2+2*3)/sqrt(4) = 4. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(1*2+2*3)/sqrt(4)"
+    },
+    {
+      "id": "ai.v2.027.8",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Scaled dot-product attention. The goal is to mix token values by query-key similarity. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because scores divide dot products by the square root of key width before softmax. Budget for the possibility that dense attention has quadratic pair interactions. Before wider use, compare entropy across head dimensions. If the concern persists, scale before normalising along key positions and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether unscaled logits saturate attention at large widths?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "dense attention has quadratic pair interactions",
+        "compare entropy across head dimensions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if dense attention has quadratic pair interactions. Explain which evidence would change the decision.",
+      "mistake": "Promising that Scaled dot-product attention alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.027.9",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Scaled dot-product attention",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Scaled dot-product attention",
+        "Transformer attention",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Scaled dot-product attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A decoder gives a sudden improvement in training perplexity after an attention refactor but generates worse continuations.\n\nYou own the Scaled dot-product attention review. A colleague proposes the following change — scale before normalising along key positions. Design a falsifiable check of its value, address the constraint that dense attention has quadratic pair interactions, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether unscaled logits saturate attention at large widths. In a controlled comparison, compare entropy across head dimensions. Hold the other changes fixed, then scale before normalising along key positions and repeat on independent examples. Compare a manual attention calculation with the refactored block. Perturb future tokens and check earlier logits, then compare generation at equal lengths. Compare the benefit against the cost — dense attention has quadratic pair interactions. A failure of prefix invariance invalidates the autoregressive evaluation. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — unscaled logits saturate attention at large widths. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Scaled dot-product attention. What evidence could rule it out?",
+      "why": "Scores divide dot products by the square root of key width before softmax. The proposed intervention needs both a direct check and a decision rule. A failure of prefix invariance invalidates the autoregressive evaluation.",
+      "points": [
+        "compare entropy across head dimensions",
+        "Compare a manual attention calculation with the refactored block. Perturb future tokens and check earlier logits, then compare generation at equal lengths.",
+        "Compare the intervention against the unchanged baseline",
+        "A failure of prefix invariance invalidates the autoregressive evaluation.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — unscaled logits saturate attention at large widths. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether unscaled logits saturate attention at large widths.",
+      "mistake": "Ignoring the operational constraint — dense attention has quadratic pair interactions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.028.0",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "choice"
+      ],
+      "objective": "Select a method · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to learn several simultaneous token relations. Which option most directly addresses this requirement?",
+      "answer": [
+        "Multi-head attention"
+      ],
+      "hint": "Projected heads attend separately before output mixing.",
+      "why": "Projected heads attend separately before output mixing. A bad reshape interleaves examples and heads. To check, check batched output against one-example evaluation.",
+      "options": [
+        "Multi-head attention",
+        "Vanilla RNN",
+        "LSTM",
+        "Causal masking"
+      ]
+    },
+    {
+      "id": "ai.v2.028.1",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Multi-head attention · Explain the central mechanism from memory.",
+      "answer": [
+        "Projected heads attend separately before output mixing."
+      ],
+      "hint": "Start from the goal — learn several simultaneous token relations.",
+      "why": "This helps you learn several simultaneous token relations. A remaining limitation is that small heads can constrain per-head expressivity."
+    },
+    {
+      "id": "ai.v2.028.2",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Multi-head attention to learn several simultaneous token relations. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a bad reshape interleaves examples and heads"
+      ],
+      "hint": "Projected heads attend separately before output mixing.",
+      "why": "A bad reshape interleaves examples and heads. To investigate, check batched output against one-example evaluation. Then test explicit axis permutations and shapes.",
+      "options": [
+        "forget gates near zero erase long-range evidence",
+        "a bad reshape interleaves examples and heads",
+        "an inverted mask leaks later labels",
+        "long Jacobian products shrink distant gradients"
+      ]
+    },
+    {
+      "id": "ai.v2.028.3",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a bad reshape interleaves examples and heads. Which check would give the most direct evidence?",
+      "answer": [
+        "check batched output against one-example evaluation"
+      ],
+      "hint": "Focus on the assumption behind Multi-head attention.",
+      "why": "Check batched output against one-example evaluation. This targets the risk that a bad reshape interleaves examples and heads. Projected heads attend separately before output mixing.",
+      "options": [
+        "inspect gate values on delayed-copy sequences",
+        "perturb only the suffix and compare prefix logits",
+        "check batched output against one-example evaluation",
+        "plot gradient norm by time lag"
+      ]
+    },
+    {
+      "id": "ai.v2.028.4",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "written"
+      ],
+      "objective": "Repair and verify · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Multi-head attention issue and explain how to verify it.\nA bad reshape interleaves examples and heads.",
+      "answer": [
+        "Test explicit axis permutations and shapes. Verify the result — check batched output against one-example evaluation. Projected heads attend separately before output mixing."
+      ],
+      "hint": "Projected heads attend separately before output mixing.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "test explicit axis permutations and shapes",
+        "check batched output against one-example evaluation"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that small heads can constrain per-head expressivity.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.028.5",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A bad reshape interleaves examples and heads.\nB · An inverted mask leaks later labels.",
+      "answer": [
+        "test explicit axis permutations and shapes",
+        "test a hand-built lower triangular allowance matrix"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Multi-head attention — test explicit axis permutations and shapes, since projected heads attend separately before output mixing.\nB · Causal masking — test a hand-built lower triangular allowance matrix, since future scores are excluded before softmax.",
+      "options": [
+        "test a hand-built lower triangular allowance matrix",
+        "test explicit axis permutations and shapes",
+        "exclude padding from both sum and count",
+        "validate a length-extension scheme before deployment"
+      ]
+    },
+    {
+      "id": "ai.v2.028.6",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to distinguish sequences with identical token multisets and to learn several simultaneous token relations. Match Multi-head attention and Positional encoding to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Multi-head attention can help learn several simultaneous token relations because projected heads attend separately before output mixing. Diagnostic — check batched output against one-example evaluation. Positional encoding can help distinguish sequences with identical token multisets because order information augments permutation-equivariant attention. Diagnostic — measure error by absolute position and context length."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "projected heads attend separately before output mixing",
+        "order information augments permutation-equivariant attention",
+        "learn several simultaneous token relations",
+        "distinguish sequences with identical token multisets",
+        "check batched output against one-example evaluation",
+        "measure error by absolute position and context length"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.028.7",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "calc"
+      ],
+      "objective": "Apply the concept · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Width 768 splits evenly into 12 heads. What is each head's width?",
+      "answer": [
+        "64"
+      ],
+      "why": "Compute 768/12 = 64. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "768/12"
+    },
+    {
+      "id": "ai.v2.028.8",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Multi-head attention. The goal is to learn several simultaneous token relations. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because projected heads attend separately before output mixing. Budget for the possibility that small heads can constrain per-head expressivity. Before wider use, check batched output against one-example evaluation. If the concern persists, test explicit axis permutations and shapes and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a bad reshape interleaves examples and heads?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "small heads can constrain per-head expressivity",
+        "check batched output against one-example evaluation",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if small heads can constrain per-head expressivity. Explain which evidence would change the decision.",
+      "mistake": "Promising that Multi-head attention alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.028.9",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Multi-head attention",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Multi-head attention",
+        "Transformer attention",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Multi-head attention",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A decoder gives a sudden improvement in training perplexity after an attention refactor but generates worse continuations.\n\nYou own the Multi-head attention review. A colleague proposes the following change — test explicit axis permutations and shapes. Design a falsifiable check of its value, address the constraint that small heads can constrain per-head expressivity, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a bad reshape interleaves examples and heads. In a controlled comparison, check batched output against one-example evaluation. Hold the other changes fixed, then test explicit axis permutations and shapes and repeat on independent examples. Compare a manual attention calculation with the refactored block. Perturb future tokens and check earlier logits, then compare generation at equal lengths. Compare the benefit against the cost — small heads can constrain per-head expressivity. A failure of prefix invariance invalidates the autoregressive evaluation. Freeze a paired test set for both versions. Include a targeted check (check batched output against one-example evaluation) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Multi-head attention. What evidence could rule it out?",
+      "why": "Projected heads attend separately before output mixing. The proposed intervention needs both a direct check and a decision rule. A failure of prefix invariance invalidates the autoregressive evaluation.",
+      "points": [
+        "check batched output against one-example evaluation",
+        "Compare a manual attention calculation with the refactored block. Perturb future tokens and check earlier logits, then compare generation at equal lengths.",
+        "Compare the intervention against the unchanged baseline",
+        "A failure of prefix invariance invalidates the autoregressive evaluation.",
+        "Freeze a paired test set for both versions. Include a targeted check (check batched output against one-example evaluation) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a bad reshape interleaves examples and heads.",
+      "mistake": "Ignoring the operational constraint — small heads can constrain per-head expressivity.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.029.0",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "choice"
+      ],
+      "objective": "Select a method · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "In parallel transformer training, which operation stops a query from attending to later token positions?",
+      "answer": [
+        "Causal masking"
+      ],
+      "hint": "Future scores are excluded before softmax.",
+      "why": "Future scores are excluded before softmax. An inverted mask leaks later labels. To check, perturb only the suffix and compare prefix logits.",
+      "options": [
+        "Padding mask alone",
+        "Positional encoding",
+        "Attention dropout",
+        "Causal masking"
+      ]
+    },
+    {
+      "id": "ai.v2.029.1",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Causal masking · Explain the central mechanism from memory.",
+      "answer": [
+        "Future scores are excluded before softmax."
+      ],
+      "hint": "Start from the goal — predict a next token without seeing future context.",
+      "why": "This helps you predict a next token without seeing future context. A remaining limitation is that fully masked rows need special handling."
+    },
+    {
+      "id": "ai.v2.029.2",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Causal masking to predict a next token without seeing future context. Which failure is most directly associated with that decision?",
+      "answer": [
+        "an inverted mask leaks later labels"
+      ],
+      "hint": "Future scores are excluded before softmax.",
+      "why": "An inverted mask leaks later labels. To investigate, perturb only the suffix and compare prefix logits. Then test a hand-built lower triangular allowance matrix.",
+      "options": [
+        "padding vectors bias short sentences",
+        "long Jacobian products shrink distant gradients",
+        "forget gates near zero erase long-range evidence",
+        "an inverted mask leaks later labels"
+      ]
+    },
+    {
+      "id": "ai.v2.029.3",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — an inverted mask leaks later labels. Which check would give the most direct evidence?",
+      "answer": [
+        "perturb only the suffix and compare prefix logits"
+      ],
+      "hint": "Focus on the assumption behind Causal masking.",
+      "why": "Perturb only the suffix and compare prefix logits. This targets the risk that an inverted mask leaks later labels. Future scores are excluded before softmax.",
+      "options": [
+        "embed the same text at multiple padded lengths",
+        "plot gradient norm by time lag",
+        "perturb only the suffix and compare prefix logits",
+        "inspect gate values on delayed-copy sequences"
+      ]
+    },
+    {
+      "id": "ai.v2.029.4",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "written"
+      ],
+      "objective": "Repair and verify · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Causal masking issue and explain how to verify it.\nAn inverted mask leaks later labels.",
+      "answer": [
+        "Test a hand-built lower triangular allowance matrix. Verify the result — perturb only the suffix and compare prefix logits. Future scores are excluded before softmax."
+      ],
+      "hint": "Future scores are excluded before softmax.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "test a hand-built lower triangular allowance matrix",
+        "perturb only the suffix and compare prefix logits"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that fully masked rows need special handling.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.029.5",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · An inverted mask leaks later labels.\nB · Source padding contributes spurious context.",
+      "answer": [
+        "test a hand-built lower triangular allowance matrix",
+        "pass a source mask into cross-attention"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Causal masking — test a hand-built lower triangular allowance matrix, since future scores are excluded before softmax.\nB · Encoder–decoder transformers — pass a source mask into cross-attention, since the decoder cross-attends to encoder states.",
+      "options": [
+        "pass a source mask into cross-attention",
+        "shift targets exactly once",
+        "test a hand-built lower triangular allowance matrix",
+        "budget context using language-specific measurements"
+      ]
+    },
+    {
+      "id": "ai.v2.029.6",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to learn continuation probabilities from raw text and to predict a next token without seeing future context. Match Causal masking and Autoregressive pretraining to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Causal masking can help predict a next token without seeing future context because future scores are excluded before softmax. Constraint — fully masked rows need special handling. Autoregressive pretraining can help learn continuation probabilities from raw text because shifted targets implement next-token prediction. Constraint — next-token success does not guarantee truthfulness."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "future scores are excluded before softmax",
+        "shifted targets implement next-token prediction",
+        "predict a next token without seeing future context",
+        "learn continuation probabilities from raw text",
+        "fully masked rows need special handling",
+        "next-token success does not guarantee truthfulness"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.029.7",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "calc"
+      ],
+      "objective": "Apply the concept · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For length 16 with diagonal allowed, how many attention positions are masked by causality?",
+      "answer": [
+        "120"
+      ],
+      "why": "Compute 16*15/2 = 120. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "16*15/2"
+    },
+    {
+      "id": "ai.v2.029.8",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Causal masking. The goal is to predict a next token without seeing future context. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because future scores are excluded before softmax. Budget for the possibility that fully masked rows need special handling. Before wider use, perturb only the suffix and compare prefix logits. If the concern persists, test a hand-built lower triangular allowance matrix and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether an inverted mask leaks later labels?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "fully masked rows need special handling",
+        "perturb only the suffix and compare prefix logits",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if fully masked rows need special handling. Explain which evidence would change the decision.",
+      "mistake": "Promising that Causal masking alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.029.9",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Causal masking",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Causal masking",
+        "Transformer attention",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Causal masking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A decoder gives a sudden improvement in training perplexity after an attention refactor but generates worse continuations.\n\nYou own the Causal masking review. A colleague proposes the following change — test a hand-built lower triangular allowance matrix. Design a falsifiable check of its value, address the constraint that fully masked rows need special handling, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether an inverted mask leaks later labels. In a controlled comparison, perturb only the suffix and compare prefix logits. Hold the other changes fixed, then test a hand-built lower triangular allowance matrix and repeat on independent examples. Compare a manual attention calculation with the refactored block. Perturb future tokens and check earlier logits, then compare generation at equal lengths. Compare the benefit against the cost — fully masked rows need special handling. A failure of prefix invariance invalidates the autoregressive evaluation. Reserve an independent set outside development. Vary the conditions surrounding this risk — an inverted mask leaks later labels. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Causal masking. What evidence could rule it out?",
+      "why": "Future scores are excluded before softmax. The proposed intervention needs both a direct check and a decision rule. A failure of prefix invariance invalidates the autoregressive evaluation.",
+      "points": [
+        "perturb only the suffix and compare prefix logits",
+        "Compare a manual attention calculation with the refactored block. Perturb future tokens and check earlier logits, then compare generation at equal lengths.",
+        "Compare the intervention against the unchanged baseline",
+        "A failure of prefix invariance invalidates the autoregressive evaluation.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — an inverted mask leaks later labels. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether an inverted mask leaks later labels.",
+      "mistake": "Ignoring the operational constraint — fully masked rows need special handling.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.030.0",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "choice"
+      ],
+      "objective": "Select a method · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to distinguish sequences with identical token multisets. Which option most directly addresses this requirement?",
+      "answer": [
+        "Positional encoding"
+      ],
+      "hint": "Order information augments permutation-equivariant attention.",
+      "why": "Order information augments permutation-equivariant attention. Positions beyond training length degrade predictions. To check, measure error by absolute position and context length.",
+      "options": [
+        "Scaled dot-product attention",
+        "Embedding pooling",
+        "Instruction tuning",
+        "Positional encoding"
+      ]
+    },
+    {
+      "id": "ai.v2.030.1",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Positional encoding · Explain the central mechanism from memory.",
+      "answer": [
+        "Order information augments permutation-equivariant attention."
+      ],
+      "hint": "Start from the goal — distinguish sequences with identical token multisets.",
+      "why": "This helps you distinguish sequences with identical token multisets. A remaining limitation is that extrapolation is not guaranteed."
+    },
+    {
+      "id": "ai.v2.030.2",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Positional encoding to distinguish sequences with identical token multisets. Which failure is most directly associated with that decision?",
+      "answer": [
+        "positions beyond training length degrade predictions"
+      ],
+      "hint": "Order information augments permutation-equivariant attention.",
+      "why": "Positions beyond training length degrade predictions. To investigate, measure error by absolute position and context length. Then validate a length-extension scheme before deployment.",
+      "options": [
+        "unscaled logits saturate attention at large widths",
+        "positions beyond training length degrade predictions",
+        "loss on boilerplate overwhelms short answers",
+        "padding vectors bias short sentences"
+      ]
+    },
+    {
+      "id": "ai.v2.030.3",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — positions beyond training length degrade predictions. Which check would give the most direct evidence?",
+      "answer": [
+        "measure error by absolute position and context length"
+      ],
+      "hint": "Focus on the assumption behind Positional encoding.",
+      "why": "Measure error by absolute position and context length. This targets the risk that positions beyond training length degrade predictions. Order information augments permutation-equivariant attention.",
+      "options": [
+        "measure error by absolute position and context length",
+        "inspect the fraction of labelled assistant tokens",
+        "compare entropy across head dimensions",
+        "embed the same text at multiple padded lengths"
+      ]
+    },
+    {
+      "id": "ai.v2.030.4",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "written"
+      ],
+      "objective": "Repair and verify · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Positional encoding issue and explain how to verify it.\nPositions beyond training length degrade predictions.",
+      "answer": [
+        "Validate a length-extension scheme before deployment. Verify the result — measure error by absolute position and context length. Order information augments permutation-equivariant attention."
+      ],
+      "hint": "Order information augments permutation-equivariant attention.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate a length-extension scheme before deployment",
+        "measure error by absolute position and context length"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that extrapolation is not guaranteed.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.030.5",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Positions beyond training length degrade predictions.\nB · Source padding contributes spurious context.",
+      "answer": [
+        "validate a length-extension scheme before deployment",
+        "pass a source mask into cross-attention"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Positional encoding — validate a length-extension scheme before deployment, since order information augments permutation-equivariant attention.\nB · Encoder–decoder transformers — pass a source mask into cross-attention, since the decoder cross-attends to encoder states.",
+      "options": [
+        "pass a source mask into cross-attention",
+        "validate a length-extension scheme before deployment",
+        "mask prompt tokens where response-only learning is intended",
+        "exclude padding from both sum and count"
+      ]
+    },
+    {
+      "id": "ai.v2.030.6",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to produce a fixed-length vector for a sentence and to distinguish sequences with identical token multisets. Match Positional encoding and Embedding pooling to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Positional encoding can help distinguish sequences with identical token multisets because order information augments permutation-equivariant attention. Failure to watch for — positions beyond training length degrade predictions. Embedding pooling can help produce a fixed-length vector for a sentence because masked averaging combines contextual token representations. Failure to watch for — padding vectors bias short sentences."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "order information augments permutation-equivariant attention",
+        "masked averaging combines contextual token representations",
+        "distinguish sequences with identical token multisets",
+        "produce a fixed-length vector for a sentence",
+        "positions beyond training length degrade predictions",
+        "padding vectors bias short sentences"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.030.7",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "calc"
+      ],
+      "objective": "Apply the concept · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Learned absolute position table for 512 positions of dimension 96. Trainable values?",
+      "answer": [
+        "49152"
+      ],
+      "why": "Compute 512*96 = 49152. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "512*96"
+    },
+    {
+      "id": "ai.v2.030.8",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Positional encoding. The goal is to distinguish sequences with identical token multisets. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because order information augments permutation-equivariant attention. Budget for the possibility that extrapolation is not guaranteed. Before wider use, measure error by absolute position and context length. If the concern persists, validate a length-extension scheme before deployment and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether positions beyond training length degrade predictions?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "extrapolation is not guaranteed",
+        "measure error by absolute position and context length",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if extrapolation is not guaranteed. Explain which evidence would change the decision.",
+      "mistake": "Promising that Positional encoding alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.030.9",
+      "subject": "ai",
+      "topic": "Transformer attention",
+      "subtopic": "Positional encoding",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Positional encoding",
+        "Transformer attention",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Positional encoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A decoder gives a sudden improvement in training perplexity after an attention refactor but generates worse continuations.\n\nYou own the Positional encoding review. A colleague proposes the following change — validate a length-extension scheme before deployment. Design a falsifiable check of its value, address the constraint that extrapolation is not guaranteed, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether positions beyond training length degrade predictions. In a controlled comparison, measure error by absolute position and context length. Hold the other changes fixed, then validate a length-extension scheme before deployment and repeat on independent examples. Compare a manual attention calculation with the refactored block. Perturb future tokens and check earlier logits, then compare generation at equal lengths. Compare the benefit against the cost — extrapolation is not guaranteed. A failure of prefix invariance invalidates the autoregressive evaluation. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure error by absolute position and context length. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Positional encoding. What evidence could rule it out?",
+      "why": "Order information augments permutation-equivariant attention. The proposed intervention needs both a direct check and a decision rule. A failure of prefix invariance invalidates the autoregressive evaluation.",
+      "points": [
+        "measure error by absolute position and context length",
+        "Compare a manual attention calculation with the refactored block. Perturb future tokens and check earlier logits, then compare generation at equal lengths.",
+        "Compare the intervention against the unchanged baseline",
+        "A failure of prefix invariance invalidates the autoregressive evaluation.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure error by absolute position and context length. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether positions beyond training length degrade predictions.",
+      "mistake": "Ignoring the operational constraint — extrapolation is not guaranteed.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

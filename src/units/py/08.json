@@ -1,0 +1,1376 @@
+{
+  "id": "py-08",
+  "topic": "Syntax & numeric semantics",
+  "notes": [
+    {
+      "title": "String partition",
+      "concept": "Partition returns prefix separator and suffix.",
+      "example": "To split an assignment at just the first equals sign, watch for this problem — empty suffix and absent separator look similar. One response is to inspect the separator field.",
+      "formula": "Take text after the first colon or empty if absent. Supply the missing name.\nsolve('a:b:c') → 'b:c'"
+    },
+    {
+      "title": "Integer floor division",
+      "concept": "Rounding goes toward negative infinity.",
+      "example": "To bin timestamps before and after an epoch, watch for this problem — truncation puts small negative offsets in bin zero. One response is to use // with a positive width.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nAssign minute offsets to zero-based quarter-hour bins.\nsolve([-1,0,14,15]) → [-1, 0, 0, 1]"
+    },
+    {
+      "title": "Truth testing",
+      "concept": "Empty built-in collections are falsy.",
+      "example": "To detect empty containers, watch for this problem — zero is mistaken for absent data. One response is to check identity with None for missingness.",
+      "formula": "Filter only None. Implement solve(r) and justify its cost.\nsolve([0,None,False,'']) → [0, False, '']"
+    },
+    {
+      "title": "Formatted strings",
+      "concept": "The percent format multiplies a fraction by 100.",
+      "example": "To render a percentage in a report, watch for this problem — pre-scaled inputs inflate the display. One response is to standardise on fractional units.",
+      "formula": "Format the success ratio with one decimal percent. Implement solve(r) and justify its cost.\nsolve([1,8]) → '12.5%'"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.008.0",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "choice"
+      ],
+      "objective": "Select a method · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to split an assignment at just the first equals sign. Which option most directly addresses this requirement?",
+      "answer": [
+        "String partition"
+      ],
+      "hint": "Partition returns prefix separator and suffix.",
+      "why": "Partition returns prefix separator and suffix. Empty suffix and absent separator look similar. To check, compare key= with key.",
+      "options": [
+        "Dictionary comprehension",
+        "String partition",
+        "Truth testing",
+        "Integer floor division"
+      ]
+    },
+    {
+      "id": "py.v2.008.1",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "String partition · Explain the central mechanism from memory.",
+      "answer": [
+        "Partition returns prefix separator and suffix."
+      ],
+      "hint": "Start from the goal — split an assignment at just the first equals sign.",
+      "why": "This helps you split an assignment at just the first equals sign. A remaining limitation is that the three-part return needs unpacking."
+    },
+    {
+      "id": "py.v2.008.2",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses String partition to split an assignment at just the first equals sign. Which failure is most directly associated with that decision?",
+      "answer": [
+        "empty suffix and absent separator look similar"
+      ],
+      "hint": "Partition returns prefix separator and suffix.",
+      "why": "Empty suffix and absent separator look similar. To investigate, compare key= with key. Then inspect the separator field.",
+      "options": [
+        "empty suffix and absent separator look similar",
+        "truncation puts small negative offsets in bin zero",
+        "nonunique labels lose IDs",
+        "zero is mistaken for absent data"
+      ]
+    },
+    {
+      "id": "py.v2.008.3",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — empty suffix and absent separator look similar. Which check would give the most direct evidence?",
+      "answer": [
+        "compare key= with key"
+      ],
+      "hint": "Focus on the assumption behind String partition.",
+      "why": "Compare key= with key. This targets the risk that empty suffix and absent separator look similar. Partition returns prefix separator and suffix.",
+      "options": [
+        "evaluate minus one divided by the bin width",
+        "pass a valid zero",
+        "compare input length with inverse length",
+        "compare key= with key"
+      ]
+    },
+    {
+      "id": "py.v2.008.4",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "written"
+      ],
+      "objective": "Repair and verify · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this String partition issue and explain how to verify it.\nEmpty suffix and absent separator look similar.",
+      "answer": [
+        "Inspect the separator field. Verify the result — compare key= with key. Partition returns prefix separator and suffix."
+      ],
+      "hint": "Partition returns prefix separator and suffix.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "inspect the separator field",
+        "compare key= with key"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that the three-part return needs unpacking.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.008.5",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Empty suffix and absent separator look similar.\nB · Truncation puts small negative offsets in bin zero.",
+      "answer": [
+        "inspect the separator field",
+        "use // with a positive width"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · String partition — inspect the separator field, since partition returns prefix separator and suffix.\nB · Integer floor division — use // with a positive width, since rounding goes toward negative infinity.",
+      "options": [
+        "migrate callers to explicit keywords",
+        "inspect the separator field",
+        "use // with a positive width",
+        "standardise on fractional units"
+      ]
+    },
+    {
+      "id": "py.v2.008.6",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to render a percentage in a report and to split an assignment at just the first equals sign. Match String partition and Formatted strings to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "String partition can help split an assignment at just the first equals sign because partition returns prefix separator and suffix. Constraint — the three-part return needs unpacking. Formatted strings can help render a percentage in a report because the percent format multiplies a fraction by 100. Constraint — display rounding hides small changes."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "partition returns prefix separator and suffix",
+        "the percent format multiplies a fraction by 100",
+        "split an assignment at just the first equals sign",
+        "render a percentage in a report",
+        "the three-part return needs unpacking",
+        "display rounding hides small changes"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.008.7",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "completion"
+      ],
+      "objective": "Apply the concept · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Partition always returns three fields.",
+      "hint": "Partition always returns three fields",
+      "tests": "solve('a:b:c') → 'b:c'\nsolve('plain') → ''",
+      "type": "completion",
+      "prompt": "Take text after the first colon or empty if absent. Supply the missing name.",
+      "code": "def solve(r):\n    return r.___(':')[2]\nsolve('a:b:c') → 'b:c'\nsolve('plain') → ''",
+      "answer": [
+        "partition"
+      ]
+    },
+    {
+      "id": "py.v2.008.8",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering String partition. The goal is to split an assignment at just the first equals sign. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because partition returns prefix separator and suffix. Budget for the possibility that the three-part return needs unpacking. Before wider use, compare key= with key. If the concern persists, inspect the separator field and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether empty suffix and absent separator look similar?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "the three-part return needs unpacking",
+        "compare key= with key",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if the three-part return needs unpacking. Explain which evidence would change the decision.",
+      "mistake": "Promising that String partition alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.008.9",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "String partition",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "String partition",
+        "Syntax & numeric semantics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · String partition",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A payroll exporter processes signed adjustments, empty cells and percentages before month end.\n\nYou own the String partition review. A colleague proposes the following change — inspect the separator field. Design a falsifiable check of its value, address the constraint that the three-part return needs unpacking, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether empty suffix and absent separator look similar. In a controlled comparison, compare key= with key. Hold the other changes fixed, then inspect the separator field and repeat on independent examples. Compare exact exported values around zero and day boundaries with a manually reconciled ledger. Round only when formatting. Compare the benefit against the cost — the three-part return needs unpacking. A display change must not alter the accounting values. Freeze a paired test set for both versions. Include a targeted check (compare key= with key) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about String partition. What evidence could rule it out?",
+      "why": "Partition returns prefix separator and suffix. The proposed intervention needs both a direct check and a decision rule. A display change must not alter the accounting values.",
+      "points": [
+        "compare key= with key",
+        "Compare exact exported values around zero and day boundaries with a manually reconciled ledger. Round only when formatting.",
+        "Compare the intervention against the unchanged baseline",
+        "A display change must not alter the accounting values.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare key= with key) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether empty suffix and absent separator look similar.",
+      "mistake": "Ignoring the operational constraint — the three-part return needs unpacking.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.009.0",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "choice"
+      ],
+      "objective": "Select a method · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to bin timestamps before and after an epoch. Which option most directly addresses this requirement?",
+      "answer": [
+        "Integer floor division"
+      ],
+      "hint": "Rounding goes toward negative infinity.",
+      "why": "Rounding goes toward negative infinity. Truncation puts small negative offsets in bin zero. To check, evaluate minus one divided by the bin width.",
+      "options": [
+        "Nonlocal assignment",
+        "String partition",
+        "Integer floor division",
+        "Set intersection"
+      ]
+    },
+    {
+      "id": "py.v2.009.1",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Integer floor division · Explain the central mechanism from memory.",
+      "answer": [
+        "Rounding goes toward negative infinity."
+      ],
+      "hint": "Start from the goal — bin timestamps before and after an epoch.",
+      "why": "This helps you bin timestamps before and after an epoch. A remaining limitation is that boundaries depend on the chosen origin."
+    },
+    {
+      "id": "py.v2.009.2",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Integer floor division to bin timestamps before and after an epoch. Which failure is most directly associated with that decision?",
+      "answer": [
+        "truncation puts small negative offsets in bin zero"
+      ],
+      "hint": "Rounding goes toward negative infinity.",
+      "why": "Truncation puts small negative offsets in bin zero. To investigate, evaluate minus one divided by the bin width. Then use // with a positive width.",
+      "options": [
+        "duplicates disappear from frequency reports",
+        "truncation puts small negative offsets in bin zero",
+        "empty suffix and absent separator look similar",
+        "plain assignment creates an uninitialised local read"
+      ]
+    },
+    {
+      "id": "py.v2.009.3",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — truncation puts small negative offsets in bin zero. Which check would give the most direct evidence?",
+      "answer": [
+        "evaluate minus one divided by the bin width"
+      ],
+      "hint": "Focus on the assumption behind Integer floor division.",
+      "why": "Evaluate minus one divided by the bin width. This targets the risk that truncation puts small negative offsets in bin zero. Rounding goes toward negative infinity.",
+      "options": [
+        "evaluate minus one divided by the bin width",
+        "compare repeated IDs against unique overlap",
+        "invoke an increment closure twice",
+        "compare key= with key"
+      ]
+    },
+    {
+      "id": "py.v2.009.4",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "written"
+      ],
+      "objective": "Repair and verify · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Integer floor division issue and explain how to verify it.\nTruncation puts small negative offsets in bin zero.",
+      "answer": [
+        "Use // with a positive width. Verify the result — evaluate minus one divided by the bin width. Rounding goes toward negative infinity."
+      ],
+      "hint": "Rounding goes toward negative infinity.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use // with a positive width",
+        "evaluate minus one divided by the bin width"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that boundaries depend on the chosen origin.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.009.5",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Truncation puts small negative offsets in bin zero.\nB · Old positional calls break.",
+      "answer": [
+        "use // with a positive width",
+        "migrate callers to explicit keywords"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Integer floor division — use // with a positive width, since rounding goes toward negative infinity.\nB · Argument binding — migrate callers to explicit keywords, since a bare star makes following parameters keyword-only.",
+      "options": [
+        "check identity with None for missingness",
+        "migrate callers to explicit keywords",
+        "use // with a positive width",
+        "standardise on fractional units"
+      ]
+    },
+    {
+      "id": "py.v2.009.6",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to bin timestamps before and after an epoch and to render a percentage in a report. Match Integer floor division and Formatted strings to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Integer floor division can help bin timestamps before and after an epoch because rounding goes toward negative infinity. Failure to watch for — truncation puts small negative offsets in bin zero. Formatted strings can help render a percentage in a report because the percent format multiplies a fraction by 100. Failure to watch for — pre-scaled inputs inflate the display."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "rounding goes toward negative infinity",
+        "the percent format multiplies a fraction by 100",
+        "bin timestamps before and after an epoch",
+        "render a percentage in a report",
+        "truncation puts small negative offsets in bin zero",
+        "pre-scaled inputs inflate the display"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.009.7",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "output"
+      ],
+      "objective": "Apply the concept · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Floor division handles negative offsets.",
+      "hint": "Floor division handles negative offsets",
+      "tests": "solve([-1,0,14,15]) → [-1, 0, 0, 1]\nsolve([-16,45]) → [-2, 3]",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nAssign minute offsets to zero-based quarter-hour bins.",
+      "code": "def solve(r):\n    return [m//15 for m in r]\nprint(repr(solve([-1,0,14,15])))",
+      "answer": [
+        "[-1, 0, 0, 1]"
+      ]
+    },
+    {
+      "id": "py.v2.009.8",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Integer floor division. The goal is to bin timestamps before and after an epoch. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because rounding goes toward negative infinity. Budget for the possibility that boundaries depend on the chosen origin. Before wider use, evaluate minus one divided by the bin width. If the concern persists, use // with a positive width and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether truncation puts small negative offsets in bin zero?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "boundaries depend on the chosen origin",
+        "evaluate minus one divided by the bin width",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if boundaries depend on the chosen origin. Explain which evidence would change the decision.",
+      "mistake": "Promising that Integer floor division alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.009.9",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Integer floor division",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Integer floor division",
+        "Syntax & numeric semantics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Integer floor division",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A payroll exporter processes signed adjustments, empty cells and percentages before month end.\n\nYou own the Integer floor division review. A colleague proposes the following change — use // with a positive width. Design a falsifiable check of its value, address the constraint that boundaries depend on the chosen origin, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether truncation puts small negative offsets in bin zero. In a controlled comparison, evaluate minus one divided by the bin width. Hold the other changes fixed, then use // with a positive width and repeat on independent examples. Compare exact exported values around zero and day boundaries with a manually reconciled ledger. Round only when formatting. Compare the benefit against the cost — boundaries depend on the chosen origin. A display change must not alter the accounting values. Reserve an independent set outside development. Vary the conditions surrounding this risk — truncation puts small negative offsets in bin zero. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Integer floor division. What evidence could rule it out?",
+      "why": "Rounding goes toward negative infinity. The proposed intervention needs both a direct check and a decision rule. A display change must not alter the accounting values.",
+      "points": [
+        "evaluate minus one divided by the bin width",
+        "Compare exact exported values around zero and day boundaries with a manually reconciled ledger. Round only when formatting.",
+        "Compare the intervention against the unchanged baseline",
+        "A display change must not alter the accounting values.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — truncation puts small negative offsets in bin zero. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether truncation puts small negative offsets in bin zero.",
+      "mistake": "Ignoring the operational constraint — boundaries depend on the chosen origin.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.010.0",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "choice"
+      ],
+      "objective": "Select a method · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to detect empty containers. Which option most directly addresses this requirement?",
+      "answer": [
+        "Truth testing"
+      ],
+      "hint": "Empty built-in collections are falsy.",
+      "why": "Empty built-in collections are falsy. Zero is mistaken for absent data. To check, pass a valid zero.",
+      "options": [
+        "Formatted strings",
+        "Truth testing",
+        "List comprehension",
+        "Dictionary comprehension"
+      ]
+    },
+    {
+      "id": "py.v2.010.1",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Truth testing · Explain the central mechanism from memory.",
+      "answer": [
+        "Empty built-in collections are falsy."
+      ],
+      "hint": "Start from the goal — detect empty containers.",
+      "why": "This helps you detect empty containers. A remaining limitation is that custom objects can define truth differently."
+    },
+    {
+      "id": "py.v2.010.2",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Truth testing to detect empty containers. Which failure is most directly associated with that decision?",
+      "answer": [
+        "zero is mistaken for absent data"
+      ],
+      "hint": "Empty built-in collections are falsy.",
+      "why": "Zero is mistaken for absent data. To investigate, pass a valid zero. Then check identity with None for missingness.",
+      "options": [
+        "side effects in the expression skip rejected rows",
+        "pre-scaled inputs inflate the display",
+        "zero is mistaken for absent data",
+        "nonunique labels lose IDs"
+      ]
+    },
+    {
+      "id": "py.v2.010.3",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — zero is mistaken for absent data. Which check would give the most direct evidence?",
+      "answer": [
+        "pass a valid zero"
+      ],
+      "hint": "Focus on the assumption behind Truth testing.",
+      "why": "Pass a valid zero. This targets the risk that zero is mistaken for absent data. Empty built-in collections are falsy.",
+      "options": [
+        "pass a valid zero",
+        "format the fraction 0.25",
+        "compare input length with inverse length",
+        "log calls on mixed signs"
+      ]
+    },
+    {
+      "id": "py.v2.010.4",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "written"
+      ],
+      "objective": "Repair and verify · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Truth testing issue and explain how to verify it.\nZero is mistaken for absent data.",
+      "answer": [
+        "Check identity with None for missingness. Verify the result — pass a valid zero. Empty built-in collections are falsy."
+      ],
+      "hint": "Empty built-in collections are falsy.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "check identity with None for missingness",
+        "pass a valid zero"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that custom objects can define truth differently.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.010.5",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Zero is mistaken for absent data.\nB · Callbacks created in a loop share its final binding.",
+      "answer": [
+        "check identity with None for missingness",
+        "capture each threshold through a factory"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Truth testing — check identity with None for missingness, since empty built-in collections are falsy.\nB · Lexical closures — capture each threshold through a factory, since free variables resolve through enclosing bindings.",
+      "options": [
+        "allocate inside when the argument is None",
+        "check identity with None for missingness",
+        "capture each threshold through a factory",
+        "declare nonlocal before updating"
+      ]
+    },
+    {
+      "id": "py.v2.010.6",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to increment a private counter across calls and to detect empty containers. Match Truth testing and Nonlocal assignment to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Truth testing can help detect empty containers because empty built-in collections are falsy. Diagnostic — pass a valid zero. Nonlocal assignment can help increment a private counter across calls because nonlocal rebinds an existing enclosing function variable. Diagnostic — invoke an increment closure twice."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "empty built-in collections are falsy",
+        "nonlocal rebinds an existing enclosing function variable",
+        "detect empty containers",
+        "increment a private counter across calls",
+        "pass a valid zero",
+        "invoke an increment closure twice"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.010.7",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "coding"
+      ],
+      "objective": "Apply the concept · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Identity preserves other falsy values.",
+      "hint": "Identity preserves other falsy values",
+      "tests": "solve([0,None,False,'']) → [0, False, '']\nsolve([None]) → []",
+      "type": "coding",
+      "prompt": "Filter only None. Implement solve(r) and justify its cost.",
+      "code": "solve([0,None,False,'']) → [0, False, '']\nsolve([None]) → []",
+      "answer": [
+        "def solve(r):\n    return [v for v in r if v is not None]"
+      ],
+      "points": [
+        "Identity preserves other falsy values",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.010.8",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Truth testing. The goal is to detect empty containers. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because empty built-in collections are falsy. Budget for the possibility that custom objects can define truth differently. Before wider use, pass a valid zero. If the concern persists, check identity with None for missingness and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether zero is mistaken for absent data?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "custom objects can define truth differently",
+        "pass a valid zero",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if custom objects can define truth differently. Explain which evidence would change the decision.",
+      "mistake": "Promising that Truth testing alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.010.9",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Truth testing",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Truth testing",
+        "Syntax & numeric semantics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Truth testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A payroll exporter processes signed adjustments, empty cells and percentages before month end.\n\nYou own the Truth testing review. A colleague proposes the following change — check identity with None for missingness. Design a falsifiable check of its value, address the constraint that custom objects can define truth differently, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether zero is mistaken for absent data. In a controlled comparison, pass a valid zero. Hold the other changes fixed, then check identity with None for missingness and repeat on independent examples. Compare exact exported values around zero and day boundaries with a manually reconciled ledger. Round only when formatting. Compare the benefit against the cost — custom objects can define truth differently. A display change must not alter the accounting values. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, pass a valid zero. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Truth testing. What evidence could rule it out?",
+      "why": "Empty built-in collections are falsy. The proposed intervention needs both a direct check and a decision rule. A display change must not alter the accounting values.",
+      "points": [
+        "pass a valid zero",
+        "Compare exact exported values around zero and day boundaries with a manually reconciled ledger. Round only when formatting.",
+        "Compare the intervention against the unchanged baseline",
+        "A display change must not alter the accounting values.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, pass a valid zero. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether zero is mistaken for absent data.",
+      "mistake": "Ignoring the operational constraint — custom objects can define truth differently.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.011.0",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "choice"
+      ],
+      "objective": "Select a method · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to render a percentage in a report. Which option most directly addresses this requirement?",
+      "answer": [
+        "Formatted strings"
+      ],
+      "hint": "The percent format multiplies a fraction by 100.",
+      "why": "The percent format multiplies a fraction by 100. Pre-scaled inputs inflate the display. To check, format the fraction 0.25.",
+      "options": [
+        "Formatted strings",
+        "Property descriptors",
+        "Dictionary comprehension",
+        "List comprehension"
+      ]
+    },
+    {
+      "id": "py.v2.011.1",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Formatted strings · Explain the central mechanism from memory.",
+      "answer": [
+        "The percent format multiplies a fraction by 100."
+      ],
+      "hint": "Start from the goal — render a percentage in a report.",
+      "why": "This helps you render a percentage in a report. A remaining limitation is that display rounding hides small changes."
+    },
+    {
+      "id": "py.v2.011.2",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Formatted strings to render a percentage in a report. Which failure is most directly associated with that decision?",
+      "answer": [
+        "pre-scaled inputs inflate the display"
+      ],
+      "hint": "The percent format multiplies a fraction by 100.",
+      "why": "Pre-scaled inputs inflate the display. To investigate, format the fraction 0.25. Then standardise on fractional units.",
+      "options": [
+        "pre-scaled inputs inflate the display",
+        "side effects in the expression skip rejected rows",
+        "nonunique labels lose IDs",
+        "assigning that name in the setter recurses"
+      ]
+    },
+    {
+      "id": "py.v2.011.3",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — pre-scaled inputs inflate the display. Which check would give the most direct evidence?",
+      "answer": [
+        "format the fraction 0.25"
+      ],
+      "hint": "Focus on the assumption behind Formatted strings.",
+      "why": "Format the fraction 0.25. This targets the risk that pre-scaled inputs inflate the display. The percent format multiplies a fraction by 100.",
+      "options": [
+        "compare input length with inverse length",
+        "format the fraction 0.25",
+        "log calls on mixed signs",
+        "set the value once and inspect the traceback"
+      ]
+    },
+    {
+      "id": "py.v2.011.4",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "written"
+      ],
+      "objective": "Repair and verify · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Formatted strings issue and explain how to verify it.\nPre-scaled inputs inflate the display.",
+      "answer": [
+        "Standardise on fractional units. Verify the result — format the fraction 0.25. The percent format multiplies a fraction by 100."
+      ],
+      "hint": "The percent format multiplies a fraction by 100.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "standardise on fractional units",
+        "format the fraction 0.25"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that display rounding hides small changes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.011.5",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Pre-scaled inputs inflate the display.\nB · Plain assignment creates an uninitialised local read.",
+      "answer": [
+        "standardise on fractional units",
+        "declare nonlocal before updating"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Formatted strings — standardise on fractional units, since the percent format multiplies a fraction by 100.\nB · Nonlocal assignment — declare nonlocal before updating, since nonlocal rebinds an existing enclosing function variable.",
+      "options": [
+        "declare nonlocal before updating",
+        "allocate inside when the argument is None",
+        "capture each threshold through a factory",
+        "standardise on fractional units"
+      ]
+    },
+    {
+      "id": "py.v2.011.6",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to retain a configurable threshold in a callback and to render a percentage in a report. Match Formatted strings and Lexical closures to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Formatted strings can help render a percentage in a report because the percent format multiplies a fraction by 100. Constraint — display rounding hides small changes. Lexical closures can help retain a configurable threshold in a callback because free variables resolve through enclosing bindings. Constraint — captured objects stay alive."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the percent format multiplies a fraction by 100",
+        "free variables resolve through enclosing bindings",
+        "render a percentage in a report",
+        "retain a configurable threshold in a callback",
+        "display rounding hides small changes",
+        "captured objects stay alive"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.011.7",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "coding"
+      ],
+      "objective": "Apply the concept · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Percent format scales fractions.",
+      "hint": "Percent format scales fractions",
+      "tests": "solve([1,8]) → '12.5%'\nsolve([1,3]) → '33.3%'",
+      "type": "coding",
+      "prompt": "Format the success ratio with one decimal percent. Implement solve(r) and justify its cost.",
+      "code": "solve([1,8]) → '12.5%'\nsolve([1,3]) → '33.3%'",
+      "answer": [
+        "def solve(r):\n    return f'{r[0]/r[1]:.1%}'"
+      ],
+      "points": [
+        "Percent format scales fractions",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.011.8",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Formatted strings. The goal is to render a percentage in a report. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the percent format multiplies a fraction by 100. Budget for the possibility that display rounding hides small changes. Before wider use, format the fraction 0.25. If the concern persists, standardise on fractional units and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether pre-scaled inputs inflate the display?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "display rounding hides small changes",
+        "format the fraction 0.25",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if display rounding hides small changes. Explain which evidence would change the decision.",
+      "mistake": "Promising that Formatted strings alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.011.9",
+      "subject": "py",
+      "topic": "Syntax & numeric semantics",
+      "subtopic": "Formatted strings",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Formatted strings",
+        "Syntax & numeric semantics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Formatted strings",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A payroll exporter processes signed adjustments, empty cells and percentages before month end.\n\nYou own the Formatted strings review. A colleague proposes the following change — standardise on fractional units. Design a falsifiable check of its value, address the constraint that display rounding hides small changes, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether pre-scaled inputs inflate the display. In a controlled comparison, format the fraction 0.25. Hold the other changes fixed, then standardise on fractional units and repeat on independent examples. Compare exact exported values around zero and day boundaries with a manually reconciled ledger. Round only when formatting. Compare the benefit against the cost — display rounding hides small changes. A display change must not alter the accounting values. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — pre-scaled inputs inflate the display. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Formatted strings. What evidence could rule it out?",
+      "why": "The percent format multiplies a fraction by 100. The proposed intervention needs both a direct check and a decision rule. A display change must not alter the accounting values.",
+      "points": [
+        "format the fraction 0.25",
+        "Compare exact exported values around zero and day boundaries with a manually reconciled ledger. Round only when formatting.",
+        "Compare the intervention against the unchanged baseline",
+        "A display change must not alter the accounting values.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — pre-scaled inputs inflate the display. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether pre-scaled inputs inflate the display.",
+      "mistake": "Ignoring the operational constraint — display rounding hides small changes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

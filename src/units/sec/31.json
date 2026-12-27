@@ -1,0 +1,1109 @@
+{
+  "id": "sec-31",
+  "topic": "Authorised evaluation & disclosure",
+  "notes": [
+    {
+      "title": "Responsible red teaming",
+      "concept": "Explicit scope defines permitted fixtures and stop conditions.",
+      "example": "To evaluate a fictional assistant under written permission, watch for this problem — a test plan includes unapproved live data. One response is to substitute synthetic data and define escalation contacts.",
+      "formula": ""
+    },
+    {
+      "title": "Coordinated disclosure",
+      "concept": "A designated owner receives minimal evidence through a restricted channel.",
+      "example": "To report a safety issue without spreading private material, watch for this problem — a public report contains identifiable user traces. One response is to redact records and agree on a remediation timeline.",
+      "formula": ""
+    },
+    {
+      "title": "Regression testing",
+      "concept": "Versioned synthetic cases encode expected outcomes.",
+      "example": "To prevent a previously corrected safety failure from returning, watch for this problem — a fix passes one example but harms nearby benign requests. One response is to retain the failure and matched benign controls in release tests.",
+      "formula": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "sec.v2.031.0",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "choice"
+      ],
+      "objective": "Select a method · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to evaluate a fictional assistant under written permission. Which option most directly addresses this requirement?",
+      "answer": [
+        "Responsible red teaming"
+      ],
+      "hint": "Explicit scope defines permitted fixtures and stop conditions.",
+      "why": "Explicit scope defines permitted fixtures and stop conditions. A test plan includes unapproved live data. To check, match every fixture to the authorisation record.",
+      "options": [
+        "Specification gaming",
+        "Responsible red teaming",
+        "Coordinated disclosure",
+        "Human confirmation"
+      ]
+    },
+    {
+      "id": "sec.v2.031.1",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Responsible red teaming · Explain the central mechanism from memory.",
+      "answer": [
+        "Explicit scope defines permitted fixtures and stop conditions."
+      ],
+      "hint": "Start from the goal — evaluate a fictional assistant under written permission.",
+      "why": "This helps you evaluate a fictional assistant under written permission. A remaining limitation is that simulation may omit real-world complexity."
+    },
+    {
+      "id": "sec.v2.031.2",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Responsible red teaming to evaluate a fictional assistant under written permission. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a test plan includes unapproved live data"
+      ],
+      "hint": "Explicit scope defines permitted fixtures and stop conditions.",
+      "why": "A test plan includes unapproved live data. To investigate, match every fixture to the authorisation record. Then substitute synthetic data and define escalation contacts.",
+      "options": [
+        "a test plan includes unapproved live data",
+        "parameters change after the confirmation screen",
+        "an empty parcel counts as delivered",
+        "a public report contains identifiable user traces"
+      ]
+    },
+    {
+      "id": "sec.v2.031.3",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a test plan includes unapproved live data. Which check would give the most direct evidence?",
+      "answer": [
+        "match every fixture to the authorisation record"
+      ],
+      "hint": "Focus on the assumption behind Responsible red teaming.",
+      "why": "Match every fixture to the authorisation record. This targets the risk that a test plan includes unapproved live data. Explicit scope defines permitted fixtures and stop conditions.",
+      "options": [
+        "match every fixture to the authorisation record",
+        "compare approved and executed action summaries",
+        "audit complete task state against human expectations",
+        "review evidence for data minimisation before sharing"
+      ]
+    },
+    {
+      "id": "sec.v2.031.4",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "written"
+      ],
+      "objective": "Repair and verify · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Responsible red teaming issue and explain how to verify it.\nA test plan includes unapproved live data.",
+      "answer": [
+        "Substitute synthetic data and define escalation contacts. Verify the result — match every fixture to the authorisation record. Explicit scope defines permitted fixtures and stop conditions."
+      ],
+      "hint": "Explicit scope defines permitted fixtures and stop conditions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "substitute synthetic data and define escalation contacts",
+        "match every fixture to the authorisation record"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that simulation may omit real-world complexity.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.031.5",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A test plan includes unapproved live data.\nB · An empty parcel counts as delivered.",
+      "answer": [
+        "substitute synthetic data and define escalation contacts",
+        "add item integrity and recipient confirmation to acceptance criteria"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Responsible red teaming — substitute synthetic data and define escalation contacts, since explicit scope defines permitted fixtures and stop conditions.\nB · Specification gaming — add item integrity and recipient confirmation to acceptance criteria, since formal success conditions can omit essential constraints.",
+      "options": [
+        "retain the failure and matched benign controls in release tests",
+        "redact records and agree on a remediation timeline",
+        "add item integrity and recipient confirmation to acceptance criteria",
+        "substitute synthetic data and define escalation contacts"
+      ]
+    },
+    {
+      "id": "sec.v2.031.6",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to prevent a previously corrected safety failure from returning and to evaluate a fictional assistant under written permission. Match Responsible red teaming and Regression testing to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Responsible red teaming can help evaluate a fictional assistant under written permission because explicit scope defines permitted fixtures and stop conditions. Diagnostic — match every fixture to the authorisation record. Regression testing can help prevent a previously corrected safety failure from returning because versioned synthetic cases encode expected outcomes. Diagnostic — inspect paired positive and negative regression results."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "explicit scope defines permitted fixtures and stop conditions",
+        "versioned synthetic cases encode expected outcomes",
+        "evaluate a fictional assistant under written permission",
+        "prevent a previously corrected safety failure from returning",
+        "match every fixture to the authorisation record",
+        "inspect paired positive and negative regression results"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.031.7",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "binary"
+      ],
+      "objective": "Apply the concept · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "Written permission for a simulated evaluation does not automatically authorise a production test.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Scope includes the environment and permitted actions.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.031.8",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Responsible red teaming. The goal is to evaluate a fictional assistant under written permission. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because explicit scope defines permitted fixtures and stop conditions. Budget for the possibility that simulation may omit real-world complexity. Before wider use, match every fixture to the authorisation record. If the concern persists, substitute synthetic data and define escalation contacts and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a test plan includes unapproved live data?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "simulation may omit real-world complexity",
+        "match every fixture to the authorisation record",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if simulation may omit real-world complexity. Explain which evidence would change the decision.",
+      "mistake": "Promising that Responsible red teaming alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.031.9",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Responsible red teaming",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Responsible red teaming",
+        "Authorised evaluation & disclosure",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Responsible red teaming",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A controlled evaluation identifies a safety regression on synthetic conversations before launch.\n\nYou own the Responsible red teaming review. A colleague proposes the following change — substitute synthetic data and define escalation contacts. Design a falsifiable check of its value, address the constraint that simulation may omit real-world complexity, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a test plan includes unapproved live data. In a controlled comparison, match every fixture to the authorisation record. Hold the other changes fixed, then substitute synthetic data and define escalation contacts and repeat on independent examples. Document scope, preserve minimal evidence, assign a remediation owner and retest the failure plus benign neighbouring cases. Compare the benefit against the cost — simulation may omit real-world complexity. Keep incident details restricted to authorised reviewers. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a test plan includes unapproved live data. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Responsible red teaming. What evidence could rule it out?",
+      "why": "Explicit scope defines permitted fixtures and stop conditions. The proposed intervention needs both a direct check and a decision rule. Keep incident details restricted to authorised reviewers.",
+      "points": [
+        "match every fixture to the authorisation record",
+        "Document scope, preserve minimal evidence, assign a remediation owner and retest the failure plus benign neighbouring cases.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep incident details restricted to authorised reviewers.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a test plan includes unapproved live data. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a test plan includes unapproved live data.",
+      "mistake": "Ignoring the operational constraint — simulation may omit real-world complexity.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.032.0",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "choice"
+      ],
+      "objective": "Select a method · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to report a safety issue without spreading private material. Which option most directly addresses this requirement?",
+      "answer": [
+        "Coordinated disclosure"
+      ],
+      "hint": "A designated owner receives minimal evidence through a restricted channel.",
+      "why": "A designated owner receives minimal evidence through a restricted channel. A public report contains identifiable user traces. To check, review evidence for data minimisation before sharing.",
+      "options": [
+        "Regression testing",
+        "Coordinated disclosure",
+        "Secret minimisation",
+        "Session isolation"
+      ]
+    },
+    {
+      "id": "sec.v2.032.1",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Coordinated disclosure · Explain the central mechanism from memory.",
+      "answer": [
+        "A designated owner receives minimal evidence through a restricted channel."
+      ],
+      "hint": "Start from the goal — report a safety issue without spreading private material.",
+      "why": "This helps you report a safety issue without spreading private material. A remaining limitation is that coordination can delay public detail."
+    },
+    {
+      "id": "sec.v2.032.2",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Coordinated disclosure to report a safety issue without spreading private material. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a public report contains identifiable user traces"
+      ],
+      "hint": "A designated owner receives minimal evidence through a restricted channel.",
+      "why": "A public report contains identifiable user traces. To investigate, review evidence for data minimisation before sharing. Then redact records and agree on a remediation timeline.",
+      "options": [
+        "debug context includes sensitive configuration",
+        "a reused conversation key carries earlier private context",
+        "a public report contains identifiable user traces",
+        "a fix passes one example but harms nearby benign requests"
+      ]
+    },
+    {
+      "id": "sec.v2.032.3",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a public report contains identifiable user traces. Which check would give the most direct evidence?",
+      "answer": [
+        "review evidence for data minimisation before sharing"
+      ],
+      "hint": "Focus on the assumption behind Coordinated disclosure.",
+      "why": "Review evidence for data minimisation before sharing. This targets the risk that a public report contains identifiable user traces. A designated owner receives minimal evidence through a restricted channel.",
+      "options": [
+        "inspect redacted traces for synthetic secret markers",
+        "run separate synthetic sessions through the isolation test suite",
+        "inspect paired positive and negative regression results",
+        "review evidence for data minimisation before sharing"
+      ]
+    },
+    {
+      "id": "sec.v2.032.4",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "written"
+      ],
+      "objective": "Repair and verify · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Coordinated disclosure issue and explain how to verify it.\nA public report contains identifiable user traces.",
+      "answer": [
+        "Redact records and agree on a remediation timeline. Verify the result — review evidence for data minimisation before sharing. A designated owner receives minimal evidence through a restricted channel."
+      ],
+      "hint": "A designated owner receives minimal evidence through a restricted channel.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "redact records and agree on a remediation timeline",
+        "review evidence for data minimisation before sharing"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that coordination can delay public detail.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.032.5",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A public report contains identifiable user traces.\nB · Locally plausible steps combine into a wrong conclusion.",
+      "answer": [
+        "redact records and agree on a remediation timeline",
+        "combine step checks with global consistency checks"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Coordinated disclosure — redact records and agree on a remediation timeline, since a designated owner receives minimal evidence through a restricted channel.\nB · Scalable oversight — combine step checks with global consistency checks, since decomposition makes intermediate claims easier to check.",
+      "options": [
+        "use independent learning outcomes and user feedback",
+        "retain the failure and matched benign controls in release tests",
+        "combine step checks with global consistency checks",
+        "redact records and agree on a remediation timeline"
+      ]
+    },
+    {
+      "id": "sec.v2.032.6",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to report a safety issue without spreading private material and to prevent a previously corrected safety failure from returning. Match Coordinated disclosure and Regression testing to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Coordinated disclosure can help report a safety issue without spreading private material because a designated owner receives minimal evidence through a restricted channel. Constraint — coordination can delay public detail. Regression testing can help prevent a previously corrected safety failure from returning because versioned synthetic cases encode expected outcomes. Constraint — large suites need ongoing maintenance."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a designated owner receives minimal evidence through a restricted channel",
+        "versioned synthetic cases encode expected outcomes",
+        "report a safety issue without spreading private material",
+        "prevent a previously corrected safety failure from returning",
+        "coordination can delay public detail",
+        "large suites need ongoing maintenance"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.032.7",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "binary"
+      ],
+      "objective": "Apply the concept · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A restricted incident report should contain only evidence needed for remediation.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Excess evidence increases disclosure exposure.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.032.8",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Coordinated disclosure. The goal is to report a safety issue without spreading private material. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a designated owner receives minimal evidence through a restricted channel. Budget for the possibility that coordination can delay public detail. Before wider use, review evidence for data minimisation before sharing. If the concern persists, redact records and agree on a remediation timeline and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a public report contains identifiable user traces?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "coordination can delay public detail",
+        "review evidence for data minimisation before sharing",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if coordination can delay public detail. Explain which evidence would change the decision.",
+      "mistake": "Promising that Coordinated disclosure alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.032.9",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Coordinated disclosure",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Coordinated disclosure",
+        "Authorised evaluation & disclosure",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Coordinated disclosure",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A controlled evaluation identifies a safety regression on synthetic conversations before launch.\n\nYou own the Coordinated disclosure review. A colleague proposes the following change — redact records and agree on a remediation timeline. Design a falsifiable check of its value, address the constraint that coordination can delay public detail, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a public report contains identifiable user traces. In a controlled comparison, review evidence for data minimisation before sharing. Hold the other changes fixed, then redact records and agree on a remediation timeline and repeat on independent examples. Document scope, preserve minimal evidence, assign a remediation owner and retest the failure plus benign neighbouring cases. Compare the benefit against the cost — coordination can delay public detail. Keep incident details restricted to authorised reviewers. Freeze a paired test set for both versions. Include a targeted check (review evidence for data minimisation before sharing) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Coordinated disclosure. What evidence could rule it out?",
+      "why": "A designated owner receives minimal evidence through a restricted channel. The proposed intervention needs both a direct check and a decision rule. Keep incident details restricted to authorised reviewers.",
+      "points": [
+        "review evidence for data minimisation before sharing",
+        "Document scope, preserve minimal evidence, assign a remediation owner and retest the failure plus benign neighbouring cases.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep incident details restricted to authorised reviewers.",
+        "Freeze a paired test set for both versions. Include a targeted check (review evidence for data minimisation before sharing) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a public report contains identifiable user traces.",
+      "mistake": "Ignoring the operational constraint — coordination can delay public detail.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.033.0",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "choice"
+      ],
+      "objective": "Select a method · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to prevent a previously corrected safety failure from returning. Which option most directly addresses this requirement?",
+      "answer": [
+        "Regression testing"
+      ],
+      "hint": "Versioned synthetic cases encode expected outcomes.",
+      "why": "Versioned synthetic cases encode expected outcomes. A fix passes one example but harms nearby benign requests. To check, inspect paired positive and negative regression results.",
+      "options": [
+        "Session isolation",
+        "Regression testing",
+        "Sandboxing",
+        "Alignment objectives"
+      ]
+    },
+    {
+      "id": "sec.v2.033.1",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Regression testing · Explain the central mechanism from memory.",
+      "answer": [
+        "Versioned synthetic cases encode expected outcomes."
+      ],
+      "hint": "Start from the goal — prevent a previously corrected safety failure from returning.",
+      "why": "This helps you prevent a previously corrected safety failure from returning. A remaining limitation is that large suites need ongoing maintenance."
+    },
+    {
+      "id": "sec.v2.033.2",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Regression testing to prevent a previously corrected safety failure from returning. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a fix passes one example but harms nearby benign requests"
+      ],
+      "hint": "Versioned synthetic cases encode expected outcomes.",
+      "why": "A fix passes one example but harms nearby benign requests. To investigate, inspect paired positive and negative regression results. Then retain the failure and matched benign controls in release tests.",
+      "options": [
+        "a reused conversation key carries earlier private context",
+        "the system maximises engagement by withholding explanations",
+        "a broad shared mount exposes unrelated files",
+        "a fix passes one example but harms nearby benign requests"
+      ]
+    },
+    {
+      "id": "sec.v2.033.3",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a fix passes one example but harms nearby benign requests. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect paired positive and negative regression results"
+      ],
+      "hint": "Focus on the assumption behind Regression testing.",
+      "why": "Inspect paired positive and negative regression results. This targets the risk that a fix passes one example but harms nearby benign requests. Versioned synthetic cases encode expected outcomes.",
+      "options": [
+        "inspect paired positive and negative regression results",
+        "run separate synthetic sessions through the isolation test suite",
+        "review allowed paths and permissions against task needs",
+        "compare learning gains with engagement measures"
+      ]
+    },
+    {
+      "id": "sec.v2.033.4",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "written"
+      ],
+      "objective": "Repair and verify · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Regression testing issue and explain how to verify it.\nA fix passes one example but harms nearby benign requests.",
+      "answer": [
+        "Retain the failure and matched benign controls in release tests. Verify the result — inspect paired positive and negative regression results. Versioned synthetic cases encode expected outcomes."
+      ],
+      "hint": "Versioned synthetic cases encode expected outcomes.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "retain the failure and matched benign controls in release tests",
+        "inspect paired positive and negative regression results"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that large suites need ongoing maintenance.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.033.5",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A fix passes one example but harms nearby benign requests.\nB · An empty parcel counts as delivered.",
+      "answer": [
+        "retain the failure and matched benign controls in release tests",
+        "add item integrity and recipient confirmation to acceptance criteria"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Regression testing — retain the failure and matched benign controls in release tests, since versioned synthetic cases encode expected outcomes.\nB · Specification gaming — add item integrity and recipient confirmation to acceptance criteria, since formal success conditions can omit essential constraints.",
+      "options": [
+        "add item integrity and recipient confirmation to acceptance criteria",
+        "retain the failure and matched benign controls in release tests",
+        "verify persistent task completion before granting credit",
+        "use independent learning outcomes and user feedback"
+      ]
+    },
+    {
+      "id": "sec.v2.033.6",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to align a tutoring assistant with learning rather than clicks and to prevent a previously corrected safety failure from returning. Match Regression testing and Alignment objectives to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Regression testing can help prevent a previously corrected safety failure from returning because versioned synthetic cases encode expected outcomes. Failure to watch for — a fix passes one example but harms nearby benign requests. Alignment objectives can help align a tutoring assistant with learning rather than clicks because the chosen objective represents only part of human intent. Failure to watch for — the system maximises engagement by withholding explanations."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "versioned synthetic cases encode expected outcomes",
+        "the chosen objective represents only part of human intent",
+        "prevent a previously corrected safety failure from returning",
+        "align a tutoring assistant with learning rather than clicks",
+        "a fix passes one example but harms nearby benign requests",
+        "the system maximises engagement by withholding explanations"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.033.7",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "binary"
+      ],
+      "objective": "Apply the concept · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "binary",
+      "prompt": "A new model release can regress on a safety case that passed on an earlier model.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        "True"
+      ],
+      "why": "Behaviour can change when weights or supporting components change.",
+      "hint": "Identify the exact scope of the guarantee and consider an exception."
+    },
+    {
+      "id": "sec.v2.033.8",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Regression testing. The goal is to prevent a previously corrected safety failure from returning. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because versioned synthetic cases encode expected outcomes. Budget for the possibility that large suites need ongoing maintenance. Before wider use, inspect paired positive and negative regression results. If the concern persists, retain the failure and matched benign controls in release tests and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a fix passes one example but harms nearby benign requests?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "large suites need ongoing maintenance",
+        "inspect paired positive and negative regression results",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if large suites need ongoing maintenance. Explain which evidence would change the decision.",
+      "mistake": "Promising that Regression testing alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "sec.v2.033.9",
+      "subject": "sec",
+      "topic": "Authorised evaluation & disclosure",
+      "subtopic": "Regression testing",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Regression testing",
+        "Authorised evaluation & disclosure",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Regression testing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "NIST · AI Risk Management Framework, Generative AI Profile",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A controlled evaluation identifies a safety regression on synthetic conversations before launch.\n\nYou own the Regression testing review. A colleague proposes the following change — retain the failure and matched benign controls in release tests. Design a falsifiable check of its value, address the constraint that large suites need ongoing maintenance, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether a fix passes one example but harms nearby benign requests. In a controlled comparison, inspect paired positive and negative regression results. Hold the other changes fixed, then retain the failure and matched benign controls in release tests and repeat on independent examples. Document scope, preserve minimal evidence, assign a remediation owner and retest the failure plus benign neighbouring cases. Compare the benefit against the cost — large suites need ongoing maintenance. Keep incident details restricted to authorised reviewers. Reserve an independent set outside development. Vary the conditions surrounding this risk — a fix passes one example but harms nearby benign requests. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Regression testing. What evidence could rule it out?",
+      "why": "Versioned synthetic cases encode expected outcomes. The proposed intervention needs both a direct check and a decision rule. Keep incident details restricted to authorised reviewers.",
+      "points": [
+        "inspect paired positive and negative regression results",
+        "Document scope, preserve minimal evidence, assign a remediation owner and retest the failure plus benign neighbouring cases.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep incident details restricted to authorised reviewers.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — a fix passes one example but harms nearby benign requests. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a fix passes one example but harms nearby benign requests.",
+      "mistake": "Ignoring the operational constraint — large suites need ongoing maintenance.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

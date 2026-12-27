@@ -1,0 +1,1344 @@
+{
+  "id": "ai-23",
+  "topic": "Transfer & recurrent networks",
+  "notes": [
+    {
+      "title": "Transfer learning",
+      "concept": "A new head learns from existing representations.",
+      "example": "To reuse a pretrained encoder with few task labels, watch for this problem — domain mismatch leaves features insensitive to target patterns. One response is to unfreeze upper layers at a lower learning rate.",
+      "formula": "Frozen backbone emits 128 features. How many trainable values in a biased 5-way linear head?\nCompute 128*5+5 = 645. Keep the units in the question."
+    },
+    {
+      "title": "Vanilla RNN",
+      "concept": "Each hidden vector depends on the preceding state and current input.",
+      "example": "To model token order with a compact recurrent state, watch for this problem — long Jacobian products shrink distant gradients. One response is to introduce gated memory or shorter paths.",
+      "formula": "Scalar recurrent derivative is .5 at each of eight steps. Magnitude of total derivative?\nCompute .5**8 = 0.00390625. Round only at the end."
+    },
+    {
+      "title": "LSTM",
+      "concept": "A gated cell combines retained state and candidate content.",
+      "example": "To retain useful information across long sequences, watch for this problem — forget gates near zero erase long-range evidence. One response is to validate forget-gate bias and sequence length.",
+      "formula": "Previous cell 4, forget gate .75, input gate .5 and candidate −.6. New cell?\nCompute .75*4+.5*(-.6) = 2.7. Keep the units in the question."
+    },
+    {
+      "title": "GRU",
+      "concept": "Reset and update gates manage a single hidden state.",
+      "example": "To build a compact gated recurrent baseline, watch for this problem — padding updates alter the final representation. One response is to mask updates or pack variable-length sequences.",
+      "formula": "Under h=z·old+(1−z)·candidate, z=.8, old=2 and candidate=−3. Updated GRU state?\nCompute .8*2+.2*(-3) = 1. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.023.0",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "choice"
+      ],
+      "objective": "Select a method · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to reuse a pretrained encoder with few task labels. Which option most directly addresses this requirement?",
+      "answer": [
+        "Transfer learning"
+      ],
+      "hint": "A new head learns from existing representations.",
+      "why": "A new head learns from existing representations. Domain mismatch leaves features insensitive to target patterns. To check, compare a linear probe with training from scratch.",
+      "options": [
+        "Transfer learning",
+        "Vanilla RNN",
+        "Nonmaximum suppression",
+        "Semantic segmentation"
+      ]
+    },
+    {
+      "id": "ai.v2.023.1",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Transfer learning · Explain the central mechanism from memory.",
+      "answer": [
+        "A new head learns from existing representations."
+      ],
+      "hint": "Start from the goal — reuse a pretrained encoder with few task labels.",
+      "why": "This helps you reuse a pretrained encoder with few task labels. A remaining limitation is that fine-tuning may erase useful features."
+    },
+    {
+      "id": "ai.v2.023.2",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Transfer learning to reuse a pretrained encoder with few task labels. Which failure is most directly associated with that decision?",
+      "answer": [
+        "domain mismatch leaves features insensitive to target patterns"
+      ],
+      "hint": "A new head learns from existing representations.",
+      "why": "Domain mismatch leaves features insensitive to target patterns. To investigate, compare a linear probe with training from scratch. Then unfreeze upper layers at a lower learning rate.",
+      "options": [
+        "adjacent true objects suppress each other",
+        "bilinear interpolation invents class IDs in masks",
+        "domain mismatch leaves features insensitive to target patterns",
+        "long Jacobian products shrink distant gradients"
+      ]
+    },
+    {
+      "id": "ai.v2.023.3",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — domain mismatch leaves features insensitive to target patterns. Which check would give the most direct evidence?",
+      "answer": [
+        "compare a linear probe with training from scratch"
+      ],
+      "hint": "Focus on the assumption behind Transfer learning.",
+      "why": "Compare a linear probe with training from scratch. This targets the risk that domain mismatch leaves features insensitive to target patterns. A new head learns from existing representations.",
+      "options": [
+        "compare a linear probe with training from scratch",
+        "inspect mask values after resizing",
+        "plot gradient norm by time lag",
+        "inspect recall on crowded scenes"
+      ]
+    },
+    {
+      "id": "ai.v2.023.4",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "written"
+      ],
+      "objective": "Repair and verify · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Transfer learning issue and explain how to verify it.\nDomain mismatch leaves features insensitive to target patterns.",
+      "answer": [
+        "Unfreeze upper layers at a lower learning rate. Verify the result — compare a linear probe with training from scratch. A new head learns from existing representations."
+      ],
+      "hint": "A new head learns from existing representations.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "unfreeze upper layers at a lower learning rate",
+        "compare a linear probe with training from scratch"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that fine-tuning may erase useful features.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.023.5",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Domain mismatch leaves features insensitive to target patterns.\nB · Long Jacobian products shrink distant gradients.",
+      "answer": [
+        "unfreeze upper layers at a lower learning rate",
+        "introduce gated memory or shorter paths"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Transfer learning — unfreeze upper layers at a lower learning rate, since a new head learns from existing representations.\nB · Vanilla RNN — introduce gated memory or shorter paths, since each hidden vector depends on the preceding state and current input.",
+      "options": [
+        "mask updates or pack variable-length sequences",
+        "unfreeze upper layers at a lower learning rate",
+        "introduce gated memory or shorter paths",
+        "test explicit axis permutations and shapes"
+      ]
+    },
+    {
+      "id": "ai.v2.023.6",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to reuse a pretrained encoder with few task labels and to build a compact gated recurrent baseline. Match Transfer learning and GRU to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Transfer learning can help reuse a pretrained encoder with few task labels because a new head learns from existing representations. Constraint — fine-tuning may erase useful features. GRU can help build a compact gated recurrent baseline because reset and update gates manage a single hidden state. Constraint — the state lacks a separate cell channel."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a new head learns from existing representations",
+        "reset and update gates manage a single hidden state",
+        "reuse a pretrained encoder with few task labels",
+        "build a compact gated recurrent baseline",
+        "fine-tuning may erase useful features",
+        "the state lacks a separate cell channel"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.023.7",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "calc"
+      ],
+      "objective": "Apply the concept · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Frozen backbone emits 128 features. How many trainable values in a biased 5-way linear head?",
+      "answer": [
+        "645"
+      ],
+      "why": "Compute 128*5+5 = 645. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "128*5+5"
+    },
+    {
+      "id": "ai.v2.023.8",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Transfer learning. The goal is to reuse a pretrained encoder with few task labels. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a new head learns from existing representations. Budget for the possibility that fine-tuning may erase useful features. Before wider use, compare a linear probe with training from scratch. If the concern persists, unfreeze upper layers at a lower learning rate and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether domain mismatch leaves features insensitive to target patterns?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "fine-tuning may erase useful features",
+        "compare a linear probe with training from scratch",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if fine-tuning may erase useful features. Explain which evidence would change the decision.",
+      "mistake": "Promising that Transfer learning alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.023.9",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Transfer learning",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Transfer learning",
+        "Transfer & recurrent networks",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Transfer learning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A multilingual sensor log has short labelled sequences but production sessions can be hours long.\n\nYou own the Transfer learning review. A colleague proposes the following change — unfreeze upper layers at a lower learning rate. Design a falsifiable check of its value, address the constraint that fine-tuning may erase useful features, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether domain mismatch leaves features insensitive to target patterns. In a controlled comparison, compare a linear probe with training from scratch. Hold the other changes fixed, then unfreeze upper layers at a lower learning rate and repeat on independent examples. Hold out sessions and evaluate by dependency distance with controlled padding. Record state reset behaviour and memory per stream. Compare the benefit against the cost — fine-tuning may erase useful features. Reject a stateful model that carries information between unrelated sessions. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — domain mismatch leaves features insensitive to target patterns. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Transfer learning. What evidence could rule it out?",
+      "why": "A new head learns from existing representations. The proposed intervention needs both a direct check and a decision rule. Reject a stateful model that carries information between unrelated sessions.",
+      "points": [
+        "compare a linear probe with training from scratch",
+        "Hold out sessions and evaluate by dependency distance with controlled padding. Record state reset behaviour and memory per stream.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a stateful model that carries information between unrelated sessions.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — domain mismatch leaves features insensitive to target patterns. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether domain mismatch leaves features insensitive to target patterns.",
+      "mistake": "Ignoring the operational constraint — fine-tuning may erase useful features.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.024.0",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "choice"
+      ],
+      "objective": "Select a method · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to model token order with a compact recurrent state. Which option most directly addresses this requirement?",
+      "answer": [
+        "Vanilla RNN"
+      ],
+      "hint": "Each hidden vector depends on the preceding state and current input.",
+      "why": "Each hidden vector depends on the preceding state and current input. Long Jacobian products shrink distant gradients. To check, plot gradient norm by time lag.",
+      "options": [
+        "Multi-head attention",
+        "Vanilla RNN",
+        "U-Net",
+        "Scaled dot-product attention"
+      ]
+    },
+    {
+      "id": "ai.v2.024.1",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Vanilla RNN · Explain the central mechanism from memory.",
+      "answer": [
+        "Each hidden vector depends on the preceding state and current input."
+      ],
+      "hint": "Start from the goal — model token order with a compact recurrent state.",
+      "why": "This helps you model token order with a compact recurrent state. A remaining limitation is that sequential dependence limits parallelism."
+    },
+    {
+      "id": "ai.v2.024.2",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Vanilla RNN to model token order with a compact recurrent state. Which failure is most directly associated with that decision?",
+      "answer": [
+        "long Jacobian products shrink distant gradients"
+      ],
+      "hint": "Each hidden vector depends on the preceding state and current input.",
+      "why": "Long Jacobian products shrink distant gradients. To investigate, plot gradient norm by time lag. Then introduce gated memory or shorter paths.",
+      "options": [
+        "long Jacobian products shrink distant gradients",
+        "inconsistent crops misalign skip tensors",
+        "a bad reshape interleaves examples and heads",
+        "unscaled logits saturate attention at large widths"
+      ]
+    },
+    {
+      "id": "ai.v2.024.3",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — long Jacobian products shrink distant gradients. Which check would give the most direct evidence?",
+      "answer": [
+        "plot gradient norm by time lag"
+      ],
+      "hint": "Focus on the assumption behind Vanilla RNN.",
+      "why": "Plot gradient norm by time lag. This targets the risk that long Jacobian products shrink distant gradients. Each hidden vector depends on the preceding state and current input.",
+      "options": [
+        "compare entropy across head dimensions",
+        "trace spatial sizes on odd image dimensions",
+        "check batched output against one-example evaluation",
+        "plot gradient norm by time lag"
+      ]
+    },
+    {
+      "id": "ai.v2.024.4",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "written"
+      ],
+      "objective": "Repair and verify · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Vanilla RNN issue and explain how to verify it.\nLong Jacobian products shrink distant gradients.",
+      "answer": [
+        "Introduce gated memory or shorter paths. Verify the result — plot gradient norm by time lag. Each hidden vector depends on the preceding state and current input."
+      ],
+      "hint": "Each hidden vector depends on the preceding state and current input.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "introduce gated memory or shorter paths",
+        "plot gradient norm by time lag"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that sequential dependence limits parallelism.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.024.5",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Long Jacobian products shrink distant gradients.\nB · Padding updates alter the final representation.",
+      "answer": [
+        "introduce gated memory or shorter paths",
+        "mask updates or pack variable-length sequences"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Vanilla RNN — introduce gated memory or shorter paths, since each hidden vector depends on the preceding state and current input.\nB · GRU — mask updates or pack variable-length sequences, since reset and update gates manage a single hidden state.",
+      "options": [
+        "introduce gated memory or shorter paths",
+        "mask updates or pack variable-length sequences",
+        "test a hand-built lower triangular allowance matrix",
+        "validate forget-gate bias and sequence length"
+      ]
+    },
+    {
+      "id": "ai.v2.024.6",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to retain useful information across long sequences and to model token order with a compact recurrent state. Match Vanilla RNN and LSTM to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Vanilla RNN can help model token order with a compact recurrent state because each hidden vector depends on the preceding state and current input. Failure to watch for — long Jacobian products shrink distant gradients. LSTM can help retain useful information across long sequences because a gated cell combines retained state and candidate content. Failure to watch for — forget gates near zero erase long-range evidence."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "each hidden vector depends on the preceding state and current input",
+        "a gated cell combines retained state and candidate content",
+        "model token order with a compact recurrent state",
+        "retain useful information across long sequences",
+        "long Jacobian products shrink distant gradients",
+        "forget gates near zero erase long-range evidence"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.024.7",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "calc"
+      ],
+      "objective": "Apply the concept · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Scalar recurrent derivative is .5 at each of eight steps. Magnitude of total derivative?",
+      "answer": [
+        "0.0039"
+      ],
+      "why": "Compute .5**8 = 0.00390625. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".5**8"
+    },
+    {
+      "id": "ai.v2.024.8",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Vanilla RNN. The goal is to model token order with a compact recurrent state. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because each hidden vector depends on the preceding state and current input. Budget for the possibility that sequential dependence limits parallelism. Before wider use, plot gradient norm by time lag. If the concern persists, introduce gated memory or shorter paths and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether long Jacobian products shrink distant gradients?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "sequential dependence limits parallelism",
+        "plot gradient norm by time lag",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if sequential dependence limits parallelism. Explain which evidence would change the decision.",
+      "mistake": "Promising that Vanilla RNN alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.024.9",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "Vanilla RNN",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Vanilla RNN",
+        "Transfer & recurrent networks",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Vanilla RNN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A multilingual sensor log has short labelled sequences but production sessions can be hours long.\n\nYou own the Vanilla RNN review. A colleague proposes the following change — introduce gated memory or shorter paths. Design a falsifiable check of its value, address the constraint that sequential dependence limits parallelism, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether long Jacobian products shrink distant gradients. In a controlled comparison, plot gradient norm by time lag. Hold the other changes fixed, then introduce gated memory or shorter paths and repeat on independent examples. Hold out sessions and evaluate by dependency distance with controlled padding. Record state reset behaviour and memory per stream. Compare the benefit against the cost — sequential dependence limits parallelism. Reject a stateful model that carries information between unrelated sessions. Freeze a paired test set for both versions. Include a targeted check (plot gradient norm by time lag) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Vanilla RNN. What evidence could rule it out?",
+      "why": "Each hidden vector depends on the preceding state and current input. The proposed intervention needs both a direct check and a decision rule. Reject a stateful model that carries information between unrelated sessions.",
+      "points": [
+        "plot gradient norm by time lag",
+        "Hold out sessions and evaluate by dependency distance with controlled padding. Record state reset behaviour and memory per stream.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a stateful model that carries information between unrelated sessions.",
+        "Freeze a paired test set for both versions. Include a targeted check (plot gradient norm by time lag) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether long Jacobian products shrink distant gradients.",
+      "mistake": "Ignoring the operational constraint — sequential dependence limits parallelism.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.025.0",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "choice"
+      ],
+      "objective": "Select a method · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "Which recurrent design maintains a separate cell state controlled by input, output and forget gates?",
+      "answer": [
+        "LSTM"
+      ],
+      "hint": "A gated cell combines retained state and candidate content.",
+      "why": "A gated cell combines retained state and candidate content. Forget gates near zero erase long-range evidence. To check, inspect gate values on delayed-copy sequences.",
+      "options": [
+        "Vanilla RNN",
+        "Temporal convolution",
+        "LSTM",
+        "GRU"
+      ]
+    },
+    {
+      "id": "ai.v2.025.1",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "LSTM · Explain the central mechanism from memory.",
+      "answer": [
+        "A gated cell combines retained state and candidate content."
+      ],
+      "hint": "Start from the goal — retain useful information across long sequences.",
+      "why": "This helps you retain useful information across long sequences. A remaining limitation is that four gate projections add parameters."
+    },
+    {
+      "id": "ai.v2.025.2",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses LSTM to retain useful information across long sequences. Which failure is most directly associated with that decision?",
+      "answer": [
+        "forget gates near zero erase long-range evidence"
+      ],
+      "hint": "A gated cell combines retained state and candidate content.",
+      "why": "Forget gates near zero erase long-range evidence. To investigate, inspect gate values on delayed-copy sequences. Then validate forget-gate bias and sequence length.",
+      "options": [
+        "bilinear interpolation invents class IDs in masks",
+        "forget gates near zero erase long-range evidence",
+        "inconsistent crops misalign skip tensors",
+        "padding updates alter the final representation"
+      ]
+    },
+    {
+      "id": "ai.v2.025.3",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — forget gates near zero erase long-range evidence. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect gate values on delayed-copy sequences"
+      ],
+      "hint": "Focus on the assumption behind LSTM.",
+      "why": "Inspect gate values on delayed-copy sequences. This targets the risk that forget gates near zero erase long-range evidence. A gated cell combines retained state and candidate content.",
+      "options": [
+        "append padding and compare predictions",
+        "inspect mask values after resizing",
+        "trace spatial sizes on odd image dimensions",
+        "inspect gate values on delayed-copy sequences"
+      ]
+    },
+    {
+      "id": "ai.v2.025.4",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "written"
+      ],
+      "objective": "Repair and verify · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this LSTM issue and explain how to verify it.\nForget gates near zero erase long-range evidence.",
+      "answer": [
+        "Validate forget-gate bias and sequence length. Verify the result — inspect gate values on delayed-copy sequences. A gated cell combines retained state and candidate content."
+      ],
+      "hint": "A gated cell combines retained state and candidate content.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate forget-gate bias and sequence length",
+        "inspect gate values on delayed-copy sequences"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that four gate projections add parameters.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.025.5",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Forget gates near zero erase long-range evidence.\nB · Positions beyond training length degrade predictions.",
+      "answer": [
+        "validate forget-gate bias and sequence length",
+        "validate a length-extension scheme before deployment"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · LSTM — validate forget-gate bias and sequence length, since a gated cell combines retained state and candidate content.\nB · Positional encoding — validate a length-extension scheme before deployment, since order information augments permutation-equivariant attention.",
+      "options": [
+        "test explicit axis permutations and shapes",
+        "validate forget-gate bias and sequence length",
+        "test a hand-built lower triangular allowance matrix",
+        "validate a length-extension scheme before deployment"
+      ]
+    },
+    {
+      "id": "ai.v2.025.6",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to learn several simultaneous token relations and to retain useful information across long sequences. Match LSTM and Multi-head attention to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "LSTM can help retain useful information across long sequences because a gated cell combines retained state and candidate content. Diagnostic — inspect gate values on delayed-copy sequences. Multi-head attention can help learn several simultaneous token relations because projected heads attend separately before output mixing. Diagnostic — check batched output against one-example evaluation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a gated cell combines retained state and candidate content",
+        "projected heads attend separately before output mixing",
+        "retain useful information across long sequences",
+        "learn several simultaneous token relations",
+        "inspect gate values on delayed-copy sequences",
+        "check batched output against one-example evaluation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.025.7",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "calc"
+      ],
+      "objective": "Apply the concept · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Previous cell 4, forget gate .75, input gate .5 and candidate −.6. New cell?",
+      "answer": [
+        "2.7"
+      ],
+      "why": "Compute .75*4+.5*(-.6) = 2.7. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".75*4+.5*(-.6)"
+    },
+    {
+      "id": "ai.v2.025.8",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering LSTM. The goal is to retain useful information across long sequences. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a gated cell combines retained state and candidate content. Budget for the possibility that four gate projections add parameters. Before wider use, inspect gate values on delayed-copy sequences. If the concern persists, validate forget-gate bias and sequence length and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether forget gates near zero erase long-range evidence?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "four gate projections add parameters",
+        "inspect gate values on delayed-copy sequences",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if four gate projections add parameters. Explain which evidence would change the decision.",
+      "mistake": "Promising that LSTM alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.025.9",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "LSTM",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "LSTM",
+        "Transfer & recurrent networks",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · LSTM",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A multilingual sensor log has short labelled sequences but production sessions can be hours long.\n\nYou own the LSTM review. A colleague proposes the following change — validate forget-gate bias and sequence length. Design a falsifiable check of its value, address the constraint that four gate projections add parameters, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether forget gates near zero erase long-range evidence. In a controlled comparison, inspect gate values on delayed-copy sequences. Hold the other changes fixed, then validate forget-gate bias and sequence length and repeat on independent examples. Hold out sessions and evaluate by dependency distance with controlled padding. Record state reset behaviour and memory per stream. Compare the benefit against the cost — four gate projections add parameters. Reject a stateful model that carries information between unrelated sessions. Reserve an independent set outside development. Vary the conditions surrounding this risk — forget gates near zero erase long-range evidence. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about LSTM. What evidence could rule it out?",
+      "why": "A gated cell combines retained state and candidate content. The proposed intervention needs both a direct check and a decision rule. Reject a stateful model that carries information between unrelated sessions.",
+      "points": [
+        "inspect gate values on delayed-copy sequences",
+        "Hold out sessions and evaluate by dependency distance with controlled padding. Record state reset behaviour and memory per stream.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a stateful model that carries information between unrelated sessions.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — forget gates near zero erase long-range evidence. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether forget gates near zero erase long-range evidence.",
+      "mistake": "Ignoring the operational constraint — four gate projections add parameters.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.026.0",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "choice"
+      ],
+      "objective": "Select a method · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to build a compact gated recurrent baseline. Which option most directly addresses this requirement?",
+      "answer": [
+        "GRU"
+      ],
+      "hint": "Reset and update gates manage a single hidden state.",
+      "why": "Reset and update gates manage a single hidden state. Padding updates alter the final representation. To check, append padding and compare predictions.",
+      "options": [
+        "GRU",
+        "U-Net",
+        "Semantic segmentation",
+        "Transfer learning"
+      ]
+    },
+    {
+      "id": "ai.v2.026.1",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "GRU · Explain the central mechanism from memory.",
+      "answer": [
+        "Reset and update gates manage a single hidden state."
+      ],
+      "hint": "Start from the goal — build a compact gated recurrent baseline.",
+      "why": "This helps you build a compact gated recurrent baseline. A remaining limitation is that the state lacks a separate cell channel."
+    },
+    {
+      "id": "ai.v2.026.2",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses GRU to build a compact gated recurrent baseline. Which failure is most directly associated with that decision?",
+      "answer": [
+        "padding updates alter the final representation"
+      ],
+      "hint": "Reset and update gates manage a single hidden state.",
+      "why": "Padding updates alter the final representation. To investigate, append padding and compare predictions. Then mask updates or pack variable-length sequences.",
+      "options": [
+        "inconsistent crops misalign skip tensors",
+        "bilinear interpolation invents class IDs in masks",
+        "domain mismatch leaves features insensitive to target patterns",
+        "padding updates alter the final representation"
+      ]
+    },
+    {
+      "id": "ai.v2.026.3",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — padding updates alter the final representation. Which check would give the most direct evidence?",
+      "answer": [
+        "append padding and compare predictions"
+      ],
+      "hint": "Focus on the assumption behind GRU.",
+      "why": "Append padding and compare predictions. This targets the risk that padding updates alter the final representation. Reset and update gates manage a single hidden state.",
+      "options": [
+        "append padding and compare predictions",
+        "compare a linear probe with training from scratch",
+        "inspect mask values after resizing",
+        "trace spatial sizes on odd image dimensions"
+      ]
+    },
+    {
+      "id": "ai.v2.026.4",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "written"
+      ],
+      "objective": "Repair and verify · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this GRU issue and explain how to verify it.\nPadding updates alter the final representation.",
+      "answer": [
+        "Mask updates or pack variable-length sequences. Verify the result — append padding and compare predictions. Reset and update gates manage a single hidden state."
+      ],
+      "hint": "Reset and update gates manage a single hidden state.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "mask updates or pack variable-length sequences",
+        "append padding and compare predictions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that the state lacks a separate cell channel.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.026.5",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Padding updates alter the final representation.\nB · Positions beyond training length degrade predictions.",
+      "answer": [
+        "mask updates or pack variable-length sequences",
+        "validate a length-extension scheme before deployment"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · GRU — mask updates or pack variable-length sequences, since reset and update gates manage a single hidden state.\nB · Positional encoding — validate a length-extension scheme before deployment, since order information augments permutation-equivariant attention.",
+      "options": [
+        "test a hand-built lower triangular allowance matrix",
+        "validate a length-extension scheme before deployment",
+        "mask updates or pack variable-length sequences",
+        "test explicit axis permutations and shapes"
+      ]
+    },
+    {
+      "id": "ai.v2.026.6",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to build a compact gated recurrent baseline and to learn several simultaneous token relations. Match GRU and Multi-head attention to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "GRU can help build a compact gated recurrent baseline because reset and update gates manage a single hidden state. Constraint — the state lacks a separate cell channel. Multi-head attention can help learn several simultaneous token relations because projected heads attend separately before output mixing. Constraint — small heads can constrain per-head expressivity."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "reset and update gates manage a single hidden state",
+        "projected heads attend separately before output mixing",
+        "build a compact gated recurrent baseline",
+        "learn several simultaneous token relations",
+        "the state lacks a separate cell channel",
+        "small heads can constrain per-head expressivity"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.026.7",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "calc"
+      ],
+      "objective": "Apply the concept · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Under h=z·old+(1−z)·candidate, z=.8, old=2 and candidate=−3. Updated GRU state?",
+      "answer": [
+        "1"
+      ],
+      "why": "Compute .8*2+.2*(-3) = 1. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".8*2+.2*(-3)"
+    },
+    {
+      "id": "ai.v2.026.8",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering GRU. The goal is to build a compact gated recurrent baseline. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because reset and update gates manage a single hidden state. Budget for the possibility that the state lacks a separate cell channel. Before wider use, append padding and compare predictions. If the concern persists, mask updates or pack variable-length sequences and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether padding updates alter the final representation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "the state lacks a separate cell channel",
+        "append padding and compare predictions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if the state lacks a separate cell channel. Explain which evidence would change the decision.",
+      "mistake": "Promising that GRU alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.026.9",
+      "subject": "ai",
+      "topic": "Transfer & recurrent networks",
+      "subtopic": "GRU",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "GRU",
+        "Transfer & recurrent networks",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · GRU",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A multilingual sensor log has short labelled sequences but production sessions can be hours long.\n\nYou own the GRU review. A colleague proposes the following change — mask updates or pack variable-length sequences. Design a falsifiable check of its value, address the constraint that the state lacks a separate cell channel, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether padding updates alter the final representation. In a controlled comparison, append padding and compare predictions. Hold the other changes fixed, then mask updates or pack variable-length sequences and repeat on independent examples. Hold out sessions and evaluate by dependency distance with controlled padding. Record state reset behaviour and memory per stream. Compare the benefit against the cost — the state lacks a separate cell channel. Reject a stateful model that carries information between unrelated sessions. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, append padding and compare predictions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about GRU. What evidence could rule it out?",
+      "why": "Reset and update gates manage a single hidden state. The proposed intervention needs both a direct check and a decision rule. Reject a stateful model that carries information between unrelated sessions.",
+      "points": [
+        "append padding and compare predictions",
+        "Hold out sessions and evaluate by dependency distance with controlled padding. Record state reset behaviour and memory per stream.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a stateful model that carries information between unrelated sessions.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, append padding and compare predictions. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether padding updates alter the final representation.",
+      "mistake": "Ignoring the operational constraint — the state lacks a separate cell channel.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

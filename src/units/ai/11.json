@@ -1,0 +1,1344 @@
+{
+  "id": "ai-11",
+  "topic": "Normalisation & optimisers",
+  "notes": [
+    {
+      "title": "Batch normalisation",
+      "concept": "Training estimates channel statistics and inference commonly uses running estimates.",
+      "example": "To stabilise convolutional activations with batch statistics, watch for this problem — evaluation in training mode makes predictions batch-dependent. One response is to switch to evaluation mode and verify stored statistics.",
+      "formula": "Inference uses population mean 4, variance 9, scale 2, bias 1. Output for x=10 ignoring epsilon?\nCompute 2*(10-4)/sqrt(9)+1 = 5. Keep the units in the question."
+    },
+    {
+      "title": "Layer normalisation",
+      "concept": "Statistics span selected feature dimensions within an example.",
+      "example": "To normalise each token independently of other batch members, watch for this problem — normalising across time exposes future positions. One response is to normalise only the intended hidden dimensions.",
+      "formula": "For one token [1,3,5], compute layer-normalised first coordinate using population variance and no affine transform or epsilon.\nCompute (1-3)/sqrt(8/3) = -1.22474. Round only at the end."
+    },
+    {
+      "title": "AdamW",
+      "concept": "Weights shrink separately from moment-normalised gradients.",
+      "example": "To combine adaptive updates with decoupled weight decay, watch for this problem — adding an L2 term as well double-counts shrinkage. One response is to use one documented decay policy.",
+      "formula": "Weight 5, learning rate .02, decay .1, zero adaptive update. AdamW weight after one step?\nCompute 5*(1-.02*.1) = 4.99. Keep the units in the question."
+    },
+    {
+      "title": "Learning-rate warmup",
+      "concept": "The step size rises gradually toward a peak.",
+      "example": "To avoid unstable early transformer updates, watch for this problem — counting microbatches shortens warmup under accumulation. One response is to advance the schedule on actual parameter updates.",
+      "formula": "Linear warmup from zero to .008 over 400 optimiser steps. LR after 600 microbatches accumulated in fours?\nCompute .008*(600/4)/400 = 0.003. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.011.0",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "choice"
+      ],
+      "objective": "Select a method · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to stabilise convolutional activations with batch statistics. Which option most directly addresses this requirement?",
+      "answer": [
+        "Batch normalisation"
+      ],
+      "hint": "Training estimates channel statistics and inference commonly uses running estimates.",
+      "why": "Training estimates channel statistics and inference commonly uses running estimates. Evaluation in training mode makes predictions batch-dependent. To check, predict the same sample with different neighbours.",
+      "options": [
+        "He initialisation",
+        "Batch normalisation",
+        "ReLU",
+        "Layer normalisation"
+      ]
+    },
+    {
+      "id": "ai.v2.011.1",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Batch normalisation · Explain the central mechanism from memory.",
+      "answer": [
+        "Training estimates channel statistics and inference commonly uses running estimates."
+      ],
+      "hint": "Start from the goal — stabilise convolutional activations with batch statistics.",
+      "why": "This helps you stabilise convolutional activations with batch statistics. A remaining limitation is that small batches produce noisy estimates."
+    },
+    {
+      "id": "ai.v2.011.2",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Batch normalisation to stabilise convolutional activations with batch statistics. Which failure is most directly associated with that decision?",
+      "answer": [
+        "evaluation in training mode makes predictions batch-dependent"
+      ],
+      "hint": "Training estimates channel statistics and inference commonly uses running estimates.",
+      "why": "Evaluation in training mode makes predictions batch-dependent. To investigate, predict the same sample with different neighbours. Then switch to evaluation mode and verify stored statistics.",
+      "options": [
+        "evaluation in training mode makes predictions batch-dependent",
+        "normalising across time exposes future positions",
+        "a unit with consistently negative inputs stops learning",
+        "incorrect weight orientation swaps fan conventions"
+      ]
+    },
+    {
+      "id": "ai.v2.011.3",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — evaluation in training mode makes predictions batch-dependent. Which check would give the most direct evidence?",
+      "answer": [
+        "predict the same sample with different neighbours"
+      ],
+      "hint": "Focus on the assumption behind Batch normalisation.",
+      "why": "Predict the same sample with different neighbours. This targets the risk that evaluation in training mode makes predictions batch-dependent. Training estimates channel statistics and inference commonly uses running estimates.",
+      "options": [
+        "measure layerwise second moments on random inputs",
+        "predict the same sample with different neighbours",
+        "measure the fraction of active outputs per unit",
+        "change a future token and compare earlier outputs"
+      ]
+    },
+    {
+      "id": "ai.v2.011.4",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "written"
+      ],
+      "objective": "Repair and verify · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Batch normalisation issue and explain how to verify it.\nEvaluation in training mode makes predictions batch-dependent.",
+      "answer": [
+        "Switch to evaluation mode and verify stored statistics. Verify the result — predict the same sample with different neighbours. Training estimates channel statistics and inference commonly uses running estimates."
+      ],
+      "hint": "Training estimates channel statistics and inference commonly uses running estimates.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "switch to evaluation mode and verify stored statistics",
+        "predict the same sample with different neighbours"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that small batches produce noisy estimates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.011.5",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Evaluation in training mode makes predictions batch-dependent.\nB · Normalising across time exposes future positions.",
+      "answer": [
+        "switch to evaluation mode and verify stored statistics",
+        "normalise only the intended hidden dimensions"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Batch normalisation — switch to evaluation mode and verify stored statistics, since training estimates channel statistics and inference commonly uses running estimates.\nB · Layer normalisation — normalise only the intended hidden dimensions, since statistics span selected feature dimensions within an example.",
+      "options": [
+        "reduce early stride or filter before subsampling",
+        "switch to evaluation mode and verify stored statistics",
+        "normalise only the intended hidden dimensions",
+        "use one documented decay policy"
+      ]
+    },
+    {
+      "id": "ai.v2.011.6",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to stabilise convolutional activations with batch statistics and to combine adaptive updates with decoupled weight decay. Match Batch normalisation and AdamW to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Batch normalisation can help stabilise convolutional activations with batch statistics because training estimates channel statistics and inference commonly uses running estimates. Constraint — small batches produce noisy estimates. AdamW can help combine adaptive updates with decoupled weight decay because weights shrink separately from moment-normalised gradients. Constraint — decay strength interacts with the learning-rate schedule."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "training estimates channel statistics and inference commonly uses running estimates",
+        "weights shrink separately from moment-normalised gradients",
+        "stabilise convolutional activations with batch statistics",
+        "combine adaptive updates with decoupled weight decay",
+        "small batches produce noisy estimates",
+        "decay strength interacts with the learning-rate schedule"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.011.7",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "calc"
+      ],
+      "objective": "Apply the concept · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Inference uses population mean 4, variance 9, scale 2, bias 1. Output for x=10 ignoring epsilon?",
+      "answer": [
+        "5"
+      ],
+      "why": "Compute 2*(10-4)/sqrt(9)+1 = 5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2*(10-4)/sqrt(9)+1"
+    },
+    {
+      "id": "ai.v2.011.8",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Batch normalisation. The goal is to stabilise convolutional activations with batch statistics. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because training estimates channel statistics and inference commonly uses running estimates. Budget for the possibility that small batches produce noisy estimates. Before wider use, predict the same sample with different neighbours. If the concern persists, switch to evaluation mode and verify stored statistics and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether evaluation in training mode makes predictions batch-dependent?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "small batches produce noisy estimates",
+        "predict the same sample with different neighbours",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if small batches produce noisy estimates. Explain which evidence would change the decision.",
+      "mistake": "Promising that Batch normalisation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.011.9",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Batch normalisation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Batch normalisation",
+        "Normalisation & optimisers",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Batch normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "The same image receives different predictions depending on other images in its evaluation batch.\n\nYou own the Batch normalisation review. A colleague proposes the following change — switch to evaluation mode and verify stored statistics. Design a falsifiable check of its value, address the constraint that small batches produce noisy estimates, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether evaluation in training mode makes predictions batch-dependent. In a controlled comparison, predict the same sample with different neighbours. Hold the other changes fixed, then switch to evaluation mode and verify stored statistics and repeat on independent examples. Repeat evaluation in isolation, shuffled batches and fixed batches. Check training flags and stored statistics separately from optimizer state. Compare the benefit against the cost — small batches produce noisy estimates. A model chosen for independent scoring must pass the invariance check. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — evaluation in training mode makes predictions batch-dependent. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Batch normalisation. What evidence could rule it out?",
+      "why": "Training estimates channel statistics and inference commonly uses running estimates. The proposed intervention needs both a direct check and a decision rule. A model chosen for independent scoring must pass the invariance check.",
+      "points": [
+        "predict the same sample with different neighbours",
+        "Repeat evaluation in isolation, shuffled batches and fixed batches. Check training flags and stored statistics separately from optimizer state.",
+        "Compare the intervention against the unchanged baseline",
+        "A model chosen for independent scoring must pass the invariance check.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — evaluation in training mode makes predictions batch-dependent. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether evaluation in training mode makes predictions batch-dependent.",
+      "mistake": "Ignoring the operational constraint — small batches produce noisy estimates.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.012.0",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "choice"
+      ],
+      "objective": "Select a method · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to normalise each token independently of other batch members. Which option most directly addresses this requirement?",
+      "answer": [
+        "Layer normalisation"
+      ],
+      "hint": "Statistics span selected feature dimensions within an example.",
+      "why": "Statistics span selected feature dimensions within an example. Normalising across time exposes future positions. To check, change a future token and compare earlier outputs.",
+      "options": [
+        "Learning-rate warmup",
+        "Backpropagation",
+        "He initialisation",
+        "Layer normalisation"
+      ]
+    },
+    {
+      "id": "ai.v2.012.1",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Layer normalisation · Explain the central mechanism from memory.",
+      "answer": [
+        "Statistics span selected feature dimensions within an example."
+      ],
+      "hint": "Start from the goal — normalise each token independently of other batch members.",
+      "why": "This helps you normalise each token independently of other batch members. A remaining limitation is that feature scale information is partly removed."
+    },
+    {
+      "id": "ai.v2.012.2",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Layer normalisation to normalise each token independently of other batch members. Which failure is most directly associated with that decision?",
+      "answer": [
+        "normalising across time exposes future positions"
+      ],
+      "hint": "Statistics span selected feature dimensions within an example.",
+      "why": "Normalising across time exposes future positions. To investigate, change a future token and compare earlier outputs. Then normalise only the intended hidden dimensions.",
+      "options": [
+        "an accidental detach cuts a gradient path",
+        "normalising across time exposes future positions",
+        "incorrect weight orientation swaps fan conventions",
+        "counting microbatches shortens warmup under accumulation"
+      ]
+    },
+    {
+      "id": "ai.v2.012.3",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — normalising across time exposes future positions. Which check would give the most direct evidence?",
+      "answer": [
+        "change a future token and compare earlier outputs"
+      ],
+      "hint": "Focus on the assumption behind Layer normalisation.",
+      "why": "Change a future token and compare earlier outputs. This targets the risk that normalising across time exposes future positions. Statistics span selected feature dimensions within an example.",
+      "options": [
+        "change a future token and compare earlier outputs",
+        "compare analytic gradients with central differences on a tiny network",
+        "measure layerwise second moments on random inputs",
+        "plot learning rate against optimizer steps"
+      ]
+    },
+    {
+      "id": "ai.v2.012.4",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "written"
+      ],
+      "objective": "Repair and verify · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Layer normalisation issue and explain how to verify it.\nNormalising across time exposes future positions.",
+      "answer": [
+        "Normalise only the intended hidden dimensions. Verify the result — change a future token and compare earlier outputs. Statistics span selected feature dimensions within an example."
+      ],
+      "hint": "Statistics span selected feature dimensions within an example.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "normalise only the intended hidden dimensions",
+        "change a future token and compare earlier outputs"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that feature scale information is partly removed.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.012.5",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Normalising across time exposes future positions.\nB · Changing channel count breaks shape compatibility.",
+      "answer": [
+        "normalise only the intended hidden dimensions",
+        "project the shortcut when dimensions change"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Layer normalisation — normalise only the intended hidden dimensions, since statistics span selected feature dimensions within an example.\nB · Residual connections — project the shortcut when dimensions change, since a block adds a learned residual to its input.",
+      "options": [
+        "project the shortcut when dimensions change",
+        "reduce early stride or filter before subsampling",
+        "mix dilation rates with dense kernels",
+        "normalise only the intended hidden dimensions"
+      ]
+    },
+    {
+      "id": "ai.v2.012.6",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to expand receptive field without pooling and to normalise each token independently of other batch members. Match Layer normalisation and Dilated convolution to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Layer normalisation can help normalise each token independently of other batch members because statistics span selected feature dimensions within an example. Failure to watch for — normalising across time exposes future positions. Dilated convolution can help expand receptive field without pooling because gaps between kernel samples cover a wider area. Failure to watch for — repeated identical dilations create grid artefacts."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "statistics span selected feature dimensions within an example",
+        "gaps between kernel samples cover a wider area",
+        "normalise each token independently of other batch members",
+        "expand receptive field without pooling",
+        "normalising across time exposes future positions",
+        "repeated identical dilations create grid artefacts"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.012.7",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "calc"
+      ],
+      "objective": "Apply the concept · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For one token [1,3,5], compute layer-normalised first coordinate using population variance and no affine transform or epsilon.",
+      "answer": [
+        "-1.2247"
+      ],
+      "why": "Compute (1-3)/sqrt(8/3) = -1.22474. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(1-3)/sqrt(8/3)"
+    },
+    {
+      "id": "ai.v2.012.8",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Layer normalisation. The goal is to normalise each token independently of other batch members. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because statistics span selected feature dimensions within an example. Budget for the possibility that feature scale information is partly removed. Before wider use, change a future token and compare earlier outputs. If the concern persists, normalise only the intended hidden dimensions and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether normalising across time exposes future positions?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "feature scale information is partly removed",
+        "change a future token and compare earlier outputs",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if feature scale information is partly removed. Explain which evidence would change the decision.",
+      "mistake": "Promising that Layer normalisation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.012.9",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Layer normalisation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Layer normalisation",
+        "Normalisation & optimisers",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Layer normalisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "The same image receives different predictions depending on other images in its evaluation batch.\n\nYou own the Layer normalisation review. A colleague proposes the following change — normalise only the intended hidden dimensions. Design a falsifiable check of its value, address the constraint that feature scale information is partly removed, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether normalising across time exposes future positions. In a controlled comparison, change a future token and compare earlier outputs. Hold the other changes fixed, then normalise only the intended hidden dimensions and repeat on independent examples. Repeat evaluation in isolation, shuffled batches and fixed batches. Check training flags and stored statistics separately from optimizer state. Compare the benefit against the cost — feature scale information is partly removed. A model chosen for independent scoring must pass the invariance check. Freeze a paired test set for both versions. Include a targeted check (change a future token and compare earlier outputs) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Layer normalisation. What evidence could rule it out?",
+      "why": "Statistics span selected feature dimensions within an example. The proposed intervention needs both a direct check and a decision rule. A model chosen for independent scoring must pass the invariance check.",
+      "points": [
+        "change a future token and compare earlier outputs",
+        "Repeat evaluation in isolation, shuffled batches and fixed batches. Check training flags and stored statistics separately from optimizer state.",
+        "Compare the intervention against the unchanged baseline",
+        "A model chosen for independent scoring must pass the invariance check.",
+        "Freeze a paired test set for both versions. Include a targeted check (change a future token and compare earlier outputs) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether normalising across time exposes future positions.",
+      "mistake": "Ignoring the operational constraint — feature scale information is partly removed.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.013.0",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "choice"
+      ],
+      "objective": "Select a method · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to combine adaptive updates with decoupled weight decay. Which option most directly addresses this requirement?",
+      "answer": [
+        "AdamW"
+      ],
+      "hint": "Weights shrink separately from moment-normalised gradients.",
+      "why": "Weights shrink separately from moment-normalised gradients. Adding an L2 term as well double-counts shrinkage. To check, inspect optimizer groups and the loss definition.",
+      "options": [
+        "Residual connections",
+        "AdamW",
+        "Convolution",
+        "Xavier initialisation"
+      ]
+    },
+    {
+      "id": "ai.v2.013.1",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "AdamW · Explain the central mechanism from memory.",
+      "answer": [
+        "Weights shrink separately from moment-normalised gradients."
+      ],
+      "hint": "Start from the goal — combine adaptive updates with decoupled weight decay.",
+      "why": "This helps you combine adaptive updates with decoupled weight decay. A remaining limitation is that decay strength interacts with the learning-rate schedule."
+    },
+    {
+      "id": "ai.v2.013.2",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses AdamW to combine adaptive updates with decoupled weight decay. Which failure is most directly associated with that decision?",
+      "answer": [
+        "adding an L2 term as well double-counts shrinkage"
+      ],
+      "hint": "Weights shrink separately from moment-normalised gradients.",
+      "why": "Adding an L2 term as well double-counts shrinkage. To investigate, inspect optimizer groups and the loss definition. Then use one documented decay policy.",
+      "options": [
+        "changing channel count breaks shape compatibility",
+        "adding an L2 term as well double-counts shrinkage",
+        "excess variance saturates hidden units",
+        "stride discards small high-frequency details"
+      ]
+    },
+    {
+      "id": "ai.v2.013.3",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — adding an L2 term as well double-counts shrinkage. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect optimizer groups and the loss definition"
+      ],
+      "hint": "Focus on the assumption behind AdamW.",
+      "why": "Inspect optimizer groups and the loss definition. This targets the risk that adding an L2 term as well double-counts shrinkage. Weights shrink separately from moment-normalised gradients.",
+      "options": [
+        "trace both branch shapes at a downsampling block",
+        "compare shifted thin-line inputs",
+        "inspect optimizer groups and the loss definition",
+        "plot tanh activations near the endpoints"
+      ]
+    },
+    {
+      "id": "ai.v2.013.4",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "written"
+      ],
+      "objective": "Repair and verify · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this AdamW issue and explain how to verify it.\nAdding an L2 term as well double-counts shrinkage.",
+      "answer": [
+        "Use one documented decay policy. Verify the result — inspect optimizer groups and the loss definition. Weights shrink separately from moment-normalised gradients."
+      ],
+      "hint": "Weights shrink separately from moment-normalised gradients.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use one documented decay policy",
+        "inspect optimizer groups and the loss definition"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that decay strength interacts with the learning-rate schedule.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.013.5",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Adding an L2 term as well double-counts shrinkage.\nB · Stride discards small high-frequency details.",
+      "answer": [
+        "use one documented decay policy",
+        "reduce early stride or filter before subsampling"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · AdamW — use one documented decay policy, since weights shrink separately from moment-normalised gradients.\nB · Convolution — reduce early stride or filter before subsampling, since the same kernel slides over image locations.",
+      "options": [
+        "balance acquisition sources across labels",
+        "use one documented decay policy",
+        "reduce early stride or filter before subsampling",
+        "mix dilation rates with dense kernels"
+      ]
+    },
+    {
+      "id": "ai.v2.013.6",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to combine adaptive updates with decoupled weight decay and to expand receptive field without pooling. Match AdamW and Dilated convolution to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "AdamW can help combine adaptive updates with decoupled weight decay because weights shrink separately from moment-normalised gradients. Diagnostic — inspect optimizer groups and the loss definition. Dilated convolution can help expand receptive field without pooling because gaps between kernel samples cover a wider area. Diagnostic — inspect impulse responses for unsampled positions."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "weights shrink separately from moment-normalised gradients",
+        "gaps between kernel samples cover a wider area",
+        "combine adaptive updates with decoupled weight decay",
+        "expand receptive field without pooling",
+        "inspect optimizer groups and the loss definition",
+        "inspect impulse responses for unsampled positions"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.013.7",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "calc"
+      ],
+      "objective": "Apply the concept · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Weight 5, learning rate .02, decay .1, zero adaptive update. AdamW weight after one step?",
+      "answer": [
+        "4.99"
+      ],
+      "why": "Compute 5*(1-.02*.1) = 4.99. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "5*(1-.02*.1)"
+    },
+    {
+      "id": "ai.v2.013.8",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering AdamW. The goal is to combine adaptive updates with decoupled weight decay. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because weights shrink separately from moment-normalised gradients. Budget for the possibility that decay strength interacts with the learning-rate schedule. Before wider use, inspect optimizer groups and the loss definition. If the concern persists, use one documented decay policy and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether adding an L2 term as well double-counts shrinkage?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "decay strength interacts with the learning-rate schedule",
+        "inspect optimizer groups and the loss definition",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if decay strength interacts with the learning-rate schedule. Explain which evidence would change the decision.",
+      "mistake": "Promising that AdamW alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.013.9",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "AdamW",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "AdamW",
+        "Normalisation & optimisers",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · AdamW",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "The same image receives different predictions depending on other images in its evaluation batch.\n\nYou own the AdamW review. A colleague proposes the following change — use one documented decay policy. Design a falsifiable check of its value, address the constraint that decay strength interacts with the learning-rate schedule, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether adding an L2 term as well double-counts shrinkage. In a controlled comparison, inspect optimizer groups and the loss definition. Hold the other changes fixed, then use one documented decay policy and repeat on independent examples. Repeat evaluation in isolation, shuffled batches and fixed batches. Check training flags and stored statistics separately from optimizer state. Compare the benefit against the cost — decay strength interacts with the learning-rate schedule. A model chosen for independent scoring must pass the invariance check. Reserve an independent set outside development. Vary the conditions surrounding this risk — adding an L2 term as well double-counts shrinkage. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about AdamW. What evidence could rule it out?",
+      "why": "Weights shrink separately from moment-normalised gradients. The proposed intervention needs both a direct check and a decision rule. A model chosen for independent scoring must pass the invariance check.",
+      "points": [
+        "inspect optimizer groups and the loss definition",
+        "Repeat evaluation in isolation, shuffled batches and fixed batches. Check training flags and stored statistics separately from optimizer state.",
+        "Compare the intervention against the unchanged baseline",
+        "A model chosen for independent scoring must pass the invariance check.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — adding an L2 term as well double-counts shrinkage. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether adding an L2 term as well double-counts shrinkage.",
+      "mistake": "Ignoring the operational constraint — decay strength interacts with the learning-rate schedule.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.014.0",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "choice"
+      ],
+      "objective": "Select a method · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "Which schedule deliberately starts with tiny updates before reaching the planned learning rate?",
+      "answer": [
+        "Learning-rate warmup"
+      ],
+      "hint": "The step size rises gradually toward a peak.",
+      "why": "The step size rises gradually toward a peak. Counting microbatches shortens warmup under accumulation. To check, plot learning rate against optimizer steps.",
+      "options": [
+        "Learning-rate warmup",
+        "Gradient clipping",
+        "Step decay from the peak",
+        "Constant learning rate"
+      ]
+    },
+    {
+      "id": "ai.v2.014.1",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Learning-rate warmup · Explain the central mechanism from memory.",
+      "answer": [
+        "The step size rises gradually toward a peak."
+      ],
+      "hint": "Start from the goal — avoid unstable early transformer updates.",
+      "why": "This helps you avoid unstable early transformer updates. A remaining limitation is that long warmup consumes a short training budget."
+    },
+    {
+      "id": "ai.v2.014.2",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Learning-rate warmup to avoid unstable early transformer updates. Which failure is most directly associated with that decision?",
+      "answer": [
+        "counting microbatches shortens warmup under accumulation"
+      ],
+      "hint": "The step size rises gradually toward a peak.",
+      "why": "Counting microbatches shortens warmup under accumulation. To investigate, plot learning rate against optimizer steps. Then advance the schedule on actual parameter updates.",
+      "options": [
+        "excess variance saturates hidden units",
+        "normalising across time exposes future positions",
+        "changing channel count breaks shape compatibility",
+        "counting microbatches shortens warmup under accumulation"
+      ]
+    },
+    {
+      "id": "ai.v2.014.3",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — counting microbatches shortens warmup under accumulation. Which check would give the most direct evidence?",
+      "answer": [
+        "plot learning rate against optimizer steps"
+      ],
+      "hint": "Focus on the assumption behind Learning-rate warmup.",
+      "why": "Plot learning rate against optimizer steps. This targets the risk that counting microbatches shortens warmup under accumulation. The step size rises gradually toward a peak.",
+      "options": [
+        "change a future token and compare earlier outputs",
+        "trace both branch shapes at a downsampling block",
+        "plot tanh activations near the endpoints",
+        "plot learning rate against optimizer steps"
+      ]
+    },
+    {
+      "id": "ai.v2.014.4",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "written"
+      ],
+      "objective": "Repair and verify · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Learning-rate warmup issue and explain how to verify it.\nCounting microbatches shortens warmup under accumulation.",
+      "answer": [
+        "Advance the schedule on actual parameter updates. Verify the result — plot learning rate against optimizer steps. The step size rises gradually toward a peak."
+      ],
+      "hint": "The step size rises gradually toward a peak.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "advance the schedule on actual parameter updates",
+        "plot learning rate against optimizer steps"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that long warmup consumes a short training budget.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.014.5",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Counting microbatches shortens warmup under accumulation.\nB · Small objects vanish after resizing.",
+      "answer": [
+        "advance the schedule on actual parameter updates",
+        "use multiscale features or higher resolution"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Learning-rate warmup — advance the schedule on actual parameter updates, since the step size rises gradually toward a peak.\nB · Object detection — use multiscale features or higher resolution, since each prediction includes box coordinates and class confidence.",
+      "options": [
+        "reduce early stride or filter before subsampling",
+        "mix dilation rates with dense kernels",
+        "advance the schedule on actual parameter updates",
+        "use multiscale features or higher resolution"
+      ]
+    },
+    {
+      "id": "ai.v2.014.6",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to extract local patterns with shared spatial filters and to avoid unstable early transformer updates. Match Learning-rate warmup and Convolution to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Learning-rate warmup can help avoid unstable early transformer updates because the step size rises gradually toward a peak. Constraint — long warmup consumes a short training budget. Convolution can help extract local patterns with shared spatial filters because the same kernel slides over image locations. Constraint — larger maps require more compute."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the step size rises gradually toward a peak",
+        "the same kernel slides over image locations",
+        "avoid unstable early transformer updates",
+        "extract local patterns with shared spatial filters",
+        "long warmup consumes a short training budget",
+        "larger maps require more compute"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.014.7",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "calc"
+      ],
+      "objective": "Apply the concept · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Linear warmup from zero to .008 over 400 optimiser steps. LR after 600 microbatches accumulated in fours?",
+      "answer": [
+        "0.003"
+      ],
+      "why": "Compute .008*(600/4)/400 = 0.003. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".008*(600/4)/400"
+    },
+    {
+      "id": "ai.v2.014.8",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Learning-rate warmup. The goal is to avoid unstable early transformer updates. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the step size rises gradually toward a peak. Budget for the possibility that long warmup consumes a short training budget. Before wider use, plot learning rate against optimizer steps. If the concern persists, advance the schedule on actual parameter updates and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether counting microbatches shortens warmup under accumulation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "long warmup consumes a short training budget",
+        "plot learning rate against optimizer steps",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if long warmup consumes a short training budget. Explain which evidence would change the decision.",
+      "mistake": "Promising that Learning-rate warmup alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.014.9",
+      "subject": "ai",
+      "topic": "Normalisation & optimisers",
+      "subtopic": "Learning-rate warmup",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Learning-rate warmup",
+        "Normalisation & optimisers",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Learning-rate warmup",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "The same image receives different predictions depending on other images in its evaluation batch.\n\nYou own the Learning-rate warmup review. A colleague proposes the following change — advance the schedule on actual parameter updates. Design a falsifiable check of its value, address the constraint that long warmup consumes a short training budget, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether counting microbatches shortens warmup under accumulation. In a controlled comparison, plot learning rate against optimizer steps. Hold the other changes fixed, then advance the schedule on actual parameter updates and repeat on independent examples. Repeat evaluation in isolation, shuffled batches and fixed batches. Check training flags and stored statistics separately from optimizer state. Compare the benefit against the cost — long warmup consumes a short training budget. A model chosen for independent scoring must pass the invariance check. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot learning rate against optimizer steps. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Learning-rate warmup. What evidence could rule it out?",
+      "why": "The step size rises gradually toward a peak. The proposed intervention needs both a direct check and a decision rule. A model chosen for independent scoring must pass the invariance check.",
+      "points": [
+        "plot learning rate against optimizer steps",
+        "Repeat evaluation in isolation, shuffled batches and fixed batches. Check training flags and stored statistics separately from optimizer state.",
+        "Compare the intervention against the unchanged baseline",
+        "A model chosen for independent scoring must pass the invariance check.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot learning rate against optimizer steps. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether counting microbatches shortens warmup under accumulation.",
+      "mistake": "Ignoring the operational constraint — long warmup consumes a short training budget.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

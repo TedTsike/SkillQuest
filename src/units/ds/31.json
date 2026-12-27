@@ -1,0 +1,1678 @@
+{
+  "id": "ds-31",
+  "topic": "Cleaning & missingness",
+  "notes": [
+    {
+      "title": "Exploratory profiling",
+      "concept": "Column summaries and key counts expose structure.",
+      "example": "To understand a newly acquired retail table, watch for this problem — a plausible average hides mixed currencies. One response is to convert with dated rates before aggregating.",
+      "formula": "A shop reports USD 100 and EUR 80 at USD 1.25 per euro. Total in USD?\nCompute 100+80*1.25 = 200. Keep the units in the question."
+    },
+    {
+      "title": "Missingness indicators",
+      "concept": "A binary mask records which entries were missing.",
+      "example": "To preserve information that a measurement was absent, watch for this problem — missingness reflects a process that later changes. One response is to validate mask utility on later cohorts.",
+      "formula": "Out of 60 records, 15 lack age, 9 lack income and 5 lack both. Complete records?\nCompute 60-15-9+5 = 41. Keep the units in the question."
+    },
+    {
+      "title": "Multiple imputation",
+      "concept": "Several plausible completions yield pooled estimates.",
+      "example": "To propagate uncertainty from incomplete covariates, watch for this problem — single mean substitution suppresses variability. One response is to fit a defensible imputation model and pool uncertainty.",
+      "formula": "Rubin pooling with mean within variance 3, between variance 2 and 4 imputations. Total variance?\nCompute 3+(1+1/4)*2 = 5.5. Keep the units in the question."
+    },
+    {
+      "title": "IQR screening",
+      "concept": "Fences extend beyond quartiles by a multiple of their gap.",
+      "example": "To flag unusual transaction amounts robustly, watch for this problem — legitimate bulk orders are removed as errors. One response is to separate confirmed errors from rare valid records.",
+      "formula": "Q1=12 and Q3=24. Upper 1.5-IQR fence?\nCompute 24+1.5*(24-12) = 42. Keep the units in the question."
+    },
+    {
+      "title": "Log transformation",
+      "concept": "Logs turn products into sums.",
+      "example": "To model multiplicative changes in positive sales, watch for this problem — naive exponentiation understates a conditional arithmetic mean. One response is to use a justified retransformation correction.",
+      "formula": "Normally distributed log outcome with mean zero and variance .5. Original-scale mean?\nCompute exp(.5/2) = 1.28403. Round only at the end."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.031.0",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "choice"
+      ],
+      "objective": "Select a method · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to understand a newly acquired retail table. Which option most directly addresses this requirement?",
+      "answer": [
+        "Exploratory profiling"
+      ],
+      "hint": "Column summaries and key counts expose structure.",
+      "why": "Column summaries and key counts expose structure. A plausible average hides mixed currencies. To check, cross-tab currency codes with order values.",
+      "options": [
+        "Sample ratio mismatch",
+        "Exploratory profiling",
+        "IQR screening",
+        "Randomised A/B testing"
+      ]
+    },
+    {
+      "id": "ds.v2.031.1",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Exploratory profiling · Explain the central mechanism from memory.",
+      "answer": [
+        "Column summaries and key counts expose structure."
+      ],
+      "hint": "Start from the goal — understand a newly acquired retail table.",
+      "why": "This helps you understand a newly acquired retail table. A remaining limitation is that conversion introduces rate assumptions."
+    },
+    {
+      "id": "ds.v2.031.2",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Exploratory profiling to understand a newly acquired retail table. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a plausible average hides mixed currencies"
+      ],
+      "hint": "Column summaries and key counts expose structure.",
+      "why": "A plausible average hides mixed currencies. To investigate, cross-tab currency codes with order values. Then convert with dated rates before aggregating.",
+      "options": [
+        "legitimate bulk orders are removed as errors",
+        "a tracking bug drops one variant disproportionately",
+        "session-level switching contaminates both groups",
+        "a plausible average hides mixed currencies"
+      ]
+    },
+    {
+      "id": "ds.v2.031.3",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a plausible average hides mixed currencies. Which check would give the most direct evidence?",
+      "answer": [
+        "cross-tab currency codes with order values"
+      ],
+      "hint": "Focus on the assumption behind Exploratory profiling.",
+      "why": "Cross-tab currency codes with order values. This targets the risk that a plausible average hides mixed currencies. Column summaries and key counts expose structure.",
+      "options": [
+        "split allocation counts by browser and time",
+        "trace flagged values to original invoices",
+        "count users exposed to both variants",
+        "cross-tab currency codes with order values"
+      ]
+    },
+    {
+      "id": "ds.v2.031.4",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "written"
+      ],
+      "objective": "Repair and verify · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Exploratory profiling issue and explain how to verify it.\nA plausible average hides mixed currencies.",
+      "answer": [
+        "Convert with dated rates before aggregating. Verify the result — cross-tab currency codes with order values. Column summaries and key counts expose structure."
+      ],
+      "hint": "Column summaries and key counts expose structure.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "convert with dated rates before aggregating",
+        "cross-tab currency codes with order values"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that conversion introduces rate assumptions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.031.5",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A plausible average hides mixed currencies.\nB · Legitimate bulk orders are removed as errors.",
+      "answer": [
+        "convert with dated rates before aggregating",
+        "separate confirmed errors from rare valid records"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Exploratory profiling — convert with dated rates before aggregating, since column summaries and key counts expose structure.\nB · IQR screening — separate confirmed errors from rare valid records, since fences extend beyond quartiles by a multiple of their gap.",
+      "options": [
+        "validate key uniqueness and resolve version conflicts",
+        "convert with dated rates before aggregating",
+        "separate confirmed errors from rare valid records",
+        "fit a defensible imputation model and pool uncertainty"
+      ]
+    },
+    {
+      "id": "ds.v2.031.6",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to understand a newly acquired retail table and to propagate uncertainty from incomplete covariates. Match Exploratory profiling and Multiple imputation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Exploratory profiling can help understand a newly acquired retail table because column summaries and key counts expose structure. Diagnostic — cross-tab currency codes with order values. Multiple imputation can help propagate uncertainty from incomplete covariates because several plausible completions yield pooled estimates. Diagnostic — compare within- and between-imputation variance."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "column summaries and key counts expose structure",
+        "several plausible completions yield pooled estimates",
+        "understand a newly acquired retail table",
+        "propagate uncertainty from incomplete covariates",
+        "cross-tab currency codes with order values",
+        "compare within- and between-imputation variance"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.031.7",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "calc"
+      ],
+      "objective": "Apply the concept · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A shop reports USD 100 and EUR 80 at USD 1.25 per euro. Total in USD?",
+      "answer": [
+        "200"
+      ],
+      "why": "Compute 100+80*1.25 = 200. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "100+80*1.25"
+    },
+    {
+      "id": "ds.v2.031.8",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Exploratory profiling. The goal is to understand a newly acquired retail table. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because column summaries and key counts expose structure. Budget for the possibility that conversion introduces rate assumptions. Before wider use, cross-tab currency codes with order values. If the concern persists, convert with dated rates before aggregating and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a plausible average hides mixed currencies?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "conversion introduces rate assumptions",
+        "cross-tab currency codes with order values",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if conversion introduces rate assumptions. Explain which evidence would change the decision.",
+      "mistake": "Promising that Exploratory profiling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.031.9",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Exploratory profiling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Exploratory profiling",
+        "Cleaning & missingness",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Exploratory profiling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An ingestion change introduces missing prices in one currency and extreme values in another.\n\nYou own the Exploratory profiling review. A colleague proposes the following change — convert with dated rates before aggregating. Design a falsifiable check of its value, address the constraint that conversion introduces rate assumptions, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a plausible average hides mixed currencies. In a controlled comparison, cross-tab currency codes with order values. Hold the other changes fixed, then convert with dated rates before aggregating and repeat on independent examples. Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects. Compare the benefit against the cost — conversion introduces rate assumptions. Keep missingness, genuine outliers and unit errors distinct. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a plausible average hides mixed currencies. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Exploratory profiling. What evidence could rule it out?",
+      "why": "Column summaries and key counts expose structure. The proposed intervention needs both a direct check and a decision rule. Keep missingness, genuine outliers and unit errors distinct.",
+      "points": [
+        "cross-tab currency codes with order values",
+        "Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep missingness, genuine outliers and unit errors distinct.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a plausible average hides mixed currencies. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a plausible average hides mixed currencies.",
+      "mistake": "Ignoring the operational constraint — conversion introduces rate assumptions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.032.0",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "choice"
+      ],
+      "objective": "Select a method · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to preserve information that a measurement was absent. Which option most directly addresses this requirement?",
+      "answer": [
+        "Missingness indicators"
+      ],
+      "hint": "A binary mask records which entries were missing.",
+      "why": "A binary mask records which entries were missing. Missingness reflects a process that later changes. To check, plot missing rates by source and date.",
+      "options": [
+        "Randomised A/B testing",
+        "Missingness indicators",
+        "NumPy aggregation",
+        "Sequential monitoring"
+      ]
+    },
+    {
+      "id": "ds.v2.032.1",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Missingness indicators · Explain the central mechanism from memory.",
+      "answer": [
+        "A binary mask records which entries were missing."
+      ],
+      "hint": "Start from the goal — preserve information that a measurement was absent.",
+      "why": "This helps you preserve information that a measurement was absent. A remaining limitation is that a mask cannot identify unobserved values."
+    },
+    {
+      "id": "ds.v2.032.2",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Missingness indicators to preserve information that a measurement was absent. Which failure is most directly associated with that decision?",
+      "answer": [
+        "missingness reflects a process that later changes"
+      ],
+      "hint": "A binary mask records which entries were missing.",
+      "why": "Missingness reflects a process that later changes. To investigate, plot missing rates by source and date. Then validate mask utility on later cohorts.",
+      "options": [
+        "an omitted axis collapses all sensors",
+        "session-level switching contaminates both groups",
+        "stopping at the first nominal significance inflates false positives",
+        "missingness reflects a process that later changes"
+      ]
+    },
+    {
+      "id": "ds.v2.032.3",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — missingness reflects a process that later changes. Which check would give the most direct evidence?",
+      "answer": [
+        "plot missing rates by source and date"
+      ],
+      "hint": "Focus on the assumption behind Missingness indicators.",
+      "why": "Plot missing rates by source and date. This targets the risk that missingness reflects a process that later changes. A binary mask records which entries were missing.",
+      "options": [
+        "plot missing rates by source and date",
+        "check result shape on a two-by-three fixture",
+        "simulate repeated looks under the null",
+        "count users exposed to both variants"
+      ]
+    },
+    {
+      "id": "ds.v2.032.4",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "written"
+      ],
+      "objective": "Repair and verify · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Missingness indicators issue and explain how to verify it.\nMissingness reflects a process that later changes.",
+      "answer": [
+        "Validate mask utility on later cohorts. Verify the result — plot missing rates by source and date. A binary mask records which entries were missing."
+      ],
+      "hint": "A binary mask records which entries were missing.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate mask utility on later cohorts",
+        "plot missing rates by source and date"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a mask cannot identify unobserved values.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.032.5",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Missingness reflects a process that later changes.\nB · Single mean substitution suppresses variability.",
+      "answer": [
+        "validate mask utility on later cohorts",
+        "fit a defensible imputation model and pool uncertainty"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Missingness indicators — validate mask utility on later cohorts, since a binary mask records which entries were missing.\nB · Multiple imputation — fit a defensible imputation model and pool uncertainty, since several plausible completions yield pooled estimates.",
+      "options": [
+        "validate key uniqueness and resolve version conflicts",
+        "fit a defensible imputation model and pool uncertainty",
+        "use a justified retransformation correction",
+        "validate mask utility on later cohorts"
+      ]
+    },
+    {
+      "id": "ds.v2.032.6",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to model multiplicative changes in positive sales and to preserve information that a measurement was absent. Match Missingness indicators and Log transformation to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Missingness indicators can help preserve information that a measurement was absent because a binary mask records which entries were missing. Constraint — a mask cannot identify unobserved values. Log transformation can help model multiplicative changes in positive sales because logs turn products into sums. Constraint — zero and negative inputs need separate treatment."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a binary mask records which entries were missing",
+        "logs turn products into sums",
+        "preserve information that a measurement was absent",
+        "model multiplicative changes in positive sales",
+        "a mask cannot identify unobserved values",
+        "zero and negative inputs need separate treatment"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.032.7",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "calc"
+      ],
+      "objective": "Apply the concept · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Out of 60 records, 15 lack age, 9 lack income and 5 lack both. Complete records?",
+      "answer": [
+        "41"
+      ],
+      "why": "Compute 60-15-9+5 = 41. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "60-15-9+5"
+    },
+    {
+      "id": "ds.v2.032.8",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Missingness indicators. The goal is to preserve information that a measurement was absent. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a binary mask records which entries were missing. Budget for the possibility that a mask cannot identify unobserved values. Before wider use, plot missing rates by source and date. If the concern persists, validate mask utility on later cohorts and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether missingness reflects a process that later changes?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a mask cannot identify unobserved values",
+        "plot missing rates by source and date",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a mask cannot identify unobserved values. Explain which evidence would change the decision.",
+      "mistake": "Promising that Missingness indicators alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.032.9",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Missingness indicators",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Missingness indicators",
+        "Cleaning & missingness",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Missingness indicators",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An ingestion change introduces missing prices in one currency and extreme values in another.\n\nYou own the Missingness indicators review. A colleague proposes the following change — validate mask utility on later cohorts. Design a falsifiable check of its value, address the constraint that a mask cannot identify unobserved values, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether missingness reflects a process that later changes. In a controlled comparison, plot missing rates by source and date. Hold the other changes fixed, then validate mask utility on later cohorts and repeat on independent examples. Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects. Compare the benefit against the cost — a mask cannot identify unobserved values. Keep missingness, genuine outliers and unit errors distinct. Freeze a paired test set for both versions. Include a targeted check (plot missing rates by source and date) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Missingness indicators. What evidence could rule it out?",
+      "why": "A binary mask records which entries were missing. The proposed intervention needs both a direct check and a decision rule. Keep missingness, genuine outliers and unit errors distinct.",
+      "points": [
+        "plot missing rates by source and date",
+        "Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep missingness, genuine outliers and unit errors distinct.",
+        "Freeze a paired test set for both versions. Include a targeted check (plot missing rates by source and date) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether missingness reflects a process that later changes.",
+      "mistake": "Ignoring the operational constraint — a mask cannot identify unobserved values.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.033.0",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "choice"
+      ],
+      "objective": "Select a method · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to propagate uncertainty from incomplete covariates. Which option most directly addresses this requirement?",
+      "answer": [
+        "Multiple imputation"
+      ],
+      "hint": "Several plausible completions yield pooled estimates.",
+      "why": "Several plausible completions yield pooled estimates. Single mean substitution suppresses variability. To check, compare within- and between-imputation variance.",
+      "options": [
+        "Missingness indicators",
+        "Pandas merge validation",
+        "Sequential monitoring",
+        "Multiple imputation"
+      ]
+    },
+    {
+      "id": "ds.v2.033.1",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Multiple imputation · Explain the central mechanism from memory.",
+      "answer": [
+        "Several plausible completions yield pooled estimates."
+      ],
+      "hint": "Start from the goal — propagate uncertainty from incomplete covariates.",
+      "why": "This helps you propagate uncertainty from incomplete covariates. A remaining limitation is that results depend on missingness assumptions."
+    },
+    {
+      "id": "ds.v2.033.2",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Multiple imputation to propagate uncertainty from incomplete covariates. Which failure is most directly associated with that decision?",
+      "answer": [
+        "single mean substitution suppresses variability"
+      ],
+      "hint": "Several plausible completions yield pooled estimates.",
+      "why": "Single mean substitution suppresses variability. To investigate, compare within- and between-imputation variance. Then fit a defensible imputation model and pool uncertainty.",
+      "options": [
+        "missingness reflects a process that later changes",
+        "duplicate customer records multiply revenue",
+        "single mean substitution suppresses variability",
+        "stopping at the first nominal significance inflates false positives"
+      ]
+    },
+    {
+      "id": "ds.v2.033.3",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — single mean substitution suppresses variability. Which check would give the most direct evidence?",
+      "answer": [
+        "compare within- and between-imputation variance"
+      ],
+      "hint": "Focus on the assumption behind Multiple imputation.",
+      "why": "Compare within- and between-imputation variance. This targets the risk that single mean substitution suppresses variability. Several plausible completions yield pooled estimates.",
+      "options": [
+        "compare within- and between-imputation variance",
+        "simulate repeated looks under the null",
+        "plot missing rates by source and date",
+        "compare row counts and sales sums before and after joining"
+      ]
+    },
+    {
+      "id": "ds.v2.033.4",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "written"
+      ],
+      "objective": "Repair and verify · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Multiple imputation issue and explain how to verify it.\nSingle mean substitution suppresses variability.",
+      "answer": [
+        "Fit a defensible imputation model and pool uncertainty. Verify the result — compare within- and between-imputation variance. Several plausible completions yield pooled estimates."
+      ],
+      "hint": "Several plausible completions yield pooled estimates.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "fit a defensible imputation model and pool uncertainty",
+        "compare within- and between-imputation variance"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that results depend on missingness assumptions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.033.5",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Single mean substitution suppresses variability.\nB · Naive exponentiation understates a conditional arithmetic mean.",
+      "answer": [
+        "fit a defensible imputation model and pool uncertainty",
+        "use a justified retransformation correction"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Multiple imputation — fit a defensible imputation model and pool uncertainty, since several plausible completions yield pooled estimates.\nB · Log transformation — use a justified retransformation correction, since logs turn products into sums.",
+      "options": [
+        "fit a defensible imputation model and pool uncertainty",
+        "separate confirmed errors from rare valid records",
+        "use a justified retransformation correction",
+        "validate key uniqueness and resolve version conflicts"
+      ]
+    },
+    {
+      "id": "ds.v2.033.6",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to propagate uncertainty from incomplete covariates and to flag unusual transaction amounts robustly. Match Multiple imputation and IQR screening to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Multiple imputation can help propagate uncertainty from incomplete covariates because several plausible completions yield pooled estimates. Failure to watch for — single mean substitution suppresses variability. IQR screening can help flag unusual transaction amounts robustly because fences extend beyond quartiles by a multiple of their gap. Failure to watch for — legitimate bulk orders are removed as errors."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "several plausible completions yield pooled estimates",
+        "fences extend beyond quartiles by a multiple of their gap",
+        "propagate uncertainty from incomplete covariates",
+        "flag unusual transaction amounts robustly",
+        "single mean substitution suppresses variability",
+        "legitimate bulk orders are removed as errors"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.033.7",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "calc"
+      ],
+      "objective": "Apply the concept · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Rubin pooling with mean within variance 3, between variance 2 and 4 imputations. Total variance?",
+      "answer": [
+        "5.5"
+      ],
+      "why": "Compute 3+(1+1/4)*2 = 5.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "3+(1+1/4)*2"
+    },
+    {
+      "id": "ds.v2.033.8",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Multiple imputation. The goal is to propagate uncertainty from incomplete covariates. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because several plausible completions yield pooled estimates. Budget for the possibility that results depend on missingness assumptions. Before wider use, compare within- and between-imputation variance. If the concern persists, fit a defensible imputation model and pool uncertainty and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether single mean substitution suppresses variability?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "results depend on missingness assumptions",
+        "compare within- and between-imputation variance",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if results depend on missingness assumptions. Explain which evidence would change the decision.",
+      "mistake": "Promising that Multiple imputation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.033.9",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Multiple imputation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Multiple imputation",
+        "Cleaning & missingness",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Multiple imputation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An ingestion change introduces missing prices in one currency and extreme values in another.\n\nYou own the Multiple imputation review. A colleague proposes the following change — fit a defensible imputation model and pool uncertainty. Design a falsifiable check of its value, address the constraint that results depend on missingness assumptions, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether single mean substitution suppresses variability. In a controlled comparison, compare within- and between-imputation variance. Hold the other changes fixed, then fit a defensible imputation model and pool uncertainty and repeat on independent examples. Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects. Compare the benefit against the cost — results depend on missingness assumptions. Keep missingness, genuine outliers and unit errors distinct. Reserve an independent set outside development. Vary the conditions surrounding this risk — single mean substitution suppresses variability. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Multiple imputation. What evidence could rule it out?",
+      "why": "Several plausible completions yield pooled estimates. The proposed intervention needs both a direct check and a decision rule. Keep missingness, genuine outliers and unit errors distinct.",
+      "points": [
+        "compare within- and between-imputation variance",
+        "Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep missingness, genuine outliers and unit errors distinct.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — single mean substitution suppresses variability. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether single mean substitution suppresses variability.",
+      "mistake": "Ignoring the operational constraint — results depend on missingness assumptions.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.034.0",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "choice"
+      ],
+      "objective": "Select a method · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to flag unusual transaction amounts robustly. Which option most directly addresses this requirement?",
+      "answer": [
+        "IQR screening"
+      ],
+      "hint": "Fences extend beyond quartiles by a multiple of their gap.",
+      "why": "Fences extend beyond quartiles by a multiple of their gap. Legitimate bulk orders are removed as errors. To check, trace flagged values to original invoices.",
+      "options": [
+        "Inner join",
+        "Left join",
+        "IQR screening",
+        "Multiple imputation"
+      ]
+    },
+    {
+      "id": "ds.v2.034.1",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "IQR screening · Explain the central mechanism from memory.",
+      "answer": [
+        "Fences extend beyond quartiles by a multiple of their gap."
+      ],
+      "hint": "Start from the goal — flag unusual transaction amounts robustly.",
+      "why": "This helps you flag unusual transaction amounts robustly. A remaining limitation is that fixed fences can overflag skewed groups."
+    },
+    {
+      "id": "ds.v2.034.2",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses IQR screening to flag unusual transaction amounts robustly. Which failure is most directly associated with that decision?",
+      "answer": [
+        "legitimate bulk orders are removed as errors"
+      ],
+      "hint": "Fences extend beyond quartiles by a multiple of their gap.",
+      "why": "Legitimate bulk orders are removed as errors. To investigate, trace flagged values to original invoices. Then separate confirmed errors from rare valid records.",
+      "options": [
+        "single mean substitution suppresses variability",
+        "unmatched orders disappear from totals",
+        "a right-table WHERE filter removes inactive users",
+        "legitimate bulk orders are removed as errors"
+      ]
+    },
+    {
+      "id": "ds.v2.034.3",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — legitimate bulk orders are removed as errors. Which check would give the most direct evidence?",
+      "answer": [
+        "trace flagged values to original invoices"
+      ],
+      "hint": "Focus on the assumption behind IQR screening.",
+      "why": "Trace flagged values to original invoices. This targets the risk that legitimate bulk orders are removed as errors. Fences extend beyond quartiles by a multiple of their gap.",
+      "options": [
+        "count missing keys with an anti-join",
+        "compare within- and between-imputation variance",
+        "trace flagged values to original invoices",
+        "test a customer with no events"
+      ]
+    },
+    {
+      "id": "ds.v2.034.4",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "written"
+      ],
+      "objective": "Repair and verify · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this IQR screening issue and explain how to verify it.\nLegitimate bulk orders are removed as errors.",
+      "answer": [
+        "Separate confirmed errors from rare valid records. Verify the result — trace flagged values to original invoices. Fences extend beyond quartiles by a multiple of their gap."
+      ],
+      "hint": "Fences extend beyond quartiles by a multiple of their gap.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "separate confirmed errors from rare valid records",
+        "trace flagged values to original invoices"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that fixed fences can overflag skewed groups.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.034.5",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Legitimate bulk orders are removed as errors.\nB · A right-table WHERE filter removes inactive users.",
+      "answer": [
+        "separate confirmed errors from rare valid records",
+        "move eligibility conditions into the join predicate"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · IQR screening — separate confirmed errors from rare valid records, since fences extend beyond quartiles by a multiple of their gap.\nB · Left join — move eligibility conditions into the join predicate, since unmatched right-hand fields become null.",
+      "options": [
+        "separate confirmed errors from rare valid records",
+        "reconcile excluded orders before reporting",
+        "move eligibility conditions into the join predicate",
+        "name axis assumptions and set the axis explicitly"
+      ]
+    },
+    {
+      "id": "ds.v2.034.6",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to summarise a matrix per sensor and to flag unusual transaction amounts robustly. Match IQR screening and NumPy aggregation to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "IQR screening can help flag unusual transaction amounts robustly because fences extend beyond quartiles by a multiple of their gap. Diagnostic — trace flagged values to original invoices. NumPy aggregation can help summarise a matrix per sensor because reducing the observation axis retains feature positions. Diagnostic — check result shape on a two-by-three fixture."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "fences extend beyond quartiles by a multiple of their gap",
+        "reducing the observation axis retains feature positions",
+        "flag unusual transaction amounts robustly",
+        "summarise a matrix per sensor",
+        "trace flagged values to original invoices",
+        "check result shape on a two-by-three fixture"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.034.7",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "calc"
+      ],
+      "objective": "Apply the concept · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Q1=12 and Q3=24. Upper 1.5-IQR fence?",
+      "answer": [
+        "42"
+      ],
+      "why": "Compute 24+1.5*(24-12) = 42. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "24+1.5*(24-12)"
+    },
+    {
+      "id": "ds.v2.034.8",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering IQR screening. The goal is to flag unusual transaction amounts robustly. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because fences extend beyond quartiles by a multiple of their gap. Budget for the possibility that fixed fences can overflag skewed groups. Before wider use, trace flagged values to original invoices. If the concern persists, separate confirmed errors from rare valid records and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether legitimate bulk orders are removed as errors?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "fixed fences can overflag skewed groups",
+        "trace flagged values to original invoices",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if fixed fences can overflag skewed groups. Explain which evidence would change the decision.",
+      "mistake": "Promising that IQR screening alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.034.9",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "IQR screening",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "IQR screening",
+        "Cleaning & missingness",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · IQR screening",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An ingestion change introduces missing prices in one currency and extreme values in another.\n\nYou own the IQR screening review. A colleague proposes the following change — separate confirmed errors from rare valid records. Design a falsifiable check of its value, address the constraint that fixed fences can overflag skewed groups, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether legitimate bulk orders are removed as errors. In a controlled comparison, trace flagged values to original invoices. Hold the other changes fixed, then separate confirmed errors from rare valid records and repeat on independent examples. Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects. Compare the benefit against the cost — fixed fences can overflag skewed groups. Keep missingness, genuine outliers and unit errors distinct. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace flagged values to original invoices. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about IQR screening. What evidence could rule it out?",
+      "why": "Fences extend beyond quartiles by a multiple of their gap. The proposed intervention needs both a direct check and a decision rule. Keep missingness, genuine outliers and unit errors distinct.",
+      "points": [
+        "trace flagged values to original invoices",
+        "Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep missingness, genuine outliers and unit errors distinct.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace flagged values to original invoices. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether legitimate bulk orders are removed as errors.",
+      "mistake": "Ignoring the operational constraint — fixed fences can overflag skewed groups.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.035.0",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "choice"
+      ],
+      "objective": "Select a method · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to model multiplicative changes in positive sales. Which option most directly addresses this requirement?",
+      "answer": [
+        "Log transformation"
+      ],
+      "hint": "Logs turn products into sums.",
+      "why": "Logs turn products into sums. Naive exponentiation understates a conditional arithmetic mean. To check, compare retransformed predictions with average outcomes.",
+      "options": [
+        "Sequential monitoring",
+        "Inner join",
+        "Pandas merge validation",
+        "Log transformation"
+      ]
+    },
+    {
+      "id": "ds.v2.035.1",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Log transformation · Explain the central mechanism from memory.",
+      "answer": [
+        "Logs turn products into sums."
+      ],
+      "hint": "Start from the goal — model multiplicative changes in positive sales.",
+      "why": "This helps you model multiplicative changes in positive sales. A remaining limitation is that zero and negative inputs need separate treatment."
+    },
+    {
+      "id": "ds.v2.035.2",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Log transformation to model multiplicative changes in positive sales. Which failure is most directly associated with that decision?",
+      "answer": [
+        "naive exponentiation understates a conditional arithmetic mean"
+      ],
+      "hint": "Logs turn products into sums.",
+      "why": "Naive exponentiation understates a conditional arithmetic mean. To investigate, compare retransformed predictions with average outcomes. Then use a justified retransformation correction.",
+      "options": [
+        "duplicate customer records multiply revenue",
+        "unmatched orders disappear from totals",
+        "naive exponentiation understates a conditional arithmetic mean",
+        "stopping at the first nominal significance inflates false positives"
+      ]
+    },
+    {
+      "id": "ds.v2.035.3",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — naive exponentiation understates a conditional arithmetic mean. Which check would give the most direct evidence?",
+      "answer": [
+        "compare retransformed predictions with average outcomes"
+      ],
+      "hint": "Focus on the assumption behind Log transformation.",
+      "why": "Compare retransformed predictions with average outcomes. This targets the risk that naive exponentiation understates a conditional arithmetic mean. Logs turn products into sums.",
+      "options": [
+        "compare retransformed predictions with average outcomes",
+        "count missing keys with an anti-join",
+        "compare row counts and sales sums before and after joining",
+        "simulate repeated looks under the null"
+      ]
+    },
+    {
+      "id": "ds.v2.035.4",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "written"
+      ],
+      "objective": "Repair and verify · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Log transformation issue and explain how to verify it.\nNaive exponentiation understates a conditional arithmetic mean.",
+      "answer": [
+        "Use a justified retransformation correction. Verify the result — compare retransformed predictions with average outcomes. Logs turn products into sums."
+      ],
+      "hint": "Logs turn products into sums.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use a justified retransformation correction",
+        "compare retransformed predictions with average outcomes"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that zero and negative inputs need separate treatment.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.035.5",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Naive exponentiation understates a conditional arithmetic mean.\nB · Unmatched orders disappear from totals.",
+      "answer": [
+        "use a justified retransformation correction",
+        "reconcile excluded orders before reporting"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Log transformation — use a justified retransformation correction, since logs turn products into sums.\nB · Inner join — reconcile excluded orders before reporting, since matching keys form row pairs.",
+      "options": [
+        "validate key uniqueness and resolve version conflicts",
+        "reconcile excluded orders before reporting",
+        "use a justified retransformation correction",
+        "name axis assumptions and set the axis explicitly"
+      ]
+    },
+    {
+      "id": "ds.v2.035.6",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to model multiplicative changes in positive sales and to enrich orders with one customer row each. Match Log transformation and Pandas merge validation to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Log transformation can help model multiplicative changes in positive sales because logs turn products into sums. Constraint — zero and negative inputs need separate treatment. Pandas merge validation can help enrich orders with one customer row each because a many-to-one contract requires unique dimension keys. Constraint — historical records may require temporal joins."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "logs turn products into sums",
+        "a many-to-one contract requires unique dimension keys",
+        "model multiplicative changes in positive sales",
+        "enrich orders with one customer row each",
+        "zero and negative inputs need separate treatment",
+        "historical records may require temporal joins"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.035.7",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "calc"
+      ],
+      "objective": "Apply the concept · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Normally distributed log outcome with mean zero and variance .5. Original-scale mean?",
+      "answer": [
+        "1.284"
+      ],
+      "why": "Compute exp(.5/2) = 1.28403. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "exp(.5/2)"
+    },
+    {
+      "id": "ds.v2.035.8",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Log transformation. The goal is to model multiplicative changes in positive sales. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because logs turn products into sums. Budget for the possibility that zero and negative inputs need separate treatment. Before wider use, compare retransformed predictions with average outcomes. If the concern persists, use a justified retransformation correction and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether naive exponentiation understates a conditional arithmetic mean?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "zero and negative inputs need separate treatment",
+        "compare retransformed predictions with average outcomes",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if zero and negative inputs need separate treatment. Explain which evidence would change the decision.",
+      "mistake": "Promising that Log transformation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.035.9",
+      "subject": "ds",
+      "topic": "Cleaning & missingness",
+      "subtopic": "Log transformation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Log transformation",
+        "Cleaning & missingness",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Log transformation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "An ingestion change introduces missing prices in one currency and extreme values in another.\n\nYou own the Log transformation review. A colleague proposes the following change — use a justified retransformation correction. Design a falsifiable check of its value, address the constraint that zero and negative inputs need separate treatment, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether naive exponentiation understates a conditional arithmetic mean. In a controlled comparison, compare retransformed predictions with average outcomes. Hold the other changes fixed, then use a justified retransformation correction and repeat on independent examples. Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects. Compare the benefit against the cost — zero and negative inputs need separate treatment. Keep missingness, genuine outliers and unit errors distinct. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — naive exponentiation understates a conditional arithmetic mean. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Log transformation. What evidence could rule it out?",
+      "why": "Logs turn products into sums. The proposed intervention needs both a direct check and a decision rule. Keep missingness, genuine outliers and unit errors distinct.",
+      "points": [
+        "compare retransformed predictions with average outcomes",
+        "Reconcile raw invoices, inspect missingness by source and compare analyses retaining and excluding verified defects.",
+        "Compare the intervention against the unchanged baseline",
+        "Keep missingness, genuine outliers and unit errors distinct.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — naive exponentiation understates a conditional arithmetic mean. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether naive exponentiation understates a conditional arithmetic mean.",
+      "mistake": "Ignoring the operational constraint — zero and negative inputs need separate treatment.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1344 @@
+{
+  "id": "ml-17",
+  "topic": "Clustering & density",
+  "notes": [
+    {
+      "title": "K-means",
+      "concept": "Alternating assignments and means reduce within-cluster squared distances.",
+      "example": "To divide customers into compact Euclidean clusters, watch for this problem — initial centroids trap a poor local solution. One response is to run multiple initialisations.",
+      "formula": "One cluster contains scalar values 1,3,8. Compute within-cluster sum of squares around its mean.\nCompute (1-4)**2+(3-4)**2+(8-4)**2 = 26. Keep the units in the question."
+    },
+    {
+      "title": "DBSCAN",
+      "concept": "Core points connect through density reachability.",
+      "example": "To find irregular dense regions while leaving noise unassigned, watch for this problem — one radius merges dense regions or drops sparse ones. One response is to validate a density-adaptive method when densities differ.",
+      "formula": "For radius 1.1 and min samples 3 including self, how many core points are in [0,1,2,6]?\nCompute sum(sum(abs(i-j)<=1.1 for j in [0,1,2,6])>=3 for i in [0,1,2,6]) = 1. Keep the units in the question."
+    },
+    {
+      "title": "Gaussian mixtures",
+      "concept": "EM alternates posterior responsibilities and parameter updates.",
+      "example": "To assign soft membership to overlapping subpopulations, watch for this problem — a covariance collapses around one observation. One response is to regularise covariance estimates.",
+      "formula": "Two mixture components have prior weights .4 and .6 and densities .3 and .1 at x. First responsibility?\nCompute .4*.3/(.4*.3+.6*.1) = 0.666667. Round only at the end."
+    },
+    {
+      "title": "Hierarchical clustering",
+      "concept": "Agglomeration successively merges clusters by linkage.",
+      "example": "To explore nested groups before choosing a cut, watch for this problem — single linkage chains groups through bridges. One response is to compare complete or average linkage on the same distances.",
+      "formula": "Complete linkage between {0,2} and {5,9} on a line?\nCompute max(abs(i-j) for i in [0,2] for j in [5,9]) = 9. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.017.0",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "choice"
+      ],
+      "objective": "Select a method · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to divide customers into compact Euclidean clusters. Which option most directly addresses this requirement?",
+      "answer": [
+        "K-means"
+      ],
+      "hint": "Alternating assignments and means reduce within-cluster squared distances.",
+      "why": "Alternating assignments and means reduce within-cluster squared distances. Initial centroids trap a poor local solution. To check, compare inertia and assignments across seeds.",
+      "options": [
+        "RBF kernel",
+        "Truncated SVD",
+        "K-means",
+        "K-nearest neighbours"
+      ]
+    },
+    {
+      "id": "ml.v2.017.1",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "K-means · Explain the central mechanism from memory.",
+      "answer": [
+        "Alternating assignments and means reduce within-cluster squared distances."
+      ],
+      "hint": "Start from the goal — divide customers into compact Euclidean clusters.",
+      "why": "This helps you divide customers into compact Euclidean clusters. A remaining limitation is that nonconvex groups may still be split."
+    },
+    {
+      "id": "ml.v2.017.2",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses K-means to divide customers into compact Euclidean clusters. Which failure is most directly associated with that decision?",
+      "answer": [
+        "initial centroids trap a poor local solution"
+      ],
+      "hint": "Alternating assignments and means reduce within-cluster squared distances.",
+      "why": "Initial centroids trap a poor local solution. To investigate, compare inertia and assignments across seeds. Then run multiple initialisations.",
+      "options": [
+        "initial centroids trap a poor local solution",
+        "document length dominates the first direction",
+        "large gamma isolates individual examples",
+        "a high-range feature dominates proximity"
+      ]
+    },
+    {
+      "id": "ml.v2.017.3",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — initial centroids trap a poor local solution. Which check would give the most direct evidence?",
+      "answer": [
+        "compare inertia and assignments across seeds"
+      ],
+      "hint": "Focus on the assumption behind K-means.",
+      "why": "Compare inertia and assignments across seeds. This targets the risk that initial centroids trap a poor local solution. Alternating assignments and means reduce within-cluster squared distances.",
+      "options": [
+        "compare inertia and assignments across seeds",
+        "inspect neighbours before and after unit conversion",
+        "correlate component scores with token counts",
+        "inspect off-diagonal kernel values"
+      ]
+    },
+    {
+      "id": "ml.v2.017.4",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "written"
+      ],
+      "objective": "Repair and verify · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this K-means issue and explain how to verify it.\nInitial centroids trap a poor local solution.",
+      "answer": [
+        "Run multiple initialisations. Verify the result — compare inertia and assignments across seeds. Alternating assignments and means reduce within-cluster squared distances."
+      ],
+      "hint": "Alternating assignments and means reduce within-cluster squared distances.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "run multiple initialisations",
+        "compare inertia and assignments across seeds"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that nonconvex groups may still be split.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.017.5",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Initial centroids trap a poor local solution.\nB · A covariance collapses around one observation.",
+      "answer": [
+        "run multiple initialisations",
+        "regularise covariance estimates"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · K-means — run multiple initialisations, since alternating assignments and means reduce within-cluster squared distances.\nB · Gaussian mixtures — regularise covariance estimates, since EM alternates posterior responsibilities and parameter updates.",
+      "options": [
+        "consider row weighting or normalisation",
+        "regularise covariance estimates",
+        "run multiple initialisations",
+        "compare complete or average linkage on the same distances"
+      ]
+    },
+    {
+      "id": "ml.v2.017.6",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compress sparse document counts without centring and to divide customers into compact Euclidean clusters. Match K-means and Truncated SVD to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "K-means can help divide customers into compact Euclidean clusters because alternating assignments and means reduce within-cluster squared distances. Constraint — nonconvex groups may still be split. Truncated SVD can help compress sparse document counts without centring because low-rank factors approximate the input matrix. Constraint — latent dimensions can be hard to name."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "alternating assignments and means reduce within-cluster squared distances",
+        "low-rank factors approximate the input matrix",
+        "divide customers into compact Euclidean clusters",
+        "compress sparse document counts without centring",
+        "nonconvex groups may still be split",
+        "latent dimensions can be hard to name"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.017.7",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "calc"
+      ],
+      "objective": "Apply the concept · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "One cluster contains scalar values 1,3,8. Compute within-cluster sum of squares around its mean.",
+      "answer": [
+        "26"
+      ],
+      "why": "Compute (1-4)**2+(3-4)**2+(8-4)**2 = 26. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(1-4)**2+(3-4)**2+(8-4)**2"
+    },
+    {
+      "id": "ml.v2.017.8",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering K-means. The goal is to divide customers into compact Euclidean clusters. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because alternating assignments and means reduce within-cluster squared distances. Budget for the possibility that nonconvex groups may still be split. Before wider use, compare inertia and assignments across seeds. If the concern persists, run multiple initialisations and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether initial centroids trap a poor local solution?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "nonconvex groups may still be split",
+        "compare inertia and assignments across seeds",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if nonconvex groups may still be split. Explain which evidence would change the decision.",
+      "mistake": "Promising that K-means alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.017.9",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "K-means",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "K-means",
+        "Clustering & density",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · K-means",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A logistics team wants clusters of destinations with variable density and has no verified labels.\n\nYou own the K-means review. A colleague proposes the following change — run multiple initialisations. Design a falsifiable check of its value, address the constraint that nonconvex groups may still be split, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether initial centroids trap a poor local solution. In a controlled comparison, compare inertia and assignments across seeds. Hold the other changes fixed, then run multiple initialisations and repeat on independent examples. Compare stability on resampled routes, coverage of remote areas and a downstream route-cost measure. Align cluster labels before comparing. Compare the benefit against the cost — nonconvex groups may still be split. A higher internal score alone cannot justify a routing change. Reserve an independent set outside development. Vary the conditions surrounding this risk — initial centroids trap a poor local solution. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about K-means. What evidence could rule it out?",
+      "why": "Alternating assignments and means reduce within-cluster squared distances. The proposed intervention needs both a direct check and a decision rule. A higher internal score alone cannot justify a routing change.",
+      "points": [
+        "compare inertia and assignments across seeds",
+        "Compare stability on resampled routes, coverage of remote areas and a downstream route-cost measure. Align cluster labels before comparing.",
+        "Compare the intervention against the unchanged baseline",
+        "A higher internal score alone cannot justify a routing change.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — initial centroids trap a poor local solution. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether initial centroids trap a poor local solution.",
+      "mistake": "Ignoring the operational constraint — nonconvex groups may still be split.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.018.0",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "choice"
+      ],
+      "objective": "Select a method · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to find irregular dense regions while leaving noise unassigned. Which option most directly addresses this requirement?",
+      "answer": [
+        "DBSCAN"
+      ],
+      "hint": "Core points connect through density reachability.",
+      "why": "Core points connect through density reachability. One radius merges dense regions or drops sparse ones. To check, inspect nearest-neighbour distance distributions by region.",
+      "options": [
+        "Gaussian mixtures",
+        "K-means",
+        "Multinomial naive Bayes",
+        "DBSCAN"
+      ]
+    },
+    {
+      "id": "ml.v2.018.1",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "DBSCAN · Explain the central mechanism from memory.",
+      "answer": [
+        "Core points connect through density reachability."
+      ],
+      "hint": "Start from the goal — find irregular dense regions while leaving noise unassigned.",
+      "why": "This helps you find irregular dense regions while leaving noise unassigned. A remaining limitation is that noise labels complicate downstream coverage."
+    },
+    {
+      "id": "ml.v2.018.2",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses DBSCAN to find irregular dense regions while leaving noise unassigned. Which failure is most directly associated with that decision?",
+      "answer": [
+        "one radius merges dense regions or drops sparse ones"
+      ],
+      "hint": "Core points connect through density reachability.",
+      "why": "One radius merges dense regions or drops sparse ones. To investigate, inspect nearest-neighbour distance distributions by region. Then validate a density-adaptive method when densities differ.",
+      "options": [
+        "initial centroids trap a poor local solution",
+        "unseen tokens yield zero likelihood without smoothing",
+        "a covariance collapses around one observation",
+        "one radius merges dense regions or drops sparse ones"
+      ]
+    },
+    {
+      "id": "ml.v2.018.3",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — one radius merges dense regions or drops sparse ones. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect nearest-neighbour distance distributions by region"
+      ],
+      "hint": "Focus on the assumption behind DBSCAN.",
+      "why": "Inspect nearest-neighbour distance distributions by region. This targets the risk that one radius merges dense regions or drops sparse ones. Core points connect through density reachability.",
+      "options": [
+        "inspect nearest-neighbour distance distributions by region",
+        "compare inertia and assignments across seeds",
+        "score a document with a rare class-specific word",
+        "inspect minimum covariance eigenvalues"
+      ]
+    },
+    {
+      "id": "ml.v2.018.4",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "written"
+      ],
+      "objective": "Repair and verify · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this DBSCAN issue and explain how to verify it.\nOne radius merges dense regions or drops sparse ones.",
+      "answer": [
+        "Validate a density-adaptive method when densities differ. Verify the result — inspect nearest-neighbour distance distributions by region. Core points connect through density reachability."
+      ],
+      "hint": "Core points connect through density reachability.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "validate a density-adaptive method when densities differ",
+        "inspect nearest-neighbour distance distributions by region"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that noise labels complicate downstream coverage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.018.5",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · One radius merges dense regions or drops sparse ones.\nB · Early majority errors reinforce themselves.",
+      "answer": [
+        "validate a density-adaptive method when densities differ",
+        "use class-aware confidence thresholds and clean supervision"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · DBSCAN — validate a density-adaptive method when densities differ, since core points connect through density reachability.\nB · Semi-supervised pseudo-labelling — use class-aware confidence thresholds and clean supervision, since confident predictions become provisional training targets.",
+      "options": [
+        "consider row weighting or normalisation",
+        "compare complete or average linkage on the same distances",
+        "use class-aware confidence thresholds and clean supervision",
+        "validate a density-adaptive method when densities differ"
+      ]
+    },
+    {
+      "id": "ml.v2.018.6",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to find irregular dense regions while leaving noise unassigned and to compress sparse document counts without centring. Match DBSCAN and Truncated SVD to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "DBSCAN can help find irregular dense regions while leaving noise unassigned because core points connect through density reachability. Failure to watch for — one radius merges dense regions or drops sparse ones. Truncated SVD can help compress sparse document counts without centring because low-rank factors approximate the input matrix. Failure to watch for — document length dominates the first direction."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "core points connect through density reachability",
+        "low-rank factors approximate the input matrix",
+        "find irregular dense regions while leaving noise unassigned",
+        "compress sparse document counts without centring",
+        "one radius merges dense regions or drops sparse ones",
+        "document length dominates the first direction"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.018.7",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "calc"
+      ],
+      "objective": "Apply the concept · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For radius 1.1 and min samples 3 including self, how many core points are in [0,1,2,6]?",
+      "answer": [
+        "1"
+      ],
+      "why": "Compute sum(sum(abs(i-j)<=1.1 for j in [0,1,2,6])>=3 for i in [0,1,2,6]) = 1. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "sum(sum(abs(i-j)<=1.1 for j in [0,1,2,6])>=3 for i in [0,1,2,6])"
+    },
+    {
+      "id": "ml.v2.018.8",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering DBSCAN. The goal is to find irregular dense regions while leaving noise unassigned. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because core points connect through density reachability. Budget for the possibility that noise labels complicate downstream coverage. Before wider use, inspect nearest-neighbour distance distributions by region. If the concern persists, validate a density-adaptive method when densities differ and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether one radius merges dense regions or drops sparse ones?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "noise labels complicate downstream coverage",
+        "inspect nearest-neighbour distance distributions by region",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if noise labels complicate downstream coverage. Explain which evidence would change the decision.",
+      "mistake": "Promising that DBSCAN alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.018.9",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "DBSCAN",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "DBSCAN",
+        "Clustering & density",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · DBSCAN",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A logistics team wants clusters of destinations with variable density and has no verified labels.\n\nYou own the DBSCAN review. A colleague proposes the following change — validate a density-adaptive method when densities differ. Design a falsifiable check of its value, address the constraint that noise labels complicate downstream coverage, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether one radius merges dense regions or drops sparse ones. In a controlled comparison, inspect nearest-neighbour distance distributions by region. Hold the other changes fixed, then validate a density-adaptive method when densities differ and repeat on independent examples. Compare stability on resampled routes, coverage of remote areas and a downstream route-cost measure. Align cluster labels before comparing. Compare the benefit against the cost — noise labels complicate downstream coverage. A higher internal score alone cannot justify a routing change. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect nearest-neighbour distance distributions by region. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about DBSCAN. What evidence could rule it out?",
+      "why": "Core points connect through density reachability. The proposed intervention needs both a direct check and a decision rule. A higher internal score alone cannot justify a routing change.",
+      "points": [
+        "inspect nearest-neighbour distance distributions by region",
+        "Compare stability on resampled routes, coverage of remote areas and a downstream route-cost measure. Align cluster labels before comparing.",
+        "Compare the intervention against the unchanged baseline",
+        "A higher internal score alone cannot justify a routing change.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect nearest-neighbour distance distributions by region. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether one radius merges dense regions or drops sparse ones.",
+      "mistake": "Ignoring the operational constraint — noise labels complicate downstream coverage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.019.0",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "choice"
+      ],
+      "objective": "Select a method · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to assign soft membership to overlapping subpopulations. Which option most directly addresses this requirement?",
+      "answer": [
+        "Gaussian mixtures"
+      ],
+      "hint": "EM alternates posterior responsibilities and parameter updates.",
+      "why": "EM alternates posterior responsibilities and parameter updates. A covariance collapses around one observation. To check, inspect minimum covariance eigenvalues.",
+      "options": [
+        "Truncated SVD",
+        "Gaussian mixtures",
+        "K-nearest neighbours",
+        "Multinomial naive Bayes"
+      ]
+    },
+    {
+      "id": "ml.v2.019.1",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Gaussian mixtures · Explain the central mechanism from memory.",
+      "answer": [
+        "EM alternates posterior responsibilities and parameter updates."
+      ],
+      "hint": "Start from the goal — assign soft membership to overlapping subpopulations.",
+      "why": "This helps you assign soft membership to overlapping subpopulations. A remaining limitation is that component identities can switch across fits."
+    },
+    {
+      "id": "ml.v2.019.2",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Gaussian mixtures to assign soft membership to overlapping subpopulations. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a covariance collapses around one observation"
+      ],
+      "hint": "EM alternates posterior responsibilities and parameter updates.",
+      "why": "A covariance collapses around one observation. To investigate, inspect minimum covariance eigenvalues. Then regularise covariance estimates.",
+      "options": [
+        "a covariance collapses around one observation",
+        "a high-range feature dominates proximity",
+        "document length dominates the first direction",
+        "unseen tokens yield zero likelihood without smoothing"
+      ]
+    },
+    {
+      "id": "ml.v2.019.3",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a covariance collapses around one observation. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect minimum covariance eigenvalues"
+      ],
+      "hint": "Focus on the assumption behind Gaussian mixtures.",
+      "why": "Inspect minimum covariance eigenvalues. This targets the risk that a covariance collapses around one observation. EM alternates posterior responsibilities and parameter updates.",
+      "options": [
+        "inspect neighbours before and after unit conversion",
+        "inspect minimum covariance eigenvalues",
+        "score a document with a rare class-specific word",
+        "correlate component scores with token counts"
+      ]
+    },
+    {
+      "id": "ml.v2.019.4",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "written"
+      ],
+      "objective": "Repair and verify · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Gaussian mixtures issue and explain how to verify it.\nA covariance collapses around one observation.",
+      "answer": [
+        "Regularise covariance estimates. Verify the result — inspect minimum covariance eigenvalues. EM alternates posterior responsibilities and parameter updates."
+      ],
+      "hint": "EM alternates posterior responsibilities and parameter updates.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "regularise covariance estimates",
+        "inspect minimum covariance eigenvalues"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that component identities can switch across fits.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.019.5",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A covariance collapses around one observation.\nB · Document length dominates the first direction.",
+      "answer": [
+        "regularise covariance estimates",
+        "consider row weighting or normalisation"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Gaussian mixtures — regularise covariance estimates, since EM alternates posterior responsibilities and parameter updates.\nB · Truncated SVD — consider row weighting or normalisation, since low-rank factors approximate the input matrix.",
+      "options": [
+        "choose a scaling convention tied to measurement meaning",
+        "consider row weighting or normalisation",
+        "regularise covariance estimates",
+        "use class-aware confidence thresholds and clean supervision"
+      ]
+    },
+    {
+      "id": "ml.v2.019.6",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compress correlated features into orthogonal axes and to assign soft membership to overlapping subpopulations. Match Gaussian mixtures and PCA to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Gaussian mixtures can help assign soft membership to overlapping subpopulations because EM alternates posterior responsibilities and parameter updates. Diagnostic — inspect minimum covariance eigenvalues. PCA can help compress correlated features into orthogonal axes because centred variance is maximised along successive eigenvectors. Diagnostic — compare loadings before and after standardisation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "EM alternates posterior responsibilities and parameter updates",
+        "centred variance is maximised along successive eigenvectors",
+        "assign soft membership to overlapping subpopulations",
+        "compress correlated features into orthogonal axes",
+        "inspect minimum covariance eigenvalues",
+        "compare loadings before and after standardisation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.019.7",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "calc"
+      ],
+      "objective": "Apply the concept · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Two mixture components have prior weights .4 and .6 and densities .3 and .1 at x. First responsibility?",
+      "answer": [
+        "0.6667"
+      ],
+      "why": "Compute .4*.3/(.4*.3+.6*.1) = 0.666667. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": ".4*.3/(.4*.3+.6*.1)"
+    },
+    {
+      "id": "ml.v2.019.8",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Gaussian mixtures. The goal is to assign soft membership to overlapping subpopulations. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because EM alternates posterior responsibilities and parameter updates. Budget for the possibility that component identities can switch across fits. Before wider use, inspect minimum covariance eigenvalues. If the concern persists, regularise covariance estimates and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a covariance collapses around one observation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "component identities can switch across fits",
+        "inspect minimum covariance eigenvalues",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if component identities can switch across fits. Explain which evidence would change the decision.",
+      "mistake": "Promising that Gaussian mixtures alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.019.9",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Gaussian mixtures",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Gaussian mixtures",
+        "Clustering & density",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Gaussian mixtures",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A logistics team wants clusters of destinations with variable density and has no verified labels.\n\nYou own the Gaussian mixtures review. A colleague proposes the following change — regularise covariance estimates. Design a falsifiable check of its value, address the constraint that component identities can switch across fits, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a covariance collapses around one observation. In a controlled comparison, inspect minimum covariance eigenvalues. Hold the other changes fixed, then regularise covariance estimates and repeat on independent examples. Compare stability on resampled routes, coverage of remote areas and a downstream route-cost measure. Align cluster labels before comparing. Compare the benefit against the cost — component identities can switch across fits. A higher internal score alone cannot justify a routing change. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a covariance collapses around one observation. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Gaussian mixtures. What evidence could rule it out?",
+      "why": "EM alternates posterior responsibilities and parameter updates. The proposed intervention needs both a direct check and a decision rule. A higher internal score alone cannot justify a routing change.",
+      "points": [
+        "inspect minimum covariance eigenvalues",
+        "Compare stability on resampled routes, coverage of remote areas and a downstream route-cost measure. Align cluster labels before comparing.",
+        "Compare the intervention against the unchanged baseline",
+        "A higher internal score alone cannot justify a routing change.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a covariance collapses around one observation. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a covariance collapses around one observation.",
+      "mistake": "Ignoring the operational constraint — component identities can switch across fits.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.020.0",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "choice"
+      ],
+      "objective": "Select a method · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to explore nested groups before choosing a cut. Which option most directly addresses this requirement?",
+      "answer": [
+        "Hierarchical clustering"
+      ],
+      "hint": "Agglomeration successively merges clusters by linkage.",
+      "why": "Agglomeration successively merges clusters by linkage. Single linkage chains groups through bridges. To check, inspect the dendrogram under alternate linkages.",
+      "options": [
+        "Hierarchical clustering",
+        "One-hot encoding",
+        "DBSCAN",
+        "K-means"
+      ]
+    },
+    {
+      "id": "ml.v2.020.1",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Hierarchical clustering · Explain the central mechanism from memory.",
+      "answer": [
+        "Agglomeration successively merges clusters by linkage."
+      ],
+      "hint": "Start from the goal — explore nested groups before choosing a cut.",
+      "why": "This helps you explore nested groups before choosing a cut. A remaining limitation is that pairwise distances can consume quadratic storage."
+    },
+    {
+      "id": "ml.v2.020.2",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Hierarchical clustering to explore nested groups before choosing a cut. Which failure is most directly associated with that decision?",
+      "answer": [
+        "single linkage chains groups through bridges"
+      ],
+      "hint": "Agglomeration successively merges clusters by linkage.",
+      "why": "Single linkage chains groups through bridges. To investigate, inspect the dendrogram under alternate linkages. Then compare complete or average linkage on the same distances.",
+      "options": [
+        "one radius merges dense regions or drops sparse ones",
+        "single linkage chains groups through bridges",
+        "initial centroids trap a poor local solution",
+        "novel regions cause transform failures"
+      ]
+    },
+    {
+      "id": "ml.v2.020.3",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — single linkage chains groups through bridges. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect the dendrogram under alternate linkages"
+      ],
+      "hint": "Focus on the assumption behind Hierarchical clustering.",
+      "why": "Inspect the dendrogram under alternate linkages. This targets the risk that single linkage chains groups through bridges. Agglomeration successively merges clusters by linkage.",
+      "options": [
+        "compare inertia and assignments across seeds",
+        "inspect nearest-neighbour distance distributions by region",
+        "transform a held-out unseen category",
+        "inspect the dendrogram under alternate linkages"
+      ]
+    },
+    {
+      "id": "ml.v2.020.4",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "written"
+      ],
+      "objective": "Repair and verify · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Hierarchical clustering issue and explain how to verify it.\nSingle linkage chains groups through bridges.",
+      "answer": [
+        "Compare complete or average linkage on the same distances. Verify the result — inspect the dendrogram under alternate linkages. Agglomeration successively merges clusters by linkage."
+      ],
+      "hint": "Agglomeration successively merges clusters by linkage.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "compare complete or average linkage on the same distances",
+        "inspect the dendrogram under alternate linkages"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that pairwise distances can consume quadratic storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.020.5",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Single linkage chains groups through bridges.\nB · Uncertainty alone repeatedly chooses near duplicates.",
+      "answer": [
+        "compare complete or average linkage on the same distances",
+        "combine uncertainty with diversity sampling"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Hierarchical clustering — compare complete or average linkage on the same distances, since agglomeration successively merges clusters by linkage.\nB · Active learning — combine uncertainty with diversity sampling, since selection prioritises informative examples.",
+      "options": [
+        "choose a scaling convention tied to measurement meaning",
+        "use class-aware confidence thresholds and clean supervision",
+        "compare complete or average linkage on the same distances",
+        "combine uncertainty with diversity sampling"
+      ]
+    },
+    {
+      "id": "ml.v2.020.6",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compress correlated features into orthogonal axes and to explore nested groups before choosing a cut. Match Hierarchical clustering and PCA to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Hierarchical clustering can help explore nested groups before choosing a cut because agglomeration successively merges clusters by linkage. Constraint — pairwise distances can consume quadratic storage. PCA can help compress correlated features into orthogonal axes because centred variance is maximised along successive eigenvectors. Constraint — high variance need not predict the target."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "agglomeration successively merges clusters by linkage",
+        "centred variance is maximised along successive eigenvectors",
+        "explore nested groups before choosing a cut",
+        "compress correlated features into orthogonal axes",
+        "pairwise distances can consume quadratic storage",
+        "high variance need not predict the target"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.020.7",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "calc"
+      ],
+      "objective": "Apply the concept · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Complete linkage between {0,2} and {5,9} on a line?",
+      "answer": [
+        "9"
+      ],
+      "why": "Compute max(abs(i-j) for i in [0,2] for j in [5,9]) = 9. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "max(abs(i-j) for i in [0,2] for j in [5,9])"
+    },
+    {
+      "id": "ml.v2.020.8",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Hierarchical clustering. The goal is to explore nested groups before choosing a cut. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because agglomeration successively merges clusters by linkage. Budget for the possibility that pairwise distances can consume quadratic storage. Before wider use, inspect the dendrogram under alternate linkages. If the concern persists, compare complete or average linkage on the same distances and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether single linkage chains groups through bridges?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "pairwise distances can consume quadratic storage",
+        "inspect the dendrogram under alternate linkages",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if pairwise distances can consume quadratic storage. Explain which evidence would change the decision.",
+      "mistake": "Promising that Hierarchical clustering alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.020.9",
+      "subject": "ml",
+      "topic": "Clustering & density",
+      "subtopic": "Hierarchical clustering",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Hierarchical clustering",
+        "Clustering & density",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Hierarchical clustering",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A logistics team wants clusters of destinations with variable density and has no verified labels.\n\nYou own the Hierarchical clustering review. A colleague proposes the following change — compare complete or average linkage on the same distances. Design a falsifiable check of its value, address the constraint that pairwise distances can consume quadratic storage, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether single linkage chains groups through bridges. In a controlled comparison, inspect the dendrogram under alternate linkages. Hold the other changes fixed, then compare complete or average linkage on the same distances and repeat on independent examples. Compare stability on resampled routes, coverage of remote areas and a downstream route-cost measure. Align cluster labels before comparing. Compare the benefit against the cost — pairwise distances can consume quadratic storage. A higher internal score alone cannot justify a routing change. Freeze a paired test set for both versions. Include a targeted check (inspect the dendrogram under alternate linkages) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Hierarchical clustering. What evidence could rule it out?",
+      "why": "Agglomeration successively merges clusters by linkage. The proposed intervention needs both a direct check and a decision rule. A higher internal score alone cannot justify a routing change.",
+      "points": [
+        "inspect the dendrogram under alternate linkages",
+        "Compare stability on resampled routes, coverage of remote areas and a downstream route-cost measure. Align cluster labels before comparing.",
+        "Compare the intervention against the unchanged baseline",
+        "A higher internal score alone cannot justify a routing change.",
+        "Freeze a paired test set for both versions. Include a targeted check (inspect the dendrogram under alternate linkages) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether single linkage chains groups through bridges.",
+      "mistake": "Ignoring the operational constraint — pairwise distances can consume quadratic storage.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

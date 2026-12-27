@@ -1,0 +1,1010 @@
+{
+  "id": "ai-55",
+  "topic": "Inference & GPU memory",
+  "notes": [
+    {
+      "title": "KV caching",
+      "concept": "Past projections are stored per layer and reused.",
+      "example": "To avoid recomputing old attention keys and values during decoding, watch for this problem — long contexts exhaust device memory. One response is to cap active tokens or page the cache.",
+      "formula": "KV cache in MiB for one 1024-token sequence, 12 layers, 8 KV heads, width 64, FP16. Ignore overhead.\nCompute 2*1024*12*8*64*2/2**20 = 24. Keep the units in the question."
+    },
+    {
+      "title": "Gradient checkpointing",
+      "concept": "Forward activations are recomputed during backward.",
+      "example": "To fit longer training sequences on a GPU, watch for this problem — nondeterministic recomputation changes gradients. One response is to preserve random states across recomputation.",
+      "formula": "An ordinary step costs 30 ms forward and 60 backward. Recompute half a forward pass. Relative overhead as a fraction?\nCompute 15/(30+60) = 0.166667. Round only at the end."
+    },
+    {
+      "title": "Continuous batching",
+      "concept": "Finished sequences free slots for new arrivals.",
+      "example": "To share decoding capacity across staggered requests, watch for this problem — long prompts delay active decodes. One response is to chunk prefill and reserve decode capacity.",
+      "formula": "Three active sequences produce one token each per 20 ms iteration. Aggregate decode tokens per second?\nCompute 3/.02 = 150. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.055.0",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "choice"
+      ],
+      "objective": "Select a method · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to avoid recomputing old attention keys and values during decoding. Which option most directly addresses this requirement?",
+      "answer": [
+        "KV caching"
+      ],
+      "hint": "Past projections are stored per layer and reused.",
+      "why": "Past projections are stored per layer and reused. Long contexts exhaust device memory. To check, measure cache growth per generated token.",
+      "options": [
+        "KV caching",
+        "Benchmark decontamination",
+        "Model registry",
+        "Continuous batching"
+      ]
+    },
+    {
+      "id": "ai.v2.055.1",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "KV caching · Explain the central mechanism from memory.",
+      "answer": [
+        "Past projections are stored per layer and reused."
+      ],
+      "hint": "Start from the goal — avoid recomputing old attention keys and values during decoding.",
+      "why": "This helps you avoid recomputing old attention keys and values during decoding. A remaining limitation is that cache reuse consumes persistent memory."
+    },
+    {
+      "id": "ai.v2.055.2",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses KV caching to avoid recomputing old attention keys and values during decoding. Which failure is most directly associated with that decision?",
+      "answer": [
+        "long contexts exhaust device memory"
+      ],
+      "hint": "Past projections are stored per layer and reused.",
+      "why": "Long contexts exhaust device memory. To investigate, measure cache growth per generated token. Then cap active tokens or page the cache.",
+      "options": [
+        "light rewrites bypass exact matching",
+        "long prompts delay active decodes",
+        "long contexts exhaust device memory",
+        "a new tokenizer silently reassigns token IDs"
+      ]
+    },
+    {
+      "id": "ai.v2.055.3",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — long contexts exhaust device memory. Which check would give the most direct evidence?",
+      "answer": [
+        "measure cache growth per generated token"
+      ],
+      "hint": "Focus on the assumption behind KV caching.",
+      "why": "Measure cache growth per generated token. This targets the risk that long contexts exhaust device memory. Past projections are stored per layer and reused.",
+      "options": [
+        "measure inter-token delay by concurrent prompt size",
+        "compare golden token sequences before promotion",
+        "measure cache growth per generated token",
+        "inspect semantic neighbours of held-out prompts"
+      ]
+    },
+    {
+      "id": "ai.v2.055.4",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "written"
+      ],
+      "objective": "Repair and verify · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this KV caching issue and explain how to verify it.\nLong contexts exhaust device memory.",
+      "answer": [
+        "Cap active tokens or page the cache. Verify the result — measure cache growth per generated token. Past projections are stored per layer and reused."
+      ],
+      "hint": "Past projections are stored per layer and reused.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "cap active tokens or page the cache",
+        "measure cache growth per generated token"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that cache reuse consumes persistent memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.055.5",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Long contexts exhaust device memory.\nB · A new tokenizer silently reassigns token IDs.",
+      "answer": [
+        "cap active tokens or page the cache",
+        "pin the full bundle and retain a rollback version"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · KV caching — cap active tokens or page the cache, since past projections are stored per layer and reused.\nB · Model registry — pin the full bundle and retain a rollback version, since a versioned bundle binds weights configuration and preprocessing.",
+      "options": [
+        "cap active tokens or page the cache",
+        "combine similarity review with fresh holdouts",
+        "pin the full bundle and retain a rollback version",
+        "chunk prefill and reserve decode capacity"
+      ]
+    },
+    {
+      "id": "ai.v2.055.6",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to avoid recomputing old attention keys and values during decoding and to share decoding capacity across staggered requests. Match KV caching and Continuous batching to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "KV caching can help avoid recomputing old attention keys and values during decoding because past projections are stored per layer and reused. Diagnostic — measure cache growth per generated token. Continuous batching can help share decoding capacity across staggered requests because finished sequences free slots for new arrivals. Diagnostic — measure inter-token delay by concurrent prompt size."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "past projections are stored per layer and reused",
+        "finished sequences free slots for new arrivals",
+        "avoid recomputing old attention keys and values during decoding",
+        "share decoding capacity across staggered requests",
+        "measure cache growth per generated token",
+        "measure inter-token delay by concurrent prompt size"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.055.7",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "calc"
+      ],
+      "objective": "Apply the concept · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "KV cache in MiB for one 1024-token sequence, 12 layers, 8 KV heads, width 64, FP16. Ignore overhead.",
+      "answer": [
+        "24"
+      ],
+      "why": "Compute 2*1024*12*8*64*2/2**20 = 24. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2*1024*12*8*64*2/2**20"
+    },
+    {
+      "id": "ai.v2.055.8",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering KV caching. The goal is to avoid recomputing old attention keys and values during decoding. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because past projections are stored per layer and reused. Budget for the possibility that cache reuse consumes persistent memory. Before wider use, measure cache growth per generated token. If the concern persists, cap active tokens or page the cache and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether long contexts exhaust device memory?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "cache reuse consumes persistent memory",
+        "measure cache growth per generated token",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if cache reuse consumes persistent memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that KV caching alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.055.9",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "KV caching",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "KV caching",
+        "Inference & GPU memory",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · KV caching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A local model fits in GPU memory for one request but stalls when long and short conversations arrive together.\n\nYou own the KV caching review. A colleague proposes the following change — cap active tokens or page the cache. Design a falsifiable check of its value, address the constraint that cache reuse consumes persistent memory, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether long contexts exhaust device memory. In a controlled comparison, measure cache growth per generated token. Hold the other changes fixed, then cap active tokens or page the cache and repeat on independent examples. Profile prefill and decode separately. Sweep active tokens and batch size while measuring allocated memory, time to first token and tail delay. Compare the benefit against the cost — cache reuse consumes persistent memory. Reject a throughput improvement that breaches the interactive latency budget. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — long contexts exhaust device memory. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about KV caching. What evidence could rule it out?",
+      "why": "Past projections are stored per layer and reused. The proposed intervention needs both a direct check and a decision rule. Reject a throughput improvement that breaches the interactive latency budget.",
+      "points": [
+        "measure cache growth per generated token",
+        "Profile prefill and decode separately. Sweep active tokens and batch size while measuring allocated memory, time to first token and tail delay.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a throughput improvement that breaches the interactive latency budget.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — long contexts exhaust device memory. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether long contexts exhaust device memory.",
+      "mistake": "Ignoring the operational constraint — cache reuse consumes persistent memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.056.0",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "choice"
+      ],
+      "objective": "Select a method · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to fit longer training sequences on a GPU. Which option most directly addresses this requirement?",
+      "answer": [
+        "Gradient checkpointing"
+      ],
+      "hint": "Forward activations are recomputed during backward.",
+      "why": "Forward activations are recomputed during backward. Nondeterministic recomputation changes gradients. To check, compare gradients with a non-checkpointed seeded run.",
+      "options": [
+        "Agent planning",
+        "KV caching",
+        "Model registry",
+        "Gradient checkpointing"
+      ]
+    },
+    {
+      "id": "ai.v2.056.1",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Gradient checkpointing · Explain the central mechanism from memory.",
+      "answer": [
+        "Forward activations are recomputed during backward."
+      ],
+      "hint": "Start from the goal — fit longer training sequences on a GPU.",
+      "why": "This helps you fit longer training sequences on a GPU. A remaining limitation is that extra forward work increases training time."
+    },
+    {
+      "id": "ai.v2.056.2",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Gradient checkpointing to fit longer training sequences on a GPU. Which failure is most directly associated with that decision?",
+      "answer": [
+        "nondeterministic recomputation changes gradients"
+      ],
+      "hint": "Forward activations are recomputed during backward.",
+      "why": "Nondeterministic recomputation changes gradients. To investigate, compare gradients with a non-checkpointed seeded run. Then preserve random states across recomputation.",
+      "options": [
+        "nondeterministic recomputation changes gradients",
+        "repeated actions never reach a terminal state",
+        "a new tokenizer silently reassigns token IDs",
+        "long contexts exhaust device memory"
+      ]
+    },
+    {
+      "id": "ai.v2.056.3",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — nondeterministic recomputation changes gradients. Which check would give the most direct evidence?",
+      "answer": [
+        "compare gradients with a non-checkpointed seeded run"
+      ],
+      "hint": "Focus on the assumption behind Gradient checkpointing.",
+      "why": "Compare gradients with a non-checkpointed seeded run. This targets the risk that nondeterministic recomputation changes gradients. Forward activations are recomputed during backward.",
+      "options": [
+        "compare golden token sequences before promotion",
+        "compare gradients with a non-checkpointed seeded run",
+        "measure cache growth per generated token",
+        "inspect repeated state-action pairs in traces"
+      ]
+    },
+    {
+      "id": "ai.v2.056.4",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "written"
+      ],
+      "objective": "Repair and verify · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Gradient checkpointing issue and explain how to verify it.\nNondeterministic recomputation changes gradients.",
+      "answer": [
+        "Preserve random states across recomputation. Verify the result — compare gradients with a non-checkpointed seeded run. Forward activations are recomputed during backward."
+      ],
+      "hint": "Forward activations are recomputed during backward.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "preserve random states across recomputation",
+        "compare gradients with a non-checkpointed seeded run"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that extra forward work increases training time.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.056.5",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Nondeterministic recomputation changes gradients.\nB · Omitted facts raise apparent precision by shortening answers.",
+      "answer": [
+        "preserve random states across recomputation",
+        "report factual precision together with required-fact recall"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Gradient checkpointing — preserve random states across recomputation, since forward activations are recomputed during backward.\nB · Hallucination evaluation — report factual precision together with required-fact recall, since atomic claims are checked against source evidence.",
+      "options": [
+        "pin the full bundle and retain a rollback version",
+        "maintain an internal state when context matters",
+        "preserve random states across recomputation",
+        "report factual precision together with required-fact recall"
+      ]
+    },
+    {
+      "id": "ai.v2.056.6",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to deploy reproducible model and tokenizer pairs and to fit longer training sequences on a GPU. Match Gradient checkpointing and Model registry to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Gradient checkpointing can help fit longer training sequences on a GPU because forward activations are recomputed during backward. Constraint — extra forward work increases training time. Model registry can help deploy reproducible model and tokenizer pairs because a versioned bundle binds weights configuration and preprocessing. Constraint — additional versions require storage."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "forward activations are recomputed during backward",
+        "a versioned bundle binds weights configuration and preprocessing",
+        "fit longer training sequences on a GPU",
+        "deploy reproducible model and tokenizer pairs",
+        "extra forward work increases training time",
+        "additional versions require storage"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.056.7",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "calc"
+      ],
+      "objective": "Apply the concept · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "An ordinary step costs 30 ms forward and 60 backward. Recompute half a forward pass. Relative overhead as a fraction?",
+      "answer": [
+        "0.1667"
+      ],
+      "why": "Compute 15/(30+60) = 0.166667. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "15/(30+60)"
+    },
+    {
+      "id": "ai.v2.056.8",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Gradient checkpointing. The goal is to fit longer training sequences on a GPU. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because forward activations are recomputed during backward. Budget for the possibility that extra forward work increases training time. Before wider use, compare gradients with a non-checkpointed seeded run. If the concern persists, preserve random states across recomputation and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether nondeterministic recomputation changes gradients?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "extra forward work increases training time",
+        "compare gradients with a non-checkpointed seeded run",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if extra forward work increases training time. Explain which evidence would change the decision.",
+      "mistake": "Promising that Gradient checkpointing alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.056.9",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Gradient checkpointing",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Gradient checkpointing",
+        "Inference & GPU memory",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Gradient checkpointing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A local model fits in GPU memory for one request but stalls when long and short conversations arrive together.\n\nYou own the Gradient checkpointing review. A colleague proposes the following change — preserve random states across recomputation. Design a falsifiable check of its value, address the constraint that extra forward work increases training time, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether nondeterministic recomputation changes gradients. In a controlled comparison, compare gradients with a non-checkpointed seeded run. Hold the other changes fixed, then preserve random states across recomputation and repeat on independent examples. Profile prefill and decode separately. Sweep active tokens and batch size while measuring allocated memory, time to first token and tail delay. Compare the benefit against the cost — extra forward work increases training time. Reject a throughput improvement that breaches the interactive latency budget. Freeze a paired test set for both versions. Include a targeted check (compare gradients with a non-checkpointed seeded run) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Gradient checkpointing. What evidence could rule it out?",
+      "why": "Forward activations are recomputed during backward. The proposed intervention needs both a direct check and a decision rule. Reject a throughput improvement that breaches the interactive latency budget.",
+      "points": [
+        "compare gradients with a non-checkpointed seeded run",
+        "Profile prefill and decode separately. Sweep active tokens and batch size while measuring allocated memory, time to first token and tail delay.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a throughput improvement that breaches the interactive latency budget.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare gradients with a non-checkpointed seeded run) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether nondeterministic recomputation changes gradients.",
+      "mistake": "Ignoring the operational constraint — extra forward work increases training time.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.057.0",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "choice"
+      ],
+      "objective": "Select a method · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to share decoding capacity across staggered requests. Which option most directly addresses this requirement?",
+      "answer": [
+        "Continuous batching"
+      ],
+      "hint": "Finished sequences free slots for new arrivals.",
+      "why": "Finished sequences free slots for new arrivals. Long prompts delay active decodes. To check, measure inter-token delay by concurrent prompt size.",
+      "options": [
+        "Model registry",
+        "Hallucination evaluation",
+        "Continuous batching",
+        "Knowledge distillation"
+      ]
+    },
+    {
+      "id": "ai.v2.057.1",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Continuous batching · Explain the central mechanism from memory.",
+      "answer": [
+        "Finished sequences free slots for new arrivals."
+      ],
+      "hint": "Start from the goal — share decoding capacity across staggered requests.",
+      "why": "This helps you share decoding capacity across staggered requests. A remaining limitation is that scheduling complexity increases."
+    },
+    {
+      "id": "ai.v2.057.2",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Continuous batching to share decoding capacity across staggered requests. Which failure is most directly associated with that decision?",
+      "answer": [
+        "long prompts delay active decodes"
+      ],
+      "hint": "Finished sequences free slots for new arrivals.",
+      "why": "Long prompts delay active decodes. To investigate, measure inter-token delay by concurrent prompt size. Then chunk prefill and reserve decode capacity.",
+      "options": [
+        "long prompts delay active decodes",
+        "omitted facts raise apparent precision by shortening answers",
+        "teacher errors propagate to the student",
+        "a new tokenizer silently reassigns token IDs"
+      ]
+    },
+    {
+      "id": "ai.v2.057.3",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — long prompts delay active decodes. Which check would give the most direct evidence?",
+      "answer": [
+        "measure inter-token delay by concurrent prompt size"
+      ],
+      "hint": "Focus on the assumption behind Continuous batching.",
+      "why": "Measure inter-token delay by concurrent prompt size. This targets the risk that long prompts delay active decodes. Finished sequences free slots for new arrivals.",
+      "options": [
+        "measure inter-token delay by concurrent prompt size",
+        "compare golden token sequences before promotion",
+        "compare coverage at matched summary lengths",
+        "audit student errors where the teacher is wrong"
+      ]
+    },
+    {
+      "id": "ai.v2.057.4",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "written"
+      ],
+      "objective": "Repair and verify · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Continuous batching issue and explain how to verify it.\nLong prompts delay active decodes.",
+      "answer": [
+        "Chunk prefill and reserve decode capacity. Verify the result — measure inter-token delay by concurrent prompt size. Finished sequences free slots for new arrivals."
+      ],
+      "hint": "Finished sequences free slots for new arrivals.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "chunk prefill and reserve decode capacity",
+        "measure inter-token delay by concurrent prompt size"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that scheduling complexity increases.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.057.5",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Long prompts delay active decodes.\nB · Stopping on goal discovery returns an expensive path.",
+      "answer": [
+        "chunk prefill and reserve decode capacity",
+        "stop when the best goal is removed from the queue"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Continuous batching — chunk prefill and reserve decode capacity, since finished sequences free slots for new arrivals.\nB · Uniform-cost search — stop when the best goal is removed from the queue, since the frontier expands the least accumulated cost.",
+      "options": [
+        "pin the full bundle and retain a rollback version",
+        "chunk prefill and reserve decode capacity",
+        "stop when the best goal is removed from the queue",
+        "combine similarity review with fresh holdouts"
+      ]
+    },
+    {
+      "id": "ai.v2.057.6",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate generalisation beyond memorised test examples and to share decoding capacity across staggered requests. Match Continuous batching and Benchmark decontamination to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Continuous batching can help share decoding capacity across staggered requests because finished sequences free slots for new arrivals. Failure to watch for — long prompts delay active decodes. Benchmark decontamination can help estimate generalisation beyond memorised test examples because overlap checks separate likely training matches. Failure to watch for — light rewrites bypass exact matching."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "finished sequences free slots for new arrivals",
+        "overlap checks separate likely training matches",
+        "share decoding capacity across staggered requests",
+        "estimate generalisation beyond memorised test examples",
+        "long prompts delay active decodes",
+        "light rewrites bypass exact matching"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.057.7",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "calc"
+      ],
+      "objective": "Apply the concept · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Three active sequences produce one token each per 20 ms iteration. Aggregate decode tokens per second?",
+      "answer": [
+        "150"
+      ],
+      "why": "Compute 3/.02 = 150. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "3/.02"
+    },
+    {
+      "id": "ai.v2.057.8",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Continuous batching. The goal is to share decoding capacity across staggered requests. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because finished sequences free slots for new arrivals. Budget for the possibility that scheduling complexity increases. Before wider use, measure inter-token delay by concurrent prompt size. If the concern persists, chunk prefill and reserve decode capacity and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether long prompts delay active decodes?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "scheduling complexity increases",
+        "measure inter-token delay by concurrent prompt size",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if scheduling complexity increases. Explain which evidence would change the decision.",
+      "mistake": "Promising that Continuous batching alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.057.9",
+      "subject": "ai",
+      "topic": "Inference & GPU memory",
+      "subtopic": "Continuous batching",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Continuous batching",
+        "Inference & GPU memory",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Continuous batching",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A local model fits in GPU memory for one request but stalls when long and short conversations arrive together.\n\nYou own the Continuous batching review. A colleague proposes the following change — chunk prefill and reserve decode capacity. Design a falsifiable check of its value, address the constraint that scheduling complexity increases, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether long prompts delay active decodes. In a controlled comparison, measure inter-token delay by concurrent prompt size. Hold the other changes fixed, then chunk prefill and reserve decode capacity and repeat on independent examples. Profile prefill and decode separately. Sweep active tokens and batch size while measuring allocated memory, time to first token and tail delay. Compare the benefit against the cost — scheduling complexity increases. Reject a throughput improvement that breaches the interactive latency budget. Reserve an independent set outside development. Vary the conditions surrounding this risk — long prompts delay active decodes. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Continuous batching. What evidence could rule it out?",
+      "why": "Finished sequences free slots for new arrivals. The proposed intervention needs both a direct check and a decision rule. Reject a throughput improvement that breaches the interactive latency budget.",
+      "points": [
+        "measure inter-token delay by concurrent prompt size",
+        "Profile prefill and decode separately. Sweep active tokens and batch size while measuring allocated memory, time to first token and tail delay.",
+        "Compare the intervention against the unchanged baseline",
+        "Reject a throughput improvement that breaches the interactive latency budget.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — long prompts delay active decodes. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether long prompts delay active decodes.",
+      "mistake": "Ignoring the operational constraint — scheduling complexity increases.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

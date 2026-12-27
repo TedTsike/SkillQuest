@@ -1,0 +1,1374 @@
+{
+  "id": "ai-31",
+  "topic": "Tokens, embeddings & pretraining",
+  "notes": [
+    {
+      "title": "Subword tokenisation",
+      "concept": "Frequent fragments compose less common strings.",
+      "example": "To represent rare words with a bounded vocabulary, watch for this problem — some scripts require far more tokens per sentence. One response is to budget context using language-specific measurements.",
+      "formula": "Input requires 780 subwords and each chunk holds 126 content tokens. Minimum chunks with no overlap?\nCompute ceil(780/126) = 7. Keep the units in the question."
+    },
+    {
+      "title": "Embedding pooling",
+      "concept": "Masked averaging combines contextual token representations.",
+      "example": "To produce a fixed-length vector for a sentence, watch for this problem — padding vectors bias short sentences. One response is to exclude padding from both sum and count.",
+      "formula": "Vectors [1,2],[5,4],[99,99] with mask [1,1,0]. Second coordinate after masked mean?\nCompute (2+4)/2 = 3. Keep the units in the question."
+    },
+    {
+      "title": "Encoder–decoder transformers",
+      "concept": "The decoder cross-attends to encoder states.",
+      "example": "To generate translations conditioned on a source sentence, watch for this problem — source padding contributes spurious context. One response is to pass a source mask into cross-attention.",
+      "formula": "Source length 40, target length 15, eight heads. Cross-attention scores per example per layer?\nCompute 40*15*8 = 4800. Keep the units in the question."
+    },
+    {
+      "title": "Autoregressive pretraining",
+      "concept": "Shifted targets implement next-token prediction.",
+      "example": "To learn continuation probabilities from raw text, watch for this problem — unshifted labels let a model copy current inputs. One response is to shift targets exactly once.",
+      "formula": "Mean negative log likelihood equals ln 12 in natural units. Perplexity?\nCompute exp(log(12)) = 12. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.031.0",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "choice"
+      ],
+      "objective": "Select a method · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to represent rare words with a bounded vocabulary. Which option most directly addresses this requirement?",
+      "answer": [
+        "Subword tokenisation"
+      ],
+      "hint": "Frequent fragments compose less common strings.",
+      "why": "Frequent fragments compose less common strings. Some scripts require far more tokens per sentence. To check, compare token counts for matched translations.",
+      "options": [
+        "Multi-head attention",
+        "GRU",
+        "Instruction tuning",
+        "Subword tokenisation"
+      ]
+    },
+    {
+      "id": "ai.v2.031.1",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Subword tokenisation · Explain the central mechanism from memory.",
+      "answer": [
+        "Frequent fragments compose less common strings."
+      ],
+      "hint": "Start from the goal — represent rare words with a bounded vocabulary.",
+      "why": "This helps you represent rare words with a bounded vocabulary. A remaining limitation is that larger vocabularies expand embedding tables."
+    },
+    {
+      "id": "ai.v2.031.2",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Subword tokenisation to represent rare words with a bounded vocabulary. Which failure is most directly associated with that decision?",
+      "answer": [
+        "some scripts require far more tokens per sentence"
+      ],
+      "hint": "Frequent fragments compose less common strings.",
+      "why": "Some scripts require far more tokens per sentence. To investigate, compare token counts for matched translations. Then budget context using language-specific measurements.",
+      "options": [
+        "padding updates alter the final representation",
+        "loss on boilerplate overwhelms short answers",
+        "some scripts require far more tokens per sentence",
+        "a bad reshape interleaves examples and heads"
+      ]
+    },
+    {
+      "id": "ai.v2.031.3",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — some scripts require far more tokens per sentence. Which check would give the most direct evidence?",
+      "answer": [
+        "compare token counts for matched translations"
+      ],
+      "hint": "Focus on the assumption behind Subword tokenisation.",
+      "why": "Compare token counts for matched translations. This targets the risk that some scripts require far more tokens per sentence. Frequent fragments compose less common strings.",
+      "options": [
+        "inspect the fraction of labelled assistant tokens",
+        "compare token counts for matched translations",
+        "check batched output against one-example evaluation",
+        "append padding and compare predictions"
+      ]
+    },
+    {
+      "id": "ai.v2.031.4",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "written"
+      ],
+      "objective": "Repair and verify · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Subword tokenisation issue and explain how to verify it.\nSome scripts require far more tokens per sentence.",
+      "answer": [
+        "Budget context using language-specific measurements. Verify the result — compare token counts for matched translations. Frequent fragments compose less common strings."
+      ],
+      "hint": "Frequent fragments compose less common strings.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "budget context using language-specific measurements",
+        "compare token counts for matched translations"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that larger vocabularies expand embedding tables.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.031.5",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Some scripts require far more tokens per sentence.\nB · Unshifted labels let a model copy current inputs.",
+      "answer": [
+        "budget context using language-specific measurements",
+        "shift targets exactly once"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Subword tokenisation — budget context using language-specific measurements, since frequent fragments compose less common strings.\nB · Autoregressive pretraining — shift targets exactly once, since shifted targets implement next-token prediction.",
+      "options": [
+        "mask prompt tokens where response-only learning is intended",
+        "budget context using language-specific measurements",
+        "shift targets exactly once",
+        "pass a source mask into cross-attention"
+      ]
+    },
+    {
+      "id": "ai.v2.031.6",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to adapt a base model to structured requests and to represent rare words with a bounded vocabulary. Match Subword tokenisation and Instruction tuning to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Subword tokenisation can help represent rare words with a bounded vocabulary because frequent fragments compose less common strings. Diagnostic — compare token counts for matched translations. Instruction tuning can help adapt a base model to structured requests because supervised demonstrations teach desired completions. Diagnostic — inspect the fraction of labelled assistant tokens."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "frequent fragments compose less common strings",
+        "supervised demonstrations teach desired completions",
+        "represent rare words with a bounded vocabulary",
+        "adapt a base model to structured requests",
+        "compare token counts for matched translations",
+        "inspect the fraction of labelled assistant tokens"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.031.7",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "calc"
+      ],
+      "objective": "Apply the concept · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Input requires 780 subwords and each chunk holds 126 content tokens. Minimum chunks with no overlap?",
+      "answer": [
+        "7"
+      ],
+      "why": "Compute ceil(780/126) = 7. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "ceil(780/126)"
+    },
+    {
+      "id": "ai.v2.031.8",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Subword tokenisation. The goal is to represent rare words with a bounded vocabulary. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because frequent fragments compose less common strings. Budget for the possibility that larger vocabularies expand embedding tables. Before wider use, compare token counts for matched translations. If the concern persists, budget context using language-specific measurements and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether some scripts require far more tokens per sentence?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "larger vocabularies expand embedding tables",
+        "compare token counts for matched translations",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if larger vocabularies expand embedding tables. Explain which evidence would change the decision.",
+      "mistake": "Promising that Subword tokenisation alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.031.9",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Subword tokenisation",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Subword tokenisation",
+        "Tokens, embeddings & pretraining",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Subword tokenisation",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A document assistant performs well on English policies but truncates equivalent Chinese requests.\n\nYou own the Subword tokenisation review. A colleague proposes the following change — budget context using language-specific measurements. Design a falsifiable check of its value, address the constraint that larger vocabularies expand embedding tables, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether some scripts require far more tokens per sentence. In a controlled comparison, compare token counts for matched translations. Hold the other changes fixed, then budget context using language-specific measurements and repeat on independent examples. Measure token expansion, truncation and answer fidelity on matched translations. Repeat with a fixed semantic span rather than a fixed character count. Compare the benefit against the cost — larger vocabularies expand embedding tables. Report whether a gap reflects representation or missing context. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — some scripts require far more tokens per sentence. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Subword tokenisation. What evidence could rule it out?",
+      "why": "Frequent fragments compose less common strings. The proposed intervention needs both a direct check and a decision rule. Report whether a gap reflects representation or missing context.",
+      "points": [
+        "compare token counts for matched translations",
+        "Measure token expansion, truncation and answer fidelity on matched translations. Repeat with a fixed semantic span rather than a fixed character count.",
+        "Compare the intervention against the unchanged baseline",
+        "Report whether a gap reflects representation or missing context.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — some scripts require far more tokens per sentence. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether some scripts require far more tokens per sentence.",
+      "mistake": "Ignoring the operational constraint — larger vocabularies expand embedding tables.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.032.0",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "choice"
+      ],
+      "objective": "Select a method · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to produce a fixed-length vector for a sentence. Which option most directly addresses this requirement?",
+      "answer": [
+        "Embedding pooling"
+      ],
+      "hint": "Masked averaging combines contextual token representations.",
+      "why": "Masked averaging combines contextual token representations. Padding vectors bias short sentences. To check, embed the same text at multiple padded lengths.",
+      "options": [
+        "Scaled dot-product attention",
+        "Multi-head attention",
+        "LoRA",
+        "Embedding pooling"
+      ]
+    },
+    {
+      "id": "ai.v2.032.1",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Embedding pooling · Explain the central mechanism from memory.",
+      "answer": [
+        "Masked averaging combines contextual token representations."
+      ],
+      "hint": "Start from the goal — produce a fixed-length vector for a sentence.",
+      "why": "This helps you produce a fixed-length vector for a sentence. A remaining limitation is that averaging can obscure word order."
+    },
+    {
+      "id": "ai.v2.032.2",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Embedding pooling to produce a fixed-length vector for a sentence. Which failure is most directly associated with that decision?",
+      "answer": [
+        "padding vectors bias short sentences"
+      ],
+      "hint": "Masked averaging combines contextual token representations.",
+      "why": "Padding vectors bias short sentences. To investigate, embed the same text at multiple padded lengths. Then exclude padding from both sum and count.",
+      "options": [
+        "target module names miss intended projections",
+        "a bad reshape interleaves examples and heads",
+        "padding vectors bias short sentences",
+        "unscaled logits saturate attention at large widths"
+      ]
+    },
+    {
+      "id": "ai.v2.032.3",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — padding vectors bias short sentences. Which check would give the most direct evidence?",
+      "answer": [
+        "embed the same text at multiple padded lengths"
+      ],
+      "hint": "Focus on the assumption behind Embedding pooling.",
+      "why": "Embed the same text at multiple padded lengths. This targets the risk that padding vectors bias short sentences. Masked averaging combines contextual token representations.",
+      "options": [
+        "embed the same text at multiple padded lengths",
+        "list trainable tensors and verify nonzero update norms",
+        "compare entropy across head dimensions",
+        "check batched output against one-example evaluation"
+      ]
+    },
+    {
+      "id": "ai.v2.032.4",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "written"
+      ],
+      "objective": "Repair and verify · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Embedding pooling issue and explain how to verify it.\nPadding vectors bias short sentences.",
+      "answer": [
+        "Exclude padding from both sum and count. Verify the result — embed the same text at multiple padded lengths. Masked averaging combines contextual token representations."
+      ],
+      "hint": "Masked averaging combines contextual token representations.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "exclude padding from both sum and count",
+        "embed the same text at multiple padded lengths"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that averaging can obscure word order.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.032.5",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Padding vectors bias short sentences.\nB · Target module names miss intended projections.",
+      "answer": [
+        "exclude padding from both sum and count",
+        "validate adapter placement on a toy batch"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Embedding pooling — exclude padding from both sum and count, since masked averaging combines contextual token representations.\nB · LoRA — validate adapter placement on a toy batch, since a low-rank factor product supplies the update.",
+      "options": [
+        "mask prompt tokens where response-only learning is intended",
+        "pass a source mask into cross-attention",
+        "validate adapter placement on a toy batch",
+        "exclude padding from both sum and count"
+      ]
+    },
+    {
+      "id": "ai.v2.032.6",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to adapt a base model to structured requests and to produce a fixed-length vector for a sentence. Match Embedding pooling and Instruction tuning to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Embedding pooling can help produce a fixed-length vector for a sentence because masked averaging combines contextual token representations. Constraint — averaging can obscure word order. Instruction tuning can help adapt a base model to structured requests because supervised demonstrations teach desired completions. Constraint — style can overfit demonstration templates."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "masked averaging combines contextual token representations",
+        "supervised demonstrations teach desired completions",
+        "produce a fixed-length vector for a sentence",
+        "adapt a base model to structured requests",
+        "averaging can obscure word order",
+        "style can overfit demonstration templates"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.032.7",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "calc"
+      ],
+      "objective": "Apply the concept · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Vectors [1,2],[5,4],[99,99] with mask [1,1,0]. Second coordinate after masked mean?",
+      "answer": [
+        "3"
+      ],
+      "why": "Compute (2+4)/2 = 3. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(2+4)/2"
+    },
+    {
+      "id": "ai.v2.032.8",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Embedding pooling. The goal is to produce a fixed-length vector for a sentence. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because masked averaging combines contextual token representations. Budget for the possibility that averaging can obscure word order. Before wider use, embed the same text at multiple padded lengths. If the concern persists, exclude padding from both sum and count and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether padding vectors bias short sentences?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "averaging can obscure word order",
+        "embed the same text at multiple padded lengths",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if averaging can obscure word order. Explain which evidence would change the decision.",
+      "mistake": "Promising that Embedding pooling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.032.9",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Embedding pooling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Embedding pooling",
+        "Tokens, embeddings & pretraining",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Embedding pooling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A document assistant performs well on English policies but truncates equivalent Chinese requests.\n\nYou own the Embedding pooling review. A colleague proposes the following change — exclude padding from both sum and count. Design a falsifiable check of its value, address the constraint that averaging can obscure word order, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether padding vectors bias short sentences. In a controlled comparison, embed the same text at multiple padded lengths. Hold the other changes fixed, then exclude padding from both sum and count and repeat on independent examples. Measure token expansion, truncation and answer fidelity on matched translations. Repeat with a fixed semantic span rather than a fixed character count. Compare the benefit against the cost — averaging can obscure word order. Report whether a gap reflects representation or missing context. Freeze a paired test set for both versions. Include a targeted check (embed the same text at multiple padded lengths) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Embedding pooling. What evidence could rule it out?",
+      "why": "Masked averaging combines contextual token representations. The proposed intervention needs both a direct check and a decision rule. Report whether a gap reflects representation or missing context.",
+      "points": [
+        "embed the same text at multiple padded lengths",
+        "Measure token expansion, truncation and answer fidelity on matched translations. Repeat with a fixed semantic span rather than a fixed character count.",
+        "Compare the intervention against the unchanged baseline",
+        "Report whether a gap reflects representation or missing context.",
+        "Freeze a paired test set for both versions. Include a targeted check (embed the same text at multiple padded lengths) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether padding vectors bias short sentences.",
+      "mistake": "Ignoring the operational constraint — averaging can obscure word order.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.033.0",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "choice"
+      ],
+      "objective": "Select a method · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to generate translations conditioned on a source sentence. Which option most directly addresses this requirement?",
+      "answer": [
+        "Encoder–decoder transformers"
+      ],
+      "hint": "The decoder cross-attends to encoder states.",
+      "why": "The decoder cross-attends to encoder states. Source padding contributes spurious context. To check, compare output with additional source padding.",
+      "options": [
+        "LoRA",
+        "Multi-head attention",
+        "Subword tokenisation",
+        "Encoder–decoder transformers"
+      ]
+    },
+    {
+      "id": "ai.v2.033.1",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Encoder–decoder transformers · Explain the central mechanism from memory.",
+      "answer": [
+        "The decoder cross-attends to encoder states."
+      ],
+      "hint": "Start from the goal — generate translations conditioned on a source sentence.",
+      "why": "This helps you generate translations conditioned on a source sentence. A remaining limitation is that two stacks add serving cost."
+    },
+    {
+      "id": "ai.v2.033.2",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Encoder–decoder transformers to generate translations conditioned on a source sentence. Which failure is most directly associated with that decision?",
+      "answer": [
+        "source padding contributes spurious context"
+      ],
+      "hint": "The decoder cross-attends to encoder states.",
+      "why": "Source padding contributes spurious context. To investigate, compare output with additional source padding. Then pass a source mask into cross-attention.",
+      "options": [
+        "a bad reshape interleaves examples and heads",
+        "target module names miss intended projections",
+        "some scripts require far more tokens per sentence",
+        "source padding contributes spurious context"
+      ]
+    },
+    {
+      "id": "ai.v2.033.3",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — source padding contributes spurious context. Which check would give the most direct evidence?",
+      "answer": [
+        "compare output with additional source padding"
+      ],
+      "hint": "Focus on the assumption behind Encoder–decoder transformers.",
+      "why": "Compare output with additional source padding. This targets the risk that source padding contributes spurious context. The decoder cross-attends to encoder states.",
+      "options": [
+        "compare output with additional source padding",
+        "check batched output against one-example evaluation",
+        "list trainable tensors and verify nonzero update norms",
+        "compare token counts for matched translations"
+      ]
+    },
+    {
+      "id": "ai.v2.033.4",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "written"
+      ],
+      "objective": "Repair and verify · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Encoder–decoder transformers issue and explain how to verify it.\nSource padding contributes spurious context.",
+      "answer": [
+        "Pass a source mask into cross-attention. Verify the result — compare output with additional source padding. The decoder cross-attends to encoder states."
+      ],
+      "hint": "The decoder cross-attends to encoder states.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "pass a source mask into cross-attention",
+        "compare output with additional source padding"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that two stacks add serving cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.033.5",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Source padding contributes spurious context.\nB · Loss on boilerplate overwhelms short answers.",
+      "answer": [
+        "pass a source mask into cross-attention",
+        "mask prompt tokens where response-only learning is intended"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Encoder–decoder transformers — pass a source mask into cross-attention, since the decoder cross-attends to encoder states.\nB · Instruction tuning — mask prompt tokens where response-only learning is intended, since supervised demonstrations teach desired completions.",
+      "options": [
+        "shift targets exactly once",
+        "validate adapter placement on a toy batch",
+        "mask prompt tokens where response-only learning is intended",
+        "pass a source mask into cross-attention"
+      ]
+    },
+    {
+      "id": "ai.v2.033.6",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to generate translations conditioned on a source sentence and to learn continuation probabilities from raw text. Match Encoder–decoder transformers and Autoregressive pretraining to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Encoder–decoder transformers can help generate translations conditioned on a source sentence because the decoder cross-attends to encoder states. Failure to watch for — source padding contributes spurious context. Autoregressive pretraining can help learn continuation probabilities from raw text because shifted targets implement next-token prediction. Failure to watch for — unshifted labels let a model copy current inputs."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the decoder cross-attends to encoder states",
+        "shifted targets implement next-token prediction",
+        "generate translations conditioned on a source sentence",
+        "learn continuation probabilities from raw text",
+        "source padding contributes spurious context",
+        "unshifted labels let a model copy current inputs"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.033.7",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "calc"
+      ],
+      "objective": "Apply the concept · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Source length 40, target length 15, eight heads. Cross-attention scores per example per layer?",
+      "answer": [
+        "4800"
+      ],
+      "why": "Compute 40*15*8 = 4800. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "40*15*8"
+    },
+    {
+      "id": "ai.v2.033.8",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Encoder–decoder transformers. The goal is to generate translations conditioned on a source sentence. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the decoder cross-attends to encoder states. Budget for the possibility that two stacks add serving cost. Before wider use, compare output with additional source padding. If the concern persists, pass a source mask into cross-attention and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether source padding contributes spurious context?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "two stacks add serving cost",
+        "compare output with additional source padding",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if two stacks add serving cost. Explain which evidence would change the decision.",
+      "mistake": "Promising that Encoder–decoder transformers alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.033.9",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Encoder–decoder transformers",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Encoder–decoder transformers",
+        "Tokens, embeddings & pretraining",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Encoder–decoder transformers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "PyTorch · Transformer",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A document assistant performs well on English policies but truncates equivalent Chinese requests.\n\nYou own the Encoder–decoder transformers review. A colleague proposes the following change — pass a source mask into cross-attention. Design a falsifiable check of its value, address the constraint that two stacks add serving cost, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether source padding contributes spurious context. In a controlled comparison, compare output with additional source padding. Hold the other changes fixed, then pass a source mask into cross-attention and repeat on independent examples. Measure token expansion, truncation and answer fidelity on matched translations. Repeat with a fixed semantic span rather than a fixed character count. Compare the benefit against the cost — two stacks add serving cost. Report whether a gap reflects representation or missing context. Reserve an independent set outside development. Vary the conditions surrounding this risk — source padding contributes spurious context. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Encoder–decoder transformers. What evidence could rule it out?",
+      "why": "The decoder cross-attends to encoder states. The proposed intervention needs both a direct check and a decision rule. Report whether a gap reflects representation or missing context.",
+      "points": [
+        "compare output with additional source padding",
+        "Measure token expansion, truncation and answer fidelity on matched translations. Repeat with a fixed semantic span rather than a fixed character count.",
+        "Compare the intervention against the unchanged baseline",
+        "Report whether a gap reflects representation or missing context.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — source padding contributes spurious context. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether source padding contributes spurious context.",
+      "mistake": "Ignoring the operational constraint — two stacks add serving cost.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.034.0",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "choice"
+      ],
+      "objective": "Select a method · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to learn continuation probabilities from raw text. Which option most directly addresses this requirement?",
+      "answer": [
+        "Autoregressive pretraining"
+      ],
+      "hint": "Shifted targets implement next-token prediction.",
+      "why": "Shifted targets implement next-token prediction. Unshifted labels let a model copy current inputs. To check, inspect a token and target pair by position.",
+      "options": [
+        "Autoregressive pretraining",
+        "Retrieval-augmented generation",
+        "LoRA",
+        "Direct preference optimisation"
+      ]
+    },
+    {
+      "id": "ai.v2.034.1",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Autoregressive pretraining · Explain the central mechanism from memory.",
+      "answer": [
+        "Shifted targets implement next-token prediction."
+      ],
+      "hint": "Start from the goal — learn continuation probabilities from raw text.",
+      "why": "This helps you learn continuation probabilities from raw text. A remaining limitation is that next-token success does not guarantee truthfulness."
+    },
+    {
+      "id": "ai.v2.034.2",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Autoregressive pretraining to learn continuation probabilities from raw text. Which failure is most directly associated with that decision?",
+      "answer": [
+        "unshifted labels let a model copy current inputs"
+      ],
+      "hint": "Shifted targets implement next-token prediction.",
+      "why": "Unshifted labels let a model copy current inputs. To investigate, inspect a token and target pair by position. Then shift targets exactly once.",
+      "options": [
+        "target module names miss intended projections",
+        "a fluent answer cites an unrelated paragraph",
+        "preference labels reward length over quality",
+        "unshifted labels let a model copy current inputs"
+      ]
+    },
+    {
+      "id": "ai.v2.034.3",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — unshifted labels let a model copy current inputs. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect a token and target pair by position"
+      ],
+      "hint": "Focus on the assumption behind Autoregressive pretraining.",
+      "why": "Inspect a token and target pair by position. This targets the risk that unshifted labels let a model copy current inputs. Shifted targets implement next-token prediction.",
+      "options": [
+        "inspect a token and target pair by position",
+        "list trainable tensors and verify nonzero update norms",
+        "stratify win rates by response length",
+        "judge entailment of each claim against its cited span"
+      ]
+    },
+    {
+      "id": "ai.v2.034.4",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "written"
+      ],
+      "objective": "Repair and verify · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Autoregressive pretraining issue and explain how to verify it.\nUnshifted labels let a model copy current inputs.",
+      "answer": [
+        "Shift targets exactly once. Verify the result — inspect a token and target pair by position. Shifted targets implement next-token prediction."
+      ],
+      "hint": "Shifted targets implement next-token prediction.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "shift targets exactly once",
+        "inspect a token and target pair by position"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that next-token success does not guarantee truthfulness.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.034.5",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Unshifted labels let a model copy current inputs.\nB · Target module names miss intended projections.",
+      "answer": [
+        "shift targets exactly once",
+        "validate adapter placement on a toy batch"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Autoregressive pretraining — shift targets exactly once, since shifted targets implement next-token prediction.\nB · LoRA — validate adapter placement on a toy batch, since a low-rank factor product supplies the update.",
+      "options": [
+        "split along headings with measured overlap",
+        "validate adapter placement on a toy batch",
+        "mask prompt tokens where response-only learning is intended",
+        "shift targets exactly once"
+      ]
+    },
+    {
+      "id": "ai.v2.034.6",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to adapt a base model to structured requests and to learn continuation probabilities from raw text. Match Autoregressive pretraining and Instruction tuning to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Autoregressive pretraining can help learn continuation probabilities from raw text because shifted targets implement next-token prediction. Diagnostic — inspect a token and target pair by position. Instruction tuning can help adapt a base model to structured requests because supervised demonstrations teach desired completions. Diagnostic — inspect the fraction of labelled assistant tokens."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "shifted targets implement next-token prediction",
+        "supervised demonstrations teach desired completions",
+        "learn continuation probabilities from raw text",
+        "adapt a base model to structured requests",
+        "inspect a token and target pair by position",
+        "inspect the fraction of labelled assistant tokens"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.034.7",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "calc"
+      ],
+      "objective": "Apply the concept · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Mean negative log likelihood equals ln 12 in natural units. Perplexity?",
+      "answer": [
+        "12"
+      ],
+      "why": "Compute exp(log(12)) = 12. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "exp(log(12))"
+    },
+    {
+      "id": "ai.v2.034.8",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Autoregressive pretraining. The goal is to learn continuation probabilities from raw text. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because shifted targets implement next-token prediction. Budget for the possibility that next-token success does not guarantee truthfulness. Before wider use, inspect a token and target pair by position. If the concern persists, shift targets exactly once and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether unshifted labels let a model copy current inputs?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "next-token success does not guarantee truthfulness",
+        "inspect a token and target pair by position",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if next-token success does not guarantee truthfulness. Explain which evidence would change the decision.",
+      "mistake": "Promising that Autoregressive pretraining alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.034.9",
+      "subject": "ai",
+      "topic": "Tokens, embeddings & pretraining",
+      "subtopic": "Autoregressive pretraining",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Autoregressive pretraining",
+        "Tokens, embeddings & pretraining",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Autoregressive pretraining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A document assistant performs well on English policies but truncates equivalent Chinese requests.\n\nYou own the Autoregressive pretraining review. A colleague proposes the following change — shift targets exactly once. Design a falsifiable check of its value, address the constraint that next-token success does not guarantee truthfulness, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether unshifted labels let a model copy current inputs. In a controlled comparison, inspect a token and target pair by position. Hold the other changes fixed, then shift targets exactly once and repeat on independent examples. Measure token expansion, truncation and answer fidelity on matched translations. Repeat with a fixed semantic span rather than a fixed character count. Compare the benefit against the cost — next-token success does not guarantee truthfulness. Report whether a gap reflects representation or missing context. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect a token and target pair by position. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Autoregressive pretraining. What evidence could rule it out?",
+      "why": "Shifted targets implement next-token prediction. The proposed intervention needs both a direct check and a decision rule. Report whether a gap reflects representation or missing context.",
+      "points": [
+        "inspect a token and target pair by position",
+        "Measure token expansion, truncation and answer fidelity on matched translations. Repeat with a fixed semantic span rather than a fixed character count.",
+        "Compare the intervention against the unchanged baseline",
+        "Report whether a gap reflects representation or missing context.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, inspect a token and target pair by position. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether unshifted labels let a model copy current inputs.",
+      "mistake": "Ignoring the operational constraint — next-token success does not guarantee truthfulness.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

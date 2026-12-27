@@ -1,0 +1,2012 @@
+{
+  "id": "ml-01",
+  "topic": "Supervised learning & regularisation",
+  "notes": [
+    {
+      "title": "Supervised regression",
+      "concept": "Continuous targets provide errors for fitting.",
+      "example": "To estimate monthly rent from labelled listings, watch for this problem — future asking prices leak into historical features. One response is to cut features at prediction time.",
+      "formula": "Errors −3, 1, 2. Mean absolute error?\nCompute (3+1+2)/3 = 2. Keep the units in the question."
+    },
+    {
+      "title": "Logistic regression",
+      "concept": "A sigmoid maps linear log odds to probabilities.",
+      "example": "To estimate a binary renewal probability, watch for this problem — a curved boundary causes systematic residuals. One response is to add validated nonlinear basis terms.",
+      "formula": "Log odds are ln(3). What probability is implied?\nCompute 3/(1+3) = 0.75. Keep the units in the question."
+    },
+    {
+      "title": "Ordinary least squares",
+      "concept": "The optimum makes residuals orthogonal to design columns.",
+      "example": "To fit an interpretable linear demand trend, watch for this problem — collinear columns produce nonunique coefficients. One response is to remove redundant columns or regularise.",
+      "formula": "For a through-origin fit with x=[1,2] and y=[4,3], find the least-squares slope from the normal equation.\nCompute (1*4+2*3)/(1+4) = 2. Keep the units in the question."
+    },
+    {
+      "title": "Ridge regression",
+      "concept": "A squared coefficient penalty shrinks unstable directions.",
+      "example": "To stabilise a fit with correlated sensors, watch for this problem — large-scale inputs receive less effective shrinkage. One response is to standardise features inside each fold.",
+      "formula": "Minimise (w−6)²+2w². Find w by setting the derivative to zero.\nCompute 6/(1+2) = 2. Keep the units in the question."
+    },
+    {
+      "title": "Lasso",
+      "concept": "The absolute penalty can set coefficients exactly to zero.",
+      "example": "To select a sparse set of predictors, watch for this problem — correlated predictors swap across samples. One response is to report stability and consider grouped alternatives.",
+      "formula": "Minimise 0.5(w−4)²+1.5 abs(w). Apply soft thresholding.\nCompute max(4-1.5,0) = 2.5. Keep the units in the question."
+    },
+    {
+      "title": "Elastic Net",
+      "concept": "The objective mixes absolute and squared penalties.",
+      "example": "To combine sparsity with grouped shrinkage, watch for this problem — a badly chosen mixing ratio removes useful groups. One response is to tune strength and mixing ratio jointly.",
+      "formula": "Minimise 0.5(w−7)²+abs(w)+w². What positive stationary point solves the subgradient condition?\nCompute (7-1)/(1+2) = 2. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.001.0",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "choice"
+      ],
+      "objective": "Select a method · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate monthly rent from labelled listings. Which option most directly addresses this requirement?",
+      "answer": [
+        "Supervised regression"
+      ],
+      "hint": "Continuous targets provide errors for fitting.",
+      "why": "Continuous targets provide errors for fitting. Future asking prices leak into historical features. To check, replay features as known on listing day.",
+      "options": [
+        "Ordinary least squares",
+        "Ridge regression",
+        "Supervised regression",
+        "Logistic regression"
+      ]
+    },
+    {
+      "id": "ml.v2.001.1",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Supervised regression · Explain the central mechanism from memory.",
+      "answer": [
+        "Continuous targets provide errors for fitting."
+      ],
+      "hint": "Start from the goal — estimate monthly rent from labelled listings.",
+      "why": "This helps you estimate monthly rent from labelled listings. A remaining limitation is that delayed labels slow evaluation."
+    },
+    {
+      "id": "ml.v2.001.2",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Supervised regression to estimate monthly rent from labelled listings. Which failure is most directly associated with that decision?",
+      "answer": [
+        "future asking prices leak into historical features"
+      ],
+      "hint": "Continuous targets provide errors for fitting.",
+      "why": "Future asking prices leak into historical features. To investigate, replay features as known on listing day. Then cut features at prediction time.",
+      "options": [
+        "a curved boundary causes systematic residuals",
+        "collinear columns produce nonunique coefficients",
+        "future asking prices leak into historical features",
+        "large-scale inputs receive less effective shrinkage"
+      ]
+    },
+    {
+      "id": "ml.v2.001.3",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — future asking prices leak into historical features. Which check would give the most direct evidence?",
+      "answer": [
+        "replay features as known on listing day"
+      ],
+      "hint": "Focus on the assumption behind Supervised regression.",
+      "why": "Replay features as known on listing day. This targets the risk that future asking prices leak into historical features. Continuous targets provide errors for fitting.",
+      "options": [
+        "replay features as known on listing day",
+        "rescale one input and compare coefficient paths",
+        "inspect the design singular values",
+        "plot residuals against continuous features"
+      ]
+    },
+    {
+      "id": "ml.v2.001.4",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "written"
+      ],
+      "objective": "Repair and verify · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Supervised regression issue and explain how to verify it.\nFuture asking prices leak into historical features.",
+      "answer": [
+        "Cut features at prediction time. Verify the result — replay features as known on listing day. Continuous targets provide errors for fitting."
+      ],
+      "hint": "Continuous targets provide errors for fitting.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "cut features at prediction time",
+        "replay features as known on listing day"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that delayed labels slow evaluation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.001.5",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Future asking prices leak into historical features.\nB · Collinear columns produce nonunique coefficients.",
+      "answer": [
+        "cut features at prediction time",
+        "remove redundant columns or regularise"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Supervised regression — cut features at prediction time, since continuous targets provide errors for fitting.\nB · Ordinary least squares — remove redundant columns or regularise, since the optimum makes residuals orthogonal to design columns.",
+      "options": [
+        "tune strength and mixing ratio jointly",
+        "remove redundant columns or regularise",
+        "add validated nonlinear basis terms",
+        "cut features at prediction time"
+      ]
+    },
+    {
+      "id": "ml.v2.001.6",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to estimate a binary renewal probability and to estimate monthly rent from labelled listings. Match Supervised regression and Logistic regression to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Supervised regression can help estimate monthly rent from labelled listings because continuous targets provide errors for fitting. Diagnostic — replay features as known on listing day. Logistic regression can help estimate a binary renewal probability because a sigmoid maps linear log odds to probabilities. Diagnostic — plot residuals against continuous features."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "continuous targets provide errors for fitting",
+        "a sigmoid maps linear log odds to probabilities",
+        "estimate monthly rent from labelled listings",
+        "estimate a binary renewal probability",
+        "replay features as known on listing day",
+        "plot residuals against continuous features"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.001.7",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Errors −3, 1, 2. Mean absolute error?",
+      "answer": [
+        "2"
+      ],
+      "why": "Compute (3+1+2)/3 = 2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(3+1+2)/3"
+    },
+    {
+      "id": "ml.v2.001.8",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Supervised regression. The goal is to estimate monthly rent from labelled listings. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because continuous targets provide errors for fitting. Budget for the possibility that delayed labels slow evaluation. Before wider use, replay features as known on listing day. If the concern persists, cut features at prediction time and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether future asking prices leak into historical features?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "delayed labels slow evaluation",
+        "replay features as known on listing day",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if delayed labels slow evaluation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Supervised regression alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.001.9",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Supervised regression",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Supervised regression",
+        "Supervised learning & regularisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Supervised regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A rental model trained on central districts must quote prices in an unseen suburb. Size and bedroom count are strongly correlated.\n\nYou own the Supervised regression review. A colleague proposes the following change — cut features at prediction time. Design a falsifiable check of its value, address the constraint that delayed labels slow evaluation, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether future asking prices leak into historical features. In a controlled comparison, replay features as known on listing day. Hold the other changes fixed, then cut features at prediction time and repeat on independent examples. Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split. Compare the benefit against the cost — delayed labels slow evaluation. Do not interpret a coefficient as a causal price premium. Reserve an independent set outside development. Vary the conditions surrounding this risk — future asking prices leak into historical features. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Supervised regression. What evidence could rule it out?",
+      "why": "Continuous targets provide errors for fitting. The proposed intervention needs both a direct check and a decision rule. Do not interpret a coefficient as a causal price premium.",
+      "points": [
+        "replay features as known on listing day",
+        "Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not interpret a coefficient as a causal price premium.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — future asking prices leak into historical features. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether future asking prices leak into historical features.",
+      "mistake": "Ignoring the operational constraint — delayed labels slow evaluation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.002.0",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "choice"
+      ],
+      "objective": "Select a method · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to estimate a binary renewal probability. Which option most directly addresses this requirement?",
+      "answer": [
+        "Logistic regression"
+      ],
+      "hint": "A sigmoid maps linear log odds to probabilities.",
+      "why": "A sigmoid maps linear log odds to probabilities. A curved boundary causes systematic residuals. To check, plot residuals against continuous features.",
+      "options": [
+        "Logistic regression",
+        "Supervised regression",
+        "Ridge regression",
+        "Elastic Net"
+      ]
+    },
+    {
+      "id": "ml.v2.002.1",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Logistic regression · Explain the central mechanism from memory.",
+      "answer": [
+        "A sigmoid maps linear log odds to probabilities."
+      ],
+      "hint": "Start from the goal — estimate a binary renewal probability.",
+      "why": "This helps you estimate a binary renewal probability. A remaining limitation is that feature interactions complicate odds interpretation."
+    },
+    {
+      "id": "ml.v2.002.2",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Logistic regression to estimate a binary renewal probability. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a curved boundary causes systematic residuals"
+      ],
+      "hint": "A sigmoid maps linear log odds to probabilities.",
+      "why": "A curved boundary causes systematic residuals. To investigate, plot residuals against continuous features. Then add validated nonlinear basis terms.",
+      "options": [
+        "future asking prices leak into historical features",
+        "large-scale inputs receive less effective shrinkage",
+        "a curved boundary causes systematic residuals",
+        "a badly chosen mixing ratio removes useful groups"
+      ]
+    },
+    {
+      "id": "ml.v2.002.3",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a curved boundary causes systematic residuals. Which check would give the most direct evidence?",
+      "answer": [
+        "plot residuals against continuous features"
+      ],
+      "hint": "Focus on the assumption behind Logistic regression.",
+      "why": "Plot residuals against continuous features. This targets the risk that a curved boundary causes systematic residuals. A sigmoid maps linear log odds to probabilities.",
+      "options": [
+        "replay features as known on listing day",
+        "trace validation error across both penalty parameters",
+        "plot residuals against continuous features",
+        "rescale one input and compare coefficient paths"
+      ]
+    },
+    {
+      "id": "ml.v2.002.4",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "written"
+      ],
+      "objective": "Repair and verify · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Logistic regression issue and explain how to verify it.\nA curved boundary causes systematic residuals.",
+      "answer": [
+        "Add validated nonlinear basis terms. Verify the result — plot residuals against continuous features. A sigmoid maps linear log odds to probabilities."
+      ],
+      "hint": "A sigmoid maps linear log odds to probabilities.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "add validated nonlinear basis terms",
+        "plot residuals against continuous features"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that feature interactions complicate odds interpretation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.002.5",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A curved boundary causes systematic residuals.\nB · Large-scale inputs receive less effective shrinkage.",
+      "answer": [
+        "add validated nonlinear basis terms",
+        "standardise features inside each fold"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Logistic regression — add validated nonlinear basis terms, since a sigmoid maps linear log odds to probabilities.\nB · Ridge regression — standardise features inside each fold, since a squared coefficient penalty shrinks unstable directions.",
+      "options": [
+        "add validated nonlinear basis terms",
+        "report stability and consider grouped alternatives",
+        "increase minimum leaf size",
+        "standardise features inside each fold"
+      ]
+    },
+    {
+      "id": "ml.v2.002.6",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to select a sparse set of predictors and to estimate a binary renewal probability. Match Logistic regression and Lasso to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Logistic regression can help estimate a binary renewal probability because a sigmoid maps linear log odds to probabilities. Constraint — feature interactions complicate odds interpretation. Lasso can help select a sparse set of predictors because the absolute penalty can set coefficients exactly to zero. Constraint — a sparse support can obscure equivalent features."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a sigmoid maps linear log odds to probabilities",
+        "the absolute penalty can set coefficients exactly to zero",
+        "estimate a binary renewal probability",
+        "select a sparse set of predictors",
+        "feature interactions complicate odds interpretation",
+        "a sparse support can obscure equivalent features"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.002.7",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Log odds are ln(3). What probability is implied?",
+      "answer": [
+        "0.75"
+      ],
+      "why": "Compute 3/(1+3) = 0.75. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "3/(1+3)"
+    },
+    {
+      "id": "ml.v2.002.8",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Logistic regression. The goal is to estimate a binary renewal probability. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a sigmoid maps linear log odds to probabilities. Budget for the possibility that feature interactions complicate odds interpretation. Before wider use, plot residuals against continuous features. If the concern persists, add validated nonlinear basis terms and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a curved boundary causes systematic residuals?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "feature interactions complicate odds interpretation",
+        "plot residuals against continuous features",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if feature interactions complicate odds interpretation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Logistic regression alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.002.9",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Logistic regression",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Logistic regression",
+        "Supervised learning & regularisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Logistic regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A rental model trained on central districts must quote prices in an unseen suburb. Size and bedroom count are strongly correlated.\n\nYou own the Logistic regression review. A colleague proposes the following change — add validated nonlinear basis terms. Design a falsifiable check of its value, address the constraint that feature interactions complicate odds interpretation, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a curved boundary causes systematic residuals. In a controlled comparison, plot residuals against continuous features. Hold the other changes fixed, then add validated nonlinear basis terms and repeat on independent examples. Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split. Compare the benefit against the cost — feature interactions complicate odds interpretation. Do not interpret a coefficient as a causal price premium. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot residuals against continuous features. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Logistic regression. What evidence could rule it out?",
+      "why": "A sigmoid maps linear log odds to probabilities. The proposed intervention needs both a direct check and a decision rule. Do not interpret a coefficient as a causal price premium.",
+      "points": [
+        "plot residuals against continuous features",
+        "Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not interpret a coefficient as a causal price premium.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot residuals against continuous features. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a curved boundary causes systematic residuals.",
+      "mistake": "Ignoring the operational constraint — feature interactions complicate odds interpretation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.003.0",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "choice"
+      ],
+      "objective": "Select a method · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to fit an interpretable linear demand trend. Which option most directly addresses this requirement?",
+      "answer": [
+        "Ordinary least squares"
+      ],
+      "hint": "The optimum makes residuals orthogonal to design columns.",
+      "why": "The optimum makes residuals orthogonal to design columns. Collinear columns produce nonunique coefficients. To check, inspect the design singular values.",
+      "options": [
+        "Classification trees",
+        "Supervised regression",
+        "Random forests",
+        "Ordinary least squares"
+      ]
+    },
+    {
+      "id": "ml.v2.003.1",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Ordinary least squares · Explain the central mechanism from memory.",
+      "answer": [
+        "The optimum makes residuals orthogonal to design columns."
+      ],
+      "hint": "Start from the goal — fit an interpretable linear demand trend.",
+      "why": "This helps you fit an interpretable linear demand trend. A remaining limitation is that removing columns changes coefficient interpretation."
+    },
+    {
+      "id": "ml.v2.003.2",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Ordinary least squares to fit an interpretable linear demand trend. Which failure is most directly associated with that decision?",
+      "answer": [
+        "collinear columns produce nonunique coefficients"
+      ],
+      "hint": "The optimum makes residuals orthogonal to design columns.",
+      "why": "Collinear columns produce nonunique coefficients. To investigate, inspect the design singular values. Then remove redundant columns or regularise.",
+      "options": [
+        "collinear columns produce nonunique coefficients",
+        "a dominant variable makes trees highly correlated",
+        "future asking prices leak into historical features",
+        "tiny leaves memorise rare events"
+      ]
+    },
+    {
+      "id": "ml.v2.003.3",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — collinear columns produce nonunique coefficients. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect the design singular values"
+      ],
+      "hint": "Focus on the assumption behind Ordinary least squares.",
+      "why": "Inspect the design singular values. This targets the risk that collinear columns produce nonunique coefficients. The optimum makes residuals orthogonal to design columns.",
+      "options": [
+        "inspect the design singular values",
+        "measure pairwise prediction correlation across trees",
+        "compare train and held-out leaf frequencies",
+        "replay features as known on listing day"
+      ]
+    },
+    {
+      "id": "ml.v2.003.4",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "written"
+      ],
+      "objective": "Repair and verify · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Ordinary least squares issue and explain how to verify it.\nCollinear columns produce nonunique coefficients.",
+      "answer": [
+        "Remove redundant columns or regularise. Verify the result — inspect the design singular values. The optimum makes residuals orthogonal to design columns."
+      ],
+      "hint": "The optimum makes residuals orthogonal to design columns.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "remove redundant columns or regularise",
+        "inspect the design singular values"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that removing columns changes coefficient interpretation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.003.5",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Collinear columns produce nonunique coefficients.\nB · Correlated predictors swap across samples.",
+      "answer": [
+        "remove redundant columns or regularise",
+        "report stability and consider grouped alternatives"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Ordinary least squares — remove redundant columns or regularise, since the optimum makes residuals orthogonal to design columns.\nB · Lasso — report stability and consider grouped alternatives, since the absolute penalty can set coefficients exactly to zero.",
+      "options": [
+        "report stability and consider grouped alternatives",
+        "remove redundant columns or regularise",
+        "standardise features inside each fold",
+        "increase minimum leaf size"
+      ]
+    },
+    {
+      "id": "ml.v2.003.6",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to fit an interpretable linear demand trend and to explain a decision through threshold rules. Match Ordinary least squares and Classification trees to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Ordinary least squares can help fit an interpretable linear demand trend because the optimum makes residuals orthogonal to design columns. Failure to watch for — collinear columns produce nonunique coefficients. Classification trees can help explain a decision through threshold rules because splits greedily reduce weighted child impurity. Failure to watch for — tiny leaves memorise rare events."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the optimum makes residuals orthogonal to design columns",
+        "splits greedily reduce weighted child impurity",
+        "fit an interpretable linear demand trend",
+        "explain a decision through threshold rules",
+        "collinear columns produce nonunique coefficients",
+        "tiny leaves memorise rare events"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.003.7",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For a through-origin fit with x=[1,2] and y=[4,3], find the least-squares slope from the normal equation.",
+      "answer": [
+        "2"
+      ],
+      "why": "Compute (1*4+2*3)/(1+4) = 2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(1*4+2*3)/(1+4)"
+    },
+    {
+      "id": "ml.v2.003.8",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Ordinary least squares. The goal is to fit an interpretable linear demand trend. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the optimum makes residuals orthogonal to design columns. Budget for the possibility that removing columns changes coefficient interpretation. Before wider use, inspect the design singular values. If the concern persists, remove redundant columns or regularise and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether collinear columns produce nonunique coefficients?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "removing columns changes coefficient interpretation",
+        "inspect the design singular values",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if removing columns changes coefficient interpretation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Ordinary least squares alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.003.9",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ordinary least squares",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Ordinary least squares",
+        "Supervised learning & regularisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Ordinary least squares",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A rental model trained on central districts must quote prices in an unseen suburb. Size and bedroom count are strongly correlated.\n\nYou own the Ordinary least squares review. A colleague proposes the following change — remove redundant columns or regularise. Design a falsifiable check of its value, address the constraint that removing columns changes coefficient interpretation, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether collinear columns produce nonunique coefficients. In a controlled comparison, inspect the design singular values. Hold the other changes fixed, then remove redundant columns or regularise and repeat on independent examples. Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split. Compare the benefit against the cost — removing columns changes coefficient interpretation. Do not interpret a coefficient as a causal price premium. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — collinear columns produce nonunique coefficients. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Ordinary least squares. What evidence could rule it out?",
+      "why": "The optimum makes residuals orthogonal to design columns. The proposed intervention needs both a direct check and a decision rule. Do not interpret a coefficient as a causal price premium.",
+      "points": [
+        "inspect the design singular values",
+        "Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not interpret a coefficient as a causal price premium.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — collinear columns produce nonunique coefficients. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether collinear columns produce nonunique coefficients.",
+      "mistake": "Ignoring the operational constraint — removing columns changes coefficient interpretation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.004.0",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "choice"
+      ],
+      "objective": "Select a method · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to stabilise a fit with correlated sensors. Which option most directly addresses this requirement?",
+      "answer": [
+        "Ridge regression"
+      ],
+      "hint": "A squared coefficient penalty shrinks unstable directions.",
+      "why": "A squared coefficient penalty shrinks unstable directions. Large-scale inputs receive less effective shrinkage. To check, rescale one input and compare coefficient paths.",
+      "options": [
+        "Classification trees",
+        "Elastic Net",
+        "Gradient boosting",
+        "Ridge regression"
+      ]
+    },
+    {
+      "id": "ml.v2.004.1",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Ridge regression · Explain the central mechanism from memory.",
+      "answer": [
+        "A squared coefficient penalty shrinks unstable directions."
+      ],
+      "hint": "Start from the goal — stabilise a fit with correlated sensors.",
+      "why": "This helps you stabilise a fit with correlated sensors. A remaining limitation is that shrinkage introduces bias."
+    },
+    {
+      "id": "ml.v2.004.2",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Ridge regression to stabilise a fit with correlated sensors. Which failure is most directly associated with that decision?",
+      "answer": [
+        "large-scale inputs receive less effective shrinkage"
+      ],
+      "hint": "A squared coefficient penalty shrinks unstable directions.",
+      "why": "Large-scale inputs receive less effective shrinkage. To investigate, rescale one input and compare coefficient paths. Then standardise features inside each fold.",
+      "options": [
+        "tiny leaves memorise rare events",
+        "a badly chosen mixing ratio removes useful groups",
+        "large-scale inputs receive less effective shrinkage",
+        "too many stages fit residual noise"
+      ]
+    },
+    {
+      "id": "ml.v2.004.3",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — large-scale inputs receive less effective shrinkage. Which check would give the most direct evidence?",
+      "answer": [
+        "rescale one input and compare coefficient paths"
+      ],
+      "hint": "Focus on the assumption behind Ridge regression.",
+      "why": "Rescale one input and compare coefficient paths. This targets the risk that large-scale inputs receive less effective shrinkage. A squared coefficient penalty shrinks unstable directions.",
+      "options": [
+        "plot holdout loss by stage",
+        "compare train and held-out leaf frequencies",
+        "rescale one input and compare coefficient paths",
+        "trace validation error across both penalty parameters"
+      ]
+    },
+    {
+      "id": "ml.v2.004.4",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "written"
+      ],
+      "objective": "Repair and verify · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Ridge regression issue and explain how to verify it.\nLarge-scale inputs receive less effective shrinkage.",
+      "answer": [
+        "Standardise features inside each fold. Verify the result — rescale one input and compare coefficient paths. A squared coefficient penalty shrinks unstable directions."
+      ],
+      "hint": "A squared coefficient penalty shrinks unstable directions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "standardise features inside each fold",
+        "rescale one input and compare coefficient paths"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that shrinkage introduces bias.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.004.5",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Large-scale inputs receive less effective shrinkage.\nB · Tiny leaves memorise rare events.",
+      "answer": [
+        "standardise features inside each fold",
+        "increase minimum leaf size"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Ridge regression — standardise features inside each fold, since a squared coefficient penalty shrinks unstable directions.\nB · Classification trees — increase minimum leaf size, since splits greedily reduce weighted child impurity.",
+      "options": [
+        "use validation-based early stopping",
+        "standardise features inside each fold",
+        "increase minimum leaf size",
+        "report stability and consider grouped alternatives"
+      ]
+    },
+    {
+      "id": "ml.v2.004.6",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to select a sparse set of predictors and to stabilise a fit with correlated sensors. Match Ridge regression and Lasso to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Ridge regression can help stabilise a fit with correlated sensors because a squared coefficient penalty shrinks unstable directions. Diagnostic — rescale one input and compare coefficient paths. Lasso can help select a sparse set of predictors because the absolute penalty can set coefficients exactly to zero. Diagnostic — measure selection frequency across bootstrap fits."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a squared coefficient penalty shrinks unstable directions",
+        "the absolute penalty can set coefficients exactly to zero",
+        "stabilise a fit with correlated sensors",
+        "select a sparse set of predictors",
+        "rescale one input and compare coefficient paths",
+        "measure selection frequency across bootstrap fits"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.004.7",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Minimise (w−6)²+2w². Find w by setting the derivative to zero.",
+      "answer": [
+        "2"
+      ],
+      "why": "Compute 6/(1+2) = 2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "6/(1+2)"
+    },
+    {
+      "id": "ml.v2.004.8",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Ridge regression. The goal is to stabilise a fit with correlated sensors. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a squared coefficient penalty shrinks unstable directions. Budget for the possibility that shrinkage introduces bias. Before wider use, rescale one input and compare coefficient paths. If the concern persists, standardise features inside each fold and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether large-scale inputs receive less effective shrinkage?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "shrinkage introduces bias",
+        "rescale one input and compare coefficient paths",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if shrinkage introduces bias. Explain which evidence would change the decision.",
+      "mistake": "Promising that Ridge regression alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.004.9",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Ridge regression",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Ridge regression",
+        "Supervised learning & regularisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Ridge regression",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A rental model trained on central districts must quote prices in an unseen suburb. Size and bedroom count are strongly correlated.\n\nYou own the Ridge regression review. A colleague proposes the following change — standardise features inside each fold. Design a falsifiable check of its value, address the constraint that shrinkage introduces bias, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether large-scale inputs receive less effective shrinkage. In a controlled comparison, rescale one input and compare coefficient paths. Hold the other changes fixed, then standardise features inside each fold and repeat on independent examples. Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split. Compare the benefit against the cost — shrinkage introduces bias. Do not interpret a coefficient as a causal price premium. Freeze a paired test set for both versions. Include a targeted check (rescale one input and compare coefficient paths) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Ridge regression. What evidence could rule it out?",
+      "why": "A squared coefficient penalty shrinks unstable directions. The proposed intervention needs both a direct check and a decision rule. Do not interpret a coefficient as a causal price premium.",
+      "points": [
+        "rescale one input and compare coefficient paths",
+        "Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not interpret a coefficient as a causal price premium.",
+        "Freeze a paired test set for both versions. Include a targeted check (rescale one input and compare coefficient paths) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether large-scale inputs receive less effective shrinkage.",
+      "mistake": "Ignoring the operational constraint — shrinkage introduces bias.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.005.0",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "choice"
+      ],
+      "objective": "Select a method · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to select a sparse set of predictors. Which option most directly addresses this requirement?",
+      "answer": [
+        "Lasso"
+      ],
+      "hint": "The absolute penalty can set coefficients exactly to zero.",
+      "why": "The absolute penalty can set coefficients exactly to zero. Correlated predictors swap across samples. To check, measure selection frequency across bootstrap fits.",
+      "options": [
+        "Classification trees",
+        "Gradient boosting",
+        "Lasso",
+        "Supervised regression"
+      ]
+    },
+    {
+      "id": "ml.v2.005.1",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Lasso · Explain the central mechanism from memory.",
+      "answer": [
+        "The absolute penalty can set coefficients exactly to zero."
+      ],
+      "hint": "Start from the goal — select a sparse set of predictors.",
+      "why": "This helps you select a sparse set of predictors. A remaining limitation is that a sparse support can obscure equivalent features."
+    },
+    {
+      "id": "ml.v2.005.2",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Lasso to select a sparse set of predictors. Which failure is most directly associated with that decision?",
+      "answer": [
+        "correlated predictors swap across samples"
+      ],
+      "hint": "The absolute penalty can set coefficients exactly to zero.",
+      "why": "Correlated predictors swap across samples. To investigate, measure selection frequency across bootstrap fits. Then report stability and consider grouped alternatives.",
+      "options": [
+        "too many stages fit residual noise",
+        "future asking prices leak into historical features",
+        "correlated predictors swap across samples",
+        "tiny leaves memorise rare events"
+      ]
+    },
+    {
+      "id": "ml.v2.005.3",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — correlated predictors swap across samples. Which check would give the most direct evidence?",
+      "answer": [
+        "measure selection frequency across bootstrap fits"
+      ],
+      "hint": "Focus on the assumption behind Lasso.",
+      "why": "Measure selection frequency across bootstrap fits. This targets the risk that correlated predictors swap across samples. The absolute penalty can set coefficients exactly to zero.",
+      "options": [
+        "compare train and held-out leaf frequencies",
+        "replay features as known on listing day",
+        "measure selection frequency across bootstrap fits",
+        "plot holdout loss by stage"
+      ]
+    },
+    {
+      "id": "ml.v2.005.4",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "written"
+      ],
+      "objective": "Repair and verify · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Lasso issue and explain how to verify it.\nCorrelated predictors swap across samples.",
+      "answer": [
+        "Report stability and consider grouped alternatives. Verify the result — measure selection frequency across bootstrap fits. The absolute penalty can set coefficients exactly to zero."
+      ],
+      "hint": "The absolute penalty can set coefficients exactly to zero.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "report stability and consider grouped alternatives",
+        "measure selection frequency across bootstrap fits"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a sparse support can obscure equivalent features.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.005.5",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Correlated predictors swap across samples.\nB · Small curvature can create extreme leaf updates.",
+      "answer": [
+        "report stability and consider grouped alternatives",
+        "raise minimum child weight or L2 penalty"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Lasso — report stability and consider grouped alternatives, since the absolute penalty can set coefficients exactly to zero.\nB · XGBoost — raise minimum child weight or L2 penalty, since second-order gain uses gradient and Hessian sums.",
+      "options": [
+        "report stability and consider grouped alternatives",
+        "tune strength and mixing ratio jointly",
+        "tune features per split on validation folds",
+        "raise minimum child weight or L2 penalty"
+      ]
+    },
+    {
+      "id": "ml.v2.005.6",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to combine sparsity with grouped shrinkage and to select a sparse set of predictors. Match Lasso and Elastic Net to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Lasso can help select a sparse set of predictors because the absolute penalty can set coefficients exactly to zero. Constraint — a sparse support can obscure equivalent features. Elastic Net can help combine sparsity with grouped shrinkage because the objective mixes absolute and squared penalties. Constraint — a second search dimension needs more fits."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the absolute penalty can set coefficients exactly to zero",
+        "the objective mixes absolute and squared penalties",
+        "select a sparse set of predictors",
+        "combine sparsity with grouped shrinkage",
+        "a sparse support can obscure equivalent features",
+        "a second search dimension needs more fits"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.005.7",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Minimise 0.5(w−4)²+1.5 abs(w). Apply soft thresholding.",
+      "answer": [
+        "2.5"
+      ],
+      "why": "Compute max(4-1.5,0) = 2.5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "max(4-1.5,0)"
+    },
+    {
+      "id": "ml.v2.005.8",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Lasso. The goal is to select a sparse set of predictors. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the absolute penalty can set coefficients exactly to zero. Budget for the possibility that a sparse support can obscure equivalent features. Before wider use, measure selection frequency across bootstrap fits. If the concern persists, report stability and consider grouped alternatives and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether correlated predictors swap across samples?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a sparse support can obscure equivalent features",
+        "measure selection frequency across bootstrap fits",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a sparse support can obscure equivalent features. Explain which evidence would change the decision.",
+      "mistake": "Promising that Lasso alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.005.9",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Lasso",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Lasso",
+        "Supervised learning & regularisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Lasso",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A rental model trained on central districts must quote prices in an unseen suburb. Size and bedroom count are strongly correlated.\n\nYou own the Lasso review. A colleague proposes the following change — report stability and consider grouped alternatives. Design a falsifiable check of its value, address the constraint that a sparse support can obscure equivalent features, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether correlated predictors swap across samples. In a controlled comparison, measure selection frequency across bootstrap fits. Hold the other changes fixed, then report stability and consider grouped alternatives and repeat on independent examples. Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split. Compare the benefit against the cost — a sparse support can obscure equivalent features. Do not interpret a coefficient as a causal price premium. Reserve an independent set outside development. Vary the conditions surrounding this risk — correlated predictors swap across samples. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Lasso. What evidence could rule it out?",
+      "why": "The absolute penalty can set coefficients exactly to zero. The proposed intervention needs both a direct check and a decision rule. Do not interpret a coefficient as a causal price premium.",
+      "points": [
+        "measure selection frequency across bootstrap fits",
+        "Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not interpret a coefficient as a causal price premium.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — correlated predictors swap across samples. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether correlated predictors swap across samples.",
+      "mistake": "Ignoring the operational constraint — a sparse support can obscure equivalent features.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.006.0",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "choice"
+      ],
+      "objective": "Select a method · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to combine sparsity with grouped shrinkage. Which option most directly addresses this requirement?",
+      "answer": [
+        "Elastic Net"
+      ],
+      "hint": "The objective mixes absolute and squared penalties.",
+      "why": "The objective mixes absolute and squared penalties. A badly chosen mixing ratio removes useful groups. To check, trace validation error across both penalty parameters.",
+      "options": [
+        "Logistic regression",
+        "XGBoost",
+        "Elastic Net",
+        "LightGBM"
+      ]
+    },
+    {
+      "id": "ml.v2.006.1",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Elastic Net · Explain the central mechanism from memory.",
+      "answer": [
+        "The objective mixes absolute and squared penalties."
+      ],
+      "hint": "Start from the goal — combine sparsity with grouped shrinkage.",
+      "why": "This helps you combine sparsity with grouped shrinkage. A remaining limitation is that a second search dimension needs more fits."
+    },
+    {
+      "id": "ml.v2.006.2",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Elastic Net to combine sparsity with grouped shrinkage. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a badly chosen mixing ratio removes useful groups"
+      ],
+      "hint": "The objective mixes absolute and squared penalties.",
+      "why": "A badly chosen mixing ratio removes useful groups. To investigate, trace validation error across both penalty parameters. Then tune strength and mixing ratio jointly.",
+      "options": [
+        "small data produce overly specific leaves",
+        "a curved boundary causes systematic residuals",
+        "a badly chosen mixing ratio removes useful groups",
+        "small curvature can create extreme leaf updates"
+      ]
+    },
+    {
+      "id": "ml.v2.006.3",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a badly chosen mixing ratio removes useful groups. Which check would give the most direct evidence?",
+      "answer": [
+        "trace validation error across both penalty parameters"
+      ],
+      "hint": "Focus on the assumption behind Elastic Net.",
+      "why": "Trace validation error across both penalty parameters. This targets the risk that a badly chosen mixing ratio removes useful groups. The objective mixes absolute and squared penalties.",
+      "options": [
+        "plot residuals against continuous features",
+        "trace validation error across both penalty parameters",
+        "inspect leaf depths and validation gaps",
+        "inspect leaf cover and update sizes"
+      ]
+    },
+    {
+      "id": "ml.v2.006.4",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "written"
+      ],
+      "objective": "Repair and verify · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Elastic Net issue and explain how to verify it.\nA badly chosen mixing ratio removes useful groups.",
+      "answer": [
+        "Tune strength and mixing ratio jointly. Verify the result — trace validation error across both penalty parameters. The objective mixes absolute and squared penalties."
+      ],
+      "hint": "The objective mixes absolute and squared penalties.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "tune strength and mixing ratio jointly",
+        "trace validation error across both penalty parameters"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that a second search dimension needs more fits.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.006.5",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A badly chosen mixing ratio removes useful groups.\nB · Tiny leaves memorise rare events.",
+      "answer": [
+        "tune strength and mixing ratio jointly",
+        "increase minimum leaf size"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Elastic Net — tune strength and mixing ratio jointly, since the objective mixes absolute and squared penalties.\nB · Classification trees — increase minimum leaf size, since splits greedily reduce weighted child impurity.",
+      "options": [
+        "tune strength and mixing ratio jointly",
+        "increase minimum leaf size",
+        "tune features per split on validation folds",
+        "use validation-based early stopping"
+      ]
+    },
+    {
+      "id": "ml.v2.006.6",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to fit corrections to a weak additive predictor and to combine sparsity with grouped shrinkage. Match Elastic Net and Gradient boosting to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Elastic Net can help combine sparsity with grouped shrinkage because the objective mixes absolute and squared penalties. Failure to watch for — a badly chosen mixing ratio removes useful groups. Gradient boosting can help fit corrections to a weak additive predictor because new learners approximate negative loss gradients. Failure to watch for — too many stages fit residual noise."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the objective mixes absolute and squared penalties",
+        "new learners approximate negative loss gradients",
+        "combine sparsity with grouped shrinkage",
+        "fit corrections to a weak additive predictor",
+        "a badly chosen mixing ratio removes useful groups",
+        "too many stages fit residual noise"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.006.7",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "calc"
+      ],
+      "objective": "Apply the concept · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Minimise 0.5(w−7)²+abs(w)+w². What positive stationary point solves the subgradient condition?",
+      "answer": [
+        "2"
+      ],
+      "why": "Compute (7-1)/(1+2) = 2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(7-1)/(1+2)"
+    },
+    {
+      "id": "ml.v2.006.8",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Elastic Net. The goal is to combine sparsity with grouped shrinkage. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the objective mixes absolute and squared penalties. Budget for the possibility that a second search dimension needs more fits. Before wider use, trace validation error across both penalty parameters. If the concern persists, tune strength and mixing ratio jointly and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a badly chosen mixing ratio removes useful groups?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "a second search dimension needs more fits",
+        "trace validation error across both penalty parameters",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if a second search dimension needs more fits. Explain which evidence would change the decision.",
+      "mistake": "Promising that Elastic Net alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.006.9",
+      "subject": "ml",
+      "topic": "Supervised learning & regularisation",
+      "subtopic": "Elastic Net",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Elastic Net",
+        "Supervised learning & regularisation",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Elastic Net",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A rental model trained on central districts must quote prices in an unseen suburb. Size and bedroom count are strongly correlated.\n\nYou own the Elastic Net review. A colleague proposes the following change — tune strength and mixing ratio jointly. Design a falsifiable check of its value, address the constraint that a second search dimension needs more fits, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a badly chosen mixing ratio removes useful groups. In a controlled comparison, trace validation error across both penalty parameters. Hold the other changes fixed, then tune strength and mixing ratio jointly and repeat on independent examples. Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split. Compare the benefit against the cost — a second search dimension needs more fits. Do not interpret a coefficient as a causal price premium. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace validation error across both penalty parameters. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Elastic Net. What evidence could rule it out?",
+      "why": "The objective mixes absolute and squared penalties. The proposed intervention needs both a direct check and a decision rule. Do not interpret a coefficient as a causal price premium.",
+      "points": [
+        "trace validation error across both penalty parameters",
+        "Hold out entire districts, report median and tail absolute error and compare coefficient stability across resamples. Fit scaling inside the split.",
+        "Compare the intervention against the unchanged baseline",
+        "Do not interpret a coefficient as a causal price premium.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, trace validation error across both penalty parameters. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a badly chosen mixing ratio removes useful groups.",
+      "mistake": "Ignoring the operational constraint — a second search dimension needs more fits.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

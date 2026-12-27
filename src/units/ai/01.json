@@ -1,0 +1,2012 @@
+{
+  "id": "ai-01",
+  "topic": "Agents & search",
+  "notes": [
+    {
+      "title": "Reflex agents",
+      "concept": "Condition-action rules map observations to actions.",
+      "example": "To choose an action from a current sensor reading, watch for this problem — identical readings conceal different histories. One response is to maintain an internal state when context matters.",
+      "formula": "Four binary sensors feed a deterministic rule table. How many distinct input rows?\nCompute 2**4 = 16. Keep the units in the question."
+    },
+    {
+      "title": "Uniform-cost search",
+      "concept": "The frontier expands the least accumulated cost.",
+      "example": "To find a cheapest route with nonnegative edge costs, watch for this problem — stopping on goal discovery returns an expensive path. One response is to stop when the best goal is removed from the queue.",
+      "formula": "Edges start→A 4, start→B 1, B→A 1, A→goal 3, B→goal 8. Cheapest cost?\nCompute min(4+3,1+1+3,1+8) = 5. Keep the units in the question."
+    },
+    {
+      "title": "A-star search",
+      "concept": "Priority combines travelled cost and estimated remaining cost.",
+      "example": "To guide a shortest-path planner toward a known destination, watch for this problem — overestimating remaining cost can lose optimality. One response is to use a lower bound and reopen nodes if necessary.",
+      "formula": "A frontier node has distance 8 and admissible lower bound 6. What is the maximum possible saving over a known solution costing 19?\nCompute 19-(8+6) = 5. Keep the units in the question."
+    },
+    {
+      "title": "Minimax",
+      "concept": "Alternating levels maximise and minimise a common score.",
+      "example": "To choose a move against a rational opponent, watch for this problem — a shallow cutoff hides an impending forced loss. One response is to extend evaluation at unstable leaves.",
+      "formula": "MAX chooses between MIN nodes with leaves [3,9] and [4,5]. Backed-up value?\nCompute max(min(3,9),min(4,5)) = 4. Keep the units in the question."
+    },
+    {
+      "title": "Alpha-beta pruning",
+      "concept": "Bounds reject continuations that cannot improve the decision.",
+      "example": "To skip irrelevant minimax branches without changing the value, watch for this problem — poor move ordering erases most savings. One response is to search promising moves first.",
+      "formula": "MAX first gets 7. At its second MIN child, ordered leaves are 6,4,2,9. How many leaves can be skipped there after a cutoff?\nCompute 4-1 = 3. Keep the units in the question."
+    },
+    {
+      "title": "Simulated annealing",
+      "concept": "Temperature controls acceptance of worsening moves.",
+      "example": "To escape local optima in discrete scheduling, watch for this problem — rapid cooling freezes a poor configuration. One response is to slow the cooling schedule and restart independently.",
+      "formula": "For cost increase 3 and temperature 2, compute Metropolis acceptance probability.\nCompute exp(-3/2) = 0.22313. Round only at the end."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.001.0",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "choice"
+      ],
+      "objective": "Select a method · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to choose an action from a current sensor reading. Which option most directly addresses this requirement?",
+      "answer": [
+        "Reflex agents"
+      ],
+      "hint": "Condition-action rules map observations to actions.",
+      "why": "Condition-action rules map observations to actions. Identical readings conceal different histories. To check, construct two histories ending in the same observation.",
+      "options": [
+        "A-star search",
+        "Uniform-cost search",
+        "Reflex agents",
+        "Simulated annealing"
+      ]
+    },
+    {
+      "id": "ai.v2.001.1",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Reflex agents · Explain the central mechanism from memory.",
+      "answer": [
+        "Condition-action rules map observations to actions."
+      ],
+      "hint": "Start from the goal — choose an action from a current sensor reading.",
+      "why": "This helps you choose an action from a current sensor reading. A remaining limitation is that state updates require a world model."
+    },
+    {
+      "id": "ai.v2.001.2",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Reflex agents to choose an action from a current sensor reading. Which failure is most directly associated with that decision?",
+      "answer": [
+        "identical readings conceal different histories"
+      ],
+      "hint": "Condition-action rules map observations to actions.",
+      "why": "Identical readings conceal different histories. To investigate, construct two histories ending in the same observation. Then maintain an internal state when context matters.",
+      "options": [
+        "overestimating remaining cost can lose optimality",
+        "stopping on goal discovery returns an expensive path",
+        "rapid cooling freezes a poor configuration",
+        "identical readings conceal different histories"
+      ]
+    },
+    {
+      "id": "ai.v2.001.3",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — identical readings conceal different histories. Which check would give the most direct evidence?",
+      "answer": [
+        "construct two histories ending in the same observation"
+      ],
+      "hint": "Focus on the assumption behind Reflex agents.",
+      "why": "Construct two histories ending in the same observation. This targets the risk that identical readings conceal different histories. Condition-action rules map observations to actions.",
+      "options": [
+        "plot accepted uphill moves over time",
+        "construct two histories ending in the same observation",
+        "compare a direct edge with a cheaper detour",
+        "compare heuristic values with exact small-graph distances"
+      ]
+    },
+    {
+      "id": "ai.v2.001.4",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "written"
+      ],
+      "objective": "Repair and verify · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Reflex agents issue and explain how to verify it.\nIdentical readings conceal different histories.",
+      "answer": [
+        "Maintain an internal state when context matters. Verify the result — construct two histories ending in the same observation. Condition-action rules map observations to actions."
+      ],
+      "hint": "Condition-action rules map observations to actions.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "maintain an internal state when context matters",
+        "construct two histories ending in the same observation"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that state updates require a world model.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.001.5",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Identical readings conceal different histories.\nB · A shallow cutoff hides an impending forced loss.",
+      "answer": [
+        "maintain an internal state when context matters",
+        "extend evaluation at unstable leaves"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Reflex agents — maintain an internal state when context matters, since condition-action rules map observations to actions.\nB · Minimax — extend evaluation at unstable leaves, since alternating levels maximise and minimise a common score.",
+      "options": [
+        "maintain an internal state when context matters",
+        "search promising moves first",
+        "use a lower bound and reopen nodes if necessary",
+        "extend evaluation at unstable leaves"
+      ]
+    },
+    {
+      "id": "ai.v2.001.6",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to skip irrelevant minimax branches without changing the value and to choose an action from a current sensor reading. Match Reflex agents and Alpha-beta pruning to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Reflex agents can help choose an action from a current sensor reading because condition-action rules map observations to actions. Diagnostic — construct two histories ending in the same observation. Alpha-beta pruning can help skip irrelevant minimax branches without changing the value because bounds reject continuations that cannot improve the decision. Diagnostic — count expanded nodes for two move orders."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "condition-action rules map observations to actions",
+        "bounds reject continuations that cannot improve the decision",
+        "choose an action from a current sensor reading",
+        "skip irrelevant minimax branches without changing the value",
+        "construct two histories ending in the same observation",
+        "count expanded nodes for two move orders"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.001.7",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Four binary sensors feed a deterministic rule table. How many distinct input rows?",
+      "answer": [
+        "16"
+      ],
+      "why": "Compute 2**4 = 16. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2**4"
+    },
+    {
+      "id": "ai.v2.001.8",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Reflex agents. The goal is to choose an action from a current sensor reading. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because condition-action rules map observations to actions. Budget for the possibility that state updates require a world model. Before wider use, construct two histories ending in the same observation. If the concern persists, maintain an internal state when context matters and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether identical readings conceal different histories?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "state updates require a world model",
+        "construct two histories ending in the same observation",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if state updates require a world model. Explain which evidence would change the decision.",
+      "mistake": "Promising that Reflex agents alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.001.9",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Reflex agents",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Reflex agents",
+        "Agents & search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Reflex agents",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A warehouse planner has incomplete observations, blocked aisles and a hard deadline per decision.\n\nYou own the Reflex agents review. A colleague proposes the following change — maintain an internal state when context matters. Design a falsifiable check of its value, address the constraint that state updates require a world model, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether identical readings conceal different histories. In a controlled comparison, construct two histories ending in the same observation. Hold the other changes fixed, then maintain an internal state when context matters and repeat on independent examples. Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget. Compare the benefit against the cost — state updates require a world model. Report incomplete searches separately from proven infeasibility. Reserve an independent set outside development. Vary the conditions surrounding this risk — identical readings conceal different histories. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Reflex agents. What evidence could rule it out?",
+      "why": "Condition-action rules map observations to actions. The proposed intervention needs both a direct check and a decision rule. Report incomplete searches separately from proven infeasibility.",
+      "points": [
+        "construct two histories ending in the same observation",
+        "Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget.",
+        "Compare the intervention against the unchanged baseline",
+        "Report incomplete searches separately from proven infeasibility.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — identical readings conceal different histories. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether identical readings conceal different histories.",
+      "mistake": "Ignoring the operational constraint — state updates require a world model.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.002.0",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "choice"
+      ],
+      "objective": "Select a method · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to find a cheapest route with nonnegative edge costs. Which option most directly addresses this requirement?",
+      "answer": [
+        "Uniform-cost search"
+      ],
+      "hint": "The frontier expands the least accumulated cost.",
+      "why": "The frontier expands the least accumulated cost. Stopping on goal discovery returns an expensive path. To check, compare a direct edge with a cheaper detour.",
+      "options": [
+        "Backpropagation",
+        "Simulated annealing",
+        "Minimax",
+        "Uniform-cost search"
+      ]
+    },
+    {
+      "id": "ai.v2.002.1",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Uniform-cost search · Explain the central mechanism from memory.",
+      "answer": [
+        "The frontier expands the least accumulated cost."
+      ],
+      "hint": "Start from the goal — find a cheapest route with nonnegative edge costs.",
+      "why": "This helps you find a cheapest route with nonnegative edge costs. A remaining limitation is that many cheap alternatives consume memory."
+    },
+    {
+      "id": "ai.v2.002.2",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Uniform-cost search to find a cheapest route with nonnegative edge costs. Which failure is most directly associated with that decision?",
+      "answer": [
+        "stopping on goal discovery returns an expensive path"
+      ],
+      "hint": "The frontier expands the least accumulated cost.",
+      "why": "Stopping on goal discovery returns an expensive path. To investigate, compare a direct edge with a cheaper detour. Then stop when the best goal is removed from the queue.",
+      "options": [
+        "a shallow cutoff hides an impending forced loss",
+        "rapid cooling freezes a poor configuration",
+        "stopping on goal discovery returns an expensive path",
+        "an accidental detach cuts a gradient path"
+      ]
+    },
+    {
+      "id": "ai.v2.002.3",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — stopping on goal discovery returns an expensive path. Which check would give the most direct evidence?",
+      "answer": [
+        "compare a direct edge with a cheaper detour"
+      ],
+      "hint": "Focus on the assumption behind Uniform-cost search.",
+      "why": "Compare a direct edge with a cheaper detour. This targets the risk that stopping on goal discovery returns an expensive path. The frontier expands the least accumulated cost.",
+      "options": [
+        "plot accepted uphill moves over time",
+        "compare a direct edge with a cheaper detour",
+        "compare analytic gradients with central differences on a tiny network",
+        "extend a tactical position by one ply"
+      ]
+    },
+    {
+      "id": "ai.v2.002.4",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "written"
+      ],
+      "objective": "Repair and verify · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Uniform-cost search issue and explain how to verify it.\nStopping on goal discovery returns an expensive path.",
+      "answer": [
+        "Stop when the best goal is removed from the queue. Verify the result — compare a direct edge with a cheaper detour. The frontier expands the least accumulated cost."
+      ],
+      "hint": "The frontier expands the least accumulated cost.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "stop when the best goal is removed from the queue",
+        "compare a direct edge with a cheaper detour"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that many cheap alternatives consume memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.002.5",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Stopping on goal discovery returns an expensive path.\nB · Overestimating remaining cost can lose optimality.",
+      "answer": [
+        "stop when the best goal is removed from the queue",
+        "use a lower bound and reopen nodes if necessary"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Uniform-cost search — stop when the best goal is removed from the queue, since the frontier expands the least accumulated cost.\nB · A-star search — use a lower bound and reopen nodes if necessary, since priority combines travelled cost and estimated remaining cost.",
+      "options": [
+        "use a lower bound and reopen nodes if necessary",
+        "keep differentiable operations inside the graph",
+        "search promising moves first",
+        "stop when the best goal is removed from the queue"
+      ]
+    },
+    {
+      "id": "ai.v2.002.6",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to skip irrelevant minimax branches without changing the value and to find a cheapest route with nonnegative edge costs. Match Uniform-cost search and Alpha-beta pruning to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Uniform-cost search can help find a cheapest route with nonnegative edge costs because the frontier expands the least accumulated cost. Constraint — many cheap alternatives consume memory. Alpha-beta pruning can help skip irrelevant minimax branches without changing the value because bounds reject continuations that cannot improve the decision. Constraint — ordering itself costs computation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the frontier expands the least accumulated cost",
+        "bounds reject continuations that cannot improve the decision",
+        "find a cheapest route with nonnegative edge costs",
+        "skip irrelevant minimax branches without changing the value",
+        "many cheap alternatives consume memory",
+        "ordering itself costs computation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.002.7",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Edges start→A 4, start→B 1, B→A 1, A→goal 3, B→goal 8. Cheapest cost?",
+      "answer": [
+        "5"
+      ],
+      "why": "Compute min(4+3,1+1+3,1+8) = 5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "min(4+3,1+1+3,1+8)"
+    },
+    {
+      "id": "ai.v2.002.8",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Uniform-cost search. The goal is to find a cheapest route with nonnegative edge costs. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the frontier expands the least accumulated cost. Budget for the possibility that many cheap alternatives consume memory. Before wider use, compare a direct edge with a cheaper detour. If the concern persists, stop when the best goal is removed from the queue and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether stopping on goal discovery returns an expensive path?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "many cheap alternatives consume memory",
+        "compare a direct edge with a cheaper detour",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if many cheap alternatives consume memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that Uniform-cost search alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.002.9",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Uniform-cost search",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Uniform-cost search",
+        "Agents & search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Uniform-cost search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A warehouse planner has incomplete observations, blocked aisles and a hard deadline per decision.\n\nYou own the Uniform-cost search review. A colleague proposes the following change — stop when the best goal is removed from the queue. Design a falsifiable check of its value, address the constraint that many cheap alternatives consume memory, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether stopping on goal discovery returns an expensive path. In a controlled comparison, compare a direct edge with a cheaper detour. Hold the other changes fixed, then stop when the best goal is removed from the queue and repeat on independent examples. Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget. Compare the benefit against the cost — many cheap alternatives consume memory. Report incomplete searches separately from proven infeasibility. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare a direct edge with a cheaper detour. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Uniform-cost search. What evidence could rule it out?",
+      "why": "The frontier expands the least accumulated cost. The proposed intervention needs both a direct check and a decision rule. Report incomplete searches separately from proven infeasibility.",
+      "points": [
+        "compare a direct edge with a cheaper detour",
+        "Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget.",
+        "Compare the intervention against the unchanged baseline",
+        "Report incomplete searches separately from proven infeasibility.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, compare a direct edge with a cheaper detour. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether stopping on goal discovery returns an expensive path.",
+      "mistake": "Ignoring the operational constraint — many cheap alternatives consume memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.003.0",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "choice"
+      ],
+      "objective": "Select a method · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to guide a shortest-path planner toward a known destination. Which option most directly addresses this requirement?",
+      "answer": [
+        "A-star search"
+      ],
+      "hint": "Priority combines travelled cost and estimated remaining cost.",
+      "why": "Priority combines travelled cost and estimated remaining cost. Overestimating remaining cost can lose optimality. To check, compare heuristic values with exact small-graph distances.",
+      "options": [
+        "Backpropagation",
+        "Minimax",
+        "A-star search",
+        "Alpha-beta pruning"
+      ]
+    },
+    {
+      "id": "ai.v2.003.1",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "A-star search · Explain the central mechanism from memory.",
+      "answer": [
+        "Priority combines travelled cost and estimated remaining cost."
+      ],
+      "hint": "Start from the goal — guide a shortest-path planner toward a known destination.",
+      "why": "This helps you guide a shortest-path planner toward a known destination. A remaining limitation is that weak bounds expand more nodes."
+    },
+    {
+      "id": "ai.v2.003.2",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses A-star search to guide a shortest-path planner toward a known destination. Which failure is most directly associated with that decision?",
+      "answer": [
+        "overestimating remaining cost can lose optimality"
+      ],
+      "hint": "Priority combines travelled cost and estimated remaining cost.",
+      "why": "Overestimating remaining cost can lose optimality. To investigate, compare heuristic values with exact small-graph distances. Then use a lower bound and reopen nodes if necessary.",
+      "options": [
+        "a shallow cutoff hides an impending forced loss",
+        "overestimating remaining cost can lose optimality",
+        "an accidental detach cuts a gradient path",
+        "poor move ordering erases most savings"
+      ]
+    },
+    {
+      "id": "ai.v2.003.3",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — overestimating remaining cost can lose optimality. Which check would give the most direct evidence?",
+      "answer": [
+        "compare heuristic values with exact small-graph distances"
+      ],
+      "hint": "Focus on the assumption behind A-star search.",
+      "why": "Compare heuristic values with exact small-graph distances. This targets the risk that overestimating remaining cost can lose optimality. Priority combines travelled cost and estimated remaining cost.",
+      "options": [
+        "compare heuristic values with exact small-graph distances",
+        "count expanded nodes for two move orders",
+        "compare analytic gradients with central differences on a tiny network",
+        "extend a tactical position by one ply"
+      ]
+    },
+    {
+      "id": "ai.v2.003.4",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "written"
+      ],
+      "objective": "Repair and verify · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this A-star search issue and explain how to verify it.\nOverestimating remaining cost can lose optimality.",
+      "answer": [
+        "Use a lower bound and reopen nodes if necessary. Verify the result — compare heuristic values with exact small-graph distances. Priority combines travelled cost and estimated remaining cost."
+      ],
+      "hint": "Priority combines travelled cost and estimated remaining cost.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use a lower bound and reopen nodes if necessary",
+        "compare heuristic values with exact small-graph distances"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that weak bounds expand more nodes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.003.5",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Overestimating remaining cost can lose optimality.\nB · A unit with consistently negative inputs stops learning.",
+      "answer": [
+        "use a lower bound and reopen nodes if necessary",
+        "adjust initialisation or use a leaky variant"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · A-star search — use a lower bound and reopen nodes if necessary, since priority combines travelled cost and estimated remaining cost.\nB · ReLU — adjust initialisation or use a leaky variant, since negative inputs map to zero.",
+      "options": [
+        "use a lower bound and reopen nodes if necessary",
+        "slow the cooling schedule and restart independently",
+        "extend evaluation at unstable leaves",
+        "adjust initialisation or use a leaky variant"
+      ]
+    },
+    {
+      "id": "ai.v2.003.6",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to choose a move against a rational opponent and to guide a shortest-path planner toward a known destination. Match A-star search and Minimax to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "A-star search can help guide a shortest-path planner toward a known destination because priority combines travelled cost and estimated remaining cost. Failure to watch for — overestimating remaining cost can lose optimality. Minimax can help choose a move against a rational opponent because alternating levels maximise and minimise a common score. Failure to watch for — a shallow cutoff hides an impending forced loss."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "priority combines travelled cost and estimated remaining cost",
+        "alternating levels maximise and minimise a common score",
+        "guide a shortest-path planner toward a known destination",
+        "choose a move against a rational opponent",
+        "overestimating remaining cost can lose optimality",
+        "a shallow cutoff hides an impending forced loss"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.003.7",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "calc"
+      ],
+      "objective": "Apply the concept · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A frontier node has distance 8 and admissible lower bound 6. What is the maximum possible saving over a known solution costing 19?",
+      "answer": [
+        "5"
+      ],
+      "why": "Compute 19-(8+6) = 5. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "19-(8+6)"
+    },
+    {
+      "id": "ai.v2.003.8",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering A-star search. The goal is to guide a shortest-path planner toward a known destination. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because priority combines travelled cost and estimated remaining cost. Budget for the possibility that weak bounds expand more nodes. Before wider use, compare heuristic values with exact small-graph distances. If the concern persists, use a lower bound and reopen nodes if necessary and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether overestimating remaining cost can lose optimality?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "weak bounds expand more nodes",
+        "compare heuristic values with exact small-graph distances",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if weak bounds expand more nodes. Explain which evidence would change the decision.",
+      "mistake": "Promising that A-star search alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.003.9",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "A-star search",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "A-star search",
+        "Agents & search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · A-star search",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A warehouse planner has incomplete observations, blocked aisles and a hard deadline per decision.\n\nYou own the A-star search review. A colleague proposes the following change — use a lower bound and reopen nodes if necessary. Design a falsifiable check of its value, address the constraint that weak bounds expand more nodes, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether overestimating remaining cost can lose optimality. In a controlled comparison, compare heuristic values with exact small-graph distances. Hold the other changes fixed, then use a lower bound and reopen nodes if necessary and repeat on independent examples. Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget. Compare the benefit against the cost — weak bounds expand more nodes. Report incomplete searches separately from proven infeasibility. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — overestimating remaining cost can lose optimality. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about A-star search. What evidence could rule it out?",
+      "why": "Priority combines travelled cost and estimated remaining cost. The proposed intervention needs both a direct check and a decision rule. Report incomplete searches separately from proven infeasibility.",
+      "points": [
+        "compare heuristic values with exact small-graph distances",
+        "Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget.",
+        "Compare the intervention against the unchanged baseline",
+        "Report incomplete searches separately from proven infeasibility.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — overestimating remaining cost can lose optimality. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether overestimating remaining cost can lose optimality.",
+      "mistake": "Ignoring the operational constraint — weak bounds expand more nodes.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.004.0",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "choice"
+      ],
+      "objective": "Select a method · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to choose a move against a rational opponent. Which option most directly addresses this requirement?",
+      "answer": [
+        "Minimax"
+      ],
+      "hint": "Alternating levels maximise and minimise a common score.",
+      "why": "Alternating levels maximise and minimise a common score. A shallow cutoff hides an impending forced loss. To check, extend a tactical position by one ply.",
+      "options": [
+        "Xavier initialisation",
+        "Minimax",
+        "Alpha-beta pruning",
+        "ReLU"
+      ]
+    },
+    {
+      "id": "ai.v2.004.1",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Minimax · Explain the central mechanism from memory.",
+      "answer": [
+        "Alternating levels maximise and minimise a common score."
+      ],
+      "hint": "Start from the goal — choose a move against a rational opponent.",
+      "why": "This helps you choose a move against a rational opponent. A remaining limitation is that deeper search grows exponentially."
+    },
+    {
+      "id": "ai.v2.004.2",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Minimax to choose a move against a rational opponent. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a shallow cutoff hides an impending forced loss"
+      ],
+      "hint": "Alternating levels maximise and minimise a common score.",
+      "why": "A shallow cutoff hides an impending forced loss. To investigate, extend a tactical position by one ply. Then extend evaluation at unstable leaves.",
+      "options": [
+        "a unit with consistently negative inputs stops learning",
+        "excess variance saturates hidden units",
+        "poor move ordering erases most savings",
+        "a shallow cutoff hides an impending forced loss"
+      ]
+    },
+    {
+      "id": "ai.v2.004.3",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a shallow cutoff hides an impending forced loss. Which check would give the most direct evidence?",
+      "answer": [
+        "extend a tactical position by one ply"
+      ],
+      "hint": "Focus on the assumption behind Minimax.",
+      "why": "Extend a tactical position by one ply. This targets the risk that a shallow cutoff hides an impending forced loss. Alternating levels maximise and minimise a common score.",
+      "options": [
+        "count expanded nodes for two move orders",
+        "extend a tactical position by one ply",
+        "plot tanh activations near the endpoints",
+        "measure the fraction of active outputs per unit"
+      ]
+    },
+    {
+      "id": "ai.v2.004.4",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "written"
+      ],
+      "objective": "Repair and verify · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Minimax issue and explain how to verify it.\nA shallow cutoff hides an impending forced loss.",
+      "answer": [
+        "Extend evaluation at unstable leaves. Verify the result — extend a tactical position by one ply. Alternating levels maximise and minimise a common score."
+      ],
+      "hint": "Alternating levels maximise and minimise a common score.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "extend evaluation at unstable leaves",
+        "extend a tactical position by one ply"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that deeper search grows exponentially.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.004.5",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A shallow cutoff hides an impending forced loss.\nB · Excess variance saturates hidden units.",
+      "answer": [
+        "extend evaluation at unstable leaves",
+        "initialise with fan-average scaling"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Minimax — extend evaluation at unstable leaves, since alternating levels maximise and minimise a common score.\nB · Xavier initialisation — initialise with fan-average scaling, since weight scale depends on both incoming and outgoing widths.",
+      "options": [
+        "extend evaluation at unstable leaves",
+        "initialise with fan-average scaling",
+        "keep differentiable operations inside the graph",
+        "search promising moves first"
+      ]
+    },
+    {
+      "id": "ai.v2.004.6",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to choose a move against a rational opponent and to skip irrelevant minimax branches without changing the value. Match Minimax and Alpha-beta pruning to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Minimax can help choose a move against a rational opponent because alternating levels maximise and minimise a common score. Diagnostic — extend a tactical position by one ply. Alpha-beta pruning can help skip irrelevant minimax branches without changing the value because bounds reject continuations that cannot improve the decision. Diagnostic — count expanded nodes for two move orders."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "alternating levels maximise and minimise a common score",
+        "bounds reject continuations that cannot improve the decision",
+        "choose a move against a rational opponent",
+        "skip irrelevant minimax branches without changing the value",
+        "extend a tactical position by one ply",
+        "count expanded nodes for two move orders"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.004.7",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "MAX chooses between MIN nodes with leaves [3,9] and [4,5]. Backed-up value?",
+      "answer": [
+        "4"
+      ],
+      "why": "Compute max(min(3,9),min(4,5)) = 4. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "max(min(3,9),min(4,5))"
+    },
+    {
+      "id": "ai.v2.004.8",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Minimax. The goal is to choose a move against a rational opponent. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because alternating levels maximise and minimise a common score. Budget for the possibility that deeper search grows exponentially. Before wider use, extend a tactical position by one ply. If the concern persists, extend evaluation at unstable leaves and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a shallow cutoff hides an impending forced loss?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "deeper search grows exponentially",
+        "extend a tactical position by one ply",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if deeper search grows exponentially. Explain which evidence would change the decision.",
+      "mistake": "Promising that Minimax alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.004.9",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Minimax",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Minimax",
+        "Agents & search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Minimax",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A warehouse planner has incomplete observations, blocked aisles and a hard deadline per decision.\n\nYou own the Minimax review. A colleague proposes the following change — extend evaluation at unstable leaves. Design a falsifiable check of its value, address the constraint that deeper search grows exponentially, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a shallow cutoff hides an impending forced loss. In a controlled comparison, extend a tactical position by one ply. Hold the other changes fixed, then extend evaluation at unstable leaves and repeat on independent examples. Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget. Compare the benefit against the cost — deeper search grows exponentially. Report incomplete searches separately from proven infeasibility. Freeze a paired test set for both versions. Include a targeted check (extend a tactical position by one ply) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Minimax. What evidence could rule it out?",
+      "why": "Alternating levels maximise and minimise a common score. The proposed intervention needs both a direct check and a decision rule. Report incomplete searches separately from proven infeasibility.",
+      "points": [
+        "extend a tactical position by one ply",
+        "Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget.",
+        "Compare the intervention against the unchanged baseline",
+        "Report incomplete searches separately from proven infeasibility.",
+        "Freeze a paired test set for both versions. Include a targeted check (extend a tactical position by one ply) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a shallow cutoff hides an impending forced loss.",
+      "mistake": "Ignoring the operational constraint — deeper search grows exponentially.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.005.0",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "choice"
+      ],
+      "objective": "Select a method · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to skip irrelevant minimax branches without changing the value. Which option most directly addresses this requirement?",
+      "answer": [
+        "Alpha-beta pruning"
+      ],
+      "hint": "Bounds reject continuations that cannot improve the decision.",
+      "why": "Bounds reject continuations that cannot improve the decision. Poor move ordering erases most savings. To check, count expanded nodes for two move orders.",
+      "options": [
+        "Alpha-beta pruning",
+        "Minimax",
+        "Backpropagation",
+        "Simulated annealing"
+      ]
+    },
+    {
+      "id": "ai.v2.005.1",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Alpha-beta pruning · Explain the central mechanism from memory.",
+      "answer": [
+        "Bounds reject continuations that cannot improve the decision."
+      ],
+      "hint": "Start from the goal — skip irrelevant minimax branches without changing the value.",
+      "why": "This helps you skip irrelevant minimax branches without changing the value. A remaining limitation is that ordering itself costs computation."
+    },
+    {
+      "id": "ai.v2.005.2",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Alpha-beta pruning to skip irrelevant minimax branches without changing the value. Which failure is most directly associated with that decision?",
+      "answer": [
+        "poor move ordering erases most savings"
+      ],
+      "hint": "Bounds reject continuations that cannot improve the decision.",
+      "why": "Poor move ordering erases most savings. To investigate, count expanded nodes for two move orders. Then search promising moves first.",
+      "options": [
+        "an accidental detach cuts a gradient path",
+        "rapid cooling freezes a poor configuration",
+        "a shallow cutoff hides an impending forced loss",
+        "poor move ordering erases most savings"
+      ]
+    },
+    {
+      "id": "ai.v2.005.3",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — poor move ordering erases most savings. Which check would give the most direct evidence?",
+      "answer": [
+        "count expanded nodes for two move orders"
+      ],
+      "hint": "Focus on the assumption behind Alpha-beta pruning.",
+      "why": "Count expanded nodes for two move orders. This targets the risk that poor move ordering erases most savings. Bounds reject continuations that cannot improve the decision.",
+      "options": [
+        "compare analytic gradients with central differences on a tiny network",
+        "plot accepted uphill moves over time",
+        "count expanded nodes for two move orders",
+        "extend a tactical position by one ply"
+      ]
+    },
+    {
+      "id": "ai.v2.005.4",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "written"
+      ],
+      "objective": "Repair and verify · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Alpha-beta pruning issue and explain how to verify it.\nPoor move ordering erases most savings.",
+      "answer": [
+        "Search promising moves first. Verify the result — count expanded nodes for two move orders. Bounds reject continuations that cannot improve the decision."
+      ],
+      "hint": "Bounds reject continuations that cannot improve the decision.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "search promising moves first",
+        "count expanded nodes for two move orders"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that ordering itself costs computation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.005.5",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Poor move ordering erases most savings.\nB · A unit with consistently negative inputs stops learning.",
+      "answer": [
+        "search promising moves first",
+        "adjust initialisation or use a leaky variant"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Alpha-beta pruning — search promising moves first, since bounds reject continuations that cannot improve the decision.\nB · ReLU — adjust initialisation or use a leaky variant, since negative inputs map to zero.",
+      "options": [
+        "adjust initialisation or use a leaky variant",
+        "compute fan-in from actual data flow",
+        "search promising moves first",
+        "slow the cooling schedule and restart independently"
+      ]
+    },
+    {
+      "id": "ai.v2.005.6",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to skip irrelevant minimax branches without changing the value and to escape local optima in discrete scheduling. Match Alpha-beta pruning and Simulated annealing to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Alpha-beta pruning can help skip irrelevant minimax branches without changing the value because bounds reject continuations that cannot improve the decision. Constraint — ordering itself costs computation. Simulated annealing can help escape local optima in discrete scheduling because temperature controls acceptance of worsening moves. Constraint — longer exploration consumes evaluations."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "bounds reject continuations that cannot improve the decision",
+        "temperature controls acceptance of worsening moves",
+        "skip irrelevant minimax branches without changing the value",
+        "escape local optima in discrete scheduling",
+        "ordering itself costs computation",
+        "longer exploration consumes evaluations"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.005.7",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "MAX first gets 7. At its second MIN child, ordered leaves are 6,4,2,9. How many leaves can be skipped there after a cutoff?",
+      "answer": [
+        "3"
+      ],
+      "why": "Compute 4-1 = 3. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "4-1"
+    },
+    {
+      "id": "ai.v2.005.8",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Alpha-beta pruning. The goal is to skip irrelevant minimax branches without changing the value. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because bounds reject continuations that cannot improve the decision. Budget for the possibility that ordering itself costs computation. Before wider use, count expanded nodes for two move orders. If the concern persists, search promising moves first and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether poor move ordering erases most savings?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "ordering itself costs computation",
+        "count expanded nodes for two move orders",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if ordering itself costs computation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Alpha-beta pruning alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.005.9",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Alpha-beta pruning",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Alpha-beta pruning",
+        "Agents & search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Alpha-beta pruning",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A warehouse planner has incomplete observations, blocked aisles and a hard deadline per decision.\n\nYou own the Alpha-beta pruning review. A colleague proposes the following change — search promising moves first. Design a falsifiable check of its value, address the constraint that ordering itself costs computation, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether poor move ordering erases most savings. In a controlled comparison, count expanded nodes for two move orders. Hold the other changes fixed, then search promising moves first and repeat on independent examples. Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget. Compare the benefit against the cost — ordering itself costs computation. Report incomplete searches separately from proven infeasibility. Reserve an independent set outside development. Vary the conditions surrounding this risk — poor move ordering erases most savings. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Alpha-beta pruning. What evidence could rule it out?",
+      "why": "Bounds reject continuations that cannot improve the decision. The proposed intervention needs both a direct check and a decision rule. Report incomplete searches separately from proven infeasibility.",
+      "points": [
+        "count expanded nodes for two move orders",
+        "Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget.",
+        "Compare the intervention against the unchanged baseline",
+        "Report incomplete searches separately from proven infeasibility.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — poor move ordering erases most savings. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether poor move ordering erases most savings.",
+      "mistake": "Ignoring the operational constraint — ordering itself costs computation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.006.0",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "choice"
+      ],
+      "objective": "Select a method · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to escape local optima in discrete scheduling. Which option most directly addresses this requirement?",
+      "answer": [
+        "Simulated annealing"
+      ],
+      "hint": "Temperature controls acceptance of worsening moves.",
+      "why": "Temperature controls acceptance of worsening moves. Rapid cooling freezes a poor configuration. To check, plot accepted uphill moves over time.",
+      "options": [
+        "Batch normalisation",
+        "Simulated annealing",
+        "A-star search",
+        "Uniform-cost search"
+      ]
+    },
+    {
+      "id": "ai.v2.006.1",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Simulated annealing · Explain the central mechanism from memory.",
+      "answer": [
+        "Temperature controls acceptance of worsening moves."
+      ],
+      "hint": "Start from the goal — escape local optima in discrete scheduling.",
+      "why": "This helps you escape local optima in discrete scheduling. A remaining limitation is that longer exploration consumes evaluations."
+    },
+    {
+      "id": "ai.v2.006.2",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Simulated annealing to escape local optima in discrete scheduling. Which failure is most directly associated with that decision?",
+      "answer": [
+        "rapid cooling freezes a poor configuration"
+      ],
+      "hint": "Temperature controls acceptance of worsening moves.",
+      "why": "Rapid cooling freezes a poor configuration. To investigate, plot accepted uphill moves over time. Then slow the cooling schedule and restart independently.",
+      "options": [
+        "evaluation in training mode makes predictions batch-dependent",
+        "stopping on goal discovery returns an expensive path",
+        "rapid cooling freezes a poor configuration",
+        "overestimating remaining cost can lose optimality"
+      ]
+    },
+    {
+      "id": "ai.v2.006.3",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — rapid cooling freezes a poor configuration. Which check would give the most direct evidence?",
+      "answer": [
+        "plot accepted uphill moves over time"
+      ],
+      "hint": "Focus on the assumption behind Simulated annealing.",
+      "why": "Plot accepted uphill moves over time. This targets the risk that rapid cooling freezes a poor configuration. Temperature controls acceptance of worsening moves.",
+      "options": [
+        "compare a direct edge with a cheaper detour",
+        "compare heuristic values with exact small-graph distances",
+        "plot accepted uphill moves over time",
+        "predict the same sample with different neighbours"
+      ]
+    },
+    {
+      "id": "ai.v2.006.4",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "written"
+      ],
+      "objective": "Repair and verify · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Simulated annealing issue and explain how to verify it.\nRapid cooling freezes a poor configuration.",
+      "answer": [
+        "Slow the cooling schedule and restart independently. Verify the result — plot accepted uphill moves over time. Temperature controls acceptance of worsening moves."
+      ],
+      "hint": "Temperature controls acceptance of worsening moves.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "slow the cooling schedule and restart independently",
+        "plot accepted uphill moves over time"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that longer exploration consumes evaluations.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.006.5",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Rapid cooling freezes a poor configuration.\nB · A unit with consistently negative inputs stops learning.",
+      "answer": [
+        "slow the cooling schedule and restart independently",
+        "adjust initialisation or use a leaky variant"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Simulated annealing — slow the cooling schedule and restart independently, since temperature controls acceptance of worsening moves.\nB · ReLU — adjust initialisation or use a leaky variant, since negative inputs map to zero.",
+      "options": [
+        "adjust initialisation or use a leaky variant",
+        "keep differentiable operations inside the graph",
+        "initialise with fan-average scaling",
+        "slow the cooling schedule and restart independently"
+      ]
+    },
+    {
+      "id": "ai.v2.006.6",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to control variance in a tanh network and to escape local optima in discrete scheduling. Match Simulated annealing and Xavier initialisation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Simulated annealing can help escape local optima in discrete scheduling because temperature controls acceptance of worsening moves. Failure to watch for — rapid cooling freezes a poor configuration. Xavier initialisation can help control variance in a tanh network because weight scale depends on both incoming and outgoing widths. Failure to watch for — excess variance saturates hidden units."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "temperature controls acceptance of worsening moves",
+        "weight scale depends on both incoming and outgoing widths",
+        "escape local optima in discrete scheduling",
+        "control variance in a tanh network",
+        "rapid cooling freezes a poor configuration",
+        "excess variance saturates hidden units"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.006.7",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "calc"
+      ],
+      "objective": "Apply the concept · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "For cost increase 3 and temperature 2, compute Metropolis acceptance probability.",
+      "answer": [
+        "0.2231"
+      ],
+      "why": "Compute exp(-3/2) = 0.22313. Round only at the end.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "exp(-3/2)"
+    },
+    {
+      "id": "ai.v2.006.8",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Simulated annealing. The goal is to escape local optima in discrete scheduling. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because temperature controls acceptance of worsening moves. Budget for the possibility that longer exploration consumes evaluations. Before wider use, plot accepted uphill moves over time. If the concern persists, slow the cooling schedule and restart independently and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether rapid cooling freezes a poor configuration?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "longer exploration consumes evaluations",
+        "plot accepted uphill moves over time",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if longer exploration consumes evaluations. Explain which evidence would change the decision.",
+      "mistake": "Promising that Simulated annealing alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.006.9",
+      "subject": "ai",
+      "topic": "Agents & search",
+      "subtopic": "Simulated annealing",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Simulated annealing",
+        "Agents & search",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Simulated annealing",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A warehouse planner has incomplete observations, blocked aisles and a hard deadline per decision.\n\nYou own the Simulated annealing review. A colleague proposes the following change — slow the cooling schedule and restart independently. Design a falsifiable check of its value, address the constraint that longer exploration consumes evaluations, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether rapid cooling freezes a poor configuration. In a controlled comparison, plot accepted uphill moves over time. Hold the other changes fixed, then slow the cooling schedule and restart independently and repeat on independent examples. Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget. Compare the benefit against the cost — longer exploration consumes evaluations. Report incomplete searches separately from proven infeasibility. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot accepted uphill moves over time. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Simulated annealing. What evidence could rule it out?",
+      "why": "Temperature controls acceptance of worsening moves. The proposed intervention needs both a direct check and a decision rule. Report incomplete searches separately from proven infeasibility.",
+      "points": [
+        "plot accepted uphill moves over time",
+        "Compare tiny fully observed maps with an exact oracle, then introduce missing observations. Log expanded states and regret at a fixed time budget.",
+        "Compare the intervention against the unchanged baseline",
+        "Report incomplete searches separately from proven infeasibility.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, plot accepted uphill moves over time. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether rapid cooling freezes a poor configuration.",
+      "mistake": "Ignoring the operational constraint — longer exploration consumes evaluations.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

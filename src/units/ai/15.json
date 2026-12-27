@@ -1,0 +1,1010 @@
+{
+  "id": "ai-15",
+  "topic": "Convolutional networks",
+  "notes": [
+    {
+      "title": "Residual connections",
+      "concept": "A block adds a learned residual to its input.",
+      "example": "To train a deep stack while retaining an identity path, watch for this problem — changing channel count breaks shape compatibility. One response is to project the shortcut when dimensions change.",
+      "formula": "A scalar residual block computes x+0.2x². At x=3, derivative with respect to x?\nCompute 1+.4*3 = 2.2. Keep the units in the question."
+    },
+    {
+      "title": "Convolution",
+      "concept": "The same kernel slides over image locations.",
+      "example": "To extract local patterns with shared spatial filters, watch for this problem — stride discards small high-frequency details. One response is to reduce early stride or filter before subsampling.",
+      "formula": "A convolution has 16 filters of size 3×3 on 4 input channels with one bias per filter. Parameters?\nCompute (3*3*4+1)*16 = 592. Keep the units in the question."
+    },
+    {
+      "title": "Dilated convolution",
+      "concept": "Gaps between kernel samples cover a wider area.",
+      "example": "To expand receptive field without pooling, watch for this problem — repeated identical dilations create grid artefacts. One response is to mix dilation rates with dense kernels.",
+      "formula": "Width 5, dilation 3. Effective kernel width?\nCompute 1+(5-1)*3 = 13. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai.v2.015.0",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "choice"
+      ],
+      "objective": "Select a method · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to train a deep stack while retaining an identity path. Which option most directly addresses this requirement?",
+      "answer": [
+        "Residual connections"
+      ],
+      "hint": "A block adds a learned residual to its input.",
+      "why": "A block adds a learned residual to its input. Changing channel count breaks shape compatibility. To check, trace both branch shapes at a downsampling block.",
+      "options": [
+        "Nonmaximum suppression",
+        "Residual connections",
+        "Batch normalisation",
+        "Image classification"
+      ]
+    },
+    {
+      "id": "ai.v2.015.1",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Residual connections · Explain the central mechanism from memory.",
+      "answer": [
+        "A block adds a learned residual to its input."
+      ],
+      "hint": "Start from the goal — train a deep stack while retaining an identity path.",
+      "why": "This helps you train a deep stack while retaining an identity path. A remaining limitation is that projections add parameters."
+    },
+    {
+      "id": "ai.v2.015.2",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Residual connections to train a deep stack while retaining an identity path. Which failure is most directly associated with that decision?",
+      "answer": [
+        "changing channel count breaks shape compatibility"
+      ],
+      "hint": "A block adds a learned residual to its input.",
+      "why": "Changing channel count breaks shape compatibility. To investigate, trace both branch shapes at a downsampling block. Then project the shortcut when dimensions change.",
+      "options": [
+        "changing channel count breaks shape compatibility",
+        "evaluation in training mode makes predictions batch-dependent",
+        "adjacent true objects suppress each other",
+        "a watermarked source becomes a shortcut"
+      ]
+    },
+    {
+      "id": "ai.v2.015.3",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — changing channel count breaks shape compatibility. Which check would give the most direct evidence?",
+      "answer": [
+        "trace both branch shapes at a downsampling block"
+      ],
+      "hint": "Focus on the assumption behind Residual connections.",
+      "why": "Trace both branch shapes at a downsampling block. This targets the risk that changing channel count breaks shape compatibility. A block adds a learned residual to its input.",
+      "options": [
+        "inspect recall on crowded scenes",
+        "trace both branch shapes at a downsampling block",
+        "predict the same sample with different neighbours",
+        "compare predictions after masking the watermark"
+      ]
+    },
+    {
+      "id": "ai.v2.015.4",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "written"
+      ],
+      "objective": "Repair and verify · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Residual connections issue and explain how to verify it.\nChanging channel count breaks shape compatibility.",
+      "answer": [
+        "Project the shortcut when dimensions change. Verify the result — trace both branch shapes at a downsampling block. A block adds a learned residual to its input."
+      ],
+      "hint": "A block adds a learned residual to its input.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "project the shortcut when dimensions change",
+        "trace both branch shapes at a downsampling block"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that projections add parameters.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.015.5",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Changing channel count breaks shape compatibility.\nB · Stride discards small high-frequency details.",
+      "answer": [
+        "project the shortcut when dimensions change",
+        "reduce early stride or filter before subsampling"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Residual connections — project the shortcut when dimensions change, since a block adds a learned residual to its input.\nB · Convolution — reduce early stride or filter before subsampling, since the same kernel slides over image locations.",
+      "options": [
+        "project the shortcut when dimensions change",
+        "balance acquisition sources across labels",
+        "use multiscale features or higher resolution",
+        "reduce early stride or filter before subsampling"
+      ]
+    },
+    {
+      "id": "ai.v2.015.6",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to train a deep stack while retaining an identity path and to assign a single scene label to each photograph. Match Residual connections and Image classification to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Residual connections can help train a deep stack while retaining an identity path because a block adds a learned residual to its input. Failure to watch for — changing channel count breaks shape compatibility. Image classification can help assign a single scene label to each photograph because a pooled representation drives class scores. Failure to watch for — a watermarked source becomes a shortcut."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a block adds a learned residual to its input",
+        "a pooled representation drives class scores",
+        "train a deep stack while retaining an identity path",
+        "assign a single scene label to each photograph",
+        "changing channel count breaks shape compatibility",
+        "a watermarked source becomes a shortcut"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.015.7",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "calc"
+      ],
+      "objective": "Apply the concept · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A scalar residual block computes x+0.2x². At x=3, derivative with respect to x?",
+      "answer": [
+        "2.2"
+      ],
+      "why": "Compute 1+.4*3 = 2.2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1+.4*3"
+    },
+    {
+      "id": "ai.v2.015.8",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Residual connections. The goal is to train a deep stack while retaining an identity path. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a block adds a learned residual to its input. Budget for the possibility that projections add parameters. Before wider use, trace both branch shapes at a downsampling block. If the concern persists, project the shortcut when dimensions change and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether changing channel count breaks shape compatibility?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "projections add parameters",
+        "trace both branch shapes at a downsampling block",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if projections add parameters. Explain which evidence would change the decision.",
+      "mistake": "Promising that Residual connections alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.015.9",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Residual connections",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Residual connections",
+        "Convolutional networks",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Residual connections",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A street camera recognises large vehicles but misses bicycles at distance.\n\nYou own the Residual connections review. A colleague proposes the following change — project the shortcut when dimensions change. Design a falsifiable check of its value, address the constraint that projections add parameters, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether changing channel count breaks shape compatibility. In a controlled comparison, trace both branch shapes at a downsampling block. Hold the other changes fixed, then project the shortcut when dimensions change and repeat on independent examples. Stratify by object size and compare equal-latency backbones on fixed crops and one-pixel shifts. Track feature resolution and receptive field. Compare the benefit against the cost — projections add parameters. Aggregate accuracy can hide the failure of small-object features. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — changing channel count breaks shape compatibility. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Residual connections. What evidence could rule it out?",
+      "why": "A block adds a learned residual to its input. The proposed intervention needs both a direct check and a decision rule. Aggregate accuracy can hide the failure of small-object features.",
+      "points": [
+        "trace both branch shapes at a downsampling block",
+        "Stratify by object size and compare equal-latency backbones on fixed crops and one-pixel shifts. Track feature resolution and receptive field.",
+        "Compare the intervention against the unchanged baseline",
+        "Aggregate accuracy can hide the failure of small-object features.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — changing channel count breaks shape compatibility. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether changing channel count breaks shape compatibility.",
+      "mistake": "Ignoring the operational constraint — projections add parameters.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.016.0",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "choice"
+      ],
+      "objective": "Select a method · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to extract local patterns with shared spatial filters. Which option most directly addresses this requirement?",
+      "answer": [
+        "Convolution"
+      ],
+      "hint": "The same kernel slides over image locations.",
+      "why": "The same kernel slides over image locations. Stride discards small high-frequency details. To check, compare shifted thin-line inputs.",
+      "options": [
+        "Learning-rate warmup",
+        "Image classification",
+        "Convolution",
+        "Semantic segmentation"
+      ]
+    },
+    {
+      "id": "ai.v2.016.1",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Convolution · Explain the central mechanism from memory.",
+      "answer": [
+        "The same kernel slides over image locations."
+      ],
+      "hint": "Start from the goal — extract local patterns with shared spatial filters.",
+      "why": "This helps you extract local patterns with shared spatial filters. A remaining limitation is that larger maps require more compute."
+    },
+    {
+      "id": "ai.v2.016.2",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Convolution to extract local patterns with shared spatial filters. Which failure is most directly associated with that decision?",
+      "answer": [
+        "stride discards small high-frequency details"
+      ],
+      "hint": "The same kernel slides over image locations.",
+      "why": "Stride discards small high-frequency details. To investigate, compare shifted thin-line inputs. Then reduce early stride or filter before subsampling.",
+      "options": [
+        "counting microbatches shortens warmup under accumulation",
+        "bilinear interpolation invents class IDs in masks",
+        "stride discards small high-frequency details",
+        "a watermarked source becomes a shortcut"
+      ]
+    },
+    {
+      "id": "ai.v2.016.3",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — stride discards small high-frequency details. Which check would give the most direct evidence?",
+      "answer": [
+        "compare shifted thin-line inputs"
+      ],
+      "hint": "Focus on the assumption behind Convolution.",
+      "why": "Compare shifted thin-line inputs. This targets the risk that stride discards small high-frequency details. The same kernel slides over image locations.",
+      "options": [
+        "plot learning rate against optimizer steps",
+        "compare predictions after masking the watermark",
+        "compare shifted thin-line inputs",
+        "inspect mask values after resizing"
+      ]
+    },
+    {
+      "id": "ai.v2.016.4",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "written"
+      ],
+      "objective": "Repair and verify · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Convolution issue and explain how to verify it.\nStride discards small high-frequency details.",
+      "answer": [
+        "Reduce early stride or filter before subsampling. Verify the result — compare shifted thin-line inputs. The same kernel slides over image locations."
+      ],
+      "hint": "The same kernel slides over image locations.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "reduce early stride or filter before subsampling",
+        "compare shifted thin-line inputs"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that larger maps require more compute.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.016.5",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Stride discards small high-frequency details.\nB · Small objects vanish after resizing.",
+      "answer": [
+        "reduce early stride or filter before subsampling",
+        "use multiscale features or higher resolution"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Convolution — reduce early stride or filter before subsampling, since the same kernel slides over image locations.\nB · Object detection — use multiscale features or higher resolution, since each prediction includes box coordinates and class confidence.",
+      "options": [
+        "tune overlap thresholds or decay scores softly",
+        "use multiscale features or higher resolution",
+        "balance acquisition sources across labels",
+        "reduce early stride or filter before subsampling"
+      ]
+    },
+    {
+      "id": "ai.v2.016.6",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to extract local patterns with shared spatial filters and to remove redundant boxes around one object. Match Convolution and Nonmaximum suppression to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Convolution can help extract local patterns with shared spatial filters because the same kernel slides over image locations. Diagnostic — compare shifted thin-line inputs. Nonmaximum suppression can help remove redundant boxes around one object because strong detections suppress highly overlapping alternatives. Diagnostic — inspect recall on crowded scenes."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the same kernel slides over image locations",
+        "strong detections suppress highly overlapping alternatives",
+        "extract local patterns with shared spatial filters",
+        "remove redundant boxes around one object",
+        "compare shifted thin-line inputs",
+        "inspect recall on crowded scenes"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.016.7",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "calc"
+      ],
+      "objective": "Apply the concept · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "A convolution has 16 filters of size 3×3 on 4 input channels with one bias per filter. Parameters?",
+      "answer": [
+        "592"
+      ],
+      "why": "Compute (3*3*4+1)*16 = 592. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(3*3*4+1)*16"
+    },
+    {
+      "id": "ai.v2.016.8",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Convolution. The goal is to extract local patterns with shared spatial filters. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the same kernel slides over image locations. Budget for the possibility that larger maps require more compute. Before wider use, compare shifted thin-line inputs. If the concern persists, reduce early stride or filter before subsampling and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether stride discards small high-frequency details?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "larger maps require more compute",
+        "compare shifted thin-line inputs",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if larger maps require more compute. Explain which evidence would change the decision.",
+      "mistake": "Promising that Convolution alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.016.9",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Convolution",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Convolution",
+        "Convolutional networks",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A street camera recognises large vehicles but misses bicycles at distance.\n\nYou own the Convolution review. A colleague proposes the following change — reduce early stride or filter before subsampling. Design a falsifiable check of its value, address the constraint that larger maps require more compute, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether stride discards small high-frequency details. In a controlled comparison, compare shifted thin-line inputs. Hold the other changes fixed, then reduce early stride or filter before subsampling and repeat on independent examples. Stratify by object size and compare equal-latency backbones on fixed crops and one-pixel shifts. Track feature resolution and receptive field. Compare the benefit against the cost — larger maps require more compute. Aggregate accuracy can hide the failure of small-object features. Freeze a paired test set for both versions. Include a targeted check (compare shifted thin-line inputs) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Convolution. What evidence could rule it out?",
+      "why": "The same kernel slides over image locations. The proposed intervention needs both a direct check and a decision rule. Aggregate accuracy can hide the failure of small-object features.",
+      "points": [
+        "compare shifted thin-line inputs",
+        "Stratify by object size and compare equal-latency backbones on fixed crops and one-pixel shifts. Track feature resolution and receptive field.",
+        "Compare the intervention against the unchanged baseline",
+        "Aggregate accuracy can hide the failure of small-object features.",
+        "Freeze a paired test set for both versions. Include a targeted check (compare shifted thin-line inputs) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether stride discards small high-frequency details.",
+      "mistake": "Ignoring the operational constraint — larger maps require more compute.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.017.0",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "choice"
+      ],
+      "objective": "Select a method · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to expand receptive field without pooling. Which option most directly addresses this requirement?",
+      "answer": [
+        "Dilated convolution"
+      ],
+      "hint": "Gaps between kernel samples cover a wider area.",
+      "why": "Gaps between kernel samples cover a wider area. Repeated identical dilations create grid artefacts. To check, inspect impulse responses for unsampled positions.",
+      "options": [
+        "Dilated convolution",
+        "Layer normalisation",
+        "U-Net",
+        "Residual connections"
+      ]
+    },
+    {
+      "id": "ai.v2.017.1",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Dilated convolution · Explain the central mechanism from memory.",
+      "answer": [
+        "Gaps between kernel samples cover a wider area."
+      ],
+      "hint": "Start from the goal — expand receptive field without pooling.",
+      "why": "This helps you expand receptive field without pooling. A remaining limitation is that sparse sampling can miss fine edges."
+    },
+    {
+      "id": "ai.v2.017.2",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Dilated convolution to expand receptive field without pooling. Which failure is most directly associated with that decision?",
+      "answer": [
+        "repeated identical dilations create grid artefacts"
+      ],
+      "hint": "Gaps between kernel samples cover a wider area.",
+      "why": "Repeated identical dilations create grid artefacts. To investigate, inspect impulse responses for unsampled positions. Then mix dilation rates with dense kernels.",
+      "options": [
+        "repeated identical dilations create grid artefacts",
+        "normalising across time exposes future positions",
+        "changing channel count breaks shape compatibility",
+        "inconsistent crops misalign skip tensors"
+      ]
+    },
+    {
+      "id": "ai.v2.017.3",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — repeated identical dilations create grid artefacts. Which check would give the most direct evidence?",
+      "answer": [
+        "inspect impulse responses for unsampled positions"
+      ],
+      "hint": "Focus on the assumption behind Dilated convolution.",
+      "why": "Inspect impulse responses for unsampled positions. This targets the risk that repeated identical dilations create grid artefacts. Gaps between kernel samples cover a wider area.",
+      "options": [
+        "change a future token and compare earlier outputs",
+        "inspect impulse responses for unsampled positions",
+        "trace both branch shapes at a downsampling block",
+        "trace spatial sizes on odd image dimensions"
+      ]
+    },
+    {
+      "id": "ai.v2.017.4",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "written"
+      ],
+      "objective": "Repair and verify · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Dilated convolution issue and explain how to verify it.\nRepeated identical dilations create grid artefacts.",
+      "answer": [
+        "Mix dilation rates with dense kernels. Verify the result — inspect impulse responses for unsampled positions. Gaps between kernel samples cover a wider area."
+      ],
+      "hint": "Gaps between kernel samples cover a wider area.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "mix dilation rates with dense kernels",
+        "inspect impulse responses for unsampled positions"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that sparse sampling can miss fine edges.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.017.5",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Repeated identical dilations create grid artefacts.\nB · Adjacent true objects suppress each other.",
+      "answer": [
+        "mix dilation rates with dense kernels",
+        "tune overlap thresholds or decay scores softly"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Dilated convolution — mix dilation rates with dense kernels, since gaps between kernel samples cover a wider area.\nB · Nonmaximum suppression — tune overlap thresholds or decay scores softly, since strong detections suppress highly overlapping alternatives.",
+      "options": [
+        "mix dilation rates with dense kernels",
+        "tune overlap thresholds or decay scores softly",
+        "use nearest-neighbour resizing for categorical masks",
+        "balance acquisition sources across labels"
+      ]
+    },
+    {
+      "id": "ai.v2.017.6",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to expand receptive field without pooling and to assign a single scene label to each photograph. Match Dilated convolution and Image classification to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Dilated convolution can help expand receptive field without pooling because gaps between kernel samples cover a wider area. Constraint — sparse sampling can miss fine edges. Image classification can help assign a single scene label to each photograph because a pooled representation drives class scores. Constraint — image labels do not localise objects."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "gaps between kernel samples cover a wider area",
+        "a pooled representation drives class scores",
+        "expand receptive field without pooling",
+        "assign a single scene label to each photograph",
+        "sparse sampling can miss fine edges",
+        "image labels do not localise objects"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.017.7",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "calc"
+      ],
+      "objective": "Apply the concept · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Width 5, dilation 3. Effective kernel width?",
+      "answer": [
+        "13"
+      ],
+      "why": "Compute 1+(5-1)*3 = 13. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "1+(5-1)*3"
+    },
+    {
+      "id": "ai.v2.017.8",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Dilated convolution. The goal is to expand receptive field without pooling. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because gaps between kernel samples cover a wider area. Budget for the possibility that sparse sampling can miss fine edges. Before wider use, inspect impulse responses for unsampled positions. If the concern persists, mix dilation rates with dense kernels and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether repeated identical dilations create grid artefacts?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "sparse sampling can miss fine edges",
+        "inspect impulse responses for unsampled positions",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if sparse sampling can miss fine edges. Explain which evidence would change the decision.",
+      "mistake": "Promising that Dilated convolution alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ai.v2.017.9",
+      "subject": "ai",
+      "topic": "Convolutional networks",
+      "subtopic": "Dilated convolution",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Dilated convolution",
+        "Convolutional networks",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Dilated convolution",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A street camera recognises large vehicles but misses bicycles at distance.\n\nYou own the Dilated convolution review. A colleague proposes the following change — mix dilation rates with dense kernels. Design a falsifiable check of its value, address the constraint that sparse sampling can miss fine edges, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether repeated identical dilations create grid artefacts. In a controlled comparison, inspect impulse responses for unsampled positions. Hold the other changes fixed, then mix dilation rates with dense kernels and repeat on independent examples. Stratify by object size and compare equal-latency backbones on fixed crops and one-pixel shifts. Track feature resolution and receptive field. Compare the benefit against the cost — sparse sampling can miss fine edges. Aggregate accuracy can hide the failure of small-object features. Reserve an independent set outside development. Vary the conditions surrounding this risk — repeated identical dilations create grid artefacts. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Dilated convolution. What evidence could rule it out?",
+      "why": "Gaps between kernel samples cover a wider area. The proposed intervention needs both a direct check and a decision rule. Aggregate accuracy can hide the failure of small-object features.",
+      "points": [
+        "inspect impulse responses for unsampled positions",
+        "Stratify by object size and compare equal-latency backbones on fixed crops and one-pixel shifts. Track feature resolution and receptive field.",
+        "Compare the intervention against the unchanged baseline",
+        "Aggregate accuracy can hide the failure of small-object features.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — repeated identical dilations create grid artefacts. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether repeated identical dilations create grid artefacts.",
+      "mistake": "Ignoring the operational constraint — sparse sampling can miss fine edges.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

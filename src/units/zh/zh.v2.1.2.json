@@ -1,0 +1,711 @@
+{
+  "topic": "HSK 1 · Places & transport",
+  "id": "zh.v2.1.2",
+  "questions": [
+    {
+      "id": "zh.v2.1.word4",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "上",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "上",
+      "english": "above",
+      "pinyin": "shàng",
+      "pronunciation": "上",
+      "audio": "m0004",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 上",
+      "hint": "Think about places & transport. The reading starts with s.",
+      "why": "上 · shàng · above",
+      "type": "choice",
+      "prompt": "Which meaning matches 上?",
+      "answer": [
+        "above"
+      ],
+      "options": [
+        "above",
+        "home",
+        "behind",
+        "shop"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word6",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "下",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "下",
+      "english": "below",
+      "pinyin": "xià",
+      "pronunciation": "下",
+      "audio": "m0006",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 下",
+      "hint": "Think about places & transport. The reading starts with x.",
+      "why": "下 · xià · below",
+      "type": "choice",
+      "prompt": "Find the characters meaning “below”.",
+      "options": [
+        "里",
+        "下",
+        "来",
+        "飞机"
+      ],
+      "answer": [
+        "下"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word14",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "中国",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "中国",
+      "english": "China",
+      "pinyin": "zhōng guó",
+      "pronunciation": "中国",
+      "audio": "m0014",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 中国",
+      "hint": "Think about places & transport. The reading starts with z.",
+      "why": "中国 · zhōng guó · China",
+      "type": "choice",
+      "prompt": "Find the characters meaning “China”.",
+      "options": [
+        "下",
+        "住",
+        "中国",
+        "回"
+      ],
+      "answer": [
+        "中国"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word27",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "住",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "住",
+      "english": "to live at",
+      "pinyin": "zhù",
+      "pronunciation": "住",
+      "audio": "m0027",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 住",
+      "hint": "Think about places & transport. The reading starts with z.",
+      "why": "住 · zhù · to live at",
+      "type": "flash",
+      "prompt": "Read 住 aloud and explain its meaning.",
+      "answer": [
+        "zhù · to live at"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word38",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "出租车",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "出租车",
+      "english": "taxi",
+      "pinyin": "chū zū chē",
+      "pronunciation": "出租车",
+      "audio": "m0038",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 出租车",
+      "hint": "Think about places & transport. The reading starts with c.",
+      "why": "出租车 · chū zū chē · taxi",
+      "type": "choice",
+      "prompt": "Find the characters meaning “taxi”.",
+      "options": [
+        "出租车",
+        "住",
+        "来",
+        "商店"
+      ],
+      "answer": [
+        "出租车"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word40",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "前面",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "前面",
+      "english": "in front",
+      "pinyin": "qián miàn",
+      "pronunciation": "前面",
+      "audio": "m0040",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 前面",
+      "hint": "Think about places & transport. The reading starts with q.",
+      "why": "前面 · qián miàn · in front",
+      "type": "choice",
+      "prompt": "Which meaning matches 前面?",
+      "answer": [
+        "in front"
+      ],
+      "options": [
+        "to live at",
+        "in front",
+        "home",
+        "Beijing"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word41",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "北京",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "北京",
+      "english": "Beijing",
+      "pinyin": "běi jīng",
+      "pronunciation": "北京",
+      "audio": "m0041",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 北京",
+      "hint": "Think about places & transport. The reading starts with b.",
+      "why": "北京 · běi jīng · Beijing",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “Beijing”.",
+      "answer": [
+        "北京 · běi jīng"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word43",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "医院",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "医院",
+      "english": "hospital",
+      "pinyin": "yī yuàn",
+      "pronunciation": "医院",
+      "audio": "m0043",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 医院",
+      "hint": "Think about places & transport. The reading starts with y.",
+      "why": "医院 · yī yuàn · hospital",
+      "type": "flash",
+      "prompt": "Read 医院 aloud and explain its meaning.",
+      "answer": [
+        "yī yuàn · hospital"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word45",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "去",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "去",
+      "english": "to go",
+      "pinyin": "qù",
+      "pronunciation": "去",
+      "audio": "m0045",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 去",
+      "hint": "Think about places & transport. The reading starts with q.",
+      "why": "去 · qù · to go",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “to go”.",
+      "answer": [
+        "去 · qù"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word51",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "后面",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "后面",
+      "english": "behind",
+      "pinyin": "hòu miàn",
+      "pronunciation": "后面",
+      "audio": "m0051",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 后面",
+      "hint": "Think about places & transport. The reading starts with h.",
+      "why": "后面 · hòu miàn · behind",
+      "type": "flash",
+      "prompt": "Read 后面 aloud and explain its meaning.",
+      "answer": [
+        "hòu miàn · behind"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word57",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "哪儿",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "哪儿",
+      "english": "where",
+      "pinyin": "nǎr",
+      "pronunciation": "哪儿",
+      "audio": "m0057",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 哪儿",
+      "hint": "Think about places & transport. The reading starts with n.",
+      "why": "哪儿 · nǎr · where",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “where”.",
+      "answer": [
+        "哪儿 · nǎr"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word58",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "商店",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "商店",
+      "english": "shop",
+      "pinyin": "shāng diàn",
+      "pronunciation": "商店",
+      "audio": "m0058",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 商店",
+      "hint": "Think about places & transport. The reading starts with s.",
+      "why": "商店 · shāng diàn · shop",
+      "type": "choice",
+      "prompt": "Find the characters meaning “shop”.",
+      "options": [
+        "下",
+        "家",
+        "商店",
+        "哪儿"
+      ],
+      "answer": [
+        "商店"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word63",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "回",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "回",
+      "english": "to return",
+      "pinyin": "huí",
+      "pronunciation": "回",
+      "audio": "m0063",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 回",
+      "hint": "Think about places & transport. The reading starts with h.",
+      "why": "回 · huí · to return",
+      "type": "flash",
+      "prompt": "Read 回 aloud and explain its meaning.",
+      "answer": [
+        "huí · to return"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word80",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "家",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "家",
+      "english": "home",
+      "pinyin": "jiā",
+      "pronunciation": "家",
+      "audio": "m0080",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 家",
+      "hint": "Think about places & transport. The reading starts with j.",
+      "why": "家 · jiā · home",
+      "type": "choice",
+      "prompt": "Which meaning matches 家?",
+      "answer": [
+        "home"
+      ],
+      "options": [
+        "shop",
+        "to live at",
+        "inside",
+        "home"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word105",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "来",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "来",
+      "english": "to come",
+      "pinyin": "lái",
+      "pronunciation": "来",
+      "audio": "m0105",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 来",
+      "hint": "Think about places & transport. The reading starts with l.",
+      "why": "来 · lái · to come",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “to come”.",
+      "answer": [
+        "来 · lái"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word145",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "里",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "里",
+      "english": "inside",
+      "pinyin": "lǐ",
+      "pronunciation": "里",
+      "audio": "m0145",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 里",
+      "hint": "Think about places & transport. The reading starts with l.",
+      "why": "里 · lǐ · inside",
+      "type": "flash",
+      "prompt": "Recall the Mandarin for “inside”.",
+      "answer": [
+        "里 · lǐ"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word147",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "飞机",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "飞机",
+      "english": "airplane",
+      "pinyin": "fēi jī",
+      "pronunciation": "飞机",
+      "audio": "m0147",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "flash"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 飞机",
+      "hint": "Think about places & transport. The reading starts with f.",
+      "why": "飞机 · fēi jī · airplane",
+      "type": "flash",
+      "prompt": "Read 飞机 aloud and explain its meaning.",
+      "answer": [
+        "fēi jī · airplane"
+      ]
+    },
+    {
+      "id": "zh.v2.1.word148",
+      "subject": "zh",
+      "topic": "HSK 1 · Places & transport",
+      "subtopic": "饭店",
+      "difficulty": 0,
+      "hsk": 1,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "饭店",
+      "english": "restaurant",
+      "pinyin": "fàn diàn",
+      "pronunciation": "饭店",
+      "audio": "m0148",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Linguistic-reference-checked",
+      "reference": {
+        "title": "Manchester Confucius Institute · HSK 1 vocabulary",
+        "url": "https://hummedia.manchester.ac.uk/schools/salc/centres/confucius/hsk/vocabularylists/hsk-level-1-vocabulary-list.pdf"
+      },
+      "tags": [
+        "HSK 1",
+        "Places & transport",
+        "choice"
+      ],
+      "relevance": "HSK 1 practice",
+      "objective": "Places & transport · 饭店",
+      "hint": "Think about places & transport. The reading starts with f.",
+      "why": "饭店 · fàn diàn · restaurant",
+      "type": "choice",
+      "prompt": "Which meaning matches 饭店?",
+      "answer": [
+        "restaurant"
+      ],
+      "options": [
+        "shop",
+        "home",
+        "restaurant",
+        "to return"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Places & transport",
+      "concept": "Use 在 for location and 去 for a destination. A transport phrase such as 坐飞机 comes before the trip verb.",
+      "example": "我想喝茶 · wǒ xiǎng hē chá · I would like to drink tea."
+    },
+    {
+      "title": "上",
+      "concept": "shàng",
+      "example": "above"
+    },
+    {
+      "title": "下",
+      "concept": "xià",
+      "example": "below"
+    },
+    {
+      "title": "中国",
+      "concept": "zhōng guó",
+      "example": "China"
+    },
+    {
+      "title": "住",
+      "concept": "zhù",
+      "example": "to live at"
+    }
+  ]
+}

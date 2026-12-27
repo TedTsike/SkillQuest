@@ -1,0 +1,1370 @@
+{
+  "id": "py-23",
+  "topic": "Errors, files & patterns",
+  "notes": [
+    {
+      "title": "Exception chaining",
+      "concept": "Raise from records the original cause.",
+      "example": "To translate parsing errors while retaining their causes, watch for this problem — a broad handler mislabels unrelated failures. One response is to catch only the expected parse error.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nExtract exception class names.\nsolve([ValueError(),TypeError()]) → ['ValueError', 'TypeError']"
+    },
+    {
+      "title": "Context managers",
+      "concept": "Exit runs when leaving an entered context.",
+      "example": "To release file handles even when processing fails, watch for this problem — a truthy exit result suppresses exceptions. One response is to return false for unhandled failures.",
+      "formula": "Read just the first line without its trailing newline. Implement solve(r) and justify its cost.\nsolve(' a \\nb') → ' a '"
+    },
+    {
+      "title": "Text decoding",
+      "concept": "A codec turns bytes into Unicode strings.",
+      "example": "To read multilingual logs consistently, watch for this problem — platform defaults corrupt accented text. One response is to specify the source encoding explicitly.",
+      "formula": "Predict the printed result. Use Python repr formatting.\nReturn UTF-8 byte length.\nsolve('café') → 5"
+    },
+    {
+      "title": "Regular expressions",
+      "concept": "Fullmatch requires the pattern to consume the string.",
+      "example": "To validate an entire invoice identifier, watch for this problem — a prefix match accepts trailing junk. One response is to use explicit character classes with fullmatch.",
+      "formula": "Accept exactly two uppercase ASCII letters and three ASCII digits. Supply the missing name.\nsolve('AB123') → True"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.023.0",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "choice"
+      ],
+      "objective": "Select a method · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to translate parsing errors while retaining their causes. Which option most directly addresses this requirement?",
+      "answer": [
+        "Exception chaining"
+      ],
+      "hint": "Raise from records the original cause.",
+      "why": "Raise from records the original cause. A broad handler mislabels unrelated failures. To check, inspect __cause__ on a malformed record.",
+      "options": [
+        "Exception chaining",
+        "Stable sorting",
+        "Text decoding",
+        "Generator delegation"
+      ]
+    },
+    {
+      "id": "py.v2.023.1",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Exception chaining · Explain the central mechanism from memory.",
+      "answer": [
+        "Raise from records the original cause."
+      ],
+      "hint": "Start from the goal — translate parsing errors while retaining their causes.",
+      "why": "This helps you translate parsing errors while retaining their causes. A remaining limitation is that tracebacks can expose raw input."
+    },
+    {
+      "id": "py.v2.023.2",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Exception chaining to translate parsing errors while retaining their causes. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a broad handler mislabels unrelated failures"
+      ],
+      "hint": "Raise from records the original cause.",
+      "why": "A broad handler mislabels unrelated failures. To investigate, inspect __cause__ on a malformed record. Then catch only the expected parse error.",
+      "options": [
+        "platform defaults corrupt accented text",
+        "yield alone emits the iterable as one object",
+        "including an ID in the key reorders ties",
+        "a broad handler mislabels unrelated failures"
+      ]
+    },
+    {
+      "id": "py.v2.023.3",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Exception chaining · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "RuntimeError"
+      ],
+      "hint": "Raise from records the original cause.",
+      "why": "The handler raises RuntimeError. ValueError is retained as its explicit cause.",
+      "options": [
+        "RuntimeError",
+        "TypeError",
+        "KeyError",
+        "ValueError"
+      ],
+      "code": "try:\n    int('x')\nexcept ValueError as exc:\n    raise RuntimeError('bad row') from exc",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.023.4",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "written"
+      ],
+      "objective": "Repair and verify · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Exception chaining issue and explain how to verify it.\nA broad handler mislabels unrelated failures.",
+      "answer": [
+        "Catch only the expected parse error. Verify the result — inspect __cause__ on a malformed record. Raise from records the original cause."
+      ],
+      "hint": "Raise from records the original cause.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "catch only the expected parse error",
+        "inspect __cause__ on a malformed record"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that tracebacks can expose raw input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.023.5",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A broad handler mislabels unrelated failures.\nB · A prefix match accepts trailing junk.",
+      "answer": [
+        "catch only the expected parse error",
+        "use explicit character classes with fullmatch"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Exception chaining — catch only the expected parse error, since raise from records the original cause.\nB · Regular expressions — use explicit character classes with fullmatch, since fullmatch requires the pattern to consume the string.",
+      "options": [
+        "specify the source encoding explicitly",
+        "return false for unhandled failures",
+        "use explicit character classes with fullmatch",
+        "catch only the expected parse error"
+      ]
+    },
+    {
+      "id": "py.v2.023.6",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to translate parsing errors while retaining their causes and to release file handles even when processing fails. Match Exception chaining and Context managers to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Exception chaining can help translate parsing errors while retaining their causes because raise from records the original cause. Constraint — tracebacks can expose raw input. Context managers can help release file handles even when processing fails because exit runs when leaving an entered context. Constraint — resource lifetime becomes tied to scope."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "raise from records the original cause",
+        "exit runs when leaving an entered context",
+        "translate parsing errors while retaining their causes",
+        "release file handles even when processing fails",
+        "tracebacks can expose raw input",
+        "resource lifetime becomes tied to scope"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.023.7",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "output"
+      ],
+      "objective": "Apply the concept · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Read the type directly.",
+      "hint": "Read the type directly",
+      "tests": "solve([ValueError(),TypeError()]) → ['ValueError', 'TypeError']\nsolve([KeyError()]) → ['KeyError']",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nExtract exception class names.",
+      "code": "def solve(r):\n    return [type(x).__name__ for x in r]\nprint(repr(solve([ValueError(),TypeError()])))",
+      "answer": [
+        "['ValueError', 'TypeError']"
+      ]
+    },
+    {
+      "id": "py.v2.023.8",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Exception chaining. The goal is to translate parsing errors while retaining their causes. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because raise from records the original cause. Budget for the possibility that tracebacks can expose raw input. Before wider use, inspect __cause__ on a malformed record. If the concern persists, catch only the expected parse error and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a broad handler mislabels unrelated failures?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "tracebacks can expose raw input",
+        "inspect __cause__ on a malformed record",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if tracebacks can expose raw input. Explain which evidence would change the decision.",
+      "mistake": "Promising that Exception chaining alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.023.9",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Exception chaining",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Exception chaining",
+        "Errors, files & patterns",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Exception chaining",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A nightly import mixes multilingual product names, malformed lines and interrupted file reads.\n\nYou own the Exception chaining review. A colleague proposes the following change — catch only the expected parse error. Design a falsifiable check of its value, address the constraint that tracebacks can expose raw input, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a broad handler mislabels unrelated failures. In a controlled comparison, inspect __cause__ on a malformed record. Hold the other changes fixed, then catch only the expected parse error and repeat on independent examples. Keep valid neighbours on either side of invalid records. Check the exact error category, record position and resource cleanup. Compare the benefit against the cost — tracebacks can expose raw input. A successful exit with missing valid records fails acceptance. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a broad handler mislabels unrelated failures. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Exception chaining. What evidence could rule it out?",
+      "why": "Raise from records the original cause. The proposed intervention needs both a direct check and a decision rule. A successful exit with missing valid records fails acceptance.",
+      "points": [
+        "inspect __cause__ on a malformed record",
+        "Keep valid neighbours on either side of invalid records. Check the exact error category, record position and resource cleanup.",
+        "Compare the intervention against the unchanged baseline",
+        "A successful exit with missing valid records fails acceptance.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a broad handler mislabels unrelated failures. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a broad handler mislabels unrelated failures.",
+      "mistake": "Ignoring the operational constraint — tracebacks can expose raw input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.024.0",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "choice"
+      ],
+      "objective": "Select a method · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to release file handles even when processing fails. Which option most directly addresses this requirement?",
+      "answer": [
+        "Context managers"
+      ],
+      "hint": "Exit runs when leaving an entered context.",
+      "why": "Exit runs when leaving an entered context. A truthy exit result suppresses exceptions. To check, raise a sentinel exception inside the block.",
+      "options": [
+        "Function decorators",
+        "Context managers",
+        "Regular expressions",
+        "Generator expressions"
+      ]
+    },
+    {
+      "id": "py.v2.024.1",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Context managers · Explain the central mechanism from memory.",
+      "answer": [
+        "Exit runs when leaving an entered context."
+      ],
+      "hint": "Start from the goal — release file handles even when processing fails.",
+      "why": "This helps you release file handles even when processing fails. A remaining limitation is that resource lifetime becomes tied to scope."
+    },
+    {
+      "id": "py.v2.024.2",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Context managers to release file handles even when processing fails. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a truthy exit result suppresses exceptions"
+      ],
+      "hint": "Exit runs when leaving an entered context.",
+      "why": "A truthy exit result suppresses exceptions. To investigate, raise a sentinel exception inside the block. Then return false for unhandled failures.",
+      "options": [
+        "introspection shows the wrapper name",
+        "a truthy exit result suppresses exceptions",
+        "a closed source fails during later iteration",
+        "a prefix match accepts trailing junk"
+      ]
+    },
+    {
+      "id": "py.v2.024.3",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a truthy exit result suppresses exceptions. Which check would give the most direct evidence?",
+      "answer": [
+        "raise a sentinel exception inside the block"
+      ],
+      "hint": "Focus on the assumption behind Context managers.",
+      "why": "Raise a sentinel exception inside the block. This targets the risk that a truthy exit result suppresses exceptions. Exit runs when leaving an entered context.",
+      "options": [
+        "consume after leaving the file context",
+        "compare __name__ before and after decoration",
+        "append an unexpected suffix",
+        "raise a sentinel exception inside the block"
+      ]
+    },
+    {
+      "id": "py.v2.024.4",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "written"
+      ],
+      "objective": "Repair and verify · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Context managers issue and explain how to verify it.\nA truthy exit result suppresses exceptions.",
+      "answer": [
+        "Return false for unhandled failures. Verify the result — raise a sentinel exception inside the block. Exit runs when leaving an entered context."
+      ],
+      "hint": "Exit runs when leaving an entered context.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "return false for unhandled failures",
+        "raise a sentinel exception inside the block"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that resource lifetime becomes tied to scope.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.024.5",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A truthy exit result suppresses exceptions.\nB · Unsorted input invalidates the boundary.",
+      "answer": [
+        "return false for unhandled failures",
+        "maintain a sorted invariant"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Context managers — return false for unhandled failures, since exit runs when leaving an entered context.\nB · Binary search — maintain a sorted invariant, since each comparison discards half the search interval.",
+      "options": [
+        "maintain a sorted invariant",
+        "return false for unhandled failures",
+        "use only score as the key",
+        "handle failures around iteration"
+      ]
+    },
+    {
+      "id": "py.v2.024.6",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to sort by score while keeping arrival order for ties and to release file handles even when processing fails. Match Context managers and Stable sorting to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Context managers can help release file handles even when processing fails because exit runs when leaving an entered context. Failure to watch for — a truthy exit result suppresses exceptions. Stable sorting can help sort by score while keeping arrival order for ties because equal keys preserve prior relative order. Failure to watch for — including an ID in the key reorders ties."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "exit runs when leaving an entered context",
+        "equal keys preserve prior relative order",
+        "release file handles even when processing fails",
+        "sort by score while keeping arrival order for ties",
+        "a truthy exit result suppresses exceptions",
+        "including an ID in the key reorders ties"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.024.7",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "coding"
+      ],
+      "objective": "Apply the concept · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "readline includes the line ending.",
+      "hint": "readline includes the line ending",
+      "tests": "solve(' a \\nb') → ' a '\nsolve('') → ''",
+      "type": "coding",
+      "prompt": "Read just the first line without its trailing newline. Implement solve(r) and justify its cost.",
+      "code": "solve(' a \\nb') → ' a '\nsolve('') → ''\nAvailable modules or aliases · io",
+      "answer": [
+        "def solve(r):\n    return io.StringIO(r).readline().rstrip('\\n')"
+      ],
+      "points": [
+        "readline includes the line ending",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.024.8",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Context managers. The goal is to release file handles even when processing fails. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because exit runs when leaving an entered context. Budget for the possibility that resource lifetime becomes tied to scope. Before wider use, raise a sentinel exception inside the block. If the concern persists, return false for unhandled failures and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a truthy exit result suppresses exceptions?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "resource lifetime becomes tied to scope",
+        "raise a sentinel exception inside the block",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if resource lifetime becomes tied to scope. Explain which evidence would change the decision.",
+      "mistake": "Promising that Context managers alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.024.9",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Context managers",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Context managers",
+        "Errors, files & patterns",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Context managers",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A nightly import mixes multilingual product names, malformed lines and interrupted file reads.\n\nYou own the Context managers review. A colleague proposes the following change — return false for unhandled failures. Design a falsifiable check of its value, address the constraint that resource lifetime becomes tied to scope, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether a truthy exit result suppresses exceptions. In a controlled comparison, raise a sentinel exception inside the block. Hold the other changes fixed, then return false for unhandled failures and repeat on independent examples. Keep valid neighbours on either side of invalid records. Check the exact error category, record position and resource cleanup. Compare the benefit against the cost — resource lifetime becomes tied to scope. A successful exit with missing valid records fails acceptance. Freeze a paired test set for both versions. Include a targeted check (raise a sentinel exception inside the block) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Context managers. What evidence could rule it out?",
+      "why": "Exit runs when leaving an entered context. The proposed intervention needs both a direct check and a decision rule. A successful exit with missing valid records fails acceptance.",
+      "points": [
+        "raise a sentinel exception inside the block",
+        "Keep valid neighbours on either side of invalid records. Check the exact error category, record position and resource cleanup.",
+        "Compare the intervention against the unchanged baseline",
+        "A successful exit with missing valid records fails acceptance.",
+        "Freeze a paired test set for both versions. Include a targeted check (raise a sentinel exception inside the block) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a truthy exit result suppresses exceptions.",
+      "mistake": "Ignoring the operational constraint — resource lifetime becomes tied to scope.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.025.0",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "choice"
+      ],
+      "objective": "Select a method · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to read multilingual logs consistently. Which option most directly addresses this requirement?",
+      "answer": [
+        "Text decoding"
+      ],
+      "hint": "A codec turns bytes into Unicode strings.",
+      "why": "A codec turns bytes into Unicode strings. Platform defaults corrupt accented text. To check, round-trip a known multilingual fixture.",
+      "options": [
+        "Stable sorting",
+        "Text decoding",
+        "Higher-order mapping",
+        "Regular expressions"
+      ]
+    },
+    {
+      "id": "py.v2.025.1",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Text decoding · Explain the central mechanism from memory.",
+      "answer": [
+        "A codec turns bytes into Unicode strings."
+      ],
+      "hint": "Start from the goal — read multilingual logs consistently.",
+      "why": "This helps you read multilingual logs consistently. A remaining limitation is that malformed sequences need an error policy."
+    },
+    {
+      "id": "py.v2.025.2",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Text decoding to read multilingual logs consistently. Which failure is most directly associated with that decision?",
+      "answer": [
+        "platform defaults corrupt accented text"
+      ],
+      "hint": "A codec turns bytes into Unicode strings.",
+      "why": "Platform defaults corrupt accented text. To investigate, round-trip a known multilingual fixture. Then specify the source encoding explicitly.",
+      "options": [
+        "exceptions surface outside the creation site",
+        "including an ID in the key reorders ties",
+        "platform defaults corrupt accented text",
+        "a prefix match accepts trailing junk"
+      ]
+    },
+    {
+      "id": "py.v2.025.3",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Text decoding · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "UnicodeDecodeError"
+      ],
+      "hint": "A codec turns bytes into Unicode strings.",
+      "why": "The byte cannot begin a UTF-8 character. Verify the source encoding or reject the malformed row.",
+      "options": [
+        "UnicodeDecodeError",
+        "KeyError",
+        "IndexError",
+        "UnicodeEncodeError"
+      ],
+      "code": "bytes([255]).decode('utf-8')",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.025.4",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "written"
+      ],
+      "objective": "Repair and verify · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Text decoding issue and explain how to verify it.\nPlatform defaults corrupt accented text.",
+      "answer": [
+        "Specify the source encoding explicitly. Verify the result — round-trip a known multilingual fixture. A codec turns bytes into Unicode strings."
+      ],
+      "hint": "A codec turns bytes into Unicode strings.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "specify the source encoding explicitly",
+        "round-trip a known multilingual fixture"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that malformed sequences need an error policy.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.025.5",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Platform defaults corrupt accented text.\nB · Exceptions surface outside the creation site.",
+      "answer": [
+        "specify the source encoding explicitly",
+        "handle failures around iteration"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Text decoding — specify the source encoding explicitly, since a codec turns bytes into Unicode strings.\nB · Higher-order mapping — handle failures around iteration, since map evaluates calls as results are requested.",
+      "options": [
+        "maintain a sorted invariant",
+        "handle failures around iteration",
+        "use backpressure when loss is unacceptable",
+        "specify the source encoding explicitly"
+      ]
+    },
+    {
+      "id": "py.v2.025.6",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to read multilingual logs consistently and to locate an insertion boundary in sorted prices. Match Text decoding and Binary search to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Text decoding can help read multilingual logs consistently because a codec turns bytes into Unicode strings. Diagnostic — round-trip a known multilingual fixture. Binary search can help locate an insertion boundary in sorted prices because each comparison discards half the search interval. Diagnostic — compare bisect_left with a linear scan."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a codec turns bytes into Unicode strings",
+        "each comparison discards half the search interval",
+        "read multilingual logs consistently",
+        "locate an insertion boundary in sorted prices",
+        "round-trip a known multilingual fixture",
+        "compare bisect_left with a linear scan"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.025.7",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "output"
+      ],
+      "objective": "Apply the concept · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Code points can occupy multiple bytes.",
+      "hint": "Code points can occupy multiple bytes",
+      "tests": "solve('café') → 5\nsolve('你好') → 6",
+      "type": "output",
+      "prompt": "Predict the printed result. Use Python repr formatting.\nReturn UTF-8 byte length.",
+      "code": "def solve(r):\n    return len(r.encode('utf-8'))\nprint(repr(solve('café')))",
+      "answer": [
+        "5"
+      ]
+    },
+    {
+      "id": "py.v2.025.8",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Text decoding. The goal is to read multilingual logs consistently. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a codec turns bytes into Unicode strings. Budget for the possibility that malformed sequences need an error policy. Before wider use, round-trip a known multilingual fixture. If the concern persists, specify the source encoding explicitly and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether platform defaults corrupt accented text?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "malformed sequences need an error policy",
+        "round-trip a known multilingual fixture",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if malformed sequences need an error policy. Explain which evidence would change the decision.",
+      "mistake": "Promising that Text decoding alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.025.9",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Text decoding",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Text decoding",
+        "Errors, files & patterns",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Text decoding",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A nightly import mixes multilingual product names, malformed lines and interrupted file reads.\n\nYou own the Text decoding review. A colleague proposes the following change — specify the source encoding explicitly. Design a falsifiable check of its value, address the constraint that malformed sequences need an error policy, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether platform defaults corrupt accented text. In a controlled comparison, round-trip a known multilingual fixture. Hold the other changes fixed, then specify the source encoding explicitly and repeat on independent examples. Keep valid neighbours on either side of invalid records. Check the exact error category, record position and resource cleanup. Compare the benefit against the cost — malformed sequences need an error policy. A successful exit with missing valid records fails acceptance. Reserve an independent set outside development. Vary the conditions surrounding this risk — platform defaults corrupt accented text. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Text decoding. What evidence could rule it out?",
+      "why": "A codec turns bytes into Unicode strings. The proposed intervention needs both a direct check and a decision rule. A successful exit with missing valid records fails acceptance.",
+      "points": [
+        "round-trip a known multilingual fixture",
+        "Keep valid neighbours on either side of invalid records. Check the exact error category, record position and resource cleanup.",
+        "Compare the intervention against the unchanged baseline",
+        "A successful exit with missing valid records fails acceptance.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — platform defaults corrupt accented text. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether platform defaults corrupt accented text.",
+      "mistake": "Ignoring the operational constraint — malformed sequences need an error policy.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.026.0",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "choice"
+      ],
+      "objective": "Select a method · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to validate an entire invoice identifier. Which option most directly addresses this requirement?",
+      "answer": [
+        "Regular expressions"
+      ],
+      "hint": "Fullmatch requires the pattern to consume the string.",
+      "why": "Fullmatch requires the pattern to consume the string. A prefix match accepts trailing junk. To check, append an unexpected suffix.",
+      "options": [
+        "Function decorators",
+        "Binary search",
+        "Regular expressions",
+        "Generator delegation"
+      ]
+    },
+    {
+      "id": "py.v2.026.1",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Regular expressions · Explain the central mechanism from memory.",
+      "answer": [
+        "Fullmatch requires the pattern to consume the string."
+      ],
+      "hint": "Start from the goal — validate an entire invoice identifier.",
+      "why": "This helps you validate an entire invoice identifier. A remaining limitation is that strict formats reject future valid variants."
+    },
+    {
+      "id": "py.v2.026.2",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Regular expressions to validate an entire invoice identifier. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a prefix match accepts trailing junk"
+      ],
+      "hint": "Fullmatch requires the pattern to consume the string.",
+      "why": "A prefix match accepts trailing junk. To investigate, append an unexpected suffix. Then use explicit character classes with fullmatch.",
+      "options": [
+        "unsorted input invalidates the boundary",
+        "a prefix match accepts trailing junk",
+        "yield alone emits the iterable as one object",
+        "introspection shows the wrapper name"
+      ]
+    },
+    {
+      "id": "py.v2.026.3",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "debug",
+      "prompt": "Regular expressions · Which exception reaches the caller? Assume the standard imports, including np for NumPy and pd for Pandas.",
+      "answer": [
+        "AttributeError"
+      ],
+      "hint": "Fullmatch requires the pattern to consume the string.",
+      "why": "The digit prevents a full match. Test for None before accessing match groups.",
+      "options": [
+        "TypeError",
+        "KeyError",
+        "IndexError",
+        "AttributeError"
+      ],
+      "code": "re.fullmatch('[A-Z]+','ABC1').group()",
+      "version": "Python 3.12.14"
+    },
+    {
+      "id": "py.v2.026.4",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "written"
+      ],
+      "objective": "Repair and verify · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Regular expressions issue and explain how to verify it.\nA prefix match accepts trailing junk.",
+      "answer": [
+        "Use explicit character classes with fullmatch. Verify the result — append an unexpected suffix. Fullmatch requires the pattern to consume the string."
+      ],
+      "hint": "Fullmatch requires the pattern to consume the string.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use explicit character classes with fullmatch",
+        "append an unexpected suffix"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that strict formats reject future valid variants.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.026.5",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A prefix match accepts trailing junk.\nB · Including an ID in the key reorders ties.",
+      "answer": [
+        "use explicit character classes with fullmatch",
+        "use only score as the key"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Regular expressions — use explicit character classes with fullmatch, since fullmatch requires the pattern to consume the string.\nB · Stable sorting — use only score as the key, since equal keys preserve prior relative order.",
+      "options": [
+        "use backpressure when loss is unacceptable",
+        "use only score as the key",
+        "use explicit character classes with fullmatch",
+        "maintain a sorted invariant"
+      ]
+    },
+    {
+      "id": "py.v2.026.6",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to validate an entire invoice identifier and to process queued events in arrival order. Match Regular expressions and Deque to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Regular expressions can help validate an entire invoice identifier because fullmatch requires the pattern to consume the string. Constraint — strict formats reject future valid variants. Deque can help process queued events in arrival order because popleft avoids shifting the remaining items. Constraint — middle indexing is linear."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "fullmatch requires the pattern to consume the string",
+        "popleft avoids shifting the remaining items",
+        "validate an entire invoice identifier",
+        "process queued events in arrival order",
+        "strict formats reject future valid variants",
+        "middle indexing is linear"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.026.7",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "completion"
+      ],
+      "objective": "Apply the concept · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "fullmatch enforces both ends.",
+      "hint": "fullmatch enforces both ends",
+      "tests": "solve('AB123') → True\nsolve('AB123x') → False\nsolve('ab123') → False",
+      "type": "completion",
+      "prompt": "Accept exactly two uppercase ASCII letters and three ASCII digits. Supply the missing name.",
+      "code": "def solve(r):\n    return bool(re.___('[A-Z]{2}[0-9]{3}',r))\nsolve('AB123') → True\nsolve('AB123x') → False\nsolve('ab123') → False\nAvailable modules or aliases · re",
+      "answer": [
+        "fullmatch"
+      ]
+    },
+    {
+      "id": "py.v2.026.8",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Regular expressions. The goal is to validate an entire invoice identifier. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because fullmatch requires the pattern to consume the string. Budget for the possibility that strict formats reject future valid variants. Before wider use, append an unexpected suffix. If the concern persists, use explicit character classes with fullmatch and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a prefix match accepts trailing junk?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "strict formats reject future valid variants",
+        "append an unexpected suffix",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if strict formats reject future valid variants. Explain which evidence would change the decision.",
+      "mistake": "Promising that Regular expressions alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.026.9",
+      "subject": "py",
+      "topic": "Errors, files & patterns",
+      "subtopic": "Regular expressions",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Regular expressions",
+        "Errors, files & patterns",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Regular expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A nightly import mixes multilingual product names, malformed lines and interrupted file reads.\n\nYou own the Regular expressions review. A colleague proposes the following change — use explicit character classes with fullmatch. Design a falsifiable check of its value, address the constraint that strict formats reject future valid variants, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether a prefix match accepts trailing junk. In a controlled comparison, append an unexpected suffix. Hold the other changes fixed, then use explicit character classes with fullmatch and repeat on independent examples. Keep valid neighbours on either side of invalid records. Check the exact error category, record position and resource cleanup. Compare the benefit against the cost — strict formats reject future valid variants. A successful exit with missing valid records fails acceptance. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, append an unexpected suffix. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Regular expressions. What evidence could rule it out?",
+      "why": "Fullmatch requires the pattern to consume the string. The proposed intervention needs both a direct check and a decision rule. A successful exit with missing valid records fails acceptance.",
+      "points": [
+        "append an unexpected suffix",
+        "Keep valid neighbours on either side of invalid records. Check the exact error category, record position and resource cleanup.",
+        "Compare the intervention against the unchanged baseline",
+        "A successful exit with missing valid records fails acceptance.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, append an unexpected suffix. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a prefix match accepts trailing junk.",
+      "mistake": "Ignoring the operational constraint — strict formats reject future valid variants.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

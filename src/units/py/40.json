@@ -1,0 +1,1400 @@
+{
+  "id": "py-40",
+  "topic": "Concurrency & asyncio",
+  "notes": [
+    {
+      "title": "Thread locks",
+      "concept": "Mutual exclusion serialises the critical region.",
+      "example": "To preserve a shared counter invariant across threads, watch for this problem — separate read and write locks permit lost updates. One response is to protect the whole read-modify-write sequence.",
+      "formula": "Reconcile signed counter updates against an initial balance. Implement solve(r) and justify its cost.\nsolve([10,[2,-5,3]]) → 10"
+    },
+    {
+      "title": "Process pools",
+      "concept": "Worker processes run with separate interpreters.",
+      "example": "To parallelise expensive pure Python computations on multiple cores, watch for this problem — local lambdas fail under spawn serialisation. One response is to use module-level workers and a guarded main entry.",
+      "formula": "Partition work into batches of three retaining short tails. Implement solve(r) and justify its cost.\nsolve([1,2,3,4]) → [[1, 2, 3], [4]]"
+    },
+    {
+      "title": "Asyncio scheduling",
+      "concept": "Tasks yield control at suspension points.",
+      "example": "To overlap independent network waits on one event loop, watch for this problem — blocking calls stall unrelated coroutines. One response is to offload blocking IO with asyncio.to_thread.",
+      "formula": "Calculate completion time of simultaneous ideal waits. Implement solve(r) and justify its cost.\nsolve([3,9,2]) → 9"
+    },
+    {
+      "title": "Structured concurrency",
+      "concept": "TaskGroup awaits child completion on exit.",
+      "example": "To cancel sibling tasks when a child fails, watch for this problem — swallowing cancellation can stall shutdown. One response is to re-raise cancellation after cleanup.",
+      "formula": "Collect successful tagged task results in original order. Implement solve(r) and justify its cost.\nsolve([[False,1],[True,0]]) → [0]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py.v2.040.0",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "choice"
+      ],
+      "objective": "Select a method · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to preserve a shared counter invariant across threads. Which option most directly addresses this requirement?",
+      "answer": [
+        "Thread locks"
+      ],
+      "hint": "Mutual exclusion serialises the critical region.",
+      "why": "Mutual exclusion serialises the critical region. Separate read and write locks permit lost updates. To check, synchronise competing reads with a test barrier.",
+      "options": [
+        "Thread locks",
+        "NumPy views",
+        "Asyncio scheduling",
+        "NumPy broadcasting"
+      ]
+    },
+    {
+      "id": "py.v2.040.1",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Thread locks · Explain the central mechanism from memory.",
+      "answer": [
+        "Mutual exclusion serialises the critical region."
+      ],
+      "hint": "Start from the goal — preserve a shared counter invariant across threads.",
+      "why": "This helps you preserve a shared counter invariant across threads. A remaining limitation is that lock contention reduces throughput."
+    },
+    {
+      "id": "py.v2.040.2",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Thread locks to preserve a shared counter invariant across threads. Which failure is most directly associated with that decision?",
+      "answer": [
+        "separate read and write locks permit lost updates"
+      ],
+      "hint": "Mutual exclusion serialises the critical region.",
+      "why": "Separate read and write locks permit lost updates. To investigate, synchronise competing reads with a test barrier. Then protect the whole read-modify-write sequence.",
+      "options": [
+        "blocking calls stall unrelated coroutines",
+        "a square matrix hides wrong-axis subtraction",
+        "separate read and write locks permit lost updates",
+        "advanced indexing returns an independent array"
+      ]
+    },
+    {
+      "id": "py.v2.040.3",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — separate read and write locks permit lost updates. Which check would give the most direct evidence?",
+      "answer": [
+        "synchronise competing reads with a test barrier"
+      ],
+      "hint": "Focus on the assumption behind Thread locks.",
+      "why": "Synchronise competing reads with a test barrier. This targets the risk that separate read and write locks permit lost updates. Mutual exclusion serialises the critical region.",
+      "options": [
+        "synchronise competing reads with a test barrier",
+        "try a nonsquare input with distinct means",
+        "measure heartbeat lag during a slow call",
+        "check shares_memory on the selection"
+      ]
+    },
+    {
+      "id": "py.v2.040.4",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "written"
+      ],
+      "objective": "Repair and verify · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Thread locks issue and explain how to verify it.\nSeparate read and write locks permit lost updates.",
+      "answer": [
+        "Protect the whole read-modify-write sequence. Verify the result — synchronise competing reads with a test barrier. Mutual exclusion serialises the critical region."
+      ],
+      "hint": "Mutual exclusion serialises the critical region.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "protect the whole read-modify-write sequence",
+        "synchronise competing reads with a test barrier"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that lock contention reduces throughput.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.040.5",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Separate read and write locks permit lost updates.\nB · Swallowing cancellation can stall shutdown.",
+      "answer": [
+        "protect the whole read-modify-write sequence",
+        "re-raise cancellation after cleanup"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Thread locks — protect the whole read-modify-write sequence, since mutual exclusion serialises the critical region.\nB · Structured concurrency — re-raise cancellation after cleanup, since TaskGroup awaits child completion on exit.",
+      "options": [
+        "use module-level workers and a guarded main entry",
+        "protect the whole read-modify-write sequence",
+        "keep reduced dimensions explicit",
+        "re-raise cancellation after cleanup"
+      ]
+    },
+    {
+      "id": "py.v2.040.6",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to subtract per-feature means from a matrix without tiling and to preserve a shared counter invariant across threads. Match Thread locks and NumPy broadcasting to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Thread locks can help preserve a shared counter invariant across threads because mutual exclusion serialises the critical region. Diagnostic — synchronise competing reads with a test barrier. NumPy broadcasting can help subtract per-feature means from a matrix without tiling because trailing dimensions align when equal or singleton. Diagnostic — try a nonsquare input with distinct means."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "mutual exclusion serialises the critical region",
+        "trailing dimensions align when equal or singleton",
+        "preserve a shared counter invariant across threads",
+        "subtract per-feature means from a matrix without tiling",
+        "synchronise competing reads with a test barrier",
+        "try a nonsquare input with distinct means"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.040.7",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "coding"
+      ],
+      "objective": "Apply the concept · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Serial addition provides a concurrency oracle.",
+      "hint": "Serial addition provides a concurrency oracle",
+      "tests": "solve([10,[2,-5,3]]) → 10\nsolve([0,[]]) → 0",
+      "type": "coding",
+      "prompt": "Reconcile signed counter updates against an initial balance. Implement solve(r) and justify its cost.",
+      "code": "solve([10,[2,-5,3]]) → 10\nsolve([0,[]]) → 0",
+      "answer": [
+        "def solve(r):\n    return r[0]+sum(r[1])"
+      ],
+      "points": [
+        "Serial addition provides a concurrency oracle",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.040.8",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Thread locks. The goal is to preserve a shared counter invariant across threads. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because mutual exclusion serialises the critical region. Budget for the possibility that lock contention reduces throughput. Before wider use, synchronise competing reads with a test barrier. If the concern persists, protect the whole read-modify-write sequence and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether separate read and write locks permit lost updates?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "lock contention reduces throughput",
+        "synchronise competing reads with a test barrier",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if lock contention reduces throughput. Explain which evidence would change the decision.",
+      "mistake": "Promising that Thread locks alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.040.9",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Thread locks",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Thread locks",
+        "Concurrency & asyncio",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Thread locks",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A Windows batch processor combines CPU-bound parsing with slow disk reads and must stop cleanly on failure.\n\nYou own the Thread locks review. A colleague proposes the following change — protect the whole read-modify-write sequence. Design a falsifiable check of its value, address the constraint that lock contention reduces throughput, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether separate read and write locks permit lost updates. In a controlled comparison, synchronise competing reads with a test barrier. Hold the other changes fixed, then protect the whole read-modify-write sequence and repeat on independent examples. Inject one stalled reader and one failing worker. Compare completed IDs with a serial oracle and measure shutdown time and peak outstanding work. Compare the benefit against the cost — lock contention reduces throughput. Report speedup including startup and serialisation costs. Freeze a paired test set for both versions. Include a targeted check (synchronise competing reads with a test barrier) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Thread locks. What evidence could rule it out?",
+      "why": "Mutual exclusion serialises the critical region. The proposed intervention needs both a direct check and a decision rule. Report speedup including startup and serialisation costs.",
+      "points": [
+        "synchronise competing reads with a test barrier",
+        "Inject one stalled reader and one failing worker. Compare completed IDs with a serial oracle and measure shutdown time and peak outstanding work.",
+        "Compare the intervention against the unchanged baseline",
+        "Report speedup including startup and serialisation costs.",
+        "Freeze a paired test set for both versions. Include a targeted check (synchronise competing reads with a test barrier) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether separate read and write locks permit lost updates.",
+      "mistake": "Ignoring the operational constraint — lock contention reduces throughput.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.041.0",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "choice"
+      ],
+      "objective": "Select a method · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to parallelise expensive pure Python computations on multiple cores. Which option most directly addresses this requirement?",
+      "answer": [
+        "Process pools"
+      ],
+      "hint": "Worker processes run with separate interpreters.",
+      "why": "Worker processes run with separate interpreters. Local lambdas fail under spawn serialisation. To check, run a minimal job with spawn.",
+      "options": [
+        "NumPy broadcasting",
+        "Process pools",
+        "Asyncio scheduling",
+        "Shallow copy"
+      ]
+    },
+    {
+      "id": "py.v2.041.1",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Process pools · Explain the central mechanism from memory.",
+      "answer": [
+        "Worker processes run with separate interpreters."
+      ],
+      "hint": "Start from the goal — parallelise expensive pure Python computations on multiple cores.",
+      "why": "This helps you parallelise expensive pure Python computations on multiple cores. A remaining limitation is that IPC can dominate short jobs."
+    },
+    {
+      "id": "py.v2.041.2",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Process pools to parallelise expensive pure Python computations on multiple cores. Which failure is most directly associated with that decision?",
+      "answer": [
+        "local lambdas fail under spawn serialisation"
+      ],
+      "hint": "Worker processes run with separate interpreters.",
+      "why": "Local lambdas fail under spawn serialisation. To investigate, run a minimal job with spawn. Then use module-level workers and a guarded main entry.",
+      "options": [
+        "local lambdas fail under spawn serialisation",
+        "a square matrix hides wrong-axis subtraction",
+        "blocking calls stall unrelated coroutines",
+        "nested mutations leak to the original"
+      ]
+    },
+    {
+      "id": "py.v2.041.3",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — local lambdas fail under spawn serialisation. Which check would give the most direct evidence?",
+      "answer": [
+        "run a minimal job with spawn"
+      ],
+      "hint": "Focus on the assumption behind Process pools.",
+      "why": "Run a minimal job with spawn. This targets the risk that local lambdas fail under spawn serialisation. Worker processes run with separate interpreters.",
+      "options": [
+        "measure heartbeat lag during a slow call",
+        "try a nonsquare input with distinct means",
+        "mutate a child and inspect both parents",
+        "run a minimal job with spawn"
+      ]
+    },
+    {
+      "id": "py.v2.041.4",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "written"
+      ],
+      "objective": "Repair and verify · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Process pools issue and explain how to verify it.\nLocal lambdas fail under spawn serialisation.",
+      "answer": [
+        "Use module-level workers and a guarded main entry. Verify the result — run a minimal job with spawn. Worker processes run with separate interpreters."
+      ],
+      "hint": "Worker processes run with separate interpreters.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "use module-level workers and a guarded main entry",
+        "run a minimal job with spawn"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that IPC can dominate short jobs.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.041.5",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Local lambdas fail under spawn serialisation.\nB · Missing labels introduce nulls.",
+      "answer": [
+        "use module-level workers and a guarded main entry",
+        "reindex to a documented target index"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Process pools — use module-level workers and a guarded main entry, since worker processes run with separate interpreters.\nB · Pandas alignment — reindex to a documented target index, since arithmetic matches index labels.",
+      "options": [
+        "re-raise cancellation after cleanup",
+        "use module-level workers and a guarded main entry",
+        "assign through the original array index",
+        "reindex to a documented target index"
+      ]
+    },
+    {
+      "id": "py.v2.041.6",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to cancel sibling tasks when a child fails and to parallelise expensive pure Python computations on multiple cores. Match Process pools and Structured concurrency to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Process pools can help parallelise expensive pure Python computations on multiple cores because worker processes run with separate interpreters. Constraint — IPC can dominate short jobs. Structured concurrency can help cancel sibling tasks when a child fails because TaskGroup awaits child completion on exit. Constraint — several failures may form an exception group."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "worker processes run with separate interpreters",
+        "TaskGroup awaits child completion on exit",
+        "parallelise expensive pure Python computations on multiple cores",
+        "cancel sibling tasks when a child fails",
+        "IPC can dominate short jobs",
+        "several failures may form an exception group"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.041.7",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "coding"
+      ],
+      "objective": "Apply the concept · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Range gives batch starts.",
+      "hint": "Range gives batch starts",
+      "tests": "solve([1,2,3,4]) → [[1, 2, 3], [4]]\nsolve([]) → []",
+      "type": "coding",
+      "prompt": "Partition work into batches of three retaining short tails. Implement solve(r) and justify its cost.",
+      "code": "solve([1,2,3,4]) → [[1, 2, 3], [4]]\nsolve([]) → []",
+      "answer": [
+        "def solve(r):\n    return [r[i:i+3] for i in range(0,len(r),3)]"
+      ],
+      "points": [
+        "Range gives batch starts",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.041.8",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Process pools. The goal is to parallelise expensive pure Python computations on multiple cores. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because worker processes run with separate interpreters. Budget for the possibility that IPC can dominate short jobs. Before wider use, run a minimal job with spawn. If the concern persists, use module-level workers and a guarded main entry and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether local lambdas fail under spawn serialisation?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "IPC can dominate short jobs",
+        "run a minimal job with spawn",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if IPC can dominate short jobs. Explain which evidence would change the decision.",
+      "mistake": "Promising that Process pools alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.041.9",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Process pools",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Process pools",
+        "Concurrency & asyncio",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Process pools",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A Windows batch processor combines CPU-bound parsing with slow disk reads and must stop cleanly on failure.\n\nYou own the Process pools review. A colleague proposes the following change — use module-level workers and a guarded main entry. Design a falsifiable check of its value, address the constraint that IPC can dominate short jobs, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether local lambdas fail under spawn serialisation. In a controlled comparison, run a minimal job with spawn. Hold the other changes fixed, then use module-level workers and a guarded main entry and repeat on independent examples. Inject one stalled reader and one failing worker. Compare completed IDs with a serial oracle and measure shutdown time and peak outstanding work. Compare the benefit against the cost — IPC can dominate short jobs. Report speedup including startup and serialisation costs. Reserve an independent set outside development. Vary the conditions surrounding this risk — local lambdas fail under spawn serialisation. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Process pools. What evidence could rule it out?",
+      "why": "Worker processes run with separate interpreters. The proposed intervention needs both a direct check and a decision rule. Report speedup including startup and serialisation costs.",
+      "points": [
+        "run a minimal job with spawn",
+        "Inject one stalled reader and one failing worker. Compare completed IDs with a serial oracle and measure shutdown time and peak outstanding work.",
+        "Compare the intervention against the unchanged baseline",
+        "Report speedup including startup and serialisation costs.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — local lambdas fail under spawn serialisation. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether local lambdas fail under spawn serialisation.",
+      "mistake": "Ignoring the operational constraint — IPC can dominate short jobs.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.042.0",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "choice"
+      ],
+      "objective": "Select a method · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to overlap independent network waits on one event loop. Which option most directly addresses this requirement?",
+      "answer": [
+        "Asyncio scheduling"
+      ],
+      "hint": "Tasks yield control at suspension points.",
+      "why": "Tasks yield control at suspension points. Blocking calls stall unrelated coroutines. To check, measure heartbeat lag during a slow call.",
+      "options": [
+        "Asyncio scheduling",
+        "Pandas alignment",
+        "Shallow copy",
+        "NumPy broadcasting"
+      ]
+    },
+    {
+      "id": "py.v2.042.1",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Asyncio scheduling · Explain the central mechanism from memory.",
+      "answer": [
+        "Tasks yield control at suspension points."
+      ],
+      "hint": "Start from the goal — overlap independent network waits on one event loop.",
+      "why": "This helps you overlap independent network waits on one event loop. A remaining limitation is that thread cancellation may not stop underlying work."
+    },
+    {
+      "id": "py.v2.042.2",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Asyncio scheduling to overlap independent network waits on one event loop. Which failure is most directly associated with that decision?",
+      "answer": [
+        "blocking calls stall unrelated coroutines"
+      ],
+      "hint": "Tasks yield control at suspension points.",
+      "why": "Blocking calls stall unrelated coroutines. To investigate, measure heartbeat lag during a slow call. Then offload blocking IO with asyncio.to_thread.",
+      "options": [
+        "blocking calls stall unrelated coroutines",
+        "a square matrix hides wrong-axis subtraction",
+        "nested mutations leak to the original",
+        "missing labels introduce nulls"
+      ]
+    },
+    {
+      "id": "py.v2.042.3",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — blocking calls stall unrelated coroutines. Which check would give the most direct evidence?",
+      "answer": [
+        "measure heartbeat lag during a slow call"
+      ],
+      "hint": "Focus on the assumption behind Asyncio scheduling.",
+      "why": "Measure heartbeat lag during a slow call. This targets the risk that blocking calls stall unrelated coroutines. Tasks yield control at suspension points.",
+      "options": [
+        "try a nonsquare input with distinct means",
+        "measure heartbeat lag during a slow call",
+        "compare the two index sets",
+        "mutate a child and inspect both parents"
+      ]
+    },
+    {
+      "id": "py.v2.042.4",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "written"
+      ],
+      "objective": "Repair and verify · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Asyncio scheduling issue and explain how to verify it.\nBlocking calls stall unrelated coroutines.",
+      "answer": [
+        "Offload blocking IO with asyncio.to_thread. Verify the result — measure heartbeat lag during a slow call. Tasks yield control at suspension points."
+      ],
+      "hint": "Tasks yield control at suspension points.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "offload blocking IO with asyncio.to_thread",
+        "measure heartbeat lag during a slow call"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that thread cancellation may not stop underlying work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.042.5",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Blocking calls stall unrelated coroutines.\nB · Swallowing cancellation can stall shutdown.",
+      "answer": [
+        "offload blocking IO with asyncio.to_thread",
+        "re-raise cancellation after cleanup"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Asyncio scheduling — offload blocking IO with asyncio.to_thread, since tasks yield control at suspension points.\nB · Structured concurrency — re-raise cancellation after cleanup, since TaskGroup awaits child completion on exit.",
+      "options": [
+        "offload blocking IO with asyncio.to_thread",
+        "keep reduced dimensions explicit",
+        "re-raise cancellation after cleanup",
+        "use groupby transform with mean"
+      ]
+    },
+    {
+      "id": "py.v2.042.6",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to overlap independent network waits on one event loop and to compute group means without changing row count. Match Asyncio scheduling and Pandas grouping to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Asyncio scheduling can help overlap independent network waits on one event loop because tasks yield control at suspension points. Failure to watch for — blocking calls stall unrelated coroutines. Pandas grouping can help compute group means without changing row count because transform broadcasts each group result to its rows. Failure to watch for — plain aggregation loses row granularity."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "tasks yield control at suspension points",
+        "transform broadcasts each group result to its rows",
+        "overlap independent network waits on one event loop",
+        "compute group means without changing row count",
+        "blocking calls stall unrelated coroutines",
+        "plain aggregation loses row granularity"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.042.7",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "coding"
+      ],
+      "objective": "Apply the concept · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Waits overlap completely.",
+      "hint": "Waits overlap completely",
+      "tests": "solve([3,9,2]) → 9\nsolve([]) → 0",
+      "type": "coding",
+      "prompt": "Calculate completion time of simultaneous ideal waits. Implement solve(r) and justify its cost.",
+      "code": "solve([3,9,2]) → 9\nsolve([]) → 0",
+      "answer": [
+        "def solve(r):\n    return max(r,default=0)"
+      ],
+      "points": [
+        "Waits overlap completely",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.042.8",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Asyncio scheduling. The goal is to overlap independent network waits on one event loop. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because tasks yield control at suspension points. Budget for the possibility that thread cancellation may not stop underlying work. Before wider use, measure heartbeat lag during a slow call. If the concern persists, offload blocking IO with asyncio.to_thread and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether blocking calls stall unrelated coroutines?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "thread cancellation may not stop underlying work",
+        "measure heartbeat lag during a slow call",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if thread cancellation may not stop underlying work. Explain which evidence would change the decision.",
+      "mistake": "Promising that Asyncio scheduling alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.042.9",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Asyncio scheduling",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Asyncio scheduling",
+        "Concurrency & asyncio",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Asyncio scheduling",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A Windows batch processor combines CPU-bound parsing with slow disk reads and must stop cleanly on failure.\n\nYou own the Asyncio scheduling review. A colleague proposes the following change — offload blocking IO with asyncio.to_thread. Design a falsifiable check of its value, address the constraint that thread cancellation may not stop underlying work, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether blocking calls stall unrelated coroutines. In a controlled comparison, measure heartbeat lag during a slow call. Hold the other changes fixed, then offload blocking IO with asyncio.to_thread and repeat on independent examples. Inject one stalled reader and one failing worker. Compare completed IDs with a serial oracle and measure shutdown time and peak outstanding work. Compare the benefit against the cost — thread cancellation may not stop underlying work. Report speedup including startup and serialisation costs. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure heartbeat lag during a slow call. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Asyncio scheduling. What evidence could rule it out?",
+      "why": "Tasks yield control at suspension points. The proposed intervention needs both a direct check and a decision rule. Report speedup including startup and serialisation costs.",
+      "points": [
+        "measure heartbeat lag during a slow call",
+        "Inject one stalled reader and one failing worker. Compare completed IDs with a serial oracle and measure shutdown time and peak outstanding work.",
+        "Compare the intervention against the unchanged baseline",
+        "Report speedup including startup and serialisation costs.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure heartbeat lag during a slow call. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether blocking calls stall unrelated coroutines.",
+      "mistake": "Ignoring the operational constraint — thread cancellation may not stop underlying work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.043.0",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "choice"
+      ],
+      "objective": "Select a method · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to cancel sibling tasks when a child fails. Which option most directly addresses this requirement?",
+      "answer": [
+        "Structured concurrency"
+      ],
+      "hint": "TaskGroup awaits child completion on exit.",
+      "why": "TaskGroup awaits child completion on exit. Swallowing cancellation can stall shutdown. To check, inject one failing task and observe sibling cleanup.",
+      "options": [
+        "Asyncio scheduling",
+        "Process pools",
+        "Structured concurrency",
+        "Shallow copy"
+      ]
+    },
+    {
+      "id": "py.v2.043.1",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Structured concurrency · Explain the central mechanism from memory.",
+      "answer": [
+        "TaskGroup awaits child completion on exit."
+      ],
+      "hint": "Start from the goal — cancel sibling tasks when a child fails.",
+      "why": "This helps you cancel sibling tasks when a child fails. A remaining limitation is that several failures may form an exception group."
+    },
+    {
+      "id": "py.v2.043.2",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Structured concurrency to cancel sibling tasks when a child fails. Which failure is most directly associated with that decision?",
+      "answer": [
+        "swallowing cancellation can stall shutdown"
+      ],
+      "hint": "TaskGroup awaits child completion on exit.",
+      "why": "Swallowing cancellation can stall shutdown. To investigate, inject one failing task and observe sibling cleanup. Then re-raise cancellation after cleanup.",
+      "options": [
+        "blocking calls stall unrelated coroutines",
+        "swallowing cancellation can stall shutdown",
+        "nested mutations leak to the original",
+        "local lambdas fail under spawn serialisation"
+      ]
+    },
+    {
+      "id": "py.v2.043.3",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — swallowing cancellation can stall shutdown. Which check would give the most direct evidence?",
+      "answer": [
+        "inject one failing task and observe sibling cleanup"
+      ],
+      "hint": "Focus on the assumption behind Structured concurrency.",
+      "why": "Inject one failing task and observe sibling cleanup. This targets the risk that swallowing cancellation can stall shutdown. TaskGroup awaits child completion on exit.",
+      "options": [
+        "inject one failing task and observe sibling cleanup",
+        "run a minimal job with spawn",
+        "measure heartbeat lag during a slow call",
+        "mutate a child and inspect both parents"
+      ]
+    },
+    {
+      "id": "py.v2.043.4",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "written"
+      ],
+      "objective": "Repair and verify · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Structured concurrency issue and explain how to verify it.\nSwallowing cancellation can stall shutdown.",
+      "answer": [
+        "Re-raise cancellation after cleanup. Verify the result — inject one failing task and observe sibling cleanup. TaskGroup awaits child completion on exit."
+      ],
+      "hint": "TaskGroup awaits child completion on exit.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "re-raise cancellation after cleanup",
+        "inject one failing task and observe sibling cleanup"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that several failures may form an exception group.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.043.5",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Swallowing cancellation can stall shutdown.\nB · Reusing mutable parameters contaminates later cases.",
+      "answer": [
+        "re-raise cancellation after cleanup",
+        "build fresh fixtures per invocation"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Structured concurrency — re-raise cancellation after cleanup, since TaskGroup awaits child completion on exit.\nB · Parametrised testing — build fresh fixtures per invocation, since each argument set creates an independent test invocation.",
+      "options": [
+        "keep reduced dimensions explicit",
+        "re-raise cancellation after cleanup",
+        "reindex to a documented target index",
+        "build fresh fixtures per invocation"
+      ]
+    },
+    {
+      "id": "py.v2.043.6",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to combine labelled series with different row orders and to cancel sibling tasks when a child fails. Match Structured concurrency and Pandas alignment to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Structured concurrency can help cancel sibling tasks when a child fails because TaskGroup awaits child completion on exit. Diagnostic — inject one failing task and observe sibling cleanup. Pandas alignment can help combine labelled series with different row orders because arithmetic matches index labels. Diagnostic — compare the two index sets."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "TaskGroup awaits child completion on exit",
+        "arithmetic matches index labels",
+        "cancel sibling tasks when a child fails",
+        "combine labelled series with different row orders",
+        "inject one failing task and observe sibling cleanup",
+        "compare the two index sets"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.043.7",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "coding"
+      ],
+      "objective": "Apply the concept · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "version": "Python 3.12.14",
+      "why": "Use status instead of value truth.",
+      "hint": "Use status instead of value truth",
+      "tests": "solve([[False,1],[True,0]]) → [0]\nsolve([]) → []",
+      "type": "coding",
+      "prompt": "Collect successful tagged task results in original order. Implement solve(r) and justify its cost.",
+      "code": "solve([[False,1],[True,0]]) → [0]\nsolve([]) → []",
+      "answer": [
+        "def solve(r):\n    return [x for ok,x in r if ok]"
+      ],
+      "points": [
+        "Use status instead of value truth",
+        "Match all supplied examples",
+        "State time and auxiliary space in terms of input size"
+      ],
+      "alternative": "A loop or standard library implementation with the same observable contract is valid.",
+      "mistake": "Checking only the first fixture or silently mutating input.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.043.8",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Structured concurrency. The goal is to cancel sibling tasks when a child fails. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because TaskGroup awaits child completion on exit. Budget for the possibility that several failures may form an exception group. Before wider use, inject one failing task and observe sibling cleanup. If the concern persists, re-raise cancellation after cleanup and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether swallowing cancellation can stall shutdown?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "several failures may form an exception group",
+        "inject one failing task and observe sibling cleanup",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if several failures may form an exception group. Explain which evidence would change the decision.",
+      "mistake": "Promising that Structured concurrency alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "py.v2.043.9",
+      "subject": "py",
+      "topic": "Concurrency & asyncio",
+      "subtopic": "Structured concurrency",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Structured concurrency",
+        "Concurrency & asyncio",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Structured concurrency",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A Windows batch processor combines CPU-bound parsing with slow disk reads and must stop cleanly on failure.\n\nYou own the Structured concurrency review. A colleague proposes the following change — re-raise cancellation after cleanup. Design a falsifiable check of its value, address the constraint that several failures may form an exception group, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether swallowing cancellation can stall shutdown. In a controlled comparison, inject one failing task and observe sibling cleanup. Hold the other changes fixed, then re-raise cancellation after cleanup and repeat on independent examples. Inject one stalled reader and one failing worker. Compare completed IDs with a serial oracle and measure shutdown time and peak outstanding work. Compare the benefit against the cost — several failures may form an exception group. Report speedup including startup and serialisation costs. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — swallowing cancellation can stall shutdown. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Structured concurrency. What evidence could rule it out?",
+      "why": "TaskGroup awaits child completion on exit. The proposed intervention needs both a direct check and a decision rule. Report speedup including startup and serialisation costs.",
+      "points": [
+        "inject one failing task and observe sibling cleanup",
+        "Inject one stalled reader and one failing worker. Compare completed IDs with a serial oracle and measure shutdown time and peak outstanding work.",
+        "Compare the intervention against the unchanged baseline",
+        "Report speedup including startup and serialisation costs.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — swallowing cancellation can stall shutdown. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether swallowing cancellation can stall shutdown.",
+      "mistake": "Ignoring the operational constraint — several failures may form an exception group.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

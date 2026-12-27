@@ -1,0 +1,1838 @@
+{
+  "id": "ds-40",
+  "topic": "SQL analytics",
+  "notes": [
+    {
+      "title": "Correlated subquery",
+      "concept": "The inner aggregate references the outer category.",
+      "example": "To find products priced above their own category mean, watch for this problem — omitting the correlation compares against a global mean. One response is to qualify aliases and correlate on category.",
+      "formula": "SQLite · Return order IDs above their own customer's average, ascending.\n2"
+    },
+    {
+      "title": "Common table expressions",
+      "concept": "Named intermediate relations clarify data grain.",
+      "example": "To separate transaction aggregation from account-level filtering, watch for this problem — joining a summary back to detail duplicates totals. One response is to keep final aggregation at the intended grain.",
+      "formula": "SQLite · Use a CTE to list customer IDs and total spend for totals over 20, largest first.\n1 | 43"
+    },
+    {
+      "title": "Window ranking",
+      "concept": "Row numbers reset by partition and follow the window order.",
+      "example": "To identify the most recent event per user, watch for this problem — ties create nondeterministic winners. One response is to add a stable unique tie-breaker.",
+      "formula": "SQLite · Return the highest order ID per customer with orders using row_number. Show customer ID and order ID by customer.\n1 | 5"
+    },
+    {
+      "title": "Running totals",
+      "concept": "A window frame determines included prior rows.",
+      "example": "To compute cumulative daily revenue without collapsing rows, watch for this problem — default peer handling jumps across tied timestamps. One response is to specify a ROWS frame and total order.",
+      "formula": "SQLite · Return order ID and cumulative amount in ascending order ID order.\n1 | 10"
+    },
+    {
+      "title": "Lag features",
+      "concept": "Lag accesses a previous row in sorted order.",
+      "example": "To compare a month with its preceding calendar month, watch for this problem — missing months make the preceding row nonadjacent in time. One response is to join to a complete calendar before lagging.",
+      "formula": "SQLite · Show order ID and change from previous amount within each customer, ordered by order ID.\n1 | NULL"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds.v2.040.0",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "choice"
+      ],
+      "objective": "Select a method · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to find products priced above their own category mean. Which option most directly addresses this requirement?",
+      "answer": [
+        "Correlated subquery"
+      ],
+      "hint": "The inner aggregate references the outer category.",
+      "why": "The inner aggregate references the outer category. Omitting the correlation compares against a global mean. To check, use two categories with very different price scales.",
+      "options": [
+        "NumPy aggregation",
+        "Correlated subquery",
+        "Lag features",
+        "Running totals"
+      ]
+    },
+    {
+      "id": "ds.v2.040.1",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Correlated subquery · Explain the central mechanism from memory.",
+      "answer": [
+        "The inner aggregate references the outer category."
+      ],
+      "hint": "Start from the goal — find products priced above their own category mean.",
+      "why": "This helps you find products priced above their own category mean. A remaining limitation is that execution plans may repeat work."
+    },
+    {
+      "id": "ds.v2.040.2",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Correlated subquery to find products priced above their own category mean. Which failure is most directly associated with that decision?",
+      "answer": [
+        "omitting the correlation compares against a global mean"
+      ],
+      "hint": "The inner aggregate references the outer category.",
+      "why": "Omitting the correlation compares against a global mean. To investigate, use two categories with very different price scales. Then qualify aliases and correlate on category.",
+      "options": [
+        "omitting the correlation compares against a global mean",
+        "an omitted axis collapses all sensors",
+        "missing months make the preceding row nonadjacent in time",
+        "default peer handling jumps across tied timestamps"
+      ]
+    },
+    {
+      "id": "ds.v2.040.3",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — omitting the correlation compares against a global mean. Which check would give the most direct evidence?",
+      "answer": [
+        "use two categories with very different price scales"
+      ],
+      "hint": "Focus on the assumption behind Correlated subquery.",
+      "why": "Use two categories with very different price scales. This targets the risk that omitting the correlation compares against a global mean. The inner aggregate references the outer category.",
+      "options": [
+        "use two categories with very different price scales",
+        "check result shape on a two-by-three fixture",
+        "test two transactions at the same instant",
+        "measure gaps between successive dates"
+      ]
+    },
+    {
+      "id": "ds.v2.040.4",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "written"
+      ],
+      "objective": "Repair and verify · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Correlated subquery issue and explain how to verify it.\nOmitting the correlation compares against a global mean.",
+      "answer": [
+        "Qualify aliases and correlate on category. Verify the result — use two categories with very different price scales. The inner aggregate references the outer category."
+      ],
+      "hint": "The inner aggregate references the outer category.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "qualify aliases and correlate on category",
+        "use two categories with very different price scales"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that execution plans may repeat work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.040.5",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Omitting the correlation compares against a global mean.\nB · Missing months make the preceding row nonadjacent in time.",
+      "answer": [
+        "qualify aliases and correlate on category",
+        "join to a complete calendar before lagging"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Correlated subquery — qualify aliases and correlate on category, since the inner aggregate references the outer category.\nB · Lag features — join to a complete calendar before lagging, since lag accesses a previous row in sorted order.",
+      "options": [
+        "keep final aggregation at the intended grain",
+        "join to a complete calendar before lagging",
+        "pair a histogram with an empirical cumulative plot",
+        "qualify aliases and correlate on category"
+      ]
+    },
+    {
+      "id": "ds.v2.040.6",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to show a distribution of delivery times and to find products priced above their own category mean. Match Correlated subquery and Histogram design to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Correlated subquery can help find products priced above their own category mean because the inner aggregate references the outer category. Diagnostic — use two categories with very different price scales. Histogram design can help show a distribution of delivery times because bin boundaries determine which observations count together. Diagnostic — compare several defensible bin widths."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "the inner aggregate references the outer category",
+        "bin boundaries determine which observations count together",
+        "find products priced above their own category mean",
+        "show a distribution of delivery times",
+        "use two categories with very different price scales",
+        "compare several defensible bin widths"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.040.7",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "coding"
+      ],
+      "objective": "Apply the concept · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "coding",
+      "prompt": "SQLite · Return order IDs above their own customer's average, ascending.",
+      "code": "customers(cid, name)\n1 Lee  ·  2 Nia  ·  3 Kai\norders(oid, cid, amount)\n1  1  10\n2  2  15\n3  1  25\n4  2  12\n5  1   8",
+      "answer": [
+        "SELECT oid FROM orders a WHERE amount>(SELECT AVG(amount) FROM orders b WHERE b.cid=a.cid) ORDER BY oid"
+      ],
+      "tests": "2\n3",
+      "version": "SQLite 3.53.1",
+      "why": "Applying the query to the displayed rows gives\n2\n3",
+      "hint": "State the output grain before selecting columns.",
+      "points": [
+        "Use the requested grain and operation",
+        "Return the expected values and ordering",
+        "Account for unmatched rows or ties where applicable"
+      ],
+      "alternative": "Equivalent SQL with the same result and requested semantics is acceptable.",
+      "mistake": "Checking totals without verifying individual result rows.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.040.8",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Correlated subquery. The goal is to find products priced above their own category mean. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because the inner aggregate references the outer category. Budget for the possibility that execution plans may repeat work. Before wider use, use two categories with very different price scales. If the concern persists, qualify aliases and correlate on category and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether omitting the correlation compares against a global mean?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "execution plans may repeat work",
+        "use two categories with very different price scales",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if execution plans may repeat work. Explain which evidence would change the decision.",
+      "mistake": "Promising that Correlated subquery alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.040.9",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Correlated subquery",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Correlated subquery",
+        "SQL analytics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Correlated subquery",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A monthly SQL report skips inactive months and has two events at the same timestamp.\n\nYou own the Correlated subquery review. A colleague proposes the following change — qualify aliases and correlate on category. Design a falsifiable check of its value, address the constraint that execution plans may repeat work, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether omitting the correlation compares against a global mean. In a controlled comparison, use two categories with very different price scales. Hold the other changes fixed, then qualify aliases and correlate on category and repeat on independent examples. Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows. Compare the benefit against the cost — execution plans may repeat work. Distinguish previous recorded row from previous calendar month. Freeze a paired test set for both versions. Include a targeted check (use two categories with very different price scales) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Correlated subquery. What evidence could rule it out?",
+      "why": "The inner aggregate references the outer category. The proposed intervention needs both a direct check and a decision rule. Distinguish previous recorded row from previous calendar month.",
+      "points": [
+        "use two categories with very different price scales",
+        "Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows.",
+        "Compare the intervention against the unchanged baseline",
+        "Distinguish previous recorded row from previous calendar month.",
+        "Freeze a paired test set for both versions. Include a targeted check (use two categories with very different price scales) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether omitting the correlation compares against a global mean.",
+      "mistake": "Ignoring the operational constraint — execution plans may repeat work.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.041.0",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "choice"
+      ],
+      "objective": "Select a method · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "Which SQL construct names a temporary result using WITH, separating aggregation from an outer filter within one statement?",
+      "answer": [
+        "Common table expressions"
+      ],
+      "hint": "Named intermediate relations clarify data grain.",
+      "why": "Named intermediate relations clarify data grain. Joining a summary back to detail duplicates totals. To check, assert uniqueness of the intermediate key.",
+      "options": [
+        "HAVING clause",
+        "Common table expressions",
+        "Permanent view",
+        "Window frame"
+      ]
+    },
+    {
+      "id": "ds.v2.041.1",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Common table expressions · Explain the central mechanism from memory.",
+      "answer": [
+        "Named intermediate relations clarify data grain."
+      ],
+      "hint": "Start from the goal — separate transaction aggregation from account-level filtering.",
+      "why": "This helps you separate transaction aggregation from account-level filtering. A remaining limitation is that materialisation behaviour varies by engine."
+    },
+    {
+      "id": "ds.v2.041.2",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Common table expressions to separate transaction aggregation from account-level filtering. Which failure is most directly associated with that decision?",
+      "answer": [
+        "joining a summary back to detail duplicates totals"
+      ],
+      "hint": "Named intermediate relations clarify data grain.",
+      "why": "Joining a summary back to detail duplicates totals. To investigate, assert uniqueness of the intermediate key. Then keep final aggregation at the intended grain.",
+      "options": [
+        "a right-table WHERE filter removes inactive users",
+        "joining a summary back to detail duplicates totals",
+        "omitting the correlation compares against a global mean",
+        "missing months make the preceding row nonadjacent in time"
+      ]
+    },
+    {
+      "id": "ds.v2.041.3",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — joining a summary back to detail duplicates totals. Which check would give the most direct evidence?",
+      "answer": [
+        "assert uniqueness of the intermediate key"
+      ],
+      "hint": "Focus on the assumption behind Common table expressions.",
+      "why": "Assert uniqueness of the intermediate key. This targets the risk that joining a summary back to detail duplicates totals. Named intermediate relations clarify data grain.",
+      "options": [
+        "test a customer with no events",
+        "measure gaps between successive dates",
+        "use two categories with very different price scales",
+        "assert uniqueness of the intermediate key"
+      ]
+    },
+    {
+      "id": "ds.v2.041.4",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "written"
+      ],
+      "objective": "Repair and verify · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Common table expressions issue and explain how to verify it.\nJoining a summary back to detail duplicates totals.",
+      "answer": [
+        "Keep final aggregation at the intended grain. Verify the result — assert uniqueness of the intermediate key. Named intermediate relations clarify data grain."
+      ],
+      "hint": "Named intermediate relations clarify data grain.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "keep final aggregation at the intended grain",
+        "assert uniqueness of the intermediate key"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that materialisation behaviour varies by engine.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.041.5",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Joining a summary back to detail duplicates totals.\nB · Ties create nondeterministic winners.",
+      "answer": [
+        "keep final aggregation at the intended grain",
+        "add a stable unique tie-breaker"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Common table expressions — keep final aggregation at the intended grain, since named intermediate relations clarify data grain.\nB · Window ranking — add a stable unique tie-breaker, since row numbers reset by partition and follow the window order.",
+      "options": [
+        "specify a ROWS frame and total order",
+        "keep final aggregation at the intended grain",
+        "pair a histogram with an empirical cumulative plot",
+        "add a stable unique tie-breaker"
+      ]
+    },
+    {
+      "id": "ds.v2.041.6",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to separate transaction aggregation from account-level filtering and to compute cumulative daily revenue without collapsing rows. Match Common table expressions and Running totals to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Common table expressions can help separate transaction aggregation from account-level filtering because named intermediate relations clarify data grain. Constraint — materialisation behaviour varies by engine. Running totals can help compute cumulative daily revenue without collapsing rows because a window frame determines included prior rows. Constraint — late data require recomputation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "named intermediate relations clarify data grain",
+        "a window frame determines included prior rows",
+        "separate transaction aggregation from account-level filtering",
+        "compute cumulative daily revenue without collapsing rows",
+        "materialisation behaviour varies by engine",
+        "late data require recomputation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.041.7",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "coding"
+      ],
+      "objective": "Apply the concept · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Execution-verified",
+      "type": "coding",
+      "prompt": "SQLite · Use a CTE to list customer IDs and total spend for totals over 20, largest first.",
+      "code": "customers(cid, name)\n1 Lee  ·  2 Nia  ·  3 Kai\norders(oid, cid, amount)\n1  1  10\n2  2  15\n3  1  25\n4  2  12\n5  1   8",
+      "answer": [
+        "WITH totals AS (SELECT cid,SUM(amount) s FROM orders GROUP BY cid) SELECT * FROM totals WHERE s>20 ORDER BY s DESC"
+      ],
+      "tests": "1 | 43\n2 | 27",
+      "version": "SQLite 3.53.1",
+      "why": "Applying the query to the displayed rows gives\n1 | 43\n2 | 27",
+      "hint": "State the output grain before selecting columns.",
+      "points": [
+        "Use the requested grain and operation",
+        "Return the expected values and ordering",
+        "Account for unmatched rows or ties where applicable"
+      ],
+      "alternative": "Equivalent SQL with the same result and requested semantics is acceptable.",
+      "mistake": "Checking totals without verifying individual result rows.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.041.8",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Common table expressions. The goal is to separate transaction aggregation from account-level filtering. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because named intermediate relations clarify data grain. Budget for the possibility that materialisation behaviour varies by engine. Before wider use, assert uniqueness of the intermediate key. If the concern persists, keep final aggregation at the intended grain and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether joining a summary back to detail duplicates totals?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "materialisation behaviour varies by engine",
+        "assert uniqueness of the intermediate key",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if materialisation behaviour varies by engine. Explain which evidence would change the decision.",
+      "mistake": "Promising that Common table expressions alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.041.9",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Common table expressions",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Common table expressions",
+        "SQL analytics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Common table expressions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A monthly SQL report skips inactive months and has two events at the same timestamp.\n\nYou own the Common table expressions review. A colleague proposes the following change — keep final aggregation at the intended grain. Design a falsifiable check of its value, address the constraint that materialisation behaviour varies by engine, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether joining a summary back to detail duplicates totals. In a controlled comparison, assert uniqueness of the intermediate key. Hold the other changes fixed, then keep final aggregation at the intended grain and repeat on independent examples. Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows. Compare the benefit against the cost — materialisation behaviour varies by engine. Distinguish previous recorded row from previous calendar month. Reserve an independent set outside development. Vary the conditions surrounding this risk — joining a summary back to detail duplicates totals. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Common table expressions. What evidence could rule it out?",
+      "why": "Named intermediate relations clarify data grain. The proposed intervention needs both a direct check and a decision rule. Distinguish previous recorded row from previous calendar month.",
+      "points": [
+        "assert uniqueness of the intermediate key",
+        "Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows.",
+        "Compare the intervention against the unchanged baseline",
+        "Distinguish previous recorded row from previous calendar month.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — joining a summary back to detail duplicates totals. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether joining a summary back to detail duplicates totals.",
+      "mistake": "Ignoring the operational constraint — materialisation behaviour varies by engine.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.042.0",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "choice"
+      ],
+      "objective": "Select a method · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to identify the most recent event per user. Which option most directly addresses this requirement?",
+      "answer": [
+        "Window ranking"
+      ],
+      "hint": "Row numbers reset by partition and follow the window order.",
+      "why": "Row numbers reset by partition and follow the window order. Ties create nondeterministic winners. To check, repeat on equal timestamps with different insertion order.",
+      "options": [
+        "Running totals",
+        "Histogram design",
+        "Window ranking",
+        "Left join"
+      ]
+    },
+    {
+      "id": "ds.v2.042.1",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Window ranking · Explain the central mechanism from memory.",
+      "answer": [
+        "Row numbers reset by partition and follow the window order."
+      ],
+      "hint": "Start from the goal — identify the most recent event per user.",
+      "why": "This helps you identify the most recent event per user. A remaining limitation is that sorting large partitions costs memory."
+    },
+    {
+      "id": "ds.v2.042.2",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Window ranking to identify the most recent event per user. Which failure is most directly associated with that decision?",
+      "answer": [
+        "ties create nondeterministic winners"
+      ],
+      "hint": "Row numbers reset by partition and follow the window order.",
+      "why": "Ties create nondeterministic winners. To investigate, repeat on equal timestamps with different insertion order. Then add a stable unique tie-breaker.",
+      "options": [
+        "wide bins conceal multiple modes",
+        "default peer handling jumps across tied timestamps",
+        "a right-table WHERE filter removes inactive users",
+        "ties create nondeterministic winners"
+      ]
+    },
+    {
+      "id": "ds.v2.042.3",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — ties create nondeterministic winners. Which check would give the most direct evidence?",
+      "answer": [
+        "repeat on equal timestamps with different insertion order"
+      ],
+      "hint": "Focus on the assumption behind Window ranking.",
+      "why": "Repeat on equal timestamps with different insertion order. This targets the risk that ties create nondeterministic winners. Row numbers reset by partition and follow the window order.",
+      "options": [
+        "test two transactions at the same instant",
+        "test a customer with no events",
+        "compare several defensible bin widths",
+        "repeat on equal timestamps with different insertion order"
+      ]
+    },
+    {
+      "id": "ds.v2.042.4",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "written"
+      ],
+      "objective": "Repair and verify · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Window ranking issue and explain how to verify it.\nTies create nondeterministic winners.",
+      "answer": [
+        "Add a stable unique tie-breaker. Verify the result — repeat on equal timestamps with different insertion order. Row numbers reset by partition and follow the window order."
+      ],
+      "hint": "Row numbers reset by partition and follow the window order.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "add a stable unique tie-breaker",
+        "repeat on equal timestamps with different insertion order"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that sorting large partitions costs memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.042.5",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Ties create nondeterministic winners.\nB · Wide bins conceal multiple modes.",
+      "answer": [
+        "add a stable unique tie-breaker",
+        "pair a histogram with an empirical cumulative plot"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Window ranking — add a stable unique tie-breaker, since row numbers reset by partition and follow the window order.\nB · Histogram design — pair a histogram with an empirical cumulative plot, since bin boundaries determine which observations count together.",
+      "options": [
+        "start magnitude bars at zero and label directly",
+        "model trend and seasonality before checking residuals",
+        "add a stable unique tie-breaker",
+        "pair a histogram with an empirical cumulative plot"
+      ]
+    },
+    {
+      "id": "ds.v2.042.6",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to detect persistent structure in forecast errors and to identify the most recent event per user. Match Window ranking and Autocorrelation to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Window ranking can help identify the most recent event per user because row numbers reset by partition and follow the window order. Failure to watch for — ties create nondeterministic winners. Autocorrelation can help detect persistent structure in forecast errors because lagged correlations compare a series with shifted copies. Failure to watch for — a shared trend produces misleading persistence."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "row numbers reset by partition and follow the window order",
+        "lagged correlations compare a series with shifted copies",
+        "identify the most recent event per user",
+        "detect persistent structure in forecast errors",
+        "ties create nondeterministic winners",
+        "a shared trend produces misleading persistence"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.042.7",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "coding"
+      ],
+      "objective": "Apply the concept · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Execution-verified",
+      "type": "coding",
+      "prompt": "SQLite · Return the highest order ID per customer with orders using row_number. Show customer ID and order ID by customer.",
+      "code": "customers(cid, name)\n1 Lee  ·  2 Nia  ·  3 Kai\norders(oid, cid, amount)\n1  1  10\n2  2  15\n3  1  25\n4  2  12\n5  1   8",
+      "answer": [
+        "WITH ranked AS (SELECT *,row_number() OVER(PARTITION BY cid ORDER BY oid DESC) n FROM orders) SELECT cid,oid FROM ranked WHERE n=1 ORDER BY cid"
+      ],
+      "tests": "1 | 5\n2 | 4",
+      "version": "SQLite 3.53.1",
+      "why": "Applying the query to the displayed rows gives\n1 | 5\n2 | 4",
+      "hint": "State the output grain before selecting columns.",
+      "points": [
+        "Use the requested grain and operation",
+        "Return the expected values and ordering",
+        "Account for unmatched rows or ties where applicable"
+      ],
+      "alternative": "Equivalent SQL with the same result and requested semantics is acceptable.",
+      "mistake": "Checking totals without verifying individual result rows.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.042.8",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Window ranking. The goal is to identify the most recent event per user. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because row numbers reset by partition and follow the window order. Budget for the possibility that sorting large partitions costs memory. Before wider use, repeat on equal timestamps with different insertion order. If the concern persists, add a stable unique tie-breaker and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether ties create nondeterministic winners?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "sorting large partitions costs memory",
+        "repeat on equal timestamps with different insertion order",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if sorting large partitions costs memory. Explain which evidence would change the decision.",
+      "mistake": "Promising that Window ranking alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.042.9",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Window ranking",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Window ranking",
+        "SQL analytics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Window ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A monthly SQL report skips inactive months and has two events at the same timestamp.\n\nYou own the Window ranking review. A colleague proposes the following change — add a stable unique tie-breaker. Design a falsifiable check of its value, address the constraint that sorting large partitions costs memory, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether ties create nondeterministic winners. In a controlled comparison, repeat on equal timestamps with different insertion order. Hold the other changes fixed, then add a stable unique tie-breaker and repeat on independent examples. Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows. Compare the benefit against the cost — sorting large partitions costs memory. Distinguish previous recorded row from previous calendar month. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, repeat on equal timestamps with different insertion order. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Window ranking. What evidence could rule it out?",
+      "why": "Row numbers reset by partition and follow the window order. The proposed intervention needs both a direct check and a decision rule. Distinguish previous recorded row from previous calendar month.",
+      "points": [
+        "repeat on equal timestamps with different insertion order",
+        "Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows.",
+        "Compare the intervention against the unchanged baseline",
+        "Distinguish previous recorded row from previous calendar month.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, repeat on equal timestamps with different insertion order. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether ties create nondeterministic winners.",
+      "mistake": "Ignoring the operational constraint — sorting large partitions costs memory.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.043.0",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "choice"
+      ],
+      "objective": "Select a method · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compute cumulative daily revenue without collapsing rows. Which option most directly addresses this requirement?",
+      "answer": [
+        "Running totals"
+      ],
+      "hint": "A window frame determines included prior rows.",
+      "why": "A window frame determines included prior rows. Default peer handling jumps across tied timestamps. To check, test two transactions at the same instant.",
+      "options": [
+        "Inner join",
+        "Left join",
+        "Running totals",
+        "Window ranking"
+      ]
+    },
+    {
+      "id": "ds.v2.043.1",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Running totals · Explain the central mechanism from memory.",
+      "answer": [
+        "A window frame determines included prior rows."
+      ],
+      "hint": "Start from the goal — compute cumulative daily revenue without collapsing rows.",
+      "why": "This helps you compute cumulative daily revenue without collapsing rows. A remaining limitation is that late data require recomputation."
+    },
+    {
+      "id": "ds.v2.043.2",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Running totals to compute cumulative daily revenue without collapsing rows. Which failure is most directly associated with that decision?",
+      "answer": [
+        "default peer handling jumps across tied timestamps"
+      ],
+      "hint": "A window frame determines included prior rows.",
+      "why": "Default peer handling jumps across tied timestamps. To investigate, test two transactions at the same instant. Then specify a ROWS frame and total order.",
+      "options": [
+        "a right-table WHERE filter removes inactive users",
+        "ties create nondeterministic winners",
+        "default peer handling jumps across tied timestamps",
+        "unmatched orders disappear from totals"
+      ]
+    },
+    {
+      "id": "ds.v2.043.3",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — default peer handling jumps across tied timestamps. Which check would give the most direct evidence?",
+      "answer": [
+        "test two transactions at the same instant"
+      ],
+      "hint": "Focus on the assumption behind Running totals.",
+      "why": "Test two transactions at the same instant. This targets the risk that default peer handling jumps across tied timestamps. A window frame determines included prior rows.",
+      "options": [
+        "test a customer with no events",
+        "repeat on equal timestamps with different insertion order",
+        "count missing keys with an anti-join",
+        "test two transactions at the same instant"
+      ]
+    },
+    {
+      "id": "ds.v2.043.4",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "written"
+      ],
+      "objective": "Repair and verify · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Running totals issue and explain how to verify it.\nDefault peer handling jumps across tied timestamps.",
+      "answer": [
+        "Specify a ROWS frame and total order. Verify the result — test two transactions at the same instant. A window frame determines included prior rows."
+      ],
+      "hint": "A window frame determines included prior rows.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "specify a ROWS frame and total order",
+        "test two transactions at the same instant"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that late data require recomputation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.043.5",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Default peer handling jumps across tied timestamps.\nB · A shared trend produces misleading persistence.",
+      "answer": [
+        "specify a ROWS frame and total order",
+        "model trend and seasonality before checking residuals"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Running totals — specify a ROWS frame and total order, since a window frame determines included prior rows.\nB · Autocorrelation — model trend and seasonality before checking residuals, since lagged correlations compare a series with shifted copies.",
+      "options": [
+        "join to a complete calendar before lagging",
+        "model trend and seasonality before checking residuals",
+        "specify a ROWS frame and total order",
+        "select smoothing by rolling forecast loss"
+      ]
+    },
+    {
+      "id": "ds.v2.043.6",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compute cumulative daily revenue without collapsing rows and to compare a month with its preceding calendar month. Match Running totals and Lag features to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Running totals can help compute cumulative daily revenue without collapsing rows because a window frame determines included prior rows. Diagnostic — test two transactions at the same instant. Lag features can help compare a month with its preceding calendar month because lag accesses a previous row in sorted order. Diagnostic — measure gaps between successive dates."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a window frame determines included prior rows",
+        "lag accesses a previous row in sorted order",
+        "compute cumulative daily revenue without collapsing rows",
+        "compare a month with its preceding calendar month",
+        "test two transactions at the same instant",
+        "measure gaps between successive dates"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.043.7",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "coding"
+      ],
+      "objective": "Apply the concept · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Execution-verified",
+      "type": "coding",
+      "prompt": "SQLite · Return order ID and cumulative amount in ascending order ID order.",
+      "code": "customers(cid, name)\n1 Lee  ·  2 Nia  ·  3 Kai\norders(oid, cid, amount)\n1  1  10\n2  2  15\n3  1  25\n4  2  12\n5  1   8",
+      "answer": [
+        "SELECT oid,SUM(amount) OVER(ORDER BY oid ROWS UNBOUNDED PRECEDING) FROM orders ORDER BY oid"
+      ],
+      "tests": "1 | 10\n2 | 25\n3 | 50\n4 | 62\n5 | 70",
+      "version": "SQLite 3.53.1",
+      "why": "Applying the query to the displayed rows gives\n1 | 10\n2 | 25\n3 | 50\n4 | 62\n5 | 70",
+      "hint": "State the output grain before selecting columns.",
+      "points": [
+        "Use the requested grain and operation",
+        "Return the expected values and ordering",
+        "Account for unmatched rows or ties where applicable"
+      ],
+      "alternative": "Equivalent SQL with the same result and requested semantics is acceptable.",
+      "mistake": "Checking totals without verifying individual result rows.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.043.8",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Running totals. The goal is to compute cumulative daily revenue without collapsing rows. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a window frame determines included prior rows. Budget for the possibility that late data require recomputation. Before wider use, test two transactions at the same instant. If the concern persists, specify a ROWS frame and total order and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether default peer handling jumps across tied timestamps?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "late data require recomputation",
+        "test two transactions at the same instant",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if late data require recomputation. Explain which evidence would change the decision.",
+      "mistake": "Promising that Running totals alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.043.9",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Running totals",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Running totals",
+        "SQL analytics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Running totals",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A monthly SQL report skips inactive months and has two events at the same timestamp.\n\nYou own the Running totals review. A colleague proposes the following change — specify a ROWS frame and total order. Design a falsifiable check of its value, address the constraint that late data require recomputation, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether default peer handling jumps across tied timestamps. In a controlled comparison, test two transactions at the same instant. Hold the other changes fixed, then specify a ROWS frame and total order and repeat on independent examples. Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows. Compare the benefit against the cost — late data require recomputation. Distinguish previous recorded row from previous calendar month. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — default peer handling jumps across tied timestamps. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Running totals. What evidence could rule it out?",
+      "why": "A window frame determines included prior rows. The proposed intervention needs both a direct check and a decision rule. Distinguish previous recorded row from previous calendar month.",
+      "points": [
+        "test two transactions at the same instant",
+        "Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows.",
+        "Compare the intervention against the unchanged baseline",
+        "Distinguish previous recorded row from previous calendar month.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — default peer handling jumps across tied timestamps. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether default peer handling jumps across tied timestamps.",
+      "mistake": "Ignoring the operational constraint — late data require recomputation.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.044.0",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "choice"
+      ],
+      "objective": "Select a method · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to compare a month with its preceding calendar month. Which option most directly addresses this requirement?",
+      "answer": [
+        "Lag features"
+      ],
+      "hint": "Lag accesses a previous row in sorted order.",
+      "why": "Lag accesses a previous row in sorted order. Missing months make the preceding row nonadjacent in time. To check, measure gaps between successive dates.",
+      "options": [
+        "Lag features",
+        "Running totals",
+        "Common table expressions",
+        "Correlated subquery"
+      ]
+    },
+    {
+      "id": "ds.v2.044.1",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Lag features · Explain the central mechanism from memory.",
+      "answer": [
+        "Lag accesses a previous row in sorted order."
+      ],
+      "hint": "Start from the goal — compare a month with its preceding calendar month.",
+      "why": "This helps you compare a month with its preceding calendar month. A remaining limitation is that imputed gaps must be marked clearly."
+    },
+    {
+      "id": "ds.v2.044.2",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Lag features to compare a month with its preceding calendar month. Which failure is most directly associated with that decision?",
+      "answer": [
+        "missing months make the preceding row nonadjacent in time"
+      ],
+      "hint": "Lag accesses a previous row in sorted order.",
+      "why": "Missing months make the preceding row nonadjacent in time. To investigate, measure gaps between successive dates. Then join to a complete calendar before lagging.",
+      "options": [
+        "missing months make the preceding row nonadjacent in time",
+        "joining a summary back to detail duplicates totals",
+        "omitting the correlation compares against a global mean",
+        "default peer handling jumps across tied timestamps"
+      ]
+    },
+    {
+      "id": "ds.v2.044.3",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — missing months make the preceding row nonadjacent in time. Which check would give the most direct evidence?",
+      "answer": [
+        "measure gaps between successive dates"
+      ],
+      "hint": "Focus on the assumption behind Lag features.",
+      "why": "Measure gaps between successive dates. This targets the risk that missing months make the preceding row nonadjacent in time. Lag accesses a previous row in sorted order.",
+      "options": [
+        "test two transactions at the same instant",
+        "use two categories with very different price scales",
+        "measure gaps between successive dates",
+        "assert uniqueness of the intermediate key"
+      ]
+    },
+    {
+      "id": "ds.v2.044.4",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "written"
+      ],
+      "objective": "Repair and verify · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Lag features issue and explain how to verify it.\nMissing months make the preceding row nonadjacent in time.",
+      "answer": [
+        "Join to a complete calendar before lagging. Verify the result — measure gaps between successive dates. Lag accesses a previous row in sorted order."
+      ],
+      "hint": "Lag accesses a previous row in sorted order.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "join to a complete calendar before lagging",
+        "measure gaps between successive dates"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that imputed gaps must be marked clearly.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.044.5",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Missing months make the preceding row nonadjacent in time.\nB · Wide bins conceal multiple modes.",
+      "answer": [
+        "join to a complete calendar before lagging",
+        "pair a histogram with an empirical cumulative plot"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Lag features — join to a complete calendar before lagging, since lag accesses a previous row in sorted order.\nB · Histogram design — pair a histogram with an empirical cumulative plot, since bin boundaries determine which observations count together.",
+      "options": [
+        "select smoothing by rolling forecast loss",
+        "join to a complete calendar before lagging",
+        "pair a histogram with an empirical cumulative plot",
+        "model trend and seasonality before checking residuals"
+      ]
+    },
+    {
+      "id": "ds.v2.044.6",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to compare a month with its preceding calendar month and to update a local demand level online. Match Lag features and Exponential smoothing to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Lag features can help compare a month with its preceding calendar month because lag accesses a previous row in sorted order. Constraint — imputed gaps must be marked clearly. Exponential smoothing can help update a local demand level online because recent observations receive geometrically decaying weights. Constraint — strong smoothing reacts slowly to breaks."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "lag accesses a previous row in sorted order",
+        "recent observations receive geometrically decaying weights",
+        "compare a month with its preceding calendar month",
+        "update a local demand level online",
+        "imputed gaps must be marked clearly",
+        "strong smoothing reacts slowly to breaks"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.044.7",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "coding"
+      ],
+      "objective": "Apply the concept · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Execution-verified",
+      "type": "coding",
+      "prompt": "SQLite · Show order ID and change from previous amount within each customer, ordered by order ID.",
+      "code": "customers(cid, name)\n1 Lee  ·  2 Nia  ·  3 Kai\norders(oid, cid, amount)\n1  1  10\n2  2  15\n3  1  25\n4  2  12\n5  1   8",
+      "answer": [
+        "SELECT oid,amount-LAG(amount) OVER(PARTITION BY cid ORDER BY oid) FROM orders ORDER BY oid"
+      ],
+      "tests": "1 | NULL\n2 | NULL\n3 | 15\n4 | -3\n5 | -17",
+      "version": "SQLite 3.53.1",
+      "why": "Applying the query to the displayed rows gives\n1 | NULL\n2 | NULL\n3 | 15\n4 | -3\n5 | -17",
+      "hint": "State the output grain before selecting columns.",
+      "points": [
+        "Use the requested grain and operation",
+        "Return the expected values and ordering",
+        "Account for unmatched rows or ties where applicable"
+      ],
+      "alternative": "Equivalent SQL with the same result and requested semantics is acceptable.",
+      "mistake": "Checking totals without verifying individual result rows.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.044.8",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Lag features. The goal is to compare a month with its preceding calendar month. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because lag accesses a previous row in sorted order. Budget for the possibility that imputed gaps must be marked clearly. Before wider use, measure gaps between successive dates. If the concern persists, join to a complete calendar before lagging and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether missing months make the preceding row nonadjacent in time?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "imputed gaps must be marked clearly",
+        "measure gaps between successive dates",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if imputed gaps must be marked clearly. Explain which evidence would change the decision.",
+      "mistake": "Promising that Lag features alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ds.v2.044.9",
+      "subject": "ds",
+      "topic": "SQL analytics",
+      "subtopic": "Lag features",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Lag features",
+        "SQL analytics",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Lag features",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": {
+        "title": "SQLite · Window functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      },
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A monthly SQL report skips inactive months and has two events at the same timestamp.\n\nYou own the Lag features review. A colleague proposes the following change — join to a complete calendar before lagging. Design a falsifiable check of its value, address the constraint that imputed gaps must be marked clearly, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether missing months make the preceding row nonadjacent in time. In a controlled comparison, measure gaps between successive dates. Hold the other changes fixed, then join to a complete calendar before lagging and repeat on independent examples. Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows. Compare the benefit against the cost — imputed gaps must be marked clearly. Distinguish previous recorded row from previous calendar month. Freeze a paired test set for both versions. Include a targeted check (measure gaps between successive dates) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Lag features. What evidence could rule it out?",
+      "why": "Lag accesses a previous row in sorted order. The proposed intervention needs both a direct check and a decision rule. Distinguish previous recorded row from previous calendar month.",
+      "points": [
+        "measure gaps between successive dates",
+        "Build a tiny fixture with gaps, ties and an inactive account. State the calendar grain and the ordering columns before evaluating windows.",
+        "Compare the intervention against the unchanged baseline",
+        "Distinguish previous recorded row from previous calendar month.",
+        "Freeze a paired test set for both versions. Include a targeted check (measure gaps between successive dates) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether missing months make the preceding row nonadjacent in time.",
+      "mistake": "Ignoring the operational constraint — imputed gaps must be marked clearly.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}

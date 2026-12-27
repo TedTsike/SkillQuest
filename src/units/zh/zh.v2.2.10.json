@@ -1,0 +1,477 @@
+{
+  "topic": "HSK 2 · Reading & dialogue",
+  "id": "zh.v2.2.10",
+  "questions": [
+    {
+      "id": "zh.v2.2.read0",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "你为什么不吃了？我不想吃了。",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你为什么不吃了？我不想吃了。",
+      "english": "Why have you stopped eating? I don't want any more.",
+      "pinyin": "nǐ wèi shén me bù chī le ？ wǒ bù xiǎng chī le 。",
+      "pronunciation": "你为什么不吃了？我不想吃了。",
+      "audio": "m0823",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 你为什么不吃了？我不想吃了。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "为什么 requests an explanation. Sentence-final 了 marks a changed situation.\n你为什么不吃了？我不想吃了。 · nǐ wèi shén me bù chī le ？ wǒ bù xiǎng chī le 。 · Why have you stopped eating? I don't want any more.",
+      "type": "reading",
+      "prompt": "甲：你为什么不吃了？乙：___",
+      "options": [
+        "他在教室。",
+        "两张票。",
+        "我不想吃了。"
+      ],
+      "answer": [
+        "我不想吃了。"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read1",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "老师说八点开始上课。我七点五十到教室。我早到了几分钟？",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "老师说八点开始上课。我七点五十到教室。我早到了几分钟？",
+      "english": "Class starts at eight. I arrived at 7:50. How early was I?",
+      "pinyin": "lǎo shī shuō bā diǎn kāi shǐ shàng kè 。 wǒ qī diǎn wǔ shí dào jiào shì 。 wǒ zǎo dào le jǐ fēn zhōng ？",
+      "pronunciation": "老师说八点开始上课。我七点五十到教室。我早到了几分钟？",
+      "audio": "m0824",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 老师说八点开始上课。我七点五十到教室。我早到了几分钟？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "Subtract 7:50 from 8:00. 早到 means to arrive early.\n老师说八点开始上课。我七点五十到教室。我早到了几分钟？ · lǎo shī shuō bā diǎn kāi shǐ shàng kè 。 wǒ qī diǎn wǔ shí dào jiào shì 。 wǒ zǎo dào le jǐ fēn zhōng ？ · Class starts at eight. I arrived at 7:50. How early was I?",
+      "type": "reading",
+      "prompt": "老师说八点开始上课。我七点五十到教室。我早到了几分钟？",
+      "options": [
+        "半个小时",
+        "十分钟",
+        "五分钟"
+      ],
+      "answer": [
+        "十分钟"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read2",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "今天比昨天冷。",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "今天比昨天冷。",
+      "english": "It is colder today than yesterday.",
+      "pinyin": "jīn tiān bǐ zuó tiān lěng 。",
+      "pronunciation": "今天比昨天冷。",
+      "audio": "m0825",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 今天比昨天冷。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "比 introduces the comparison standard before the adjective.\n今天比昨天冷。 · jīn tiān bǐ zuó tiān lěng 。 · It is colder today than yesterday.",
+      "type": "reading",
+      "prompt": "今天___昨天冷。",
+      "options": [
+        "让",
+        "把",
+        "比"
+      ],
+      "answer": [
+        "比"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read3",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "我没去过北京。",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "我没去过北京。",
+      "english": "I have never visited Beijing.",
+      "pinyin": "wǒ méi qù guo běi jīng 。",
+      "pronunciation": "我没去过北京。",
+      "audio": "m0826",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 我没去过北京。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "没 and 过 negate past experience. The location follows the verb and 过.\n我没去过北京。 · wǒ méi qù guo běi jīng 。 · I have never visited Beijing.",
+      "type": "reading",
+      "prompt": "我没去___北京。",
+      "options": [
+        "过",
+        "得",
+        "着"
+      ],
+      "answer": [
+        "过"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read4",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "你看，门开着呢。",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你看，门开着呢。",
+      "english": "Look, the door is open.",
+      "pinyin": "nǐ kàn ， mén kāi zhe ne 。",
+      "pronunciation": "你看，门开着呢。",
+      "audio": "m0827",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 你看，门开着呢。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "着 presents an ongoing state, here the state of being open.\n你看，门开着呢。 · nǐ kàn ， mén kāi zhe ne 。 · Look, the door is open.",
+      "type": "reading",
+      "prompt": "你看，门开___呢。",
+      "options": [
+        "比",
+        "着",
+        "得"
+      ],
+      "answer": [
+        "着"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read5",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "这个多少钱？八十。太贵了，能便宜一点儿吗？",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "这个多少钱？八十。太贵了，能便宜一点儿吗？",
+      "english": "How much? Eighty. Too expensive. Could it be cheaper?",
+      "pinyin": "zhè ge duō shao qián ？ bā shí 。 tài guì le ， néng pián yi yì diǎnr ma ？",
+      "pronunciation": "这个多少钱？八十。太贵了，能便宜一点儿吗？",
+      "audio": "m0828",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 这个多少钱？八十。太贵了，能便宜一点儿吗？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "一点儿 softens the request for a lower price.\n这个多少钱？八十。太贵了，能便宜一点儿吗？ · zhè ge duō shao qián ？ bā shí 。 tài guì le ， néng pián yi yì diǎnr ma ？ · How much? Eighty. Too expensive. Could it be cheaper?",
+      "type": "reading",
+      "prompt": "甲：这个多少钱？乙：八十。甲：太贵了，能___一点儿吗？",
+      "options": [
+        "快乐",
+        "便宜",
+        "生病"
+      ],
+      "answer": [
+        "便宜"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read6",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "小李要去学校。学校在医院的右边，商店在医院的左边。小李要去医院的哪边？",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "小李要去学校。学校在医院的右边，商店在医院的左边。小李要去医院的哪边？",
+      "english": "Li is going to school. The school is right of the hospital and the shop is left. Which side is his destination?",
+      "pinyin": "xiǎo lǐ yào qù xué xiào 。 xué xiào zài yī yuàn de yòu biān ， shāng diàn zài yī yuàn de zuǒ biān 。 xiǎo lǐ yào qù yī yuàn de nǎ biān ？",
+      "pronunciation": "小李要去学校。学校在医院的右边，商店在医院的左边。小李要去医院的哪边？",
+      "audio": "m0829",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 小李要去学校。学校在医院的右边，商店在医院的左边。小李要去医院的哪边？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "Use the school as the destination. The shop is a distractor.\n小李要去学校。学校在医院的右边，商店在医院的左边。小李要去医院的哪边？ · xiǎo lǐ yào qù xué xiào 。 xué xiào zài yī yuàn de yòu biān ， shāng diàn zài yī yuàn de zuǒ biān 。 xiǎo lǐ yào qù yī yuàn de nǎ biān ？ · Li is going to school. The school is right of the hospital and the shop is left. Which side is his destination?",
+      "type": "reading",
+      "prompt": "小李要去学校。学校在医院的右边，商店在医院的左边。小李要去医院的哪边？",
+      "options": [
+        "左边",
+        "里面",
+        "右边"
+      ],
+      "answer": [
+        "右边"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read7",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "虽然下雨了，但是我们还想去。",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "虽然下雨了，但是我们还想去。",
+      "english": "Although it is raining, we still want to go.",
+      "pinyin": "suī rán xià yǔ le ， dàn shì wǒ men hái xiǎng qù 。",
+      "pronunciation": "虽然下雨了，但是我们还想去。",
+      "audio": "m0830",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 虽然下雨了，但是我们还想去。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "虽然 introduces a concession. 但是 introduces the contrasting decision.\n虽然下雨了，但是我们还想去。 · suī rán xià yǔ le ， dàn shì wǒ men hái xiǎng qù 。 · Although it is raining, we still want to go.",
+      "type": "reading",
+      "prompt": "虽然下雨了，___我们还想去。",
+      "options": [
+        "因为",
+        "所以",
+        "但是"
+      ],
+      "answer": [
+        "但是"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read8",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "你吃完了吗？没有，还在吃。",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "你吃完了吗？没有，还在吃。",
+      "english": "Have you finished? No, I'm still eating.",
+      "pinyin": "nǐ chī wán le ma ？ méi yǒu ， hái zài chī 。",
+      "pronunciation": "你吃完了吗？没有，还在吃。",
+      "audio": "m0831",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 你吃完了吗？没有，还在吃。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "完 expresses completion. 还在吃 rules out a completed action.\n你吃完了吗？没有，还在吃。 · nǐ chī wán le ma ？ méi yǒu ， hái zài chī 。 · Have you finished? No, I'm still eating.",
+      "type": "reading",
+      "prompt": "甲：你吃完了吗？乙：___，还在吃。",
+      "options": [
+        "没有",
+        "吃完了",
+        "不吃了"
+      ],
+      "answer": [
+        "没有"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read9",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "姐姐去年去过中国，今年想再去。她以前去过中国吗？",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "姐姐去年去过中国，今年想再去。她以前去过中国吗？",
+      "english": "My sister went to China last year and wants to return. Has she been there before?",
+      "pinyin": "jiě jie qù nián qù guo zhōng guó ， jīn nián xiǎng zài qù 。 tā yǐ qián qù guo zhōng guó ma ？",
+      "pronunciation": "姐姐去年去过中国，今年想再去。她以前去过中国吗？",
+      "audio": "m0832",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 姐姐去年去过中国，今年想再去。她以前去过中国吗？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "去年 supplies past evidence. 再 refers to another future visit.\n姐姐去年去过中国，今年想再去。她以前去过中国吗？ · jiě jie qù nián qù guo zhōng guó ， jīn nián xiǎng zài qù 。 tā yǐ qián qù guo zhōng guó ma ？ · My sister went to China last year and wants to return. Has she been there before?",
+      "type": "reading",
+      "prompt": "姐姐去年去过中国，今年想再去。她以前去过中国吗？",
+      "options": [
+        "没去过",
+        "不知道",
+        "去过"
+      ],
+      "answer": [
+        "去过"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read10",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "请给我一件白色的衣服。",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "请给我一件白色的衣服。",
+      "english": "Please give me a white item of clothing.",
+      "pinyin": "qǐng gěi wǒ yí jiàn bái sè de yī fu 。",
+      "pronunciation": "请给我一件白色的衣服。",
+      "audio": "m0833",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 请给我一件白色的衣服。",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "件 counts garments. 本 is used for books and 杯 counts cupfuls.\n请给我一件白色的衣服。 · qǐng gěi wǒ yí jiàn bái sè de yī fu 。 · Please give me a white item of clothing.",
+      "type": "reading",
+      "prompt": "请给我一___白色的衣服。",
+      "options": [
+        "杯",
+        "本",
+        "件"
+      ],
+      "answer": [
+        "件"
+      ]
+    },
+    {
+      "id": "zh.v2.2.read11",
+      "subject": "zh",
+      "topic": "HSK 2 · Reading & dialogue",
+      "subtopic": "爸爸从公司到家要三十分钟。他下午五点走，几点到家？",
+      "difficulty": 1,
+      "hsk": 2,
+      "version": "HSK 2.0 · traditional six-level",
+      "simplified": "爸爸从公司到家要三十分钟。他下午五点走，几点到家？",
+      "english": "Dad needs thirty minutes to get home from work. He leaves at five. When does he arrive?",
+      "pinyin": "bà bà cóng gōng sī dào jiā yào sān shí fēn zhōng 。 tā xià wǔ wǔ diǎn zǒu ， jǐ diǎn dào jiā ？",
+      "pronunciation": "爸爸从公司到家要三十分钟。他下午五点走，几点到家？",
+      "audio": "m0834",
+      "seconds": 30,
+      "origin": "Original",
+      "validation": "Reasoning-reviewed",
+      "reference": null,
+      "tags": [
+        "HSK 2",
+        "Reading & dialogue",
+        "reading"
+      ],
+      "relevance": "HSK 2 practice",
+      "objective": "Reading & dialogue · 爸爸从公司到家要三十分钟。他下午五点走，几点到家？",
+      "hint": "Identify the question word or the missing grammatical role first.",
+      "why": "半 after the hour adds half an hour.\n爸爸从公司到家要三十分钟。他下午五点走，几点到家？ · bà bà cóng gōng sī dào jiā yào sān shí fēn zhōng 。 tā xià wǔ wǔ diǎn zǒu ， jǐ diǎn dào jiā ？ · Dad needs thirty minutes to get home from work. He leaves at five. When does he arrive?",
+      "type": "reading",
+      "prompt": "爸爸从公司到家要三十分钟。他下午五点走，几点到家？",
+      "options": [
+        "五点半",
+        "五点",
+        "六点半"
+      ],
+      "answer": [
+        "五点半"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Reading & dialogue",
+      "concept": "Find the question word first. 谁 calls for a person, 哪儿 for a place and 什么时候 for a time.",
+      "example": "请往左边走 · qǐng wǎng zuǒ biān zǒu · Please go left."
+    },
+    {
+      "title": "你为什么不吃了？我不想吃了。",
+      "concept": "nǐ wèi shén me bù chī le ？ wǒ bù xiǎng chī le 。",
+      "example": "Why have you stopped eating? I don't want any more."
+    },
+    {
+      "title": "老师说八点开始上课。我七点五十到教室。我早到了几分钟？",
+      "concept": "lǎo shī shuō bā diǎn kāi shǐ shàng kè 。 wǒ qī diǎn wǔ shí dào jiào shì 。 wǒ zǎo dào le jǐ fēn zhōng ？",
+      "example": "Class starts at eight. I arrived at 7:50. How early was I?"
+    },
+    {
+      "title": "今天比昨天冷。",
+      "concept": "jīn tiān bǐ zuó tiān lěng 。",
+      "example": "It is colder today than yesterday."
+    },
+    {
+      "title": "我没去过北京。",
+      "concept": "wǒ méi qù guo běi jīng 。",
+      "example": "I have never visited Beijing."
+    }
+  ]
+}

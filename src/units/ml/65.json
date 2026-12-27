@@ -1,0 +1,1344 @@
+{
+  "id": "ml-65",
+  "topic": "ML system design",
+  "notes": [
+    {
+      "title": "Training-serving parity",
+      "concept": "Identical raw events should yield equivalent feature tensors.",
+      "example": "To prevent inconsistent feature logic across environments, watch for this problem — different time-zone handling shifts daily features. One response is to share transform code and golden fixtures.",
+      "formula": "Of 1000 replay pairs, 7 differ in rounding and 4 in category with 2 overlapping. Mismatch fraction?\nCompute (7+4-2)/1000 = 0.009. Keep the units in the question."
+    },
+    {
+      "title": "Cold-start ranking",
+      "concept": "Context and item metadata supply initial signals.",
+      "example": "To recommend items before user history accumulates, watch for this problem — popular items crowd out niche inventory. One response is to reserve controlled exploration for unseen items.",
+      "formula": "An exploration bucket has 150 impressions for 25 new items allocated uniformly. Expected impressions per item?\nCompute 150/25 = 6. Keep the units in the question."
+    },
+    {
+      "title": "Cost-sensitive decisions",
+      "concept": "Class probabilities weight the costs of each action.",
+      "example": "To act when expected benefit exceeds expected harm, watch for this problem — a fixed half-probability threshold ignores asymmetric loss. One response is to set a validation policy using measured costs.",
+      "formula": "False alarms cost 2, misses cost 8. Correct actions cost zero. At what calibrated positive probability are actions tied?\nCompute 2/(8+2) = 0.2. Keep the units in the question."
+    },
+    {
+      "title": "Selective prediction",
+      "concept": "A confidence rule trades coverage against retained risk.",
+      "example": "To defer uncertain examples to human review, watch for this problem — review capacity is exceeded during distribution shift. One response is to set a capacity-aware threshold with an overflow policy.",
+      "formula": "100 cases include 12 errors. Review defers 20 cases including 8 errors. Risk among retained cases?\nCompute (12-8)/(100-20) = 0.05. Keep the units in the question."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ml.v2.065.0",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "choice"
+      ],
+      "objective": "Select a method · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to prevent inconsistent feature logic across environments. Which option most directly addresses this requirement?",
+      "answer": [
+        "Training-serving parity"
+      ],
+      "hint": "Identical raw events should yield equivalent feature tensors.",
+      "why": "Identical raw events should yield equivalent feature tensors. Different time-zone handling shifts daily features. To check, replay a midnight event through both pipelines.",
+      "options": [
+        "Domain generalisation",
+        "Training-serving parity",
+        "Multi-task learning",
+        "Shadow deployment"
+      ]
+    },
+    {
+      "id": "ml.v2.065.1",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Training-serving parity · Explain the central mechanism from memory.",
+      "answer": [
+        "Identical raw events should yield equivalent feature tensors."
+      ],
+      "hint": "Start from the goal — prevent inconsistent feature logic across environments.",
+      "why": "This helps you prevent inconsistent feature logic across environments. A remaining limitation is that shared bugs can still pass parity tests."
+    },
+    {
+      "id": "ml.v2.065.2",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Training-serving parity to prevent inconsistent feature logic across environments. Which failure is most directly associated with that decision?",
+      "answer": [
+        "different time-zone handling shifts daily features"
+      ],
+      "hint": "Identical raw events should yield equivalent feature tensors.",
+      "why": "Different time-zone handling shifts daily features. To investigate, replay a midnight event through both pipelines. Then share transform code and golden fixtures.",
+      "options": [
+        "different time-zone handling shifts daily features",
+        "a shadow job adds contention to live serving",
+        "tuning on target labels invalidates the unseen-domain claim",
+        "a high-scale task dominates the common gradient"
+      ]
+    },
+    {
+      "id": "ml.v2.065.3",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — different time-zone handling shifts daily features. Which check would give the most direct evidence?",
+      "answer": [
+        "replay a midnight event through both pipelines"
+      ],
+      "hint": "Focus on the assumption behind Training-serving parity.",
+      "why": "Replay a midnight event through both pipelines. This targets the risk that different time-zone handling shifts daily features. Identical raw events should yield equivalent feature tensors.",
+      "options": [
+        "compare per-task gradients and single-task baselines",
+        "replay a midnight event through both pipelines",
+        "compare latency with mirroring on and off",
+        "audit model selection logs for target access"
+      ]
+    },
+    {
+      "id": "ml.v2.065.4",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "written"
+      ],
+      "objective": "Repair and verify · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Training-serving parity issue and explain how to verify it.\nDifferent time-zone handling shifts daily features.",
+      "answer": [
+        "Share transform code and golden fixtures. Verify the result — replay a midnight event through both pipelines. Identical raw events should yield equivalent feature tensors."
+      ],
+      "hint": "Identical raw events should yield equivalent feature tensors.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "share transform code and golden fixtures",
+        "replay a midnight event through both pipelines"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that shared bugs can still pass parity tests.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.065.5",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Different time-zone handling shifts daily features.\nB · A high-scale task dominates the common gradient.",
+      "answer": [
+        "share transform code and golden fixtures",
+        "balance losses or separate conflicting layers"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Training-serving parity — share transform code and golden fixtures, since identical raw events should yield equivalent feature tensors.\nB · Multi-task learning — balance losses or separate conflicting layers, since task losses jointly update shared parameters.",
+      "options": [
+        "balance losses or separate conflicting layers",
+        "set a validation policy using measured costs",
+        "share transform code and golden fixtures",
+        "set a capacity-aware threshold with an overflow policy"
+      ]
+    },
+    {
+      "id": "ml.v2.065.6",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to prevent inconsistent feature logic across environments and to act when expected benefit exceeds expected harm. Match Training-serving parity and Cost-sensitive decisions to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Training-serving parity can help prevent inconsistent feature logic across environments because identical raw events should yield equivalent feature tensors. Constraint — shared bugs can still pass parity tests. Cost-sensitive decisions can help act when expected benefit exceeds expected harm because class probabilities weight the costs of each action. Constraint — uncertain costs can move the preferred threshold."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "identical raw events should yield equivalent feature tensors",
+        "class probabilities weight the costs of each action",
+        "prevent inconsistent feature logic across environments",
+        "act when expected benefit exceeds expected harm",
+        "shared bugs can still pass parity tests",
+        "uncertain costs can move the preferred threshold"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.065.7",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "calc"
+      ],
+      "objective": "Apply the concept · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "Of 1000 replay pairs, 7 differ in rounding and 4 in category with 2 overlapping. Mismatch fraction?",
+      "answer": [
+        "0.009"
+      ],
+      "why": "Compute (7+4-2)/1000 = 0.009. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(7+4-2)/1000"
+    },
+    {
+      "id": "ml.v2.065.8",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Training-serving parity. The goal is to prevent inconsistent feature logic across environments. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because identical raw events should yield equivalent feature tensors. Budget for the possibility that shared bugs can still pass parity tests. Before wider use, replay a midnight event through both pipelines. If the concern persists, share transform code and golden fixtures and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether different time-zone handling shifts daily features?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "shared bugs can still pass parity tests",
+        "replay a midnight event through both pipelines",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if shared bugs can still pass parity tests. Explain which evidence would change the decision.",
+      "mistake": "Promising that Training-serving parity alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.065.9",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Training-serving parity",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Training-serving parity",
+        "ML system design",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Training-serving parity",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A product launch changes the mix of new users under a strict human-review budget.\n\nYou own the Training-serving parity review. A colleague proposes the following change — share transform code and golden fixtures. Design a falsifiable check of its value, address the constraint that shared bugs can still pass parity tests, and state when you would withhold approval.\nFollow-up · The first test passes. What additional evidence would you require before claiming the change generalises?",
+      "answer": [
+        "I would first establish whether different time-zone handling shifts daily features. In a controlled comparison, replay a midnight event through both pipelines. Hold the other changes fixed, then share transform code and golden fixtures and repeat on independent examples. Replay production features, evaluate cost by tenure and simulate queue size under peak loads. Include a cold-start fallback. Compare the benefit against the cost — shared bugs can still pass parity tests. A policy that depends on unavailable reviewer capacity is infeasible. Reserve an independent set outside development. Vary the conditions surrounding this risk — different time-zone handling shifts daily features. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "hint": "Isolate the claim about Training-serving parity. What evidence could rule it out?",
+      "why": "Identical raw events should yield equivalent feature tensors. The proposed intervention needs both a direct check and a decision rule. A policy that depends on unavailable reviewer capacity is infeasible.",
+      "points": [
+        "replay a midnight event through both pipelines",
+        "Replay production features, evaluate cost by tenure and simulate queue size under peak loads. Include a cold-start fallback.",
+        "Compare the intervention against the unchanged baseline",
+        "A policy that depends on unavailable reviewer capacity is infeasible.",
+        "Reserve an independent set outside development. Vary the conditions surrounding this risk — different time-zone handling shifts daily features. Repeat the baseline comparison and describe where the benefit no longer holds."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether different time-zone handling shifts daily features.",
+      "mistake": "Ignoring the operational constraint — shared bugs can still pass parity tests.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.066.0",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "choice"
+      ],
+      "objective": "Select a method · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to recommend items before user history accumulates. Which option most directly addresses this requirement?",
+      "answer": [
+        "Cold-start ranking"
+      ],
+      "hint": "Context and item metadata supply initial signals.",
+      "why": "Context and item metadata supply initial signals. Popular items crowd out niche inventory. To check, measure exposure by item age and user tenure.",
+      "options": [
+        "Shadow deployment",
+        "Domain generalisation",
+        "Training-serving parity",
+        "Cold-start ranking"
+      ]
+    },
+    {
+      "id": "ml.v2.066.1",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Cold-start ranking · Explain the central mechanism from memory.",
+      "answer": [
+        "Context and item metadata supply initial signals."
+      ],
+      "hint": "Start from the goal — recommend items before user history accumulates.",
+      "why": "This helps you recommend items before user history accumulates. A remaining limitation is that exploration can reduce immediate clicks."
+    },
+    {
+      "id": "ml.v2.066.2",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Cold-start ranking to recommend items before user history accumulates. Which failure is most directly associated with that decision?",
+      "answer": [
+        "popular items crowd out niche inventory"
+      ],
+      "hint": "Context and item metadata supply initial signals.",
+      "why": "Popular items crowd out niche inventory. To investigate, measure exposure by item age and user tenure. Then reserve controlled exploration for unseen items.",
+      "options": [
+        "tuning on target labels invalidates the unseen-domain claim",
+        "different time-zone handling shifts daily features",
+        "a shadow job adds contention to live serving",
+        "popular items crowd out niche inventory"
+      ]
+    },
+    {
+      "id": "ml.v2.066.3",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — popular items crowd out niche inventory. Which check would give the most direct evidence?",
+      "answer": [
+        "measure exposure by item age and user tenure"
+      ],
+      "hint": "Focus on the assumption behind Cold-start ranking.",
+      "why": "Measure exposure by item age and user tenure. This targets the risk that popular items crowd out niche inventory. Context and item metadata supply initial signals.",
+      "options": [
+        "audit model selection logs for target access",
+        "compare latency with mirroring on and off",
+        "replay a midnight event through both pipelines",
+        "measure exposure by item age and user tenure"
+      ]
+    },
+    {
+      "id": "ml.v2.066.4",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "written"
+      ],
+      "objective": "Repair and verify · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Cold-start ranking issue and explain how to verify it.\nPopular items crowd out niche inventory.",
+      "answer": [
+        "Reserve controlled exploration for unseen items. Verify the result — measure exposure by item age and user tenure. Context and item metadata supply initial signals."
+      ],
+      "hint": "Context and item metadata supply initial signals.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "reserve controlled exploration for unseen items",
+        "measure exposure by item age and user tenure"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that exploration can reduce immediate clicks.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.066.5",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Popular items crowd out niche inventory.\nB · A fixed half-probability threshold ignores asymmetric loss.",
+      "answer": [
+        "reserve controlled exploration for unseen items",
+        "set a validation policy using measured costs"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Cold-start ranking — reserve controlled exploration for unseen items, since context and item metadata supply initial signals.\nB · Cost-sensitive decisions — set a validation policy using measured costs, since class probabilities weight the costs of each action.",
+      "options": [
+        "hold out source domains for selection and lock the target",
+        "balance losses or separate conflicting layers",
+        "reserve controlled exploration for unseen items",
+        "set a validation policy using measured costs"
+      ]
+    },
+    {
+      "id": "ml.v2.066.6",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to share representations across related prediction targets and to recommend items before user history accumulates. Match Cold-start ranking and Multi-task learning to their strongest use, defending each choice by its mechanism. Give a failure mode for each.",
+      "answer": [
+        "Cold-start ranking can help recommend items before user history accumulates because context and item metadata supply initial signals. Failure to watch for — popular items crowd out niche inventory. Multi-task learning can help share representations across related prediction targets because task losses jointly update shared parameters. Failure to watch for — a high-scale task dominates the common gradient."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "context and item metadata supply initial signals",
+        "task losses jointly update shared parameters",
+        "recommend items before user history accumulates",
+        "share representations across related prediction targets",
+        "popular items crowd out niche inventory",
+        "a high-scale task dominates the common gradient"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.066.7",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "calc"
+      ],
+      "objective": "Apply the concept · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "An exploration bucket has 150 impressions for 25 new items allocated uniformly. Expected impressions per item?",
+      "answer": [
+        "6"
+      ],
+      "why": "Compute 150/25 = 6. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "150/25"
+    },
+    {
+      "id": "ml.v2.066.8",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Cold-start ranking. The goal is to recommend items before user history accumulates. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because context and item metadata supply initial signals. Budget for the possibility that exploration can reduce immediate clicks. Before wider use, measure exposure by item age and user tenure. If the concern persists, reserve controlled exploration for unseen items and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether popular items crowd out niche inventory?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "exploration can reduce immediate clicks",
+        "measure exposure by item age and user tenure",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if exploration can reduce immediate clicks. Explain which evidence would change the decision.",
+      "mistake": "Promising that Cold-start ranking alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.066.9",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cold-start ranking",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Cold-start ranking",
+        "ML system design",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Cold-start ranking",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A product launch changes the mix of new users under a strict human-review budget.\n\nYou own the Cold-start ranking review. A colleague proposes the following change — reserve controlled exploration for unseen items. Design a falsifiable check of its value, address the constraint that exploration can reduce immediate clicks, and state when you would withhold approval.\nFollow-up · Two changes shipped together. How would you attribute the gain?",
+      "answer": [
+        "I would first establish whether popular items crowd out niche inventory. In a controlled comparison, measure exposure by item age and user tenure. Hold the other changes fixed, then reserve controlled exploration for unseen items and repeat on independent examples. Replay production features, evaluate cost by tenure and simulate queue size under peak loads. Include a cold-start fallback. Compare the benefit against the cost — exploration can reduce immediate clicks. A policy that depends on unavailable reviewer capacity is infeasible. Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure exposure by item age and user tenure. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "hint": "Isolate the claim about Cold-start ranking. What evidence could rule it out?",
+      "why": "Context and item metadata supply initial signals. The proposed intervention needs both a direct check and a decision rule. A policy that depends on unavailable reviewer capacity is infeasible.",
+      "points": [
+        "measure exposure by item age and user tenure",
+        "Replay production features, evaluate cost by tenure and simulate queue size under peak loads. Include a cold-start fallback.",
+        "Compare the intervention against the unchanged baseline",
+        "A policy that depends on unavailable reviewer capacity is infeasible.",
+        "Where safe in an isolated evaluation, compare the baseline, each change alone and both together. For each version, measure exposure by item age and user tenure. Report any interaction instead of assigning the entire gain to one change."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether popular items crowd out niche inventory.",
+      "mistake": "Ignoring the operational constraint — exploration can reduce immediate clicks.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.067.0",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "choice"
+      ],
+      "objective": "Select a method · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to act when expected benefit exceeds expected harm. Which option most directly addresses this requirement?",
+      "answer": [
+        "Cost-sensitive decisions"
+      ],
+      "hint": "Class probabilities weight the costs of each action.",
+      "why": "Class probabilities weight the costs of each action. A fixed half-probability threshold ignores asymmetric loss. To check, compare expected cost across thresholds.",
+      "options": [
+        "Cost-sensitive decisions",
+        "Cold-start ranking",
+        "Concept drift",
+        "Multi-task learning"
+      ]
+    },
+    {
+      "id": "ml.v2.067.1",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Cost-sensitive decisions · Explain the central mechanism from memory.",
+      "answer": [
+        "Class probabilities weight the costs of each action."
+      ],
+      "hint": "Start from the goal — act when expected benefit exceeds expected harm.",
+      "why": "This helps you act when expected benefit exceeds expected harm. A remaining limitation is that uncertain costs can move the preferred threshold."
+    },
+    {
+      "id": "ml.v2.067.2",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Cost-sensitive decisions to act when expected benefit exceeds expected harm. Which failure is most directly associated with that decision?",
+      "answer": [
+        "a fixed half-probability threshold ignores asymmetric loss"
+      ],
+      "hint": "Class probabilities weight the costs of each action.",
+      "why": "A fixed half-probability threshold ignores asymmetric loss. To investigate, compare expected cost across thresholds. Then set a validation policy using measured costs.",
+      "options": [
+        "delayed outcomes make recent cohorts look artificially good",
+        "a fixed half-probability threshold ignores asymmetric loss",
+        "popular items crowd out niche inventory",
+        "a high-scale task dominates the common gradient"
+      ]
+    },
+    {
+      "id": "ml.v2.067.3",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — a fixed half-probability threshold ignores asymmetric loss. Which check would give the most direct evidence?",
+      "answer": [
+        "compare expected cost across thresholds"
+      ],
+      "hint": "Focus on the assumption behind Cost-sensitive decisions.",
+      "why": "Compare expected cost across thresholds. This targets the risk that a fixed half-probability threshold ignores asymmetric loss. Class probabilities weight the costs of each action.",
+      "options": [
+        "compare per-task gradients and single-task baselines",
+        "measure exposure by item age and user tenure",
+        "compare expected cost across thresholds",
+        "compare cohorts at equal label maturity"
+      ]
+    },
+    {
+      "id": "ml.v2.067.4",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "written"
+      ],
+      "objective": "Repair and verify · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Cost-sensitive decisions issue and explain how to verify it.\nA fixed half-probability threshold ignores asymmetric loss.",
+      "answer": [
+        "Set a validation policy using measured costs. Verify the result — compare expected cost across thresholds. Class probabilities weight the costs of each action."
+      ],
+      "hint": "Class probabilities weight the costs of each action.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "set a validation policy using measured costs",
+        "compare expected cost across thresholds"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that uncertain costs can move the preferred threshold.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.067.5",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · A fixed half-probability threshold ignores asymmetric loss.\nB · Future asking prices leak into historical features.",
+      "answer": [
+        "set a validation policy using measured costs",
+        "cut features at prediction time"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Cost-sensitive decisions — set a validation policy using measured costs, since class probabilities weight the costs of each action.\nB · Supervised regression — cut features at prediction time, since continuous targets provide errors for fitting.",
+      "options": [
+        "set a validation policy using measured costs",
+        "balance losses or separate conflicting layers",
+        "cut features at prediction time",
+        "add validated nonlinear basis terms"
+      ]
+    },
+    {
+      "id": "ml.v2.067.6",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to share representations across related prediction targets and to act when expected benefit exceeds expected harm. Match Cost-sensitive decisions and Multi-task learning to their strongest use, defending each choice by its mechanism. Propose a different diagnostic for each.",
+      "answer": [
+        "Cost-sensitive decisions can help act when expected benefit exceeds expected harm because class probabilities weight the costs of each action. Diagnostic — compare expected cost across thresholds. Multi-task learning can help share representations across related prediction targets because task losses jointly update shared parameters. Diagnostic — compare per-task gradients and single-task baselines."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "class probabilities weight the costs of each action",
+        "task losses jointly update shared parameters",
+        "act when expected benefit exceeds expected harm",
+        "share representations across related prediction targets",
+        "compare expected cost across thresholds",
+        "compare per-task gradients and single-task baselines"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.067.7",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "calc"
+      ],
+      "objective": "Apply the concept · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "False alarms cost 2, misses cost 8. Correct actions cost zero. At what calibrated positive probability are actions tied?",
+      "answer": [
+        "0.2"
+      ],
+      "why": "Compute 2/(8+2) = 0.2. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "2/(8+2)"
+    },
+    {
+      "id": "ml.v2.067.8",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Cost-sensitive decisions. The goal is to act when expected benefit exceeds expected harm. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because class probabilities weight the costs of each action. Budget for the possibility that uncertain costs can move the preferred threshold. Before wider use, compare expected cost across thresholds. If the concern persists, set a validation policy using measured costs and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether a fixed half-probability threshold ignores asymmetric loss?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "uncertain costs can move the preferred threshold",
+        "compare expected cost across thresholds",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if uncertain costs can move the preferred threshold. Explain which evidence would change the decision.",
+      "mistake": "Promising that Cost-sensitive decisions alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.067.9",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Cost-sensitive decisions",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Cost-sensitive decisions",
+        "ML system design",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Cost-sensitive decisions",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A product launch changes the mix of new users under a strict human-review budget.\n\nYou own the Cost-sensitive decisions review. A colleague proposes the following change — set a validation policy using measured costs. Design a falsifiable check of its value, address the constraint that uncertain costs can move the preferred threshold, and state when you would withhold approval.\nFollow-up · The improvement fails to reproduce. What should the reviewer check first?",
+      "answer": [
+        "I would first establish whether a fixed half-probability threshold ignores asymmetric loss. In a controlled comparison, compare expected cost across thresholds. Hold the other changes fixed, then set a validation policy using measured costs and repeat on independent examples. Replay production features, evaluate cost by tenure and simulate queue size under peak loads. Include a cold-start fallback. Compare the benefit against the cost — uncertain costs can move the preferred threshold. A policy that depends on unavailable reviewer capacity is infeasible. Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a fixed half-probability threshold ignores asymmetric loss. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "hint": "Isolate the claim about Cost-sensitive decisions. What evidence could rule it out?",
+      "why": "Class probabilities weight the costs of each action. The proposed intervention needs both a direct check and a decision rule. A policy that depends on unavailable reviewer capacity is infeasible.",
+      "points": [
+        "compare expected cost across thresholds",
+        "Replay production features, evaluate cost by tenure and simulate queue size under peak loads. Include a cold-start fallback.",
+        "Compare the intervention against the unchanged baseline",
+        "A policy that depends on unavailable reviewer capacity is infeasible.",
+        "Replay identical inputs with the same environment and evaluation rules. Confirm the original condition — a fixed half-probability threshold ignores asymmetric loss. Then vary one factor at a time and record when the discrepancy appears."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether a fixed half-probability threshold ignores asymmetric loss.",
+      "mistake": "Ignoring the operational constraint — uncertain costs can move the preferred threshold.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.068.0",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 0,
+      "seconds": 35,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "choice"
+      ],
+      "objective": "Select a method · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "choice",
+      "prompt": "You need to defer uncertain examples to human review. Which option most directly addresses this requirement?",
+      "answer": [
+        "Selective prediction"
+      ],
+      "hint": "A confidence rule trades coverage against retained risk.",
+      "why": "A confidence rule trades coverage against retained risk. Review capacity is exceeded during distribution shift. To check, plot risk against coverage and queue size.",
+      "options": [
+        "Training-serving parity",
+        "Domain generalisation",
+        "Cost-sensitive decisions",
+        "Selective prediction"
+      ]
+    },
+    {
+      "id": "ml.v2.068.1",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 0,
+      "seconds": 45,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "flash"
+      ],
+      "objective": "Recall the mechanism · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "flash",
+      "prompt": "Selective prediction · Explain the central mechanism from memory.",
+      "answer": [
+        "A confidence rule trades coverage against retained risk."
+      ],
+      "hint": "Start from the goal — defer uncertain examples to human review.",
+      "why": "This helps you defer uncertain examples to human review. A remaining limitation is that deferral concentrates difficult cases on reviewers."
+    },
+    {
+      "id": "ml.v2.068.2",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 1,
+      "seconds": 60,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "scenario"
+      ],
+      "objective": "Anticipate a failure · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "scenario",
+      "prompt": "A team uses Selective prediction to defer uncertain examples to human review. Which failure is most directly associated with that decision?",
+      "answer": [
+        "review capacity is exceeded during distribution shift"
+      ],
+      "hint": "A confidence rule trades coverage against retained risk.",
+      "why": "Review capacity is exceeded during distribution shift. To investigate, plot risk against coverage and queue size. Then set a capacity-aware threshold with an overflow policy.",
+      "options": [
+        "different time-zone handling shifts daily features",
+        "a fixed half-probability threshold ignores asymmetric loss",
+        "review capacity is exceeded during distribution shift",
+        "tuning on target labels invalidates the unseen-domain claim"
+      ]
+    },
+    {
+      "id": "ml.v2.068.3",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 1,
+      "seconds": 70,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "debug"
+      ],
+      "objective": "Choose a diagnostic · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "debug",
+      "prompt": "Investigate this observation — review capacity is exceeded during distribution shift. Which check would give the most direct evidence?",
+      "answer": [
+        "plot risk against coverage and queue size"
+      ],
+      "hint": "Focus on the assumption behind Selective prediction.",
+      "why": "Plot risk against coverage and queue size. This targets the risk that review capacity is exceeded during distribution shift. A confidence rule trades coverage against retained risk.",
+      "options": [
+        "compare expected cost across thresholds",
+        "replay a midnight event through both pipelines",
+        "audit model selection logs for target access",
+        "plot risk against coverage and queue size"
+      ]
+    },
+    {
+      "id": "ml.v2.068.4",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 1,
+      "seconds": 150,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "written"
+      ],
+      "objective": "Repair and verify · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "written",
+      "prompt": "Propose a correction for this Selective prediction issue and explain how to verify it.\nReview capacity is exceeded during distribution shift.",
+      "answer": [
+        "Set a capacity-aware threshold with an overflow policy. Verify the result — plot risk against coverage and queue size. A confidence rule trades coverage against retained risk."
+      ],
+      "hint": "A confidence rule trades coverage against retained risk.",
+      "why": "Address the underlying mechanism and verify the corrected behaviour on a fresh case.",
+      "points": [
+        "set a capacity-aware threshold with an overflow policy",
+        "plot risk against coverage and queue size"
+      ],
+      "alternative": "Another intervention is valid if it addresses the same failure and includes evidence from a before-and-after comparison.",
+      "mistake": "Ignoring the possibility that deferral concentrates difficult cases on reviewers.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.068.5",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 1,
+      "seconds": 90,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "multi"
+      ],
+      "objective": "Prioritise interventions · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "multi",
+      "prompt": "Two reviews found separate problems. Select the two changes that most directly address them.\nA · Review capacity is exceeded during distribution shift.\nB · Future asking prices leak into historical features.",
+      "answer": [
+        "set a capacity-aware threshold with an overflow policy",
+        "cut features at prediction time"
+      ],
+      "hint": "Assign one action to each finding.",
+      "why": "A · Selective prediction — set a capacity-aware threshold with an overflow policy, since a confidence rule trades coverage against retained risk.\nB · Supervised regression — cut features at prediction time, since continuous targets provide errors for fitting.",
+      "options": [
+        "remove redundant columns or regularise",
+        "balance losses or separate conflicting layers",
+        "set a capacity-aware threshold with an overflow policy",
+        "cut features at prediction time"
+      ]
+    },
+    {
+      "id": "ml.v2.068.6",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "compare"
+      ],
+      "objective": "Contrast two approaches · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "compare",
+      "prompt": "Your two requirements are to defer uncertain examples to human review and to fit an interpretable linear demand trend. Match Selective prediction and Ordinary least squares to their strongest use, defending each choice by its mechanism. Identify one cost or constraint for each.",
+      "answer": [
+        "Selective prediction can help defer uncertain examples to human review because a confidence rule trades coverage against retained risk. Constraint — deferral concentrates difficult cases on reviewers. Ordinary least squares can help fit an interpretable linear demand trend because the optimum makes residuals orthogonal to design columns. Constraint — removing columns changes coefficient interpretation."
+      ],
+      "hint": "Look for the assumption that makes each approach useful.",
+      "why": "A shared application domain does not establish equivalent behaviour.",
+      "points": [
+        "a confidence rule trades coverage against retained risk",
+        "the optimum makes residuals orthogonal to design columns",
+        "defer uncertain examples to human review",
+        "fit an interpretable linear demand trend",
+        "deferral concentrates difficult cases on reviewers",
+        "removing columns changes coefficient interpretation"
+      ],
+      "alternative": "A combined design is valid if you can isolate the contribution of each mechanism.",
+      "mistake": "Judging equivalence by the names or a single shared use.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.068.7",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 2,
+      "seconds": 150,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "calc"
+      ],
+      "objective": "Apply the concept · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Calculation-verified",
+      "type": "calc",
+      "prompt": "100 cases include 12 errors. Review defers 20 cases including 8 errors. Risk among retained cases?",
+      "answer": [
+        "0.05"
+      ],
+      "why": "Compute (12-8)/(100-20) = 0.05. Keep the units in the question.",
+      "hint": "Set up the expression before substituting. Check the denominator, sign and units.",
+      "formula": "(12-8)/(100-20)"
+    },
+    {
+      "id": "ml.v2.068.8",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 2,
+      "seconds": 180,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "interview"
+      ],
+      "objective": "Communicate a recommendation · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "interview",
+      "prompt": "Give a concise recommendation to a lead considering Selective prediction. The goal is to defer uncertain examples to human review. Explain the downside and a release condition in plain language.",
+      "answer": [
+        "I would pilot this because a confidence rule trades coverage against retained risk. Budget for the possibility that deferral concentrates difficult cases on reviewers. Before wider use, plot risk against coverage and queue size. If the concern persists, set a capacity-aware threshold with an overflow policy and repeat the check."
+      ],
+      "hint": "Which evidence would reduce uncertainty about whether review capacity is exceeded during distribution shift?",
+      "why": "A credible recommendation ties the trade-off to a decision and a measurable check.",
+      "points": [
+        "deferral concentrates difficult cases on reviewers",
+        "plot risk against coverage and queue size",
+        "State when to proceed or hold back"
+      ],
+      "alternative": "Deferring deployment is defensible if deferral concentrates difficult cases on reviewers. Explain which evidence would change the decision.",
+      "mistake": "Promising that Selective prediction alone will eliminate the risk.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    },
+    {
+      "id": "ml.v2.068.9",
+      "subject": "ml",
+      "topic": "ML system design",
+      "subtopic": "Selective prediction",
+      "difficulty": 3,
+      "seconds": 300,
+      "tags": [
+        "Selective prediction",
+        "ML system design",
+        "design"
+      ],
+      "objective": "Design an independent evaluation · Selective prediction",
+      "relevance": "Technical interview",
+      "origin": "Original",
+      "reference": null,
+      "validation": "Reasoning-reviewed",
+      "type": "design",
+      "prompt": "A product launch changes the mix of new users under a strict human-review budget.\n\nYou own the Selective prediction review. A colleague proposes the following change — set a capacity-aware threshold with an overflow policy. Design a falsifiable check of its value, address the constraint that deferral concentrates difficult cases on reviewers, and state when you would withhold approval.\nFollow-up · How would you separate an improvement on the specific failure from a change in the mix of examples?",
+      "answer": [
+        "I would first establish whether review capacity is exceeded during distribution shift. In a controlled comparison, plot risk against coverage and queue size. Hold the other changes fixed, then set a capacity-aware threshold with an overflow policy and repeat on independent examples. Replay production features, evaluate cost by tenure and simulate queue size under peak loads. Include a cold-start fallback. Compare the benefit against the cost — deferral concentrates difficult cases on reviewers. A policy that depends on unavailable reviewer capacity is infeasible. Freeze a paired test set for both versions. Include a targeted check (plot risk against coverage and queue size) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "hint": "Isolate the claim about Selective prediction. What evidence could rule it out?",
+      "why": "A confidence rule trades coverage against retained risk. The proposed intervention needs both a direct check and a decision rule. A policy that depends on unavailable reviewer capacity is infeasible.",
+      "points": [
+        "plot risk against coverage and queue size",
+        "Replay production features, evaluate cost by tenure and simulate queue size under peak loads. Include a cold-start fallback.",
+        "Compare the intervention against the unchanged baseline",
+        "A policy that depends on unavailable reviewer capacity is infeasible.",
+        "Freeze a paired test set for both versions. Include a targeted check (plot risk against coverage and queue size) and a separate sample of ordinary cases. Report both outcomes separately before combining them with fixed weights."
+      ],
+      "alternative": "A staged pilot with a predeclared rollback rule is reasonable if the offline evidence is insufficient. In particular, track whether review capacity is exceeded during distribution shift.",
+      "mistake": "Ignoring the operational constraint — deferral concentrates difficult cases on reviewers.",
+      "rubric": [
+        "Revise · missing a required result or relying on an unsafe assumption",
+        "Partial · sound direction but missing a key check or justification",
+        "Complete · covers each essential point and defends the assumptions"
+      ]
+    }
+  ]
+}
